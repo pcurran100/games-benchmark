@@ -1,0 +1,35 @@
+# First real experiment (Stage 8) - run once ANTHROPIC_API_KEY is set.
+#   ./run.sh python -m scbench experiment --config configs/exp1_anthropic.yaml
+#   ./run.sh python -m scbench judge --exp results/experiments/exp1 --config configs/exp1_anthropic.yaml
+#   ./run.sh python -m scbench report
+# Cost estimate (Sonnet 5.5 subject, ~3k input tokens/move, ~22 subject
+# moves/game): ~$0.15 per game per LLM condition; 3 LLM conditions x 2 opponents
+# x 5 games x 20 games ~= $90. Lower n_games to fit the budget.
+
+llm: &llm
+  provider: anthropic
+  model: claude-sonnet-5-5
+  effort: low
+  max_tokens: 2048
+  cache_dir: data/llm_cache
+  ledger: data/spend_ledger.jsonl
+  budget_usd: 50.0
+
+judge_llm: {<<: *llm, model: claude-haiku-5-5, max_tokens: 400}
+book_llm: {<<: *llm, model: claude-opus-5-5, effort: medium, max_tokens: 6000}
+designer_llm: {<<: *llm, model: claude-opus-5-5, effort: high, max_tokens: 8000}
+
+experiment:
+  name: exp1
+  games: [passed]
+  opponents: ["ismcts:50:h", "ismcts:200:h"]
+  n_games: 12
+  analysis_agent: "ismcts:1000:h"
+  flat_value_k: 16              # search-independent per-move values for the novelty metric
+  seed: 0
+  processes: 8
+  conditions:
+    - {label: random, agent: random}
+    - {label: llm_nobook, agent: llm, llm: *llm, book: false, cot: false}
+    - {label: llm_book, agent: llm, llm: *llm, book: true, cot: false}
+    - {label: llm_book_strict, agent: llm, llm: *llm, book: true, strict_book: true, cot: false}

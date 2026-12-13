@@ -1,0 +1,1 @@
+{"text": "{\"move\": 4, \"reason\": \"mock provider: random legal move\"}", "input_tokens": 1030, "output_tokens": 20, "cost_usd": 0.0, "cached": false, "model": "mock", "provider": "mock", "stop_reason": "end_turn", "raw": null}

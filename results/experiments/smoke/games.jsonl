@@ -1,0 +1,4 @@
+{"game": "lamplight_ledger", "condition": "random", "opponent": "ismcts:10", "seed": 0, "subject_seat": 0, "subject_return": -1.0, "num_moves": 40, "seconds": 1.11, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "lamplight_ledger", "condition": "random", "opponent": "ismcts:10", "seed": 1, "subject_seat": 1, "subject_return": -1.0, "num_moves": 40, "seconds": 1.06, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "lamplight_ledger", "condition": "mock_llm_nobook", "opponent": "ismcts:10", "seed": 0, "subject_seat": 0, "subject_return": -1.0, "num_moves": 40, "seconds": 2.16, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "lamplight_ledger", "condition": "mock_llm_nobook", "opponent": "ismcts:10", "seed": 1, "subject_seat": 1, "subject_return": -1.0, "num_moves": 40, "seconds": 2.14, "cost_usd": 0.0, "fallbacks": 0}

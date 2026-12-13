@@ -1,0 +1,11 @@
+  [lamplight_ledger] random vs ismcts:10:h: 0.20 [0.08,0.42]
+  [lamplight_ledger] random vs ismcts:50:h: 0.05 [0.01,0.24]
+  [lamplight_ledger] random vs ismcts:200:h: 0.00 [0.00,0.16]
+  [lamplight_ledger] random vs ismcts:1000:h: 0.00 [0.00,0.16]
+  [lamplight_ledger] ismcts:10:h vs ismcts:50:h: 0.15 [0.05,0.36]
+  [lamplight_ledger] ismcts:10:h vs ismcts:200:h: 0.00 [0.00,0.16]
+  [lamplight_ledger] ismcts:10:h vs ismcts:1000:h: 0.00 [0.00,0.16]
+  [lamplight_ledger] ismcts:50:h vs ismcts:200:h: 0.33 [0.16,0.54]
+  [lamplight_ledger] ismcts:50:h vs ismcts:1000:h: 0.07 [0.02,0.27]
+  [lamplight_ledger] ismcts:200:h vs ismcts:1000:h: 0.17 [0.07,0.39]
+== lamplight_ledger: Elo random=0, ismcts:10:h=212, ismcts:50:h=539, ismcts:200:h=699, ismcts:1000:h=951  monotone=True

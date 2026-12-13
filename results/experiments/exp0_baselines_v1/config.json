@@ -1,0 +1,35 @@
+{
+  "name": "exp0_baselines",
+  "games": [
+    "lamplight_ledger",
+    "turning_point",
+    "tidepress"
+  ],
+  "opponents": [
+    "ismcts:50:h",
+    "ismcts:200:h"
+  ],
+  "n_games": 6,
+  "analysis_agent": "ismcts:400:h",
+  "seed": 0,
+  "processes": 5,
+  "conditions": [
+    {
+      "label": "random",
+      "agent": "random"
+    },
+    {
+      "label": "greedy_heuristic",
+      "agent": "greedy"
+    },
+    {
+      "label": "ismcts_200h_subject",
+      "agent": "ismcts:200:h"
+    }
+  ],
+  "games_resolved": [
+    "lamplight_ledger",
+    "turning_point",
+    "tidepress"
+  ]
+}

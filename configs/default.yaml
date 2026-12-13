@@ -1,0 +1,46 @@
+# Default configuration. Every stage reads the section it needs.
+# LLM blocks: provider in {anthropic, openai, claude_cli, mock}; budget_usd caps
+# total ledger spend (the client refuses paid calls once reached).
+
+llm_defaults: &llm
+  provider: mock            # switch to anthropic / openai once a key is set
+  model: mock
+  max_tokens: 2048
+  cache_dir: data/llm_cache
+  ledger: data/spend_ledger.jsonl
+  budget_usd: 0.0
+
+designer_llm: {<<: *llm, max_tokens: 6000}
+judge_llm: {<<: *llm, max_tokens: 400}
+book_llm: {<<: *llm, max_tokens: 4000}
+
+filters:
+  # History: v1 = random-rollout IS-MCTS, heuristics vs ismcts:100 (results/filters_v1);
+  # v2 = heuristics vs ismcts:400 (results/filters_v2_partial). Random rollouts were too noisy:
+  # a 1-ply greedy heuristic kept pace with them. v3 (current) uses heuristic-guided rollouts (":h").
+  skill: {strong: "ismcts:1000:h", weak: "ismcts:50:h", n: 40, min_score: 0.65}
+  heuristic: {opponent: "ismcts:1000:h", players: [random, first, greedy], n: 30, max_score: 0.35}
+  balance: {agent: "ismcts:200:h", n: 80, lo: 0.40, hi: 0.60}
+  random_games: 200
+
+ladder:
+  levels: [random, "ismcts:10:h", "ismcts:50:h", "ismcts:200:h", "ismcts:1000:h"]
+  n_per_pair: 20
+
+annotate:
+  agent: "ismcts:1000:h"
+  n_games: 12
+  swing: 0.3
+
+experiment:
+  name: mock_plumbing
+  games: [passed]
+  opponents: ["ismcts:50:h", "ismcts:200:h"]
+  n_games: 4
+  analysis_agent: "ismcts:1000:h"
+  seed: 0
+  conditions:
+    - {label: random, agent: random}
+    - {label: llm_nobook, agent: llm, llm: *llm, book: false, cot: false}
+    - {label: llm_book, agent: llm, llm: *llm, book: true, cot: false}
+    - {label: llm_book_strict, agent: llm, llm: *llm, book: true, strict_book: true, cot: false}

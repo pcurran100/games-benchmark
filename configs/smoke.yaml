@@ -1,0 +1,13 @@
+# Plumbing smoke test with the offline mock provider (no API calls, no cost).
+#   ./run.sh python -m scbench experiment --config configs/smoke.yaml --games lamplight_ledger
+llm: &llm {provider: mock, model: mock, cache_dir: data/llm_cache_mock, ledger: data/spend_ledger.jsonl, budget_usd: 0}
+judge_llm: *llm
+experiment:
+  name: smoke
+  opponents: ["ismcts:10"]
+  n_games: 2
+  analysis_agent: "ismcts:50"
+  processes: 2
+  conditions:
+    - {label: random, agent: random}
+    - {label: mock_llm_nobook, agent: llm, llm: *llm, book: false, cot: true, tools: true}

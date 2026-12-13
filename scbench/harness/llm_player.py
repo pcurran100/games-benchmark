@@ -1,0 +1,173 @@
+"""LLM player: rules + optional book + information state + legal moves -> move.
+
+Config (dict, usually from YAML):
+    llm:          LLMConfig fields (provider, model, budget_usd, ...)
+    book:         bool, include the strategy book
+    book_variant: str, books/<game>/<variant>.md (default "default")
+    strict_book:  bool, instruct the model to follow the book strictly (baseline)
+    cot:          bool, ask for step-by-step reasoning before the answer
+    tools:        bool, allow text-protocol tool calls (book_search, rules)
+    max_tool_calls: int
+    memory:       memory-method spec applied to context parts (see memory.py)
+
+The engine analysis (values of all legal moves, strongest agent's policy) and
+book-adherence labels are NOT computed here; the experiment runner computes
+them for every move of every condition, so all conditions are scored alike.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import re
+from pathlib import Path
+from typing import Dict, List, Optional
+
+from scbench.agents import Agent
+from scbench.harness.memory import make_memory
+from scbench.llm.client import client_from_dict, extract_json
+
+ROOT = Path(__file__).resolve().parents[2]
+
+SYSTEM = (
+    "You are an expert player of abstract strategy games with hidden information. "
+    "You are playing a newly invented two-player, zero-sum game. Play to win."
+)
+
+FORMAT_COT = (
+    "Think through the position step by step (what the opponent likely holds or intends, "
+    "what your move reveals, what it sets up). Then, on the last line, output a JSON object "
+    '{"move": <move id>, "reason": "<one or two sentences>"}.'
+)
+FORMAT_DIRECT = (
+    'Reply with ONLY a JSON object {"move": <move id>, "reason": "<one sentence>"} and nothing else.'
+)
+TOOLS_TEXT = (
+    "You may consult tools before answering by replying with ONLY a JSON object of the form "
+    '{"tool": "book_search", "query": "<keywords>"} (returns the most relevant book passages) or '
+    '{"tool": "rules", "query": "<keywords>"} (returns matching rule lines). '
+    "You have at most {n} tool calls; after that you must answer with a move."
+)
+STRICT_TEXT = (
+    "IMPORTANT: Follow the strategy book strictly. Choose the move that the book's advice "
+    "recommends for this situation; do not deviate from the book's principles even if "
+    "you see another idea. If the book gives no specific advice, apply its general principles."
+)
+
+
+def load_book(game_name: str, variant: str = "default") -> str:
+    p = ROOT / "books" / game_name / f"{variant}.md"
+    return p.read_text(encoding="utf-8") if p.exists() else ""
+
+
+def _search(text: str, query: str, k: int = 3) -> str:
+    """Tiny keyword retrieval over paragraphs (used by the tools option)."""
+    paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+    q = set(w.lower() for w in re.findall(r"\w+", query) if len(w) > 2)
+    scored = sorted(paras, key=lambda p: -len(q & set(w.lower() for w in re.findall(r"\w+", p))))
+    return "\n\n".join(scored[:k]) if scored else "(no match)"
+
+
+class LLMAgent(Agent):
+    def __init__(self, game, cfg: dict, seed: int = 0, label: Optional[str] = None):
+        self.game = game
+        self.game_name = game.get_type().short_name
+        self.cfg = cfg
+        self.client = client_from_dict(cfg.get("llm"))
+        self.memory = make_memory(cfg.get("memory", "identity"))
+        self.book = load_book(self.game_name, cfg.get("book_variant", "default")) if cfg.get("book") else ""
+        if cfg.get("book") and not self.book:
+            raise FileNotFoundError(f"no book for {self.game_name}/{cfg.get('book_variant', 'default')}")
+        self.rules = game.RULES
+        self.rng = random.Random(seed)
+        self.seed = seed
+        self.name = label or cfg.get("label", "llm")
+        self._info = {}
+        self.move_index = 0
+
+    def reset(self):
+        self.move_index = 0
+
+    # ---------------- prompt -----------------
+    def context_parts(self, state, player) -> Dict[str, str]:
+        legal = state.legal_actions()
+        moves = "\n".join(f"[{a}] {state.action_to_string(player, a)}" for a in legal)
+        return {
+            "rules": self.rules,
+            "book": self.book,
+            "state": state.status_text(player),
+            "history": "\n".join(state.observation_log(player)),
+            "moves": moves,
+        }
+
+    def build_prompt(self, state, player) -> str:
+        parts = self.memory.apply(self.context_parts(state, player))
+        cfg = self.cfg
+        sec = [f"# Game rules\n{parts['rules']}"]
+        if parts.get("book"):
+            sec.append(f"# Strategy book\n{parts['book']}")
+        sec.append(f"# You are Player {player}\n## Current situation (your view)\n{parts['state']}")
+        sec.append(f"## Everything you have observed so far (oldest first)\n{parts['history'] or '(nothing yet)'}")
+        sec.append(f"## Legal moves (id and description)\n{parts['moves']}")
+        instr = []
+        if cfg.get("strict_book") and parts.get("book"):
+            instr.append(STRICT_TEXT)
+        if cfg.get("tools"):
+            instr.append(TOOLS_TEXT.replace("{n}", str(cfg.get("max_tool_calls", 2))))
+        instr.append(FORMAT_COT if cfg.get("cot") else FORMAT_DIRECT)
+        sec.append("## Your task\n" + "\n".join(instr))
+        return "\n\n".join(sec)
+
+    # ---------------- acting -----------------
+    def step(self, state):
+        player = state.current_player()
+        legal = state.legal_actions()
+        prompt = self.build_prompt(state, player)
+        messages = [{"role": "user", "content": prompt}]
+        cost, tin, tout, tool_calls = 0.0, 0, 0, []
+        move, reason, raw, parse_ok = None, "", "", False
+        max_tools = self.cfg.get("max_tool_calls", 2) if self.cfg.get("tools") else 0
+        seed = hash((self.seed, self.move_index)) % (2**31)
+        for attempt in range(max_tools + 2):
+            r = self.client.complete(messages, system=SYSTEM, tag=f"move:{self.game_name}", seed=seed)
+            cost += r.cost_usd
+            tin += r.input_tokens
+            tout += r.output_tokens
+            raw = r.text
+            obj = extract_json(raw) or {}
+            if "tool" in obj and len(tool_calls) < max_tools:
+                src = self.book if obj["tool"] == "book_search" else self.rules
+                result = _search(src, str(obj.get("query", "")))
+                tool_calls.append({"tool": obj["tool"], "query": obj.get("query")})
+                messages += [{"role": "assistant", "content": raw},
+                             {"role": "user", "content": f"Tool result:\n{result}\n\nNow continue."}]
+                continue
+            mv = obj.get("move")
+            try:
+                mv = int(mv)
+            except (TypeError, ValueError):
+                mv = None
+            if mv in legal:
+                move, reason, parse_ok = mv, str(obj.get("reason", "")), True
+                break
+            messages += [{"role": "assistant", "content": raw},
+                         {"role": "user", "content": "That was not a legal move id. " + FORMAT_DIRECT}]
+        if move is None:
+            move = self.rng.choice(legal)
+            reason = "FALLBACK: unparseable/illegal answer; random legal move"
+        self.move_index += 1
+        self._info = {"reason": reason, "parse_ok": parse_ok, "cost_usd": round(cost, 6),
+                      "in_tokens": tin, "out_tokens": tout, "tool_calls": tool_calls,
+                      "raw": raw[-1500:]}
+        return move
+
+    def info(self):
+        return dict(self._info)
+
+
+def make_llm_agent(spec: str, game, seed: int = 0, cfg: Optional[dict] = None, **kw):
+    """spec 'llm' or 'llm:<label>'; the config dict is passed via agent_kw."""
+    if cfg is None:
+        raise ValueError("LLM agent needs cfg=... (pass via agent_kw in run_matches)")
+    label = spec.split(":", 1)[1] if ":" in spec else cfg.get("label", "llm")
+    return LLMAgent(game, cfg, seed=seed, label=label)

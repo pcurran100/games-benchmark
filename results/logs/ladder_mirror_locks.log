@@ -1,0 +1,11 @@
+  [mirror_locks] random vs ismcts:10:h: 0.23 [0.10,0.44]
+  [mirror_locks] random vs ismcts:50:h: 0.12 [0.04,0.33]
+  [mirror_locks] random vs ismcts:200:h: 0.00 [0.00,0.16]
+  [mirror_locks] random vs ismcts:1000:h: 0.00 [0.00,0.16]
+  [mirror_locks] ismcts:10:h vs ismcts:50:h: 0.17 [0.07,0.39]
+  [mirror_locks] ismcts:10:h vs ismcts:200:h: 0.10 [0.03,0.30]
+  [mirror_locks] ismcts:10:h vs ismcts:1000:h: 0.00 [0.00,0.16]
+  [mirror_locks] ismcts:50:h vs ismcts:200:h: 0.23 [0.10,0.44]
+  [mirror_locks] ismcts:50:h vs ismcts:1000:h: 0.10 [0.03,0.30]
+  [mirror_locks] ismcts:200:h vs ismcts:1000:h: 0.17 [0.07,0.39]
+== mirror_locks: Elo random=0, ismcts:10:h=182, ismcts:50:h=402, ismcts:200:h=589, ismcts:1000:h=825  monotone=True

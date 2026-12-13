@@ -1,0 +1,162 @@
+"""Command-line entry point: python -m scbench <stage> [options]
+
+Stages
+  design        Stage 1a  run LLM game designers (one fresh call per seed)
+  judge-designs Stage 1b  originality/diversity judge over designs/candidates
+  games         list registered (implemented) games
+  filters       Stage 3   automatic filters (skill, heuristics, seat balance)
+  confirm       Stage 3   near-miss confirmation of check (b) with more games (pooled)
+  ladder        Stage 4   IS-MCTS round robin + Elo
+  annotate      Stage 5   annotated self-play of the strongest agent
+  books         Stage 6   LLM-written strategy books (or --prompt-only)
+  play          debug     play one game between two agent specs, print the log
+  experiment    Stage 8   subject conditions vs ladder opponents
+  judge         Stage 7/8 book-adherence labels for an experiment's moves
+  report        Stage 9   regenerate results/REPORT_TABLES.md
+  spend                   show API spend from the ledger
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import yaml
+
+
+def load_cfg(path):
+    if not path:
+        return {}
+    with open(path) as f:
+        return yaml.safe_load(f) or {}
+
+
+def resolve_games(arg, cfg=None):
+    import scbench.games as G
+    from scbench.report import passed_games
+    if not arg or arg == ["all"]:
+        return G.available_games()
+    if arg == ["passed"] or arg == ["all_passed"]:
+        return passed_games()
+    return arg
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="scbench", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("stage")
+    ap.add_argument("--config", default="configs/default.yaml")
+    ap.add_argument("--games", nargs="*", default=None, help="game names, 'all' or 'passed'")
+    ap.add_argument("--n", type=int, default=None, help="number of games (stage-specific)")
+    ap.add_argument("--processes", type=int, default=None)
+    ap.add_argument("--exp", default=None, help="experiment dir (judge/report)")
+    ap.add_argument("--prompt-only", action="store_true")
+    ap.add_argument("--agents", nargs=2, default=["ismcts:200", "random"])
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--limit", type=int, default=None)
+    a = ap.parse_args(argv)
+    cfg = load_cfg(a.config)
+
+    if a.stage == "games":
+        import scbench.games as G
+        print("\n".join(G.available_games()))
+
+    elif a.stage == "design":
+        from scbench.design.run import run_designers
+        run_designers(cfg.get("designer_llm", {}), n=a.n or 10, start=a.seed, lessons=a.seed > 0)
+
+    elif a.stage == "judge-designs":
+        from scbench.design.run import run_judge
+        run_judge(cfg.get("judge_llm", {}))
+
+    elif a.stage == "filters":
+        from scbench.filters import run_filters
+        for g in resolve_games(a.games):
+            rep = run_filters(g, cfg.get("filters"), processes=a.processes)
+            print(f"== {g}: {'PASS' if rep['pass'] else 'FAIL'} ({rep['seconds']}s)")
+            for r in rep["reasons"]:
+                print("   " + r)
+
+    elif a.stage == "confirm":
+        from scbench.filters import confirm_heuristic
+        for g in resolve_games(a.games):
+            rep = confirm_heuristic(g, cfg.get("filters"), extra_n=a.n or 30, processes=a.processes)
+            print(f"== {g}: {'PASS' if rep['pass'] else 'FAIL'}")
+            for r in rep["reasons"]:
+                print("   " + r)
+
+    elif a.stage == "ladder":
+        from scbench.ladder import run_ladder
+        lc = cfg.get("ladder", {})
+        for g in resolve_games(a.games or ["passed"]):
+            rep = run_ladder(g, lc.get("levels"), a.n or lc.get("n_per_pair", 40), processes=a.processes)
+            print(f"== {g}: Elo " + ", ".join(f"{k}={v:.0f}" for k, v in rep["elo"].items()) +
+                  f"  monotone={rep['monotone_elo']}")
+
+    elif a.stage == "annotate":
+        from scbench.annotate import run_annotate
+        ac = cfg.get("annotate", {})
+        for g in resolve_games(a.games or ["passed"]):
+            run_annotate(g, ac.get("agent", "ismcts:1000:h"), a.n or ac.get("n_games", 20),
+                         ac.get("swing", 0.3), processes=a.processes)
+            print(f"== {g}: annotated -> results/annotated/{g}.jsonl")
+
+    elif a.stage == "books":
+        from scbench.books import write_book
+        for g in resolve_games(a.games or ["passed"]):
+            p = write_book(g, cfg.get("book_llm", {}), prompt_only=a.prompt_only)
+            print(f"== {g}: {p}")
+
+    elif a.stage == "play":
+        import pyspiel
+        from scbench.agents import make_agent
+        from scbench.play import load_game, play_game
+        g = resolve_games(a.games)[0]
+        game = load_game(g)
+        kw = {}
+        agents = []
+        for i, spec in enumerate(a.agents):
+            if spec.startswith("llm"):
+                cond = next(c for c in cfg["experiment"]["conditions"] if c["label"] == spec.split(":", 1)[1])
+                agents.append(make_agent(spec, game, seed=a.seed + i, cfg=cond))
+            else:
+                agents.append(make_agent(spec, game, seed=a.seed + i))
+        r = play_game(game, agents, a.seed, log_moves=True)
+        for m in r["moves"]:
+            if m["player"] >= 0:
+                extra = f"  -- {m['reason']}" if m.get("reason") else ""
+                print(f"P{m['player']} {m['action_str']}{extra}")
+        print("returns", r["returns"])
+
+    elif a.stage == "experiment":
+        from scbench.experiment import run_experiment
+        ec = dict(cfg["experiment"])
+        if a.n:
+            ec["n_games"] = a.n
+        games = resolve_games(a.games or ec.get("games", ["passed"]))
+        out = run_experiment(ec, games, processes=a.processes)
+        print(f"== results in {out}")
+
+    elif a.stage == "judge":
+        from scbench.harness.judge_book import judge_moves
+        out = judge_moves(a.exp, cfg.get("judge_llm", {}), limit=a.limit)
+        print(f"== labels in {out}")
+
+    elif a.stage == "report":
+        from scbench.report import write_report_tables
+        exps = [a.exp] if a.exp else sorted(str(p) for p in Path("results/experiments").glob("*") if p.is_dir())
+        print(write_report_tables(exps))
+
+    elif a.stage == "spend":
+        from scbench.llm.client import SpendTracker
+        led = cfg.get("llm_defaults", {}).get("ledger", "data/spend_ledger.jsonl")
+        print(f"total spend: ${SpendTracker(led, 0).total():.4f}")
+
+    else:
+        ap.error(f"unknown stage {a.stage}")
+
+
+if __name__ == "__main__":
+    main()

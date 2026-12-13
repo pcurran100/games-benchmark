@@ -1,0 +1,8 @@
+  [index_fossil] random vs ismcts:10:h: 0.38 [0.20,0.59]
+  [index_fossil] random vs ismcts:50:h: 0.10 [0.03,0.30]
+  [index_fossil] random vs ismcts:200:h: 0.05 [0.01,0.24]
+  [index_fossil] random vs ismcts:1000:h: 0.00 [0.00,0.16]
+  [index_fossil] ismcts:10:h vs ismcts:50:h: 0.33 [0.16,0.54]
+  [index_fossil] ismcts:10:h vs ismcts:200:h: 0.05 [0.01,0.24]
+  [index_fossil] ismcts:10:h vs ismcts:1000:h: 0.05 [0.01,0.24]
+  [index_fossil] ismcts:50:h vs ismcts:200:h: 0.07 [0.02,0.27]

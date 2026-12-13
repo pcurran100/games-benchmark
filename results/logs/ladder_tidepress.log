@@ -1,0 +1,11 @@
+  [tidepress] random vs ismcts:10:h: 0.47 [0.28,0.68]
+  [tidepress] random vs ismcts:50:h: 0.28 [0.13,0.49]
+  [tidepress] random vs ismcts:200:h: 0.15 [0.05,0.36]
+  [tidepress] random vs ismcts:1000:h: 0.20 [0.08,0.42]
+  [tidepress] ismcts:10:h vs ismcts:50:h: 0.40 [0.22,0.61]
+  [tidepress] ismcts:10:h vs ismcts:200:h: 0.28 [0.13,0.49]
+  [tidepress] ismcts:10:h vs ismcts:1000:h: 0.00 [0.00,0.16]
+  [tidepress] ismcts:50:h vs ismcts:200:h: 0.35 [0.18,0.57]
+  [tidepress] ismcts:50:h vs ismcts:1000:h: 0.17 [0.07,0.39]
+  [tidepress] ismcts:200:h vs ismcts:1000:h: 0.40 [0.22,0.61]
+== tidepress: Elo random=0, ismcts:10:h=17, ismcts:50:h=121, ismcts:200:h=244, ismcts:1000:h=351  monotone=True

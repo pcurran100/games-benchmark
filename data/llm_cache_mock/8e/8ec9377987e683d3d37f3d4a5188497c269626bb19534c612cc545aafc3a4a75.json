@@ -1,0 +1,1 @@
+{"text": "{\"follows_book\": \"no\", \"rule\": \"mock\"}", "input_tokens": 329, "output_tokens": 20, "cost_usd": 0.0, "cached": false, "model": "mock", "provider": "mock", "stop_reason": "end_turn", "raw": null}

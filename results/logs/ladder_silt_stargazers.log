@@ -1,0 +1,11 @@
+  [silt_stargazers] random vs ismcts:10:h: 0.25 [0.11,0.47]
+  [silt_stargazers] random vs ismcts:50:h: 0.05 [0.01,0.24]
+  [silt_stargazers] random vs ismcts:200:h: 0.00 [0.00,0.16]
+  [silt_stargazers] random vs ismcts:1000:h: 0.00 [0.00,0.16]
+  [silt_stargazers] ismcts:10:h vs ismcts:50:h: 0.15 [0.05,0.36]
+  [silt_stargazers] ismcts:10:h vs ismcts:200:h: 0.15 [0.05,0.36]
+  [silt_stargazers] ismcts:10:h vs ismcts:1000:h: 0.10 [0.03,0.30]
+  [silt_stargazers] ismcts:50:h vs ismcts:200:h: 0.55 [0.34,0.74]
+  [silt_stargazers] ismcts:50:h vs ismcts:1000:h: 0.33 [0.16,0.54]
+  [silt_stargazers] ismcts:200:h vs ismcts:1000:h: 0.35 [0.18,0.57]
+== silt_stargazers: Elo random=0, ismcts:10:h=220, ismcts:50:h=521, ismcts:200:h=517, ismcts:1000:h=630  monotone=False

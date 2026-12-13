@@ -1,0 +1,11 @@
+  [turning_point] random vs ismcts:10:h: 0.15 [0.05,0.36]
+  [turning_point] random vs ismcts:50:h: 0.05 [0.01,0.24]
+  [turning_point] random vs ismcts:200:h: 0.05 [0.01,0.24]
+  [turning_point] random vs ismcts:1000:h: 0.00 [0.00,0.16]
+  [turning_point] ismcts:10:h vs ismcts:50:h: 0.25 [0.11,0.47]
+  [turning_point] ismcts:10:h vs ismcts:200:h: 0.35 [0.18,0.57]
+  [turning_point] ismcts:10:h vs ismcts:1000:h: 0.10 [0.03,0.30]
+  [turning_point] ismcts:50:h vs ismcts:200:h: 0.55 [0.34,0.74]
+  [turning_point] ismcts:50:h vs ismcts:1000:h: 0.25 [0.11,0.47]
+  [turning_point] ismcts:200:h vs ismcts:1000:h: 0.35 [0.18,0.57]
+== turning_point: Elo random=0, ismcts:10:h=311, ismcts:50:h=481, ismcts:200:h=463, ismcts:1000:h=632  monotone=False

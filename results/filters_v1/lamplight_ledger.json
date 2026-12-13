@@ -1,0 +1,100 @@
+{
+  "game": "lamplight_ledger",
+  "config": {
+    "skill": {
+      "strong": "ismcts:400",
+      "weak": "ismcts:20",
+      "n": 60,
+      "min_score": 0.65
+    },
+    "heuristic": {
+      "opponent": "ismcts:100",
+      "players": [
+        "random",
+        "first",
+        "greedy"
+      ],
+      "n": 40,
+      "max_score": 0.35
+    },
+    "balance": {
+      "agent": "ismcts:100",
+      "n": 120,
+      "lo": 0.4,
+      "hi": 0.6
+    },
+    "random_games": 200
+  },
+  "checks": {
+    "random": {
+      "n": 200,
+      "mean_decisions": 40.0,
+      "max_decisions": 40,
+      "p0_wins": 100,
+      "draws": 5,
+      "p1_wins": 95
+    },
+    "skill": {
+      "strong": "ismcts:400",
+      "weak": "ismcts:20",
+      "score": 0.9333333333333333,
+      "ci": [
+        0.8407442010623228,
+        0.973771725856802
+      ],
+      "n": 60,
+      "pass": true
+    },
+    "heuristic": {
+      "random": {
+        "score": 0.025,
+        "ci": [
+          0.0044267174077949195,
+          0.1288165948800778
+        ],
+        "n": 40,
+        "pass": true
+      },
+      "first": {
+        "score": 0.025,
+        "ci": [
+          0.0044267174077949195,
+          0.1288165948800778
+        ],
+        "n": 40,
+        "pass": true
+      },
+      "greedy": {
+        "score": 0.6,
+        "ci": [
+          0.445956198273935,
+          0.7365188938759863
+        ],
+        "n": 40,
+        "pass": false
+      }
+    },
+    "balance": {
+      "agent": "ismcts:100",
+      "p0_score": 0.525,
+      "ci": [
+        0.43626835924004914,
+        0.6121806272071544
+      ],
+      "n": 120,
+      "draw_rate": 0.03333333333333333,
+      "pass": true,
+      "mean_moves": 40.0,
+      "mean_seconds": 3.0664583333333337
+    }
+  },
+  "reasons": [
+    "(a) ismcts:400 vs ismcts:20: score 0.93 [0.84,0.97] -> PASS (need >= 0.65 and CI above .5)",
+    "(b) random vs ismcts:100: score 0.03 [0.00,0.13] -> PASS (need <= 0.35)",
+    "(b) first vs ismcts:100: score 0.03 [0.00,0.13] -> PASS (need <= 0.35)",
+    "(b) greedy vs ismcts:100: score 0.60 [0.45,0.74] -> FAIL (need <= 0.35)",
+    "(c) first-player score 0.53 [0.44,0.61] in self-play (ismcts:100), draws 4/120 -> PASS (need 0.4-0.6)"
+  ],
+  "pass": false,
+  "seconds": 100.5
+}
