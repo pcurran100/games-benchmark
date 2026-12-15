@@ -2,154 +2,154 @@
   "game": "lamplight_ledger",
   "levels": [
     "random",
-    "ismcts:10:h",
-    "ismcts:50:h",
-    "ismcts:200:h",
-    "ismcts:1000:h"
+    "gmcts:10",
+    "gmcts:50",
+    "gmcts:200",
+    "gmcts:1000"
   ],
   "n_per_pair": 20,
   "elo": {
     "random": 0.0,
-    "ismcts:10:h": 212.0010999919097,
-    "ismcts:50:h": 538.8717260802184,
-    "ismcts:200:h": 698.5359799751277,
-    "ismcts:1000:h": 951.2062484444104
+    "gmcts:10": 636.983947850457,
+    "gmcts:50": 753.7087858334377,
+    "gmcts:200": 840.1471876640261,
+    "gmcts:1000": 1002.9562503158472
   },
   "monotone_elo": true,
   "adjacent_ordering": {
-    "ismcts:10:h > random": true,
-    "ismcts:50:h > ismcts:10:h": true,
-    "ismcts:200:h > ismcts:50:h": true,
-    "ismcts:1000:h > ismcts:200:h": true
+    "gmcts:10 > random": true,
+    "gmcts:50 > gmcts:10": true,
+    "gmcts:200 > gmcts:50": true,
+    "gmcts:1000 > gmcts:200": true
   },
   "pairs": {
-    "random vs ismcts:10:h": {
-      "score_a": 0.2,
-      "ci": [
-        0.0806563532712,
-        0.41602172202575993
-      ],
-      "n": 20,
-      "mean_seconds": 1.6589500000000001
-    },
-    "random vs ismcts:50:h": {
-      "score_a": 0.05,
-      "ci": [
-        0.008881219432873136,
-        0.23613589351256675
-      ],
-      "n": 20,
-      "mean_seconds": 9.0944
-    },
-    "random vs ismcts:200:h": {
+    "random vs gmcts:10": {
       "score_a": 0.0,
       "ci": [
         0.0,
         0.16113012549493322
       ],
       "n": 20,
-      "mean_seconds": 19.1108
+      "mean_seconds": 0.5246000000000001
     },
-    "random vs ismcts:1000:h": {
+    "random vs gmcts:50": {
       "score_a": 0.0,
       "ci": [
         0.0,
         0.16113012549493322
       ],
       "n": 20,
-      "mean_seconds": 144.69824999999997
+      "mean_seconds": 2.4920999999999998
     },
-    "ismcts:10:h vs ismcts:50:h": {
+    "random vs gmcts:200": {
+      "score_a": 0.0,
+      "ci": [
+        0.0,
+        0.16113012549493322
+      ],
+      "n": 20,
+      "mean_seconds": 10.4207
+    },
+    "random vs gmcts:1000": {
+      "score_a": 0.0,
+      "ci": [
+        0.0,
+        0.16113012549493322
+      ],
+      "n": 20,
+      "mean_seconds": 44.0269
+    },
+    "gmcts:10 vs gmcts:50": {
+      "score_a": 0.35,
+      "ci": [
+        0.18118954786794464,
+        0.5671494897805354
+      ],
+      "n": 20,
+      "mean_seconds": 2.41985
+    },
+    "gmcts:10 vs gmcts:200": {
       "score_a": 0.15,
       "ci": [
         0.05236779195949584,
         0.36042329588695743
       ],
       "n": 20,
-      "mean_seconds": 15.586949999999996
+      "mean_seconds": 9.988150000000001
     },
-    "ismcts:10:h vs ismcts:200:h": {
-      "score_a": 0.0,
+    "gmcts:10 vs gmcts:1000": {
+      "score_a": 0.15,
       "ci": [
-        0.0,
-        0.16113012549493322
+        0.05236779195949584,
+        0.36042329588695743
       ],
       "n": 20,
-      "mean_seconds": 25.1493
+      "mean_seconds": 48.61035
     },
-    "ismcts:10:h vs ismcts:1000:h": {
-      "score_a": 0.0,
+    "gmcts:50 vs gmcts:200": {
+      "score_a": 0.45,
       "ci": [
-        0.0,
-        0.16113012549493322
+        0.25819502085709295,
+        0.6579179916924003
       ],
       "n": 20,
-      "mean_seconds": 164.59880000000004
+      "mean_seconds": 12.888600000000002
     },
-    "ismcts:50:h vs ismcts:200:h": {
-      "score_a": 0.325,
+    "gmcts:50 vs gmcts:1000": {
+      "score_a": 0.125,
       "ci": [
-        0.1630845540517317,
-        0.5433109898714948
+        0.03956550032287959,
+        0.3312820937983203
       ],
       "n": 20,
-      "mean_seconds": 31.488099999999996
+      "mean_seconds": 51.632949999999994
     },
-    "ismcts:50:h vs ismcts:1000:h": {
-      "score_a": 0.075,
+    "gmcts:200 vs gmcts:1000": {
+      "score_a": 0.275,
       "ci": [
-        0.017512234361054202,
-        0.269448372309639
+        0.12838905064786596,
+        0.494119505824854
       ],
       "n": 20,
-      "mean_seconds": 162.3095
-    },
-    "ismcts:200:h vs ismcts:1000:h": {
-      "score_a": 0.175,
-      "ci": [
-        0.06610509740941087,
-        0.3886294841622956
-      ],
-      "n": 20,
-      "mean_seconds": 190.84345000000002
+      "mean_seconds": 56.761399999999995
     }
   },
   "score_matrix": [
     [
       0.0,
-      4.0,
-      1.0,
+      0.0,
+      0.0,
       0.0,
       0.0
     ],
     [
-      16.0,
+      20.0,
       0.0,
+      7.0,
       3.0,
-      0.0,
-      0.0
+      3.0
     ],
     [
-      19.0,
+      20.0,
+      13.0,
+      0.0,
+      9.0,
+      2.5
+    ],
+    [
+      20.0,
       17.0,
+      11.0,
       0.0,
-      6.5,
-      1.5
+      5.5
     ],
     [
       20.0,
-      20.0,
-      13.5,
-      0.0,
-      3.5
-    ],
-    [
-      20.0,
-      20.0,
-      18.5,
-      16.5,
+      17.0,
+      17.5,
+      14.5,
       0.0
     ]
   ],
-  "seconds": 1583.9
+  "seconds": 499.1
 }

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local LLM caches and spend ledger (machine-specific; may contain prompts/responses)
+data/llm_cache/
+data/llm_cache_mock/
+data/spend_ledger.jsonl
+
+# Large raw per-move logs of experiments (regenerable; summaries/reports are kept)
+results/experiments/**/moves.jsonl
+results/experiments/**/novelty.jsonl
+archive/**/experiments/**/moves.jsonl
+archive/**/experiments/**/novelty.jsonl
+
+# Scratch output of in-progress work
+membench/results/

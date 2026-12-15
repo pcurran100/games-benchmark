@@ -249,6 +249,9 @@ class TidepressState(SCState):
         for s in range(1, SLOTS + 1):
             if self.owner[s] == opp and self.revealed[s]:
                 unseen[self.val[s] - 1] -= 1
+        if not self.memory_aids:
+            L.append(f"Opponent hand: {sum(self.hand[opp])} tiles.")
+            return "\n".join(L)
         L.append(f"Opponent hand: {sum(self.hand[opp])} tiles. Values not yet seen by you "
                  f"(opponent's hand/face-down tiles or the 4 set-aside): "
                  + ", ".join(str(v + 1) for v in range(N_VALUES) for _ in range(unseen[v])))

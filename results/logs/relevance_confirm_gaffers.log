@@ -1,0 +1,4 @@
+== gaffers_frontier: confirmed; relevance PASS
+   (d) open positions 0.40 of 80 (choice matters 0.51; sound moves when open 3.6) -> PASS (need >= 0.2)
+   (e) cheat:200:h (sees hidden info) vs ismcts:200:h: score 0.60 [0.45,0.74] -> FAIL (need >= 0.6 and CI above .5)
+   (e-confirm) pooled n=80: score 0.62 [0.51,0.72] -> PASS

@@ -1,0 +1,11 @@
+  [gaffers_frontier] random vs ismcts:10:h: 0.10 [0.03,0.30]
+  [gaffers_frontier] random vs ismcts:50:h: 0.05 [0.01,0.24]
+  [gaffers_frontier] random vs ismcts:200:h: 0.00 [0.00,0.16]
+  [gaffers_frontier] random vs ismcts:1000:h: 0.00 [0.00,0.16]
+  [gaffers_frontier] ismcts:10:h vs ismcts:50:h: 0.25 [0.11,0.47]
+  [gaffers_frontier] ismcts:10:h vs ismcts:200:h: 0.05 [0.01,0.24]
+  [gaffers_frontier] ismcts:10:h vs ismcts:1000:h: 0.00 [0.00,0.16]
+  [gaffers_frontier] ismcts:50:h vs ismcts:200:h: 0.15 [0.05,0.36]
+  [gaffers_frontier] ismcts:50:h vs ismcts:1000:h: 0.00 [0.00,0.16]
+  [gaffers_frontier] ismcts:200:h vs ismcts:1000:h: 0.12 [0.04,0.33]
+== gaffers_frontier: Elo random=0, ismcts:10:h=330, ismcts:50:h=499, ismcts:200:h=795, ismcts:1000:h=1122  monotone=True

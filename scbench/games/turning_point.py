@@ -274,13 +274,14 @@ class TurningPointState(SCState):
                      f"{self.gusts[player][0]}x(+1), {self.gusts[player][1]}x(-1).")
         unrev = vals_of(FULL_HAND & ~self.revealed[opp])
         n_in_hand = bin(self.hand[opp]).count("1")
-        lines.append(f"Opponent: {n_in_hand} Flocks in hand; values not yet revealed {unrev} "
-                     f"(spread over their hand and face-down Flocks). Opponent Gusts: "
+        unrev_txt = (f"; values not yet revealed {unrev} (spread over their hand and face-down Flocks)"
+                     if self.memory_aids else "")
+        lines.append(f"Opponent: {n_in_hand} Flocks in hand{unrev_txt}. Opponent Gusts: "
                      f"{self.gusts[opp][0]}x(+1), {self.gusts[opp][1]}x(-1).")
         lines.append(f"Your secret Nest: {GROUNDS[self.nest[player]]} (wins there count double at the end).")
-        lines.append(f"Public scores: you {self.score[player]}, opponent {self.score[opp]}. "
-                     f"Your Nest bonus so far: {self.bonus[player]}.")
-        if self.last_event:
+        lines.append(f"Public scores: you {self.score[player]}, opponent {self.score[opp]}."
+                     + (f" Your Nest bonus so far: {self.bonus[player]}." if self.memory_aids else ""))
+        if self.last_event and self.memory_aids:
             gn, sums, w, gv = self.last_event
             who = "nobody" if w is None else ("you" if w == player else "opponent")
             lines.append(f"Last turn: {gn} scored by {who} (you {sums[player]} vs opponent {sums[opp]}).")

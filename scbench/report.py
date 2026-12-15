@@ -1,11 +1,13 @@
 """Stage 9: aggregate results into markdown tables (results/REPORT_TABLES.md).
 
-Novelty (first look, per subject move with engine analysis):
-  regret          = max_a V(a) - V(chosen)           (engine values, mover's view)
-  value_preserving: regret <= eps
-  surprising:       analysis-agent policy prob of chosen move < tau
-  off_book:         chosen not in judge's book_moves (requires book labels)
-  novel           = value_preserving & surprising & off_book
+Novelty v2 (per subject move, from <exp>/novelty.jsonl; see scbench/novelty.py):
+  open position : the choice matters and >= 2 moves are sound
+  sound         : chosen move within eps of the best move (rollout values, score margin)
+  unconventional: not the engine-top move, not the strong search's choice, not the
+                  greedy player's choice, not a book-recommended move (if labelled)
+  NOVEL         = open & sound & unconventional
+  chance level  = share of sound moves that are unconventional (what picking at
+                  random among sound moves would give)
 """
 
 from __future__ import annotations
@@ -41,9 +43,69 @@ def filters_table(d="results/filters"):
     return "\n".join(rows)
 
 
-def passed_games(d="results/filters"):
-    return sorted(json.loads(f.read_text())["game"] for f in Path(d).glob("*.json")
-                  if json.loads(f.read_text())["pass"])
+def game_verdict(r):
+    """Overall verdict for one filter report: (a-c) and, once run, (d), (e) and (f)."""
+    from scbench.filters import ladder_depth
+    ok = r["pass"]
+    if "pass_relevance" in r:
+        ok = ok and r["pass_relevance"]
+    dep = ladder_depth(r["game"])
+    if dep is not None:
+        ok = ok and dep["pass"]
+    return ok
+
+
+def flagged_games(cfg_path="configs/default.yaml"):
+    """Games kept despite one failed filter: {game: reason} (configs/default.yaml filters.keep_with_flags)."""
+    import yaml
+    try:
+        return dict((yaml.safe_load(open(cfg_path)) or {}).get("filters", {}).get("keep_with_flags") or {})
+    except FileNotFoundError:
+        return {}
+
+
+def passed_games(d="results/filters", include_flagged=True):
+    """Benchmark games: pass all filters, plus (by default) the flagged keepers."""
+    flagged = flagged_games() if include_flagged else {}
+    out = []
+    for f in Path(d).glob("*.json"):
+        r = json.loads(f.read_text())
+        done = "pass_relevance" in r  # (d) and (e) have been run
+        if r["game"] in flagged or (done and game_verdict(r)):
+            out.append(r["game"])
+    return sorted(out)
+
+
+def relevance_table(d="results/filters"):
+    from scbench.filters import ladder_depth
+    rows = ["| game | (a-c) | (d) open positions | (d) choice matters | (e) sees-hidden-info score | "
+            "(f) Elo gap random→top | overall |", "|---|---|---|---|---|---|---|"]
+    for f in sorted(Path(d).glob("*.json")):
+        r = json.loads(f.read_text())
+        c = r["checks"]
+        cr, hi = c.get("creativity"), c.get("hidden_info")
+        dep = ladder_depth(r["game"])
+        tick = lambda ok: "✓" if ok else "✗"
+        cc = c.get("creativity_confirm")
+        if cc:
+            d_open = f"{cc['open_rate']:.2f} (n={cc['positions']}, confirmed) {tick(cr['pass'])}"
+        else:
+            d_open = f"{cr['open_rate']:.2f} (n={cr['positions']}) {tick(cr['pass'])}" if cr else "-"
+        d_matt = f"{cr['matters_rate']:.2f}" if cr else "-"
+        hc = c.get("hidden_info_confirm")
+        if hc:
+            e_cell = f"{hc['score']:.2f} [{hc['ci'][0]:.2f},{hc['ci'][1]:.2f}] (n={hc['n']}, confirmed) {tick(hi['pass'])}"
+        else:
+            e_cell = f"{hi['score']:.2f} [{hi['ci'][0]:.2f},{hi['ci'][1]:.2f}] {tick(hi['pass'])}" if hi else "-"
+        f_cell = f"{dep['elo_gap']:.0f} {tick(dep['pass'])}" if dep else "-"
+        verdict = "PASS" if game_verdict(r) else "FAIL"
+        if verdict == "PASS" and (cr is None or hi is None or dep is None):
+            verdict = "pending"
+        if verdict == "FAIL" and r["game"] in flagged_games():
+            verdict = "KEEP (flagged)"
+        rows.append(f"| {r['game']} | {'PASS' if r['pass'] else 'FAIL'} | {d_open} | {d_matt} | {e_cell} "
+                    f"| {f_cell} | {verdict} |")
+    return "\n".join(rows)
 
 
 def ladder_table(d="results/ladder"):
@@ -59,35 +121,7 @@ def ladder_table(d="results/ladder"):
     return "\n".join(rows)
 
 
-def move_metrics(m, eps=0.1, tau=0.1, labels=None):
-    # Prefer search-independent flat values (experiment option flat_value_k); fall
-    # back to UCT root values, which are coupled to the visit-count surprise proxy.
-    ev = m.get("flat_values") or m.get("engine_values")
-    if not ev:
-        return None
-    vals = {int(a): v for a, v in ev.items() if v is not None}
-    if not vals or m["action"] not in vals:
-        return None
-    best = max(vals.values())
-    regret = best - vals[m["action"]]
-    pol = m.get("engine_policy_chosen", 1.0)
-    # Branching-normalised surprise: policy prob relative to uniform (1/|A|). The raw
-    # threshold is confounded with branching factor: with ~18 legal moves and a shallow
-    # analysis search, visits are near-uniform and every move has p < 0.1.
-    rel = pol * len(m["legal"])
-    out = {"regret": regret, "value_preserving": regret <= eps,
-           "surprising": pol < tau, "surprising_rel": rel < 0.5}
-    if labels is not None:
-        from scbench.harness.judge_book import move_key
-        lab = labels.get(move_key(m))
-        if lab is not None:
-            out["follows_book"] = lab["follows_book"]
-            out["off_book"] = m["action"] not in lab["book_moves"]
-            out["novel"] = out["value_preserving"] and out["surprising"] and out["off_book"]
-    return out
-
-
-def experiment_tables(exp_dir, eps=0.1, tau=0.1):
+def experiment_tables(exp_dir):
     exp = Path(exp_dir)
     games = _load_jsonl(exp / "games.jsonl")
     moves = _load_jsonl(exp / "moves.jsonl")
@@ -126,48 +160,53 @@ def experiment_tables(exp_dir, eps=0.1, tau=0.1):
                 s, n = per_game.get((c, o, gname), [0, 0])
                 cells.append(f"{s / n:.2f} ({n})" if n else "-")
             out.append(f"| {gname} | {c} | " + " | ".join(cells) + " |")
-    # novelty
-    stats = defaultdict(lambda: defaultdict(float))
-    examples = []
-    for m in moves:
-        mm = move_metrics(m, eps, tau, labels)
-        if mm is None:
-            continue
-        st = stats[m["condition"]]
-        st["n"] += 1
-        st["regret"] += mm["regret"]
-        st["value_preserving"] += mm["value_preserving"]
-        st["surprising"] += mm["surprising"]
-        st["vp_and_surprising"] += mm["value_preserving"] and mm["surprising"]
-        st["surprising_rel"] += mm["surprising_rel"]
-        st["vp_and_surprising_rel"] += mm["value_preserving"] and mm["surprising_rel"]
-        if "off_book" in mm:
-            st["labelled"] += 1
-            st["off_book"] += mm["off_book"]
-            st["follows_yes"] += mm["follows_book"] == "yes"
-            st["novel"] += mm["novel"]
-            if mm["novel"]:
-                examples.append((m, mm))
-        st["fallback"] += m.get("parse_ok") is False
-    out += ["", f"**Move quality and novelty** (eps={eps} value units on [-1,1], tau={tau} policy prob)", "",
-            "| condition | moves | mean regret | value-preserving | surprising (p<tau) | VP & surprising "
-            "| surprising (p·|A|<0.5) | VP & surprising-rel "
-            "| labelled | follows book | off-book | NOVEL (VP & surpr. & off-book) | fallbacks |",
-            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    for c in sorted(stats):
-        st = stats[c]
-        n = st["n"]
-        L = st["labelled"]
-        fmt = lambda k, d: f"{st[k] / d:.3f}" if d else "-"
-        out.append(f"| {c} | {int(n)} | {fmt('regret', n)} | {fmt('value_preserving', n)} | {fmt('surprising', n)} "
-                   f"| {fmt('vp_and_surprising', n)} | {fmt('surprising_rel', n)} | {fmt('vp_and_surprising_rel', n)} "
-                   f"| {int(L)} | {fmt('follows_yes', L)} | {fmt('off_book', L)} "
-                   f"| {fmt('novel', L)} | {int(st['fallback'])} |")
+    t, examples, stats = novelty_tables(exp, labels)
+    out += ["", t]
     return "\n".join(out), examples, stats
 
 
+def novelty_tables(exp, labels=None):
+    """Novelty v2 per condition, from <exp>/novelty.jsonl (+ book labels if present)."""
+    from scbench.novelty import finalize
+    recs = _load_jsonl(Path(exp) / "novelty.jsonl")
+    if not recs:
+        return "(no novelty analysis yet: run `scbench novelty --exp DIR`)", [], {}
+    stats = defaultdict(lambda: defaultdict(float))
+    examples = []
+    for r in recs:
+        lab = labels.get(r["key"]) if labels else None
+        f = finalize(r, lab["book_moves"] if lab else None)
+        st = stats[r["condition"]]
+        st["n"] += 1
+        st["regret"] += f["regret"]
+        st["open"] += f["open"]
+        st["booked"] += f["book_used"]
+        if f["open"]:
+            st["sound_open"] += f["sound"]
+            st["novel"] += f["novel"]
+            if f["sound"]:
+                st["unconv_when_sound"] += f["unconventional"]
+                st["chance_when_sound"] += f["chance_unconv"]
+            if f["novel"]:
+                examples.append(r)
+    head = ("**Novelty v2** (rollout values on the score-margin scale; see scbench/novelty.py)\n\n"
+            "| condition | moves analysed | mean regret | open positions | sound at open | "
+            "unconventional when sound | chance level | NOVEL per open position | book labels |\n"
+            "|---|---|---|---|---|---|---|---|---|")
+    rows = [head]
+    for c in sorted(stats):
+        st = stats[c]
+        n, no, ns = st["n"], st["open"], st["sound_open"]
+        pct = lambda a, b: f"{a / b:.3f}" if b else "-"
+        rows.append(f"| {c} | {int(n)} | {pct(st['regret'], n)} | {pct(no, n)} | {pct(ns, no)} "
+                    f"| {pct(st['unconv_when_sound'], ns)} | {pct(st['chance_when_sound'], ns)} "
+                    f"| {pct(st['novel'], no)} | {int(st['booked'])}/{int(n)} |")
+    return "\n".join(rows), examples, stats
+
+
 def write_report_tables(exp_dirs=(), out="results/REPORT_TABLES.md"):
-    parts = ["# Auto-generated tables", "", "## Filters", "", filters_table(), "",
+    parts = ["# Auto-generated tables", "", "## Filters (a-c)", "", filters_table(), "",
+             "## Relevance filters (d-f) and overall verdict", "", relevance_table(), "",
              "## Ladder Elo (anchor: random = 0)", "", ladder_table(), ""]
     for e in exp_dirs:
         t, _, _ = experiment_tables(e)

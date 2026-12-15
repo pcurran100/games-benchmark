@@ -11,10 +11,23 @@ and rebuilt inside worker processes:
                       random-rollout evaluator
     ismcts:<sims>:h   same, but rollouts use an epsilon-greedy one-ply
                       heuristic policy (HeuristicRolloutEvaluator)
+    cheat:<sims>:h    same search, but it sees the true hidden information
+                      (no determinization). Only used by filter (e), which asks
+                      whether hidden information matters in a game.
+    gmcts:<sims>      guided IS-MCTS (14 Dec 2026, the reference search agent):
+                      PUCT selection with priors from a softmax over one-ply
+                      heuristic values (no forced visit of every child), and
+                      leaf values on the score-margin scale instead of win/loss
+                      (see GuidedEvaluator). Rollouts stop after 20 decisions and
+                      are scored with the heuristic (gmcts:<sims>:d<k> to change;
+                      d0 = heuristic only). Also :c<x> (PUCT constant, 1.5) and
+                      :t<x> (prior temperature in margin units, 0.25).
+    gcheat:<sims>     gmcts that sees the true hidden information (filter e).
 """
 
 from __future__ import annotations
 
+import math
 import random
 from typing import Dict, Optional
 
@@ -161,7 +174,7 @@ class _StatsISMCTSBot(os_ismcts.ISMCTSBot):
 class ISMCTSAgent(Agent):
     def __init__(self, game, sims: int, seed: int = 0, uct_c: float = 2.0,
                  max_world_samples: int = -1, rollouts: int = 1, rollout: str = "random",
-                 name: Optional[str] = None):
+                 name: Optional[str] = None, cheat: bool = False):
         self.sims = sims
         self.name = name or f"ismcts:{sims}"
         self.rng = random.Random(seed)
@@ -176,7 +189,10 @@ class ISMCTSAgent(Agent):
             random_state=self.np_rng,
             final_policy_type=os_ismcts.ISMCTSFinalPolicyType.MAX_VISIT_COUNT,
         )
-        self.bot.set_resampler(lambda st, pl: st.resample(pl, self.rng))
+        if cheat:  # perfect information: every "sampled" world is the true state
+            self.bot.set_resampler(lambda st, pl: st.clone())
+        else:
+            self.bot.set_resampler(lambda st, pl: st.resample(pl, self.rng))
         self._last = None
 
     def analyze(self, state) -> dict:
@@ -217,28 +233,162 @@ class ISMCTSAgent(Agent):
                 "values": {str(a): (None if v != v else round(v, 4)) for a, v in r["values"].items()}}
 
 
-def flat_action_values(state, k: int = 24, seed: int = 0, eps: float = 0.15):
-    """Value of every legal move, estimated independently of any search policy.
+# ---------------- guided IS-MCTS (reference search agent since 14 Dec 2026) ----------------
+# Why: plain OpenSpiel IS-MCTS (a) expands every child once in random order, so with factored
+# decisions (pick a target, then a type) the second step is averaged almost uniformly and good
+# lines look no better than bad ones; (b) backs up only win/loss, so in long games, once one
+# side leads, every move looks equal and the search plays almost at random. In 6 of 9 batch-3
+# games a one-ply greedy player kept pace with ismcts:200:h. Guided IS-MCTS fixes both.
 
-    For each legal action: k determinizations of the mover's information state,
-    apply the action, then roll out with the epsilon-greedy heuristic policy.
-    Every action gets the same budget, so (unlike UCT root statistics) the value
-    estimate is not coupled to how often a search chose to visit the move.
-    Same determinizations are reused across actions (common random numbers).
-    """
-    rng = random.Random(seed)
-    p = state.current_player()
-    ev = HeuristicRolloutEvaluator(rng, eps=eps)
-    worlds = [state.resample(p, rng) for _ in range(k)]
-    out = {}
-    for a in state.legal_actions():
-        tot = 0.0
-        for w in worlds:
-            c = w.clone()
+_MARGIN_SCALES = None
+
+
+def margin_scale(game_name: str) -> float:
+    """Typical final score margin (points) from configs/default.yaml -> novelty.margin_scale."""
+    global _MARGIN_SCALES
+    if _MARGIN_SCALES is None:
+        import yaml
+        from pathlib import Path
+        cfg = Path(__file__).resolve().parent.parent / "configs" / "default.yaml"
+        try:
+            _MARGIN_SCALES = (yaml.safe_load(cfg.read_text()) or {}).get("novelty", {}).get("margin_scale", {}) or {}
+        except FileNotFoundError:
+            _MARGIN_SCALES = {}
+    return float(_MARGIN_SCALES.get(game_name, 5.0))
+
+
+class GuidedEvaluator(HeuristicRolloutEvaluator):
+    """Leaf value = 0.5 * result + 0.5 * clip(margin / S, -1, 1), from each player's view,
+    after an epsilon-greedy heuristic rollout (optionally truncated after `depth` decisions,
+    then scored by the heuristic alone). Prior = softmax of one-ply heuristic values with
+    temperature tau * S, mixed with 25% uniform."""
+
+    def __init__(self, rng, scale, eps=0.15, max_candidates=6, depth=None, tau=0.25, mix=0.25):
+        super().__init__(rng, eps=eps, max_candidates=max_candidates)
+        self.S = scale
+        self.depth = depth
+        self.tau = tau
+        self.mix = mix
+
+    def value(self, s):
+        """Margin-aware value vector [v0, v1] of a (terminal or truncated) state."""
+        m = s.heuristic(0) / self.S
+        m = -1.0 if m < -1 else (1.0 if m > 1 else m)
+        if s.is_terminal():
+            r = s.returns()[0]
+            v0 = 0.5 * r + 0.5 * m
+        else:
+            v0 = m
+        return np.array([v0, -v0])
+
+    def evaluate(self, state):
+        s = state.clone()
+        k = 0
+        while not s.is_terminal():
+            if s.is_chance_node():
+                o, pr = zip(*s.chance_outcomes())
+                s.apply_action(self.rng.choices(o, pr)[0])
+                continue
+            if self.depth is not None and k >= self.depth:
+                break
+            s.apply_action(self._pick(s))
+            k += 1
+        return self.value(s)
+
+    def prior(self, state):
+        if state.is_chance_node():
+            return state.chance_outcomes()
+        legal = state.legal_actions()
+        if len(legal) == 1:
+            return [(legal[0], 1.0)]
+        p = state.current_player()
+        vals = []
+        for a in legal:
+            c = state.clone()
             c.apply_action(a)
-            tot += ev.evaluate(c)[p]
-        out[a] = tot / k
-    return out
+            while c.is_chance_node():
+                o, pr = zip(*c.chance_outcomes())
+                c.apply_action(self.rng.choices(o, pr)[0])
+            vals.append(self.value(c)[p] if c.is_terminal() else c.heuristic(p) / self.S)
+        t = max(self.tau, 1e-6)
+        mx = max(vals)
+        w = [math.exp((v - mx) / t) for v in vals]
+        z = sum(w)
+        u = 1.0 / len(legal)
+        return [(a, (1 - self.mix) * wi / z + self.mix * u) for a, wi in zip(legal, w)]
+
+
+class _GuidedISMCTSBot(_StatsISMCTSBot):
+    """PUCT IS-MCTS: all children are created with their prior when a node is first
+    expanded; unvisited children use a first-play value (parent mean - fpu)."""
+
+    def __init__(self, *a, fpu=0.1, **kw):
+        super().__init__(*a, **kw)
+        self._fpu = fpu
+
+    def _pick_child(self, node, legal_actions):
+        tot = max(1, node.total_visits)
+        vis = sum(node.child_info[a].visits for a in legal_actions)
+        ret = sum(node.child_info[a].return_sum for a in legal_actions)
+        fpu = (ret / vis if vis else 0.0) - self._fpu
+        best, best_v = [], -1e18
+        sq = math.sqrt(tot)
+        for a in legal_actions:
+            ch = node.child_info[a]
+            q = ch.return_sum / ch.visits if ch.visits else fpu
+            v = q + self._uct_c * ch.prior * sq / (1 + ch.visits)
+            if v > best_v + 1e-12:
+                best, best_v = [a], v
+            elif abs(v - best_v) <= 1e-12:
+                best.append(a)
+        return best[self._random_state.randint(len(best))]
+
+    def run_simulation(self, state):
+        if state.is_terminal():
+            return self._evaluator.value(state)
+        if state.is_chance_node():
+            action_list, prob_list = zip(*state.chance_outcomes())
+            state.apply_action(self._random_state.choice(action_list, p=prob_list))
+            return self.run_simulation(state)
+        legal = state.legal_actions()
+        cur = state.current_player()
+        node = self.lookup_or_create_node(state)
+        if node.total_visits == os_ismcts.UNEXPANDED_VISIT_COUNT:
+            node.total_visits = 0
+            for action, prob in self._evaluator.prior(state):
+                node.prior_map[action] = prob
+            for a in legal:
+                node.child_info[a] = os_ismcts.ChildInfo(0.0, 0.0, node.prior_map.get(a, 1.0 / len(legal)))
+            return self._evaluator.evaluate(state)
+        for a in legal:  # an action set can differ across worlds only if a game is buggy; be safe
+            if a not in node.child_info:
+                node.child_info[a] = os_ismcts.ChildInfo(0.0, 0.0, 1.0 / len(legal))
+        a = self._pick_child(node, legal)
+        node.total_visits += 1
+        node.child_info[a].visits += 1
+        state.apply_action(a)
+        returns = self.run_simulation(state)
+        node.child_info[a].return_sum += returns[cur]
+        return returns
+
+
+class GuidedISMCTSAgent(ISMCTSAgent):
+    def __init__(self, game, sims, seed=0, c=1.5, depth=20, tau=0.25, cheat=False, name=None):
+        self.sims = sims
+        self.name = name or f"gmcts:{sims}"
+        self.rng = random.Random(seed)
+        self.np_rng = np.random.RandomState(seed)
+        gname = game.get_type().short_name
+        ev = GuidedEvaluator(random.Random(seed + 1), margin_scale(gname), depth=depth, tau=tau)
+        self.bot = _GuidedISMCTSBot(
+            game, ev, c, sims, random_state=self.np_rng,
+            final_policy_type=os_ismcts.ISMCTSFinalPolicyType.MAX_VISIT_COUNT,
+            child_selection_policy=os_ismcts.ChildSelectionPolicy.PUCT)
+        if cheat:
+            self.bot.set_resampler(lambda st, pl: st.clone())
+        else:
+            self.bot.set_resampler(lambda st, pl: st.resample(pl, self.rng))
+        self._last = None
 
 
 def make_agent(spec: str, game, seed: int = 0, **kw) -> Agent:
@@ -249,11 +399,23 @@ def make_agent(spec: str, game, seed: int = 0, **kw) -> Agent:
         return FirstLegalAgent(seed)
     if spec == "greedy":
         return GreedyAgent(seed)
-    if spec.startswith("ismcts:"):
+    if spec.startswith("ismcts:") or spec.startswith("cheat:"):
         parts = spec.split(":")
         sims = int(parts[1])
         rollout = "heuristic" if len(parts) > 2 and parts[2] == "h" else "random"
-        return ISMCTSAgent(game, sims, seed=seed, rollout=rollout, name=spec, **kw)
+        return ISMCTSAgent(game, sims, seed=seed, rollout=rollout, name=spec,
+                           cheat=parts[0] == "cheat", **kw)
+    if spec.startswith("gmcts:") or spec.startswith("gcheat:"):
+        parts = spec.split(":")
+        opts = {}
+        for o in parts[2:]:
+            if o.startswith("d"):
+                opts["depth"] = int(o[1:]) if o[1:] != "inf" else None
+            elif o.startswith("c"):
+                opts["c"] = float(o[1:])
+            elif o.startswith("t"):
+                opts["tau"] = float(o[1:])
+        return GuidedISMCTSAgent(game, int(parts[1]), seed=seed, cheat=parts[0] == "gcheat", name=spec, **opts, **kw)
     if spec.startswith("llm"):
         from scbench.harness.llm_player import make_llm_agent
         return make_llm_agent(spec, game, seed=seed, **kw)

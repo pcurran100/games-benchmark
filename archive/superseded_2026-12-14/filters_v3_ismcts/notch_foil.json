@@ -1,0 +1,119 @@
+{
+  "game": "notch_foil",
+  "config": {
+    "skill": {
+      "strong": "ismcts:1000:h",
+      "weak": "ismcts:50:h",
+      "n": 40,
+      "min_score": 0.65
+    },
+    "heuristic": {
+      "opponent": "ismcts:1000:h",
+      "players": [
+        "random",
+        "first",
+        "greedy"
+      ],
+      "n": 30,
+      "max_score": 0.35
+    },
+    "balance": {
+      "agent": "ismcts:200:h",
+      "n": 80,
+      "lo": 0.4,
+      "hi": 0.6
+    },
+    "random_games": 200,
+    "creativity": {
+      "agent": "ismcts:200:h",
+      "n_games": 6,
+      "every": 3,
+      "min_open_rate": 0.2
+    },
+    "hidden_info": {
+      "cheat": "cheat:200:h",
+      "honest": "ismcts:200:h",
+      "n": 40,
+      "min_score": 0.6
+    },
+    "depth": {
+      "min_elo_gap": 400
+    },
+    "keep_with_flags": {
+      "lamplight_ledger": "(d) room for creativity 0.19 vs 0.20 bar (160 positions): choice matters in only 40% of positions",
+      "tidepress": "(f) skill depth 351 Elo vs 400 bar: compressed skill range; also 24% draws"
+    }
+  },
+  "checks": {
+    "random": {
+      "n": 200,
+      "mean_decisions": 23.8,
+      "max_decisions": 28,
+      "p0_wins": 75,
+      "draws": 2,
+      "p1_wins": 123
+    },
+    "skill": {
+      "strong": "ismcts:1000:h",
+      "weak": "ismcts:50:h",
+      "score": 0.575,
+      "ci": [
+        0.42194800436059987,
+        0.7149083147518411
+      ],
+      "n": 40,
+      "pass": false
+    },
+    "heuristic": {
+      "random": {
+        "score": 0.06666666666666667,
+        "ci": [
+          0.01847663532769335,
+          0.21323817721072091
+        ],
+        "n": 30,
+        "pass": true
+      },
+      "first": {
+        "score": 0.35,
+        "ci": [
+          0.20542596650983355,
+          0.5286291609073098
+        ],
+        "n": 30,
+        "pass": true
+      },
+      "greedy": {
+        "score": 0.48333333333333334,
+        "ci": [
+          0.31684678325134663,
+          0.6536037864616692
+        ],
+        "n": 30,
+        "pass": false
+      }
+    },
+    "balance": {
+      "agent": "ismcts:200:h",
+      "p0_score": 0.525,
+      "ci": [
+        0.41695451180328746,
+        0.6307545013834838
+      ],
+      "n": 80,
+      "draw_rate": 0.025,
+      "pass": true,
+      "mean_moves": 19.4375,
+      "mean_seconds": 3.9168624999999997
+    }
+  },
+  "reasons": [
+    "(a) ismcts:1000:h vs ismcts:50:h: score 0.57 [0.42,0.71] -> FAIL (need >= 0.65 and CI above .5)",
+    "(b) random vs ismcts:1000:h: score 0.07 [0.02,0.21] -> PASS (need <= 0.35)",
+    "(b) first vs ismcts:1000:h: score 0.35 [0.21,0.53] -> PASS (need <= 0.35)",
+    "(b) greedy vs ismcts:1000:h: score 0.48 [0.32,0.65] -> FAIL (need <= 0.35)",
+    "(c) first-player score 0.53 [0.42,0.63] in self-play (ismcts:200:h), draws 2/80 -> PASS (need 0.4-0.6)"
+  ],
+  "pass": false,
+  "seconds": 416.0
+}

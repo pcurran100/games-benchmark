@@ -6,7 +6,6 @@ experiment:
   name: smoke
   opponents: ["ismcts:10"]
   n_games: 2
-  analysis_agent: "ismcts:50"
   processes: 2
   conditions:
     - {label: random, agent: random}

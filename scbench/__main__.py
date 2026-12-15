@@ -6,12 +6,18 @@ Stages
   games         list registered (implemented) games
   filters       Stage 3   automatic filters (skill, heuristics, seat balance)
   confirm       Stage 3   near-miss confirmation of check (b) with more games (pooled)
+  pipeline      Stage 3-4 resumable per-game evaluation: filters a-c, near-miss confirmations,
+                          relevance d-e, ladder f (skips steps already done with current agents)
+  relevance     Stage 3   relevance filters (d) room for creativity, (e) hidden info matters
+  relevance-confirm       near-miss confirmation of (d) and (e) (within 0.05 of the threshold), pooled
   ladder        Stage 4   IS-MCTS round robin + Elo
   annotate      Stage 5   annotated self-play of the strongest agent
   books         Stage 6   LLM-written strategy books (or --prompt-only)
   play          debug     play one game between two agent specs, print the log
   experiment    Stage 8   subject conditions vs ladder opponents
-  judge         Stage 7/8 book-adherence labels for an experiment's moves
+  margin-scale            typical final score margin of a game (needed by novelty v2)
+  novelty       Stage 8b  novelty v2 analysis of an experiment's subject moves
+  judge         Stage 8c  book-adherence labels for an experiment's moves
   report        Stage 9   regenerate results/REPORT_TABLES.md
   spend                   show API spend from the ledger
 """
@@ -86,6 +92,47 @@ def main(argv=None):
             print(f"== {g}: {'PASS' if rep['pass'] else 'FAIL'}")
             for r in rep["reasons"]:
                 print("   " + r)
+
+    elif a.stage == "pipeline":
+        from scbench.pipeline import run_game_pipeline
+        for g in resolve_games(a.games):
+            try:
+                run_game_pipeline(g, cfg, processes=a.processes, log=lambda m: print(m, flush=True))
+            except Exception as e:  # one broken game must not stop the queue
+                import traceback
+                print(f"[{g}] ERROR {type(e).__name__}: {e}", flush=True)
+                traceback.print_exc()
+
+    elif a.stage == "relevance":
+        from scbench.filters import run_relevance
+        for g in resolve_games(a.games):
+            rep = run_relevance(g, cfg.get("filters"), cfg.get("novelty"), processes=a.processes)
+            print(f"== {g}: relevance {'PASS' if rep['pass_relevance'] else 'FAIL'}, "
+                  f"all (a-e) {'PASS' if rep['pass_all'] else 'FAIL'}")
+            for r in rep["reasons"]:
+                print("   " + r)
+
+    elif a.stage == "relevance-confirm":
+        from scbench.filters import confirm_creativity, confirm_hidden_info
+        for g in resolve_games(a.games):
+            rep, ran = confirm_creativity(g, cfg.get("filters"), cfg.get("novelty"), processes=a.processes)
+            rep, ran_e = confirm_hidden_info(g, cfg.get("filters"), processes=a.processes)
+            ran = ran or ran_e
+            print(f"== {g}: {'confirmed' if ran else 'not a near miss'}; relevance "
+                  f"{'PASS' if rep['pass_relevance'] else 'FAIL'}")
+            for r in rep["reasons"]:
+                if r.startswith(("(d", "(e")):
+                    print("   " + r)
+
+    elif a.stage == "margin-scale":
+        from scbench.novelty import estimate_margin_scale
+        for g in resolve_games(a.games):
+            print(f"{g}: {estimate_margin_scale(g):.1f}   (add to configs/default.yaml novelty.margin_scale)")
+
+    elif a.stage == "novelty":
+        from scbench.novelty import analyse_experiment
+        out = analyse_experiment(a.exp, cfg.get("novelty"), processes=a.processes or 4, limit=a.limit)
+        print(f"== novelty records in {out}")
 
     elif a.stage == "ladder":
         from scbench.ladder import run_ladder

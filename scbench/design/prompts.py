@@ -138,3 +138,190 @@ Return a markdown report and finish with a JSON block:
 CANDIDATES:
 {candidates}
 """
+
+# ---------------- batch 3 (13 Dec 2026) ----------------
+# Batch 3 targets mechanics missing from the kept games (docs/GAMES.md §5). Each designer gets
+# one REQUIRED core mechanic family (below) as well as an inspiration seed. Families name a
+# mechanic, not a game: the "structurally original" requirement still applies.
+INSPIRATION_SEEDS += [
+    ("foundry", "ledger of debts"),
+    ("lantern festival", "cartographer"),
+    ("tannery", "solstice"),
+    ("beekeeper", "tollgate"),
+    ("shipwreck", "almanac"),
+    ("vineyard", "eclipse"),
+    ("ropewalk", "monsoon"),
+    ("apothecary", "relay race"),
+    ("quarry", "carnival"),
+    ("dovecote", "border crossing"),
+    ("printing guild", "drought"),
+    ("ice road", "pawnshop"),
+    ("lighthouse keeper's log", "smuggled spices"),
+    ("clockmaker", "flood ledger"),
+    ("caravanserai", "eclipse calendar"),
+    ("ferry crossing", "counterfeit coin"),
+    ("mapmakers' guild", "fog bank"),
+    ("silk road", "tax collector"),
+    ("observatory", "wager book"),
+    ("salt marsh", "pilgrim"),
+    ("tea auction", "monsoon"),
+    ("mine shaft", "canary"),
+    ("orchard", "frost warning"),
+    ("river delta", "toll ledger"),
+    ("printing house", "censor"),
+    ("harbour pilot", "sandbar"),
+    ("glacier", "survey team"),
+    ("night market", "lantern"),
+    ("dam", "drought"),
+    ("archive", "forger"),
+    ("telegraph line", "storm"),
+    ("seed bank", "blight"),
+]
+
+MECHANIC_FAMILIES = [
+    ("engine building",
+     "Players invest in things that produce more resources or options later; early investment "
+     "competes with scoring now, and the opponent can disrupt or race your engine."),
+    ("deduction race",
+     "A hidden world state (not just the opponent's goal) that both players narrow down by taking "
+     "actions; what you learn, and what your actions reveal to the opponent, decides the game."),
+    ("staking and challenges",
+     "Players commit resources to claims or positions that the opponent can challenge or exploit; "
+     "being wrong is costly. Not a poker or bluff-calling variant: no hand ranking, no dice claims."),
+    ("price discovery",
+     "Prices or exchange rates emerge from what players do (offers, purchases, a shared market that "
+     "moves). Not a sealed-bid card auction."),
+    ("drafting from a shared pool",
+     "Players take items from a shared, changing pool; every pick also denies the opponent. Some "
+     "picks are hidden."),
+    ("network territory",
+     "Control of nodes and connections on a small graph; connectivity matters more than individual "
+     "nodes."),
+    ("race with interference",
+     "Both players race towards goals; they can slow each other down, at a cost to their own speed."),
+    ("commitments and contracts",
+     "Players publicly or secretly commit early to obligations or targets that are only settled "
+     "later, and must then fulfil them while the opponent interferes."),
+    ("action programming",
+     "Players secretly plan a short sequence of actions that is then executed in interleaved order "
+     "with the opponent's plan; anticipating the opponent's plan is the core skill."),
+    ("asymmetric roles",
+     "The two players have different goals and abilities (e.g. one builds, one raids), balanced so "
+     "that both seats win about equally often."),
+    ("spatial packing",
+     "Players place shapes or pieces into a shared limited space; fitting, blocking and leaving room "
+     "for your own future pieces matter."),
+    ("hidden-income economy",
+     "Each player has a private economy (hidden stock, hidden income) and spends it on public "
+     "actions; inferring the opponent's resources from their spending is key."),
+    ("memory-dependent information",
+     "Information is shown briefly and then hidden again (cards revealed then reshuffled or "
+     "covered, private glimpses, one-time announcements), so a player who remembers and counts "
+     "what was seen has a lasting edge. The current board must NOT summarise what was seen."),
+    ("multi-round campaign",
+     "A match of several short rounds (3-6) between the same two players, where some state, "
+     "resources or knowledge carry over between rounds, and what the opponent did in earlier "
+     "rounds is evidence about what they hold or plan now."),
+]
+
+# Batch 3 is a large run (13 Dec 2026): families weighted towards the biggest gaps.
+# Each entry is an index into MECHANIC_FAMILIES; designer i gets BATCH3_ASSIGNMENT[i].
+BATCH3_ASSIGNMENT = [
+    0, 0, 0,        # engine building x3
+    1, 1, 1,        # deduction race x3
+    12, 12, 12,     # memory-dependent information x3
+    13, 13, 13,     # multi-round campaign x3
+    2, 2, 2,        # staking and challenges x3
+    3, 3, 3,        # price discovery x3
+    11, 11,         # hidden-income economy x2
+    7, 7,           # commitments and contracts x2
+    8, 8,           # action programming x2
+    4, 4,           # drafting x2
+    5,              # network territory
+    6,              # race with interference
+    9,              # asymmetric roles
+    10,             # spatial packing
+]
+
+BATCH3_LESSONS = BATCH2_LESSONS + """
+MORE LESSONS (automatic tests on 12 implemented games)
+- Room for creativity: in two games, ~70% of positions offered no real choice (every move about
+  equally good), and when the choice did matter there was usually exactly one right move. We need
+  games where, in many positions, SEVERAL DIFFERENT moves are about equally good because they
+  pursue different plans (e.g. two viable strategies, flexible timing, alternative routes to points).
+- Hidden information must matter: a player who could see the opponent's hidden information should
+  win clearly more often. Avoid hidden information that rarely changes the right move.
+- Skill depth: a much stronger player should beat a weak one by a wide margin, not just narrowly.
+  Very short games (under ~20 decisions) compressed the range between bad and good play.
+- Avoid ties and tie-break deciding many games (one game was decided by its tie-break a third of the time).
+- Over-represented already (do NOT use as the core loop): secret goals / secret allegiance over shared
+  pieces; face-down majority bidding on areas; a shared pointer over a ring of hidden tiles.
+"""
+
+BATCH3_MECHANIC_BRIEF = """
+REQUIRED CORE MECHANIC FAMILY FOR THIS DESIGN: **{family}**
+{family_desc}
+This family must be the heart of the game (most decisions should be about it). Combine it with
+hidden information as required above. It must still be structurally original: do not build a
+variant of any known game in this family.
+
+LENGTH (this overrides hard requirement 2): aim for 40-120 total decisions (both players). This is
+a benchmark of LLM memory: longer games give longer histories. Every decision must still matter.
+
+WHAT THIS BENCHMARK MEASURES (design for it)
+LLM players get the rules, a strategy book and the full game history as text, and memory methods
+(compression, forgetting) are applied to that text. A game is valuable here only if GOOD PLAY LATE IN
+THE GAME DEPENDS ON DETAILS FROM EARLIER IN THE HISTORY that are not visible in the current position:
+things seen once and then hidden, the opponent's past choices that reveal what they hold or plan,
+counting what has been used up. If the current board tells a player everything they need, the game
+is useless for this benchmark. Add this extra output section after "Why it is strategically deep":
+## What a player must remember
+(Concrete list of history details that matter later, and roughly how much a player who forgets them
+loses. State what the current visible position does NOT show.)
+"""
+
+
+def batch3_prompt(i: int) -> str:
+    """Full designer prompt for batch-3 designer i (0-based)."""
+    a, b = INSPIRATION_SEEDS[22 + i]
+    fam, desc = MECHANIC_FAMILIES[BATCH3_ASSIGNMENT[i]]
+    return (DESIGNER_USER.format(seed_a=a, seed_b=b) + BATCH3_MECHANIC_BRIEF.format(family=fam, family_desc=desc)
+            + BATCH3_LESSONS)
+
+JUDGE_USER_BATCH3 = """Below are {n} candidate game designs produced independently for an AI benchmark
+that measures how LLM MEMORY METHODS (prompt compression, KV-cache eviction) affect creative play.
+LLM players get rules + a strategy book + the full game history as text. Each designer was assigned a
+core mechanic family (named in their design's tags/pitch) chosen to fill gaps in the existing set.
+
+ALREADY IN THE BENCHMARK (do not select designs whose core loop duplicates these):
+{existing}
+
+For EACH candidate decide:
+- originality (1-5): 5 = structurally new; 1 = reskin/variant of a known game. Name the closest known
+  game(s) yourself; do not trust the designer's claim.
+- depth (1-5): plausibility of no dominant strategy + need to anticipate the opponent.
+- creativity_room (1-5): how often several DIFFERENT moves are about equally good because they pursue
+  different plans (1 = usually one right move or no real choice).
+- memory_relevance (1-5): how much good late-game play depends on history details NOT visible in the
+  current position (things seen once then hidden, opponent's past choices, counting). 1 = the current
+  board tells you everything.
+- chance_ok (yes/no): chance mainly shapes knowledge, not outcome.
+- implementable (1-5): clear, finite, unambiguous, samplable hidden info, small enough for MCTS
+  (state size, branching <= ~25, <= ~120 action ids), length 40-120 decisions.
+- gap_filled: which mechanic family it really delivers (it may differ from the one assigned).
+- verdict: REJECT if originality <= 2, implementable <= 2, chance_ok = no, or memory_relevance <= 2.
+Then choose a DIVERSE subset of {k_min}-{k_max} accepted games to implement. Maximise (in order):
+coverage of different mechanic families (at most 2 per family, and never two with the same core loop),
+memory_relevance, creativity_room, depth. Rank them.
+
+Return a markdown report and finish with a JSON block:
+```json
+{{"candidates": [{{"id": "...", "name": "...", "closest_known": "...", "originality": 0, "depth": 0,
+"creativity_room": 0, "memory_relevance": 0, "chance_ok": "yes", "implementable": 0,
+"gap_filled": "...", "verdict": "ACCEPT|REJECT", "core_mechanic": "...", "reason": "..."}}],
+"selected_ranked": ["id", "..."], "diversity_notes": "..."}}
+```
+
+CANDIDATES:
+{candidates}
+"""

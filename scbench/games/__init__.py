@@ -23,6 +23,24 @@ GAME_MODULES = [
     "fogbound_peal",
     "tidepress",
     "silt_stargazers",
+    # batch 2 alternate, implemented 13 Dec 2026 (adds price discovery + simultaneous commitment)
+    "notch_foil",
+    # batch 3 (13-14 Dec 2026), judge rank order; see designs/judged/judge_report_batch3.md
+    "firn_line",          # cand_47 network over hidden terrain
+    "homing_season",      # cand_30 campaign with delayed return
+    "saros_seals",        # cand_35 prediction staking
+    "ferrymans_assay",    # cand_36 price discovery
+    "monsoon_ropewalk",   # cand_27 player-authored hidden hazard queue
+    "hock_thaw",          # cand_32 campaign, shared-capacity sabotage lanes
+    "waggle_toll",        # cand_24 deduction race
+    "ink_interdict",      # cand_45 drafting
+    "tollwater_delta",    # cand_44 action programming
+    "meridian_ledger",    # cand_39 hidden-income economy
+    "monsoon_forwards",   # cand_41 contracts
+    "slag_ledger",        # cand_21 engine building
+    "brimful",            # cand_49 asymmetric roles
+    "lanternwalk",        # cand_48 race with interference
+    "shelfmark",          # cand_50 spatial packing
 ]
 
 GAMES = {}  # short_name -> game class

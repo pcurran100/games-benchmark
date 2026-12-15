@@ -224,6 +224,8 @@ class MirrorLocksState(SCState):
         own = ", ".join(f"{cname(c)} (now worth {cscore(c, pos)})" for c in mine)
         lines.append(f"Your charters: {own}; your total now {sum(cscore(c, pos) for c in mine)}.")
         lines.append("Charter value by chamber V = [0,1,2,4,6,8,10] (East uses V[p], West uses V[6-p]).")
+        if not self.memory_aids:
+            return "\n".join(lines)
         unseen = [cname(c) for c in range(8) if c not in mine]
         lines.append("Opponent holds 2 of these 6 charters (unknown which): " + ", ".join(unseen) + ".")
         for who, p in (("You have", player), ("Opponent has", 1 - player)):

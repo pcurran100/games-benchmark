@@ -1,0 +1,32 @@
+{
+  "name": "exp0_baselines_v2",
+  "games": [
+    "passed"
+  ],
+  "opponents": [
+    "ismcts:50:h",
+    "ismcts:200:h"
+  ],
+  "n_games": 6,
+  "seed": 0,
+  "processes": 10,
+  "conditions": [
+    {
+      "label": "random",
+      "agent": "random"
+    },
+    {
+      "label": "greedy_heuristic",
+      "agent": "greedy"
+    },
+    {
+      "label": "ismcts_200h_subject",
+      "agent": "ismcts:200:h"
+    }
+  ],
+  "games_resolved": [
+    "turning_point",
+    "silt_stargazers",
+    "mirror_locks"
+  ]
+}

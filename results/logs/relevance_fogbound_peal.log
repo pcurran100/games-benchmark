@@ -1,0 +1,14 @@
+== fogbound_peal: relevance FAIL, all (a-e) FAIL
+   (a) ismcts:1000:h vs ismcts:50:h: score 0.76 [0.61,0.87] -> PASS (need >= 0.65 and CI above .5)
+   (b) random vs ismcts:1000:h: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)
+   (b) first vs ismcts:1000:h: score 0.03 [0.01,0.17] -> PASS (need <= 0.35)
+   (b) greedy vs ismcts:1000:h: score 0.37 [0.22,0.54] -> FAIL (need <= 0.35)
+   (c) first-player score 0.50 [0.39,0.61] in self-play (ismcts:200:h), draws 4/80 -> PASS (need 0.4-0.6)
+   (b-confirm) random vs ismcts:1000:h pooled n=60: score 0.00 [0.00,0.06] -> PASS
+   (b-confirm) first vs ismcts:1000:h pooled n=60: score 0.02 [0.00,0.09] -> PASS
+   (b-confirm) greedy vs ismcts:1000:h pooled n=60: score 0.33 [0.23,0.46] -> PASS
+   (d) open positions 0.11 of 62 (choice matters 0.47; sound moves when open 2.1) -> FAIL (need >= 0.2)
+   (e) cheat:200:h (sees hidden info) vs ismcts:200:h: score 0.79 [0.64,0.89] -> PASS (need >= 0.6 and CI above .5)
+== fogbound_peal: not a near miss; relevance FAIL
+   (d) open positions 0.11 of 62 (choice matters 0.47; sound moves when open 2.1) -> FAIL (need >= 0.2)
+   (e) cheat:200:h (sees hidden info) vs ismcts:200:h: score 0.79 [0.64,0.89] -> PASS (need >= 0.6 and CI above .5)

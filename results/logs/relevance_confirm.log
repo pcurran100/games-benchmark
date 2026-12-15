@@ -1,0 +1,17 @@
+== lamplight_ledger: confirmed; relevance FAIL
+   (d) open positions 0.19 of 80 (choice matters 0.40; sound moves when open 2.5) -> FAIL (need >= 0.2)
+   (d-confirm) pooled 160 positions: open 0.19 -> FAIL
+== turning_point: not a near miss; relevance PASS
+   (d) open positions 0.29 of 45 (choice matters 0.56; sound moves when open 3.5) -> PASS (need >= 0.2)
+== tidepress: not a near miss; relevance PASS
+   (d) open positions 0.47 of 36 (choice matters 0.83; sound moves when open 3.6) -> PASS (need >= 0.2)
+== silt_stargazers: not a near miss; relevance PASS
+   (d) open positions 0.30 of 56 (choice matters 0.75; sound moves when open 3.1) -> PASS (need >= 0.2)
+== mirror_locks: not a near miss; relevance PASS
+   (d) open positions 0.42 of 48 (choice matters 0.65; sound moves when open 3.1) -> PASS (need >= 0.2)
+== index_fossil: not a near miss; relevance FAIL
+   (d) open positions 0.08 of 78 (choice matters 0.32; sound moves when open 2.3) -> FAIL (need >= 0.2)
+== fogbound_peal: not a near miss; relevance FAIL
+   (d) open positions 0.09 of 64 (choice matters 0.30; sound moves when open 2.2) -> FAIL (need >= 0.2)
+== gaffers_frontier: not a near miss; relevance FAIL
+   (d) open positions 0.40 of 80 (choice matters 0.51; sound moves when open 3.6) -> PASS (need >= 0.2)

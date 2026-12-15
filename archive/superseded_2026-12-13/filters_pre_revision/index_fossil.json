@@ -1,0 +1,161 @@
+{
+  "game": "index_fossil",
+  "config": {
+    "skill": {
+      "strong": "ismcts:1000:h",
+      "weak": "ismcts:50:h",
+      "n": 40,
+      "min_score": 0.65
+    },
+    "heuristic": {
+      "opponent": "ismcts:1000:h",
+      "players": [
+        "random",
+        "first",
+        "greedy"
+      ],
+      "n": 30,
+      "max_score": 0.35
+    },
+    "balance": {
+      "agent": "ismcts:200:h",
+      "n": 80,
+      "lo": 0.4,
+      "hi": 0.6
+    },
+    "random_games": 200
+  },
+  "checks": {
+    "random": {
+      "n": 200,
+      "mean_decisions": 39.0,
+      "max_decisions": 39,
+      "p0_wins": 81,
+      "draws": 33,
+      "p1_wins": 86
+    },
+    "skill": {
+      "strong": "ismcts:1000:h",
+      "weak": "ismcts:50:h",
+      "score": 0.9375,
+      "ci": [
+        0.8179000099720577,
+        0.980428518183849
+      ],
+      "n": 40,
+      "pass": true
+    },
+    "heuristic": {
+      "random": {
+        "score": 0.03333333333333333,
+        "ci": [
+          0.0059084379948573795,
+          0.16670751396958874
+        ],
+        "n": 30,
+        "pass": true
+      },
+      "first": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.113517091390478
+        ],
+        "n": 30,
+        "pass": true
+      },
+      "greedy": {
+        "score": 0.4,
+        "ci": [
+          0.24590394326083403,
+          0.5767994750172616
+        ],
+        "n": 30,
+        "pass": false
+      }
+    },
+    "balance": {
+      "agent": "ismcts:200:h",
+      "p0_score": 0.49375,
+      "ci": [
+        0.3870166263775906,
+        0.6010561203257166
+      ],
+      "n": 80,
+      "draw_rate": 0.1125,
+      "pass": true,
+      "mean_moves": 39.0,
+      "mean_seconds": 23.6461125
+    },
+    "heuristic_confirm": {
+      "random": {
+        "score": 0.06666666666666667,
+        "ci": [
+          0.02622827414319792,
+          0.15925579893767722
+        ],
+        "n": 60,
+        "pass": true,
+        "extra_score": 0.1
+      },
+      "first": {
+        "score": 0.05,
+        "ci": [
+          0.01714919117914121,
+          0.13700734625099836
+        ],
+        "n": 60,
+        "pass": true,
+        "extra_score": 0.1
+      },
+      "greedy": {
+        "score": 0.325,
+        "ci": [
+          0.22015476396967057,
+          0.45090611169760597
+        ],
+        "n": 60,
+        "pass": true,
+        "extra_score": 0.25
+      }
+    },
+    "creativity": {
+      "positions": 78,
+      "matters_rate": 0.32051282051282054,
+      "open_rate": 0.07692307692307693,
+      "mean_sound_when_open": 2.3333333333333335,
+      "mean_unconv_sound_when_open": 1.0,
+      "mean_seconds_per_position": 8.925769230769232,
+      "min_open_rate": 0.2,
+      "pass": false
+    },
+    "hidden_info": {
+      "cheat": "cheat:200:h",
+      "honest": "ismcts:200:h",
+      "score": 0.9875,
+      "ci": [
+        0.8908724229058607,
+        0.9986936513250071
+      ],
+      "n": 40,
+      "pass": true
+    }
+  },
+  "reasons": [
+    "(a) ismcts:1000:h vs ismcts:50:h: score 0.94 [0.82,0.98] -> PASS (need >= 0.65 and CI above .5)",
+    "(b) random vs ismcts:1000:h: score 0.03 [0.01,0.17] -> PASS (need <= 0.35)",
+    "(b) first vs ismcts:1000:h: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)",
+    "(b) greedy vs ismcts:1000:h: score 0.40 [0.25,0.58] -> FAIL (need <= 0.35)",
+    "(c) first-player score 0.49 [0.39,0.60] in self-play (ismcts:200:h), draws 9/80 -> PASS (need 0.4-0.6)",
+    "(b-confirm) random vs ismcts:1000:h pooled n=60: score 0.07 [0.03,0.16] -> PASS",
+    "(b-confirm) first vs ismcts:1000:h pooled n=60: score 0.05 [0.02,0.14] -> PASS",
+    "(b-confirm) greedy vs ismcts:1000:h pooled n=60: score 0.33 [0.22,0.45] -> PASS",
+    "(d) open positions 0.08 of 78 (choice matters 0.32; sound moves when open 2.3) -> FAIL (need >= 0.2)",
+    "(e) cheat:200:h (sees hidden info) vs ismcts:200:h: score 0.99 [0.89,1.00] -> PASS (need >= 0.6 and CI above .5)"
+  ],
+  "pass": true,
+  "seconds": 961.1,
+  "pass_relevance": false,
+  "pass_all": false,
+  "relevance_seconds": 332.9
+}

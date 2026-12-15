@@ -1,0 +1,9 @@
+== fogbound_peal: PASS
+   (a) ismcts:1000:h vs ismcts:50:h: score 0.76 [0.61,0.87] -> PASS (need >= 0.65 and CI above .5)
+   (b) random vs ismcts:1000:h: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)
+   (b) first vs ismcts:1000:h: score 0.03 [0.01,0.17] -> PASS (need <= 0.35)
+   (b) greedy vs ismcts:1000:h: score 0.37 [0.22,0.54] -> FAIL (need <= 0.35)
+   (c) first-player score 0.50 [0.39,0.61] in self-play (ismcts:200:h), draws 4/80 -> PASS (need 0.4-0.6)
+   (b-confirm) random vs ismcts:1000:h pooled n=60: score 0.00 [0.00,0.06] -> PASS
+   (b-confirm) first vs ismcts:1000:h pooled n=60: score 0.02 [0.00,0.09] -> PASS
+   (b-confirm) greedy vs ismcts:1000:h pooled n=60: score 0.33 [0.23,0.46] -> PASS

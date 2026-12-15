@@ -1,0 +1,6 @@
+== index_fossil: PASS (6252.9s)
+   (a) ismcts:1000:h vs ismcts:50:h: score 0.89 [0.75,0.95] -> PASS (need >= 0.65 and CI above .5)
+   (b) random vs ismcts:1000:h: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)
+   (b) first vs ismcts:1000:h: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)
+   (b) greedy vs ismcts:1000:h: score 0.17 [0.07,0.34] -> PASS (need <= 0.35)
+   (c) first-player score 0.53 [0.42,0.63] in self-play (ismcts:200:h), draws 12/80 -> PASS (need 0.4-0.6)

@@ -27,6 +27,30 @@ Interpretation choices (documented in the rules file too):
   Toll phase (by the other player) is the final one.
 * No refill draws happen after the final Toll phase (they could not matter).
 * Opponent recasts reveal only that a card was discarded and one drawn.
+
+Revision v2 (13 Dec 2026)
+-------------------------
+Target: filter (d), room for creativity (v1: only 9% of self-play positions
+open; the choice mattered in 30%, usually with ~2 sound moves).
+Diagnosis: a Call card only counted when exactly satisfied, and that is rare.
+So most changes were equivalent for both players' hands (nothing was close to
+paying), and toll phases were either "nothing to do" (recast/silence all
+equal) or "toll the single satisfied card now" (forced).
+Change: partial credit. A card is *near* when its bell is one place away from
+its target place. A chord may include near cards as long as it contains at
+least one satisfied card; it scores T(e) + n, where e is the number of
+satisfied cards in it and n the number of near cards (each near card adds a
+flat 1; only satisfied cards build the chord bonus). The largest-chord
+tie-break still counts all cards in the chord. Picks follow the same
+increasing-id rule; a pick of a near card is legal only if the chord can still
+get a satisfied card (one is already picked, or a satisfied hand card with a
+higher id remains), and "ring" needs a satisfied card in the chord. Everything else is unchanged.
+Why it targets the cause: many more cards are one step from paying, so a
+change can advance (or break) several different cards, and different changes
+serve different plans (turn a near card exact for a big chord later, set up
+two cards at once, or knock the opponent's bells away). Toll phases gain real
+alternatives: toll the satisfied cards alone, add near cards now for 1 point
+each (and fresh cards), or hold for a bigger all-satisfied chord.
 """
 
 from __future__ import annotations
@@ -74,6 +98,17 @@ def satisfied(row, c):
     return row[p - 1] == b
 
 
+def dist(row, c):
+    """How many places bell b is from its target place p."""
+    b, p = CARDS[c]
+    return abs(row.index(b) + 1 - p)
+
+
+def chord_value(k, near):
+    """Points for a chord of k cards of which `near` are near (rest satisfied)."""
+    return T[k - near] + near
+
+
 class FogboundState(SCState):
     def _setup(self):
         self.row = ROUNDS
@@ -111,10 +146,16 @@ class FogboundState(SCState):
             return self._legal_changes()
         hand = self.hands[player]
         row = self.row
-        if self.sel:
-            m = self.sel[-1]
-            return [c for c in hand if c > m and satisfied(row, c)] + [A_RING]
-        acts = [c for c in hand if satisfied(row, c)]
+        d = {c: dist(row, c) for c in hand}
+        exact = [c for c in hand if d[c] == 0]
+        sel = self.sel
+        m = sel[-1] if sel else -1
+        have = any(d[c] == 0 for c in sel)
+        top = exact[-1] if exact else -1   # highest satisfied card id in hand
+        picks = [c for c in hand if c > m and (d[c] == 0 or (d[c] == 1 and (have or top > c)))]
+        if sel:
+            return picks + [A_RING] if have else picks
+        acts = picks
         if self.deck:
             acts += [A_RECAST + c for c in hand]
         acts.append(A_SILENCE)
@@ -157,11 +198,13 @@ class FogboundState(SCState):
         # toll phase
         if a < A_RING:
             self.sel.append(a)
-            self.emit(None, f"Player {actor} picks {cname(a)} for a chord.")
+            tag = "satisfied" if satisfied(self.row, a) else "near"
+            self.emit(None, f"Player {actor} picks {cname(a)} ({tag}) for a chord.")
             return
         if a == A_RING:
             k = len(self.sel)
-            pts = T[k]
+            near = sum(1 for c in self.sel if not satisfied(self.row, c))
+            pts = chord_value(k, near)
             h = self.hands[actor]
             for c in self.sel:
                 h.remove(c)
@@ -169,7 +212,7 @@ class FogboundState(SCState):
                 self.seen[opp].add(c)
             self.scores[actor] += pts
             self.best[actor] = max(self.best[actor], k)
-            self.emit(None, f"Player {actor} tolls a chord of {k} card(s) and scores {pts} "
+            self.emit(None, f"Player {actor} tolls a chord of {k} card(s) ({near} near) and scores {pts} "
                             f"(score {self.scores[0]}-{self.scores[1]}).")
             self.sel = []
             if not self.final:
@@ -234,22 +277,31 @@ class FogboundState(SCState):
         remaining = 0 if self.final else TOTAL_CHANGES - self.turn
         hand = self.hands[q]
         if self.phase == 0 and me_now and self.sel:
+            # best finish of the chord in progress: add every remaining eligible card
             m = self.sel[-1]
-            s = len(self.sel) + sum(1 for c in hand if c > m and satisfied(row, c))
-            return float(T[min(s, 4)])
-        sat = 0
+            ch = list(self.sel) + [c for c in hand if c > m and abs(pos[CARDS[c][0]] - CARDS[c][1]) <= 1]
+            e = sum(1 for c in ch if pos[CARDS[c][0]] == CARDS[c][1])
+            return float(chord_value(len(ch), len(ch) - e)) if e else 0.0
+        sat = near = 0
         val = 0.0
         for c in hand:
             b, p = CARDS[c]
             d = abs(pos[b] - p)
             if d == 0:
                 sat += 1
+            elif d == 1:
+                near += 1
             elif d <= remaining:
-                val += 0.3 if d == 1 else (0.15 if d == 2 else 0.06)
+                val += 0.15 if d == 2 else 0.06
+        f = SURVIVE[n]
         if sat:
-            f = SURVIVE[n]
             # n == 0: can be tolled right now; otherwise it must survive changes
-            val += f * T[sat]
+            # near cards join the chord for 1 point each
+            val += f * chord_value(sat + near, near)
+            if remaining:
+                val += 0.15 * near
+        elif remaining:
+            val += 0.4 * near
         return val
 
     def heuristic(self, player):
@@ -261,9 +313,12 @@ class FogboundState(SCState):
     # ----- presentation -----
     def _action_str(self, player, a):
         if a < A_RING:
-            return f"Toll card {cname(a)} (add it to your chord)"
+            tag = "satisfied" if satisfied(self.row, a) else "near, worth 1"
+            return f"Toll card {cname(a)} ({tag}; add it to your chord)"
         if a == A_RING:
-            return f"Ring the chord of {len(self.sel)} card(s) for {T[len(self.sel)]} point(s)"
+            k = len(self.sel)
+            near = sum(1 for c in self.sel if not satisfied(self.row, c))
+            return f"Ring the chord of {k} card(s), {near} near, for {chord_value(k, near)} point(s)"
         if a < A_SILENCE:
             return f"Recast {cname(a - A_RECAST)} (discard it face down, draw one)"
         if a == A_SILENCE:
@@ -292,7 +347,8 @@ class FogboundState(SCState):
         for c in self.hands[player]:
             b, p = CARDS[c]
             d = abs(pos[b] - p)
-            hand.append(f"{cname(c)} " + ("SATISFIED" if d == 0 else f"(bell {b} is {d} place(s) away)"))
+            hand.append(f"{cname(c)} " + ("SATISFIED" if d == 0 else
+                                          "NEAR (1 place away)" if d == 1 else f"(bell {b} is {d} places away)"))
         lines.append("Your hand: " + ("; ".join(hand) if hand else "(empty)"))
         if self.sel:
             lines.append("Chord being built: " + ", ".join(cname(c) for c in self.sel))

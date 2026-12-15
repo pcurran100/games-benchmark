@@ -15,29 +15,61 @@ judge_llm: {<<: *llm, max_tokens: 400}
 book_llm: {<<: *llm, max_tokens: 4000}
 
 filters:
-  # History: v1 = random-rollout IS-MCTS, heuristics vs ismcts:100 (results/filters_v1);
-  # v2 = heuristics vs ismcts:400 (results/filters_v2_partial). Random rollouts were too noisy:
-  # a 1-ply greedy heuristic kept pace with them. v3 (current) uses heuristic-guided rollouts (":h").
-  skill: {strong: "ismcts:1000:h", weak: "ismcts:50:h", n: 40, min_score: 0.65}
-  heuristic: {opponent: "ismcts:1000:h", players: [random, first, greedy], n: 30, max_score: 0.35}
-  balance: {agent: "ismcts:200:h", n: 80, lo: 0.40, hi: 0.60}
+  # History: v1 = random-rollout IS-MCTS (results archived); v2 = heuristics vs ismcts:400; v3 = IS-MCTS
+  # with heuristic rollouts (":h"). v4 (14 Dec 2026, current): guided IS-MCTS "gmcts" (PUCT with
+  # heuristic priors, margin-scale values, rollouts cut after 20 decisions), because plain IS-MCTS
+  # could not beat a one-ply greedy player in most long games. v3 results: archive/superseded_2026-12-14/.
+  # (a) weak agent recalibrated 14 Dec 2026 from gmcts:50 to gmcts:10: guided search at 50 simulations is
+  # already a decent player, so 1000-vs-50 measured how much extra search adds, not whether skill matters
+  # (Turning Point: 0.57, while random and greedy scored 0.07 / 0.20 against gmcts:1000). Project decision.
+  skill: {strong: "gmcts:1000", weak: "gmcts:10", n: 40, min_score: 0.65}
+  heuristic: {opponent: "gmcts:1000", players: [random, first, greedy], n: 30, max_score: 0.35}
+  balance: {agent: "gmcts:200", n: 80, lo: 0.40, hi: 0.60}
   random_games: 200
+  # Relevance filters (added 13 Dec 2026, thresholds fixed before running them):
+  creativity: {agent: "gmcts:200", n_games: 6, every: 3, min_open_rate: 0.20}   # (d)
+  hidden_info: {cheat: "gcheat:200", honest: "gmcts:200", n: 40, min_score: 0.60}  # (e)
+  depth: {min_elo_gap: 400}                                                          # (f) from the ladder
+  # Games kept despite failing one filter (project decision, 13 Dec 2026). Reported with the flag.
+  keep_with_flags:
+    lamplight_ledger: "(d) room for creativity 0.19 vs 0.20 bar (160 positions): choice matters in only 40% of positions"
+    tidepress: "(f) skill depth 351 Elo vs 400 bar: compressed skill range; also 24% draws"
+
+# Novelty v2 (scbench/novelty.py). Values = mean of rollouts that end in a final score
+# margin, divided by the game's typical margin (margin_scale, in points) and clipped to
+# [-1, 1]. So eps 0.05 = "within 5% of a typical final margin of the best move".
+novelty: &novelty
+  signal: margin
+  budgets: [64, 256, 1024]
+  max_moves: 40
+  eps: 0.05
+  delta: 0.20
+  z: 2.0
+  search_agent: "gmcts:1000"
+  greedy_agent: greedy
+  rollout_eps: 0.15
+  # std of the final margin over rollouts from 10 self-play positions (noise study, 13 Dec 2026)
+  margin_scale: {lamplight_ledger: 1.8, turning_point: 3.2, tidepress: 4.7, silt_stargazers: 5.0,
+                 fogbound_peal: 5.2, gaffers_frontier: 7.2, index_fossil: 2.8, mirror_locks: 3.5,
+                 switchyard_harvest: 3.9, notch_foil: 4.9, cinder_stacks: 1.4,
+                 ferrymans_assay: 6.9, homing_season: 32.3, waggle_toll: 17.2, hock_thaw: 5.8, saros_seals: 12.8, ink_interdict: 12.1,
+                 meridian_ledger: 7.6, monsoon_ropewalk: 6.9, tollwater_delta: 9.7, firn_line: 9.7,
+                 slag_ledger: 17.3, monsoon_forwards: 13.4, shelfmark: 10.2, brimful: 14.2, lanternwalk: 5.8}
 
 ladder:
-  levels: [random, "ismcts:10:h", "ismcts:50:h", "ismcts:200:h", "ismcts:1000:h"]
+  levels: [random, "gmcts:10", "gmcts:50", "gmcts:200", "gmcts:1000"]
   n_per_pair: 20
 
 annotate:
-  agent: "ismcts:1000:h"
+  agent: "gmcts:1000"
   n_games: 12
   swing: 0.3
 
 experiment:
   name: mock_plumbing
   games: [passed]
-  opponents: ["ismcts:50:h", "ismcts:200:h"]
+  opponents: ["gmcts:50", "gmcts:200"]
   n_games: 4
-  analysis_agent: "ismcts:1000:h"
   seed: 0
   conditions:
     - {label: random, agent: random}

@@ -1,0 +1,11 @@
+- Turning Point: face-down flock bids on grounds; a jointly steered decaying pendulum decides which ground scores; secret double-scoring Nest.
+- Silt & Stargazers: farm fields that flood in a hidden order; private elevation knowledge, paid surveys, timing harvests.
+- Mirror Locks: shared barges in a canal of mirror-coupled water levels; secret barge+direction charters.
+- Lamplight Ledger: shared rotating beam over a ring of face-down tiles; private peeks; swap into a secret ledger; colour majorities with secret double colour.
+- Tidepress: hidden number tiles set into a sliding window ahead of a reveal press; rising/falling runs score for their last tile's owner.
+- Gaffer's Frontier: 5x5 tile laying, face-up or temporarily hidden; same-colour groups scored by value majority.
+- Switchyard Harvest: hidden wagons routed through a binary switch tree to crop silos; switch flipping; silo majorities.
+- Index Fossil: stacking tiles in shared columns to form secret species-order lineages; relay token restricts columns.
+- Fogbound Peal: shared bell row changed by adjacent swaps, no repeats; secret target cards tolled as chords.
+- Cinder Stacks: shared fire spreading through a grid; salvage your secret rooms.
+- Notch & Foil: simultaneous hidden landings of goods with public quantities; prices set by supply rank; INFORM queries.

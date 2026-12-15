@@ -424,6 +424,9 @@ class SwitchyardState(SCState):
         unk = [6 - self.dealt[player][c] - rev[c] for c in range(4)]
         k = sum(1 for w in self.net if w >= 0 and w // 4 == o)
         h = sum(self.hand[o])
+        if not self.memory_aids:
+            L.append(f"Opponent: {h} cards in hand + {k} hidden wagons in transit.")
+            return "\n".join(L)
         L.append(f"Opponent: {h} cards in hand + {k} hidden wagons in transit, drawn from the unseen cards "
                  f"{self._fmt(unk)} (the rest of the unseen cards are unused).")
         return "\n".join(L)

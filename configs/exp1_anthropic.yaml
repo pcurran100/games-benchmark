@@ -1,5 +1,6 @@
 # First real experiment (Stage 8) - run once ANTHROPIC_API_KEY is set.
 #   ./run.sh python -m scbench experiment --config configs/exp1_anthropic.yaml
+#   ./run.sh python -m scbench novelty --exp results/experiments/exp1   (no API cost; uses configs/default.yaml novelty)
 #   ./run.sh python -m scbench judge --exp results/experiments/exp1 --config configs/exp1_anthropic.yaml
 #   ./run.sh python -m scbench report
 # Cost estimate (Sonnet 5.5 subject, ~3k input tokens/move, ~22 subject
@@ -22,10 +23,8 @@ designer_llm: {<<: *llm, model: claude-opus-5-5, effort: high, max_tokens: 8000}
 experiment:
   name: exp1
   games: [passed]
-  opponents: ["ismcts:50:h", "ismcts:200:h"]
+  opponents: ["gmcts:50", "gmcts:200"]
   n_games: 12
-  analysis_agent: "ismcts:1000:h"
-  flat_value_k: 16              # search-independent per-move values for the novelty metric
   seed: 0
   processes: 8
   conditions:

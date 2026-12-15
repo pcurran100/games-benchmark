@@ -1,0 +1,135 @@
+[turning_point] filters (a-c)
+[turning_point] (a-c) FAIL
+[silt_stargazers] filters (a-c)
+[silt_stargazers] (a-c) FAIL
+[mirror_locks] filters (a-c)
+[mirror_locks] (a-c) PASS
+[mirror_locks] relevance (d, e)
+[mirror_locks] (d, e) PASS
+[mirror_locks] ladder (f)
+  [mirror_locks] random vs gmcts:10: 0.07 [0.02,0.27]
+  [mirror_locks] random vs gmcts:50: 0.00 [0.00,0.16]
+  [mirror_locks] random vs gmcts:200: 0.00 [0.00,0.16]
+  [mirror_locks] random vs gmcts:1000: 0.12 [0.04,0.33]
+  [mirror_locks] gmcts:10 vs gmcts:50: 0.42 [0.24,0.64]
+  [mirror_locks] gmcts:10 vs gmcts:200: 0.38 [0.20,0.59]
+  [mirror_locks] gmcts:10 vs gmcts:1000: 0.23 [0.10,0.44]
+  [mirror_locks] gmcts:50 vs gmcts:200: 0.35 [0.18,0.57]
+  [mirror_locks] gmcts:50 vs gmcts:1000: 0.23 [0.10,0.44]
+  [mirror_locks] gmcts:200 vs gmcts:1000: 0.28 [0.13,0.49]
+[mirror_locks] (f) Elo gap 612
+[gaffers_frontier] filters (a-c)
+[gaffers_frontier] (a-c) PASS
+[gaffers_frontier] relevance (d, e)
+[gaffers_frontier] (d, e) PASS
+[gaffers_frontier] ladder (f)
+  [gaffers_frontier] random vs gmcts:10: 0.00 [0.00,0.16]
+  [gaffers_frontier] random vs gmcts:50: 0.00 [0.00,0.16]
+  [gaffers_frontier] random vs gmcts:200: 0.00 [0.00,0.16]
+[turning_point] (a) re-run with weak agent gmcts:10
+[turning_point] (a-c) PASS
+[turning_point] relevance (d, e)
+[turning_point] (d, e) PASS
+[turning_point] ladder (f)
+  [turning_point] random vs gmcts:10: 0.10 [0.03,0.30]
+  [turning_point] random vs gmcts:50: 0.15 [0.05,0.36]
+  [turning_point] random vs gmcts:200: 0.05 [0.01,0.24]
+  [turning_point] random vs gmcts:1000: 0.00 [0.00,0.16]
+  [turning_point] gmcts:10 vs gmcts:50: 0.30 [0.15,0.52]
+  [turning_point] gmcts:10 vs gmcts:200: 0.55 [0.34,0.74]
+  [turning_point] gmcts:10 vs gmcts:1000: 0.45 [0.26,0.66]
+  [turning_point] gmcts:50 vs gmcts:200: 0.55 [0.34,0.74]
+  [turning_point] gmcts:50 vs gmcts:1000: 0.50 [0.30,0.70]
+  [turning_point] gmcts:200 vs gmcts:1000: 0.50 [0.30,0.70]
+[turning_point] (f) Elo gap 433
+[silt_stargazers] (a) re-run with weak agent gmcts:10
+[silt_stargazers] (a-c) FAIL
+[mirror_locks] (a) re-run with weak agent gmcts:10
+[mirror_locks] (a-c) PASS
+[mirror_locks] (d, e) PASS
+[mirror_locks] (f) Elo gap 612
+[gaffers_frontier] (a) re-run with weak agent gmcts:10
+[gaffers_frontier] (a-c) PASS
+[gaffers_frontier] (d, e) PASS
+[gaffers_frontier] ladder (f)
+  [gaffers_frontier] random vs gmcts:10: 0.00 [0.00,0.16]
+  [gaffers_frontier] random vs gmcts:50: 0.00 [0.00,0.16]
+  [gaffers_frontier] random vs gmcts:200: 0.00 [0.00,0.16]
+  [gaffers_frontier] random vs gmcts:1000: 0.00 [0.00,0.16]
+  [gaffers_frontier] gmcts:10 vs gmcts:50: 0.45 [0.26,0.66]
+  [gaffers_frontier] gmcts:10 vs gmcts:200: 0.30 [0.15,0.52]
+  [gaffers_frontier] gmcts:10 vs gmcts:1000: 0.25 [0.11,0.47]
+  [gaffers_frontier] gmcts:50 vs gmcts:200: 0.28 [0.13,0.49]
+  [gaffers_frontier] gmcts:50 vs gmcts:1000: 0.07 [0.02,0.27]
+  [gaffers_frontier] gmcts:200 vs gmcts:1000: 0.45 [0.26,0.66]
+[gaffers_frontier] (f) Elo gap 931
+[lamplight_ledger] filters (a-c)
+[lamplight_ledger] (a-c) PASS
+[lamplight_ledger] relevance (d, e)
+[lamplight_ledger] (d, e) PASS
+[lamplight_ledger] ladder (f)
+  [lamplight_ledger] random vs gmcts:10: 0.00 [0.00,0.16]
+  [lamplight_ledger] random vs gmcts:50: 0.00 [0.00,0.16]
+  [lamplight_ledger] random vs gmcts:200: 0.00 [0.00,0.16]
+  [lamplight_ledger] random vs gmcts:1000: 0.00 [0.00,0.16]
+  [lamplight_ledger] gmcts:10 vs gmcts:50: 0.35 [0.18,0.57]
+  [lamplight_ledger] gmcts:10 vs gmcts:200: 0.15 [0.05,0.36]
+  [lamplight_ledger] gmcts:10 vs gmcts:1000: 0.15 [0.05,0.36]
+  [lamplight_ledger] gmcts:50 vs gmcts:200: 0.45 [0.26,0.66]
+  [lamplight_ledger] gmcts:50 vs gmcts:1000: 0.12 [0.04,0.33]
+  [lamplight_ledger] gmcts:200 vs gmcts:1000: 0.28 [0.13,0.49]
+[lamplight_ledger] (f) Elo gap 1003
+[tidepress] filters (a-c)
+[tidepress] (a-c) PASS
+[tidepress] relevance (d, e)
+[tidepress] (d, e) PASS
+[tidepress] ladder (f)
+  [tidepress] random vs gmcts:10: 0.25 [0.11,0.47]
+  [tidepress] random vs gmcts:50: 0.28 [0.13,0.49]
+  [tidepress] random vs gmcts:200: 0.12 [0.04,0.33]
+  [tidepress] random vs gmcts:1000: 0.25 [0.11,0.47]
+  [tidepress] gmcts:10 vs gmcts:50: 0.30 [0.15,0.52]
+  [tidepress] gmcts:10 vs gmcts:200: 0.12 [0.04,0.33]
+  [tidepress] gmcts:10 vs gmcts:1000: 0.15 [0.05,0.36]
+  [tidepress] gmcts:50 vs gmcts:200: 0.30 [0.15,0.52]
+  [tidepress] gmcts:50 vs gmcts:1000: 0.35 [0.18,0.57]
+  [tidepress] gmcts:200 vs gmcts:1000: 0.45 [0.26,0.66]
+[tidepress] (f) Elo gap 306
+[homing_season] filters (a-c)
+[turning_point] (a-c) PASS
+[turning_point] (d, e) PASS
+[turning_point] (f) Elo gap 433
+[silt_stargazers] (a)/(c) near miss -> confirmation
+[silt_stargazers] (a-c) PASS
+[silt_stargazers] relevance (d, e)
+[silt_stargazers] (d, e) PASS
+[silt_stargazers] ladder (f)
+  [silt_stargazers] random vs gmcts:10: 0.00 [0.00,0.16]
+  [silt_stargazers] random vs gmcts:50: 0.00 [0.00,0.16]
+  [silt_stargazers] random vs gmcts:200: 0.00 [0.00,0.16]
+  [silt_stargazers] random vs gmcts:1000: 0.00 [0.00,0.16]
+  [silt_stargazers] gmcts:10 vs gmcts:50: 0.65 [0.43,0.82]
+  [silt_stargazers] gmcts:10 vs gmcts:200: 0.57 [0.36,0.76]
+  [silt_stargazers] gmcts:10 vs gmcts:1000: 0.35 [0.18,0.57]
+  [silt_stargazers] gmcts:50 vs gmcts:200: 0.62 [0.41,0.80]
+  [silt_stargazers] gmcts:50 vs gmcts:1000: 0.28 [0.13,0.49]
+  [silt_stargazers] gmcts:200 vs gmcts:1000: 0.47 [0.28,0.68]
+[silt_stargazers] (f) Elo gap 838
+[mirror_locks] (a)/(c) near miss -> confirmation
+[mirror_locks] (a-c) PASS
+[mirror_locks] (d, e) PASS
+[mirror_locks] (f) Elo gap 612
+[gaffers_frontier] (a)/(c) near miss -> confirmation
+[gaffers_frontier] (a-c) PASS
+[gaffers_frontier] (d, e) PASS
+[gaffers_frontier] (f) Elo gap 931
+[lamplight_ledger] (a)/(c) near miss -> confirmation
+[lamplight_ledger] (a-c) PASS
+[lamplight_ledger] (d, e) PASS
+[lamplight_ledger] (f) Elo gap 1003
+[tidepress] (a-c) PASS
+[tidepress] (d, e) PASS
+[tidepress] (f) Elo gap 306
+[homing_season] filters (a-c)
+[homing_season] (a-c) FAIL
+[tollwater_delta] filters (a-c)

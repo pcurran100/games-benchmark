@@ -1,7 +1,32 @@
 """
+Cinder Stacks (design cand_10).
+
 Rule revision v1.1 (after filters v3: first-player score 0.36): the final tie-break
 now goes to Player 0 instead of Player 1.
-Cinder Stacks (design cand_10).
+
+Revision v2 (13 Dec 2026): opening compensation + smoke tie-break. Targets filter (c),
+seat balance (v1.1: Player 0 scored 0.68 in ismcts:200:h self-play).
+  * Cause: a first-move edge, not mainly ties. At the start the frontier is exactly the
+    four orthogonal Inner rooms (C2 B3 D3 C4), and Player 0 acts on them first: it can
+    salvage its own exposed Inner room or burn one of Player 1's before Player 1 can
+    react, and it keeps that one-tempo lead in the salvage race. In small v2 checks Player 0
+    mostly won outright by 1 point (6-5, 5-4); only 1-2 games in 20 were level on points.
+    The fixed seat tie-break (P1 in v1, P0 in v1.1) only moved the balance by
+    deciding the few remaining ties.
+  * Change 1 (the compensation): Player 1 starts with 6 salvage tokens, Player 0 with 5.
+    The extra token is exactly one tempo, the resource Player 0's first move gains. The
+    "more unused tokens" tie-break is unchanged, so it now also slightly favours Player 1
+    when both spend the same number of tokens.
+    Check (ismcts:100:h self-play, 40 games): seat-0 score 0.725 without the extra token,
+    0.425 with it; for comparison, forbidding Player 0 from salvaging on turn 1 gave 0.625.
+  * Change 2: if points AND unused tokens are equal, the player with less SMOKE wins.
+    Smoke = for each surviving catalog room, the number of orthogonally adjacent rooms
+    burnt during play (C3 does not count), summed. Only if smoke is equal too does the
+    fixed Player 0 tie-break apply. Both seats can fight for smoke equally (ignite next
+    to rooms the opponent seems to protect, steer fire away from your own), which gives
+    neutral ignitions a purpose without lengthening the game.
+  * The heuristic gets a small smoke term. Board, deal, actions, information and game
+    length are unchanged.
 
 A fire spreads through a 5x5 archive from the centre room C3. Each player
 secretly holds 4 catalog rooms (2 Inner worth 2 pts, 2 Outer worth 1 pt). On
@@ -42,7 +67,7 @@ from scbench.games.base import SCGame, SCState
 N = 25
 CENTRE = 12
 SALV = 25
-TOKENS = 5
+TOKENS = (5, 6)  # v2: Player 1 gets one extra token (opening compensation)
 DEAL_STEPS = 8
 COLS = "ABCDE"
 INNER = [c for c in range(N) if c != CENTRE and max(abs(c // 5 - 2), abs(c % 5 - 2)) == 1]
@@ -77,7 +102,7 @@ class CinderStacksState(SCState):
         self.owner = [-1] * N
         self.cat = [[], []]
         self.lost = [[], []]
-        self.tokens = [TOKENS, TOKENS]
+        self.tokens = list(TOKENS)
         self.deal_step = 0
         self.turn = 0
         self.frontier = []
@@ -124,7 +149,8 @@ class CinderStacksState(SCState):
                 for p in (0, 1):
                     rooms = ", ".join(cdesc(c) for c in sorted(self.cat[p], key=lambda c: (not IS_INNER[c], c)))
                     self.emit(p, f"Setup: you are Player {p}. Your secret catalog rooms are {rooms}. "
-                                 f"C3 is burning; each player has {TOKENS} salvage tokens; Player 0 moves first.")
+                                 f"C3 is burning; Player 0 has {TOKENS[0]} salvage tokens and Player 1 has {TOKENS[1]}; "
+                                 f"Player 0 moves first.")
                 self._recompute_frontier()
             return
         opp = 1 - actor
@@ -156,17 +182,30 @@ class CinderStacksState(SCState):
         self._recompute_frontier()
         if not self.frontier:
             sc = self.scores()
+            sm = self.smoke()
             r = self._returns()
             w = 0 if r[0] > 0 else 1
             txt = (f"Game over: the frontier is empty. Player 0 catalog: {', '.join(cname(c) for c in sorted(self.cat[0]))}"
                    f" -> {sc[0]} pts; Player 1 catalog: {', '.join(cname(c) for c in sorted(self.cat[1]))}"
-                   f" -> {sc[1]} pts; unused tokens {self.tokens[0]} vs {self.tokens[1]}. Player {w} wins.")
+                   f" -> {sc[1]} pts; unused tokens {self.tokens[0]} vs {self.tokens[1]}; "
+                   f"smoke {sm[0]} vs {sm[1]}. Player {w} wins.")
             self.emit(None, txt)
 
     # ----- scoring -----
     def scores(self):
         cells = self.cells
         return [sum(PTS[c] for c in self.cat[p] if cells[c] != BURNT) for p in (0, 1)]
+
+    def smoke(self):
+        """v2: per player, burnt rooms (not C3) orthogonally adjacent to each surviving
+        catalog room, summed over that player's surviving catalog rooms."""
+        cells = self.cells
+        out = [0, 0]
+        for p in (0, 1):
+            for c in self.cat[p]:
+                if cells[c] != BURNT:
+                    out[p] += sum(1 for n in NEIGH[c] if n != CENTRE and cells[n] == BURNT)
+        return out
 
     def _returns(self):
         s = self.scores()
@@ -175,7 +214,11 @@ class CinderStacksState(SCState):
         elif self.tokens[0] != self.tokens[1]:
             w = 0 if self.tokens[0] > self.tokens[1] else 1
         else:
-            w = 0  # v1.1: full ties go to Player 0 (was Player 1; offsets the second-mover edge)
+            sm = self.smoke()
+            if sm[0] != sm[1]:
+                w = 0 if sm[0] < sm[1] else 1  # v2: less smoke wins
+            else:
+                w = 0  # v1.1: full ties go to Player 0 (rare since v2)
         return [1.0, -1.0] if w == 0 else [-1.0, 1.0]
 
     def heuristic(self, player):
@@ -186,9 +229,11 @@ class CinderStacksState(SCState):
             if o >= 0:
                 expo[o] += PTS[c]
         opp = 1 - player
+        sm = self.smoke()
         # it is the side to move that can hit exposed rooms next
         return ((s[player] - s[opp]) - 0.4 * expo[player] + 0.4 * expo[opp]
-                + 0.15 * (self.tokens[player] - self.tokens[opp]))
+                + 0.15 * (self.tokens[player] - self.tokens[opp])
+                - 0.05 * (sm[player] - sm[opp]))
 
     # ----- presentation -----
     def _action_str(self, player, a):
@@ -254,7 +299,9 @@ class CinderStacksState(SCState):
         lines.append(f"Opponent's hidden catalog rooms: {ni} Inner among {' '.join(map(cname, cand_in)) or '-'}; "
                      f"{no} Outer among {' '.join(map(cname, cand_out)) or '-'}.")
         lines.append(f"Salvage tokens: you {self.tokens[player]}, opponent {self.tokens[opp]}. "
-                     f"Ties: more unused tokens wins, then Player 0 wins.")
+                     f"Ties: more unused tokens wins, then less smoke, then Player 0.")
+        lines.append(f"Your smoke now: {self.smoke()[player]} (burnt rooms other than C3 touching your "
+                     f"unburnt catalog rooms; lower is better in a tie).")
         return "\n".join(lines)
 
     # ----- determinization: resample opponent's unannounced catalog rooms -----

@@ -1,0 +1,6 @@
+== notch_foil: FAIL (416.0s)
+   (a) ismcts:1000:h vs ismcts:50:h: score 0.57 [0.42,0.71] -> FAIL (need >= 0.65 and CI above .5)
+   (b) random vs ismcts:1000:h: score 0.07 [0.02,0.21] -> PASS (need <= 0.35)
+   (b) first vs ismcts:1000:h: score 0.35 [0.21,0.53] -> PASS (need <= 0.35)
+   (b) greedy vs ismcts:1000:h: score 0.48 [0.32,0.65] -> FAIL (need <= 0.35)
+   (c) first-player score 0.53 [0.42,0.63] in self-play (ismcts:200:h), draws 2/80 -> PASS (need 0.4-0.6)

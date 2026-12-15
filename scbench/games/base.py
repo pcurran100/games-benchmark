@@ -123,6 +123,14 @@ class SCState(pyspiel.State):
       _fast_resample(player, rng)       faster determinization
     """
 
+    # Memory aids (13-14 Dec 2026). status_text() must show only what is currently visible to the
+    # player plus their own current private items. Facts that a player has to REMEMBER from the
+    # history (peeks, surveys, things revealed then hidden, the opponent's past actions, counts
+    # derived from history) are shown only when memory_aids is True. The default is False because
+    # the benchmark measures memory: with aids on, compressing the history costs nothing. Turn
+    # aids on (state.memory_aids = True, or the harness option) as an upper-bound control.
+    memory_aids = False
+
     def __init__(self, game):
         super().__init__(game)
         self._obs: List[List[str]] = [[], []]

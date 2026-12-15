@@ -452,8 +452,9 @@ class GaffersState(SCState):
         unseen = [tname(t) for t in range(NT) if t not in known]
         nhot = sum(1 for i in range(NC) if self.owner[i] == opp and self.heat[i] > 0)
         lines.append(f"Opponent: {len(self.hand[opp]) + (1 if self.pending >= 0 and ORDER[self.placed] == opp else 0)}"
-                     f" tiles in hand, {len(self.bag[opp])} in bag, {nhot} hot on board. "
-                     f"Their unseen tiles (hand + bag + hot): {', '.join(unseen) if unseen else 'none'}.")
+                     f" tiles in hand, {len(self.bag[opp])} in bag, {nhot} hot on board."
+                     + (f" Their unseen tiles (hand + bag + hot): {', '.join(unseen) if unseen else 'none'}."
+                        if self.memory_aids else ""))
         pts, nv, best, desc = self.score(None if self.placed >= PLACEMENTS else player)
         lines.append("Vessels now" + ("" if self.placed >= PLACEMENTS else " (ignoring opponent hot tiles)") + ": "
                      + ("; ".join(desc) if desc else "none") + ".")

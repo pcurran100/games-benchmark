@@ -95,10 +95,20 @@ class LLMAgent(Agent):
         return {
             "rules": self.rules,
             "book": self.book,
-            "state": state.status_text(player),
+            "state": self._status(state, player),
             "history": "\n".join(state.observation_log(player)),
             "moves": moves,
         }
+
+    def _status(self, state, player) -> str:
+        """Current situation. Memory aids (facts recalled from history) are off unless the condition
+        sets memory_aids: true; see SCState.memory_aids."""
+        aids = bool(self.cfg.get("memory_aids", False))
+        if getattr(state, "memory_aids", False) == aids:
+            return state.status_text(player)
+        s = state.clone()
+        s.memory_aids = aids
+        return s.status_text(player)
 
     def build_prompt(self, state, player) -> str:
         parts = self.memory.apply(self.context_parts(state, player))

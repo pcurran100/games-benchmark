@@ -1,17 +1,28 @@
 # Non-LLM subjects through the full Stage-8 pipeline (no API needed).
-# Gives reference values for win rates and for the novelty metrics.
+# Reference levels for win rates and for novelty v2 (the "floor" an LLM is compared with).
 #   ./run.sh python -m scbench experiment --config configs/exp0_baselines.yaml
-# (MVP run: analysis budget reduced to 400:h and 6 games per cell because the machine was shared.)
+#   ./run.sh python -m scbench novelty --config configs/exp0_baselines.yaml --exp results/experiments/exp0_baselines_v3
+novelty:
+  signal: margin
+  budgets: [64, 256, 1024]
+  max_moves: 40
+  eps: 0.05
+  delta: 0.20
+  z: 2.0
+  search_agent: "gmcts:1000"
+  greedy_agent: greedy
+  rollout_eps: 0.15
+  margin_scale: {lamplight_ledger: 1.8, turning_point: 3.2, tidepress: 4.7, silt_stargazers: 5.0,
+                 fogbound_peal: 3.4, gaffers_frontier: 7.2, index_fossil: 4.1, mirror_locks: 3.5,
+                 switchyard_harvest: 3.9}
 experiment:
-  name: exp0_baselines
-  games: [lamplight_ledger, turning_point, tidepress]
-  opponents: ["ismcts:50:h", "ismcts:200:h"]
+  name: exp0_baselines_v3
+  games: [passed]
+  opponents: ["gmcts:50", "gmcts:200"]
   n_games: 6
-  analysis_agent: "ismcts:400:h"
-  flat_value_k: 16              # search-independent per-move values (see report.move_metrics)
   seed: 0
-  processes: 5
+  processes: 10
   conditions:
     - {label: random, agent: random}
     - {label: greedy_heuristic, agent: greedy}
-    - {label: ismcts_200h_subject, agent: "ismcts:200:h"}
+    - {label: gmcts_200_subject, agent: "gmcts:200"}

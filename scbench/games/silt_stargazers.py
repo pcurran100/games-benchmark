@@ -309,15 +309,18 @@ class SiltState(SCState):
         lines.append("Field | elevation                   | farm                 | silt")
         for f in range(NF):
             if (self.flooded >> f) & 1:
-                lines.append(f"  {f + 1}   | {self.elev[f]} (FLOODED)".ljust(40) + "| -                  | -")
+                fl = f"{self.elev[f]} (FLOODED)" if self.memory_aids else "FLOODED"
+                lines.append(f"  {f + 1}   | {fl}".ljust(40) + "| -                  | -")
                 continue
-            if (self.dealt[player] >> f) & 1:
+            if not self.memory_aids:
+                el = "?"
+            elif (self.dealt[player] >> f) & 1:
                 el = f"{self.elev[f]} (dealt to you)"
             elif (self.surveyed[player] >> f) & 1:
                 el = f"{self.elev[f]} (you surveyed)"
             else:
                 el = "?"
-            if (self.surveyed[opp] >> f) & 1:
+            if self.memory_aids and (self.surveyed[opp] >> f) & 1:
                 el += " [opp surveyed]"
             o = self.owner[f]
             farm = "-" if o < 0 else (f"{'YOURS' if o == player else 'opponent'} growth {self.growth[f]}")
@@ -325,7 +328,7 @@ class SiltState(SCState):
         kn = self.dealt[player] | self.surveyed[player] | self.flooded
         knownvals = {self.elev[f] for f in range(NF) if (kn >> f) & 1}
         unk = [str(e) for e in range(1, NF + 1) if e not in knownvals]
-        if unk:
+        if unk and self.memory_aids:
             lines.append(f"Elevations you have not located yet: {', '.join(unk)}.")
         return "\n".join(lines)
 

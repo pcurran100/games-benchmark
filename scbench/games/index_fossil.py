@@ -35,6 +35,24 @@ Interpretation choices (see rules/index_fossil.md, which matches this code):
   Deposits are never forced (at least 2 columns are always reachable).
 * The game ends after 24 deposits. Scoring: maximal runs of 1/2/3 lineage
   steps score 1/3/6; tie-break: longest single run (in steps); else draw.
+  (v2: a step is any in-order pair, see below.)
+
+Revision v2 (13 Dec 2026)
+-------------------------
+Targets filter (d) room for creativity (v1: 8% open positions; the choice mattered in
+32% of positions and then usually had one sound move).
+Cause: a step had to be an *immediate* lineage successor (X directly followed by
+X's successor). Each column top therefore admitted at most one scoring species per
+player, so with 3 reachable tops and a 4-tile hand there was typically zero or one
+scoring deposit: either nothing mattered, or one obvious move (extend / cover) did.
+Change: a step is now any tile placed directly on a tile of a species that comes
+*earlier* in your lineage (any gap), e.g. for D->A->E->B the pairs D-A, D-E, D-B,
+A-E, A-B, E-B all count (6 ordered pairs instead of 3). A run is a maximal stretch
+of such steps (strictly ascending in lineage order; at most 3 steps) and still
+scores 1/3/6. The core idea (hidden lineages read off the stacking order in shared
+columns, Relay tempo, cover-or-extend) is unchanged; deposits now usually offer
+several comparable plans: take a short step now, keep a low top open for a long
+ascending run, or cover the opponent's open top.
 """
 
 from __future__ import annotations
@@ -79,7 +97,7 @@ def run_score(cols, lin):
         run = 0
         prev = None
         for s in col:
-            if prev is not None and pos[s] == pos[prev] + 1:
+            if prev is not None and pos[s] > pos[prev] >= 0:
                 run += 1
             else:
                 if run:
@@ -336,8 +354,8 @@ class IndexFossilState(SCState):
         lines.append(f"Your hand: {self._hand_str(self.hand[player])}")
         lin = self.lin[player]
         lines.append(f"Your secret lineage: {lin_str(lin)}")
-        steps = ", ".join(f"{SPECIES[lin[i]]}->{SPECIES[lin[i + 1]]}" for i in range(3))
-        lines.append(f"  (your scoring steps: {steps})")
+        steps = ", ".join(f"{SPECIES[lin[i]]}->{SPECIES[lin[j]]}" for i in range(3) for j in range(i + 1, 4))
+        lines.append(f"  (your scoring steps, lower tile -> tile on top: {steps})")
         kn = self._hand_str(self.known[opp])
         lines.append(f"Opponent hand: {sum(self.hand[opp])} tiles; known from market picks: "
                      f"{kn if sum(self.known[opp]) else 'none'}.")

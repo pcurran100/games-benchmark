@@ -1,0 +1,12 @@
+== switchyard_harvest: relevance FAIL, all (a-e) FAIL
+   (a) ismcts:1000:h vs ismcts:50:h: score 0.95 [0.83,0.99] -> PASS (need >= 0.65 and CI above .5)
+   (b) random vs ismcts:1000:h: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)
+   (b) first vs ismcts:1000:h: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)
+   (b) greedy vs ismcts:1000:h: score 0.28 [0.15,0.46] -> PASS (need <= 0.35)
+   (c) first-player score 0.55 [0.44,0.65] in self-play (ismcts:200:h), draws 6/80 -> PASS (need 0.4-0.6)
+   (d) open positions 0.17 of 69 (choice matters 0.62; sound moves when open 2.3) -> FAIL (need >= 0.2)
+   (e) cheat:200:h (sees hidden info) vs ismcts:200:h: score 0.75 [0.60,0.86] -> PASS (need >= 0.6 and CI above .5)
+== switchyard_harvest: confirmed; relevance FAIL
+   (d) open positions 0.17 of 69 (choice matters 0.62; sound moves when open 2.3) -> FAIL (need >= 0.2)
+   (e) cheat:200:h (sees hidden info) vs ismcts:200:h: score 0.75 [0.60,0.86] -> PASS (need >= 0.6 and CI above .5)
+   (d-confirm) pooled 137 positions: open 0.15 -> FAIL

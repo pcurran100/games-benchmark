@@ -5,6 +5,17 @@
 (c) seat balance:    first-player score in self-play is within [lo, hi]
 (+) sanity:          random-play legality/termination (also covered by tests)
 
+Relevance filters (added 13 Dec 2026; thresholds fixed before any data was seen):
+(d) room for creativity: in strong self-play, enough positions are "open" (the
+                     choice matters AND there are >= 2 sound moves, per novelty v2).
+                     Without such positions there is nothing for novelty to measure.
+(e) hidden info matters: a searcher that sees the hidden information beats the
+                     same searcher that has to guess it. Otherwise the game is
+                     effectively perfect-information and "reading the opponent"
+                     is empty.
+(f) skill depth:     ladder Elo gap from random to the strongest level is large
+                     (checked from results/ladder/<game>.json, see ladder_depth()).
+
 Writes results/filters/<game>.json with the numbers and the pass/fail reasons.
 """
 
@@ -18,11 +29,14 @@ from pathlib import Path
 from scbench.play import load_game, run_matches, score_for, seat_score, wilson
 
 DEFAULTS = {
-    "skill": {"strong": "ismcts:400", "weak": "ismcts:20", "n": 60, "min_score": 0.65},
-    "heuristic": {"opponent": "ismcts:400", "players": ["random", "first", "greedy"],
+    "skill": {"strong": "gmcts:1000", "weak": "gmcts:10", "n": 40, "min_score": 0.65},
+    "heuristic": {"opponent": "gmcts:1000", "players": ["random", "first", "greedy"],
                   "n": 40, "max_score": 0.35},
-    "balance": {"agent": "ismcts:100", "n": 120, "lo": 0.40, "hi": 0.60},
+    "balance": {"agent": "gmcts:200", "n": 80, "lo": 0.40, "hi": 0.60},
     "random_games": 200,
+    "creativity": {"agent": "gmcts:200", "n_games": 6, "every": 3, "min_open_rate": 0.20},
+    "hidden_info": {"cheat": "gcheat:200", "honest": "gmcts:200", "n": 40, "min_score": 0.60},
+    "depth": {"min_elo_gap": 400},
 }
 
 
@@ -130,3 +144,183 @@ def confirm_heuristic(game_name: str, cfg: dict | None = None, extra_n: int = 30
     rep["pass"] = bool(c["skill"]["pass"] and ok_b and c["balance"]["pass"])
     path.write_text(json.dumps(rep, indent=2))
     return rep
+
+
+def run_relevance(game_name: str, cfg: dict | None = None, novelty_cfg: dict | None = None,
+                  out_dir: str = "results/filters", processes=None, seed: int = 41000) -> dict:
+    """Filters (d) and (e). Adds them to results/filters/<game>.json; the game's
+    overall verdict becomes pass_all = (a,b,c) and (d) and (e) (and (f) in the report)."""
+    from scbench.novelty import room_for_creativity
+    cfg = {**DEFAULTS, **(cfg or {})}
+    path = Path(out_dir, f"{game_name}.json")
+    rep = json.loads(path.read_text())
+    rep["reasons"] = [r for r in rep["reasons"] if not r.startswith(("(d)", "(e)"))]
+    t0 = time.time()
+
+    cr = cfg["creativity"]
+    room = room_for_creativity(game_name, novelty_cfg or {}, agent_spec=cr["agent"], n_games=cr["n_games"],
+                               every=cr["every"], processes=processes or 4, seed=seed)
+    ok_d = room["open_rate"] >= cr["min_open_rate"]
+    recs = room.pop("records")
+    Path(out_dir, "creativity_positions").mkdir(parents=True, exist_ok=True)
+    Path(out_dir, "creativity_positions", f"{game_name}.json").write_text(json.dumps(recs))
+    rep["checks"]["creativity"] = {**room, "min_open_rate": cr["min_open_rate"], "pass": ok_d}
+    rep["reasons"].append(
+        f"(d) open positions {room['open_rate']:.2f} of {room['positions']} "
+        f"(choice matters {room['matters_rate']:.2f}; sound moves when open {room['mean_sound_when_open']:.1f}) "
+        f"-> {'PASS' if ok_d else 'FAIL'} (need >= {cr['min_open_rate']})")
+
+    hi = cfg["hidden_info"]
+    res = run_matches(game_name, hi["cheat"], hi["honest"], hi["n"], base_seed=seed + 500, processes=processes)
+    s_, n = score_for(res, hi["cheat"])
+    p, lo, hi_ = wilson(s_, n)
+    ok_e = p >= hi["min_score"] and lo > 0.5
+    rep["checks"]["hidden_info"] = {"cheat": hi["cheat"], "honest": hi["honest"], "score": p, "ci": [lo, hi_],
+                                    "n": n, "pass": ok_e}
+    rep["reasons"].append(f"(e) {hi['cheat']} (sees hidden info) vs {hi['honest']}: score {p:.2f} "
+                          f"[{lo:.2f},{hi_:.2f}] -> {'PASS' if ok_e else 'FAIL'} "
+                          f"(need >= {hi['min_score']} and CI above .5)")
+    rep["pass_relevance"] = bool(ok_d and ok_e)
+    rep["pass_all"] = bool(rep["pass"] and ok_d and ok_e)
+    rep["relevance_seconds"] = round(time.time() - t0, 1)
+    path.write_text(json.dumps(rep, indent=2))
+    return rep
+
+
+def ladder_depth(game_name: str, cfg: dict | None = None, ladder_dir: str = "results/ladder"):
+    """Filter (f): Elo gap between random and the strongest ladder level. None if no ladder yet."""
+    cfg = {**DEFAULTS, **(cfg or {})}
+    path = Path(ladder_dir, f"{game_name}.json")
+    if not path.exists():
+        return None
+    lad = json.loads(path.read_text())
+    gap = lad["elo"][lad["levels"][-1]] - lad["elo"][lad["levels"][0]]
+    return {"elo_gap": gap, "min_elo_gap": cfg["depth"]["min_elo_gap"],
+            "pass": gap >= cfg["depth"]["min_elo_gap"]}
+
+
+def confirm_creativity(game_name: str, cfg: dict | None = None, novelty_cfg: dict | None = None,
+                       out_dir: str = "results/filters", processes=None, seed: int = 47000, band: float = 0.05):
+    """Near-miss rule for (d), mirroring the (b) confirmation: if the open-position rate is
+    within `band` of the threshold (either side), analyse the same number of fresh self-play
+    games again, pool the positions, and re-decide with the same threshold.
+    (Rule added 13 Dec 2026 after Lamplight Ledger came in at 0.19; applied to every game.)"""
+    from scbench.novelty import room_for_creativity
+    cfg = {**DEFAULTS, **(cfg or {})}
+    cr = cfg["creativity"]
+    path = Path(out_dir, f"{game_name}.json")
+    rep = json.loads(path.read_text())
+    old = rep["checks"]["creativity"]
+    if abs(old["open_rate"] - cr["min_open_rate"]) > band:
+        return rep, False
+    room = room_for_creativity(game_name, novelty_cfg or {}, agent_spec=cr["agent"], n_games=cr["n_games"],
+                               every=cr["every"], processes=processes or 4, seed=seed)
+    pos_path = Path(out_dir, "creativity_positions", f"{game_name}.json")
+    recs = json.loads(pos_path.read_text()) + room.pop("records")
+    pos_path.write_text(json.dumps(recs))
+    n = len(recs)
+    op = [r for r in recs if r["open"]]
+    rate = len(op) / n
+    ok = rate >= cr["min_open_rate"]
+    rep["checks"]["creativity_confirm"] = {"positions": n, "open_rate": rate,
+                                           "matters_rate": sum(r["matters"] for r in recs) / n,
+                                           "extra_open_rate": room["open_rate"], "pass": ok}
+    rep["checks"]["creativity"]["pass"] = ok
+    rep["reasons"].append(f"(d-confirm) pooled {n} positions: open {rate:.2f} -> {'PASS' if ok else 'FAIL'}")
+    rep["pass_relevance"] = bool(ok and rep["checks"]["hidden_info"]["pass"])
+    rep["pass_all"] = bool(rep["pass"] and rep["pass_relevance"])
+    path.write_text(json.dumps(rep, indent=2))
+    return rep, True
+
+
+def confirm_hidden_info(game_name: str, cfg: dict | None = None, out_dir: str = "results/filters",
+                        processes=None, seed: int = 53000, band: float = 0.05):
+    """Near-miss rule for (e), same as for (d): if the score is within `band` of the threshold
+    or its CI touches 0.5, play the same number of fresh games again, pool, re-decide."""
+    cfg = {**DEFAULTS, **(cfg or {})}
+    hi = cfg["hidden_info"]
+    path = Path(out_dir, f"{game_name}.json")
+    rep = json.loads(path.read_text())
+    old = rep["checks"]["hidden_info"]
+    if abs(old["score"] - hi["min_score"]) > band and (old["pass"] or old["score"] < hi["min_score"] - band):
+        return rep, False
+    res = run_matches(game_name, hi["cheat"], hi["honest"], hi["n"], base_seed=seed, processes=processes)
+    s, n = score_for(res, hi["cheat"])
+    tot_s, tot_n = s + old["score"] * old["n"], n + old["n"]
+    p, lo, hi_ = wilson(tot_s, tot_n)
+    ok = p >= hi["min_score"] and lo > 0.5
+    rep["checks"]["hidden_info_confirm"] = {"score": p, "ci": [lo, hi_], "n": tot_n, "extra_score": s / n, "pass": ok}
+    rep["checks"]["hidden_info"]["pass"] = ok
+    rep["reasons"].append(f"(e-confirm) pooled n={tot_n}: score {p:.2f} [{lo:.2f},{hi_:.2f}] -> {'PASS' if ok else 'FAIL'}")
+    rep["pass_relevance"] = bool(ok and rep["checks"]["creativity"]["pass"])
+    rep["pass_all"] = bool(rep["pass"] and rep["pass_relevance"])
+    path.write_text(json.dumps(rep, indent=2))
+    return rep, True
+
+
+def rerun_skill_check(game_name: str, cfg: dict | None = None, out_dir: str = "results/filters",
+                      processes=None, seed: int = 1000) -> dict:
+    """Re-run only check (a) (e.g. after its weak agent changed) and re-decide the (a-c) verdict.
+    Keeps (b), (c) and any relevance results; the previous (a) result is kept under skill_previous."""
+    cfg = {**DEFAULTS, **(cfg or {})}
+    path = Path(out_dir, f"{game_name}.json")
+    rep = json.loads(path.read_text())
+    sk = cfg["skill"]
+    res = run_matches(game_name, sk["strong"], sk["weak"], sk["n"], base_seed=seed, processes=processes)
+    s, n = score_for(res, sk["strong"])
+    p, lo, hi = wilson(s, n)
+    ok_a = p >= sk["min_score"] and lo > 0.5
+    rep["checks"]["skill_previous"] = rep["checks"]["skill"]
+    rep["checks"]["skill"] = {"strong": sk["strong"], "weak": sk["weak"], "score": p, "ci": [lo, hi], "n": n, "pass": ok_a}
+    rep["config"]["skill"] = sk
+    rep["reasons"] = [r for r in rep["reasons"] if not r.startswith("(a)")]
+    rep["reasons"].insert(0, f"(a) {sk['strong']} vs {sk['weak']}: score {p:.2f} [{lo:.2f},{hi:.2f}] "
+                             f"-> {'PASS' if ok_a else 'FAIL'} (need >= {sk['min_score']} and CI above .5)")
+    c = rep["checks"]
+    hv = c.get("heuristic_confirm") or c["heuristic"]
+    rep["pass"] = bool(ok_a and all(v["pass"] for v in hv.values()) and c["balance"]["pass"])
+    if "pass_relevance" in rep:
+        rep["pass_all"] = bool(rep["pass"] and rep["pass_relevance"])
+    path.write_text(json.dumps(rep, indent=2))
+    return rep
+
+
+def confirm_skill_balance(game_name: str, cfg: dict | None = None, out_dir: str = "results/filters",
+                          processes=None, band: float = 0.05):
+    """Near-miss rule for (a) and (c) (extended 14 Dec 2026 after Silt & Stargazers came in at 0.62 on (a);
+    applied to every game, either side of the line): if a score is within `band` of its threshold,
+    play the same number of games again with fresh seeds, pool, re-decide. Returns (rep, ran)."""
+    cfg = {**DEFAULTS, **(cfg or {})}
+    path = Path(out_dir, f"{game_name}.json")
+    rep = json.loads(path.read_text())
+    c = rep["checks"]
+    ran = False
+    sk, ba = cfg["skill"], cfg["balance"]
+    if "skill_confirm" not in c and abs(c["skill"]["score"] - sk["min_score"]) <= band:
+        res = run_matches(game_name, sk["strong"], sk["weak"], sk["n"], base_seed=61000, processes=processes)
+        s, n = score_for(res, sk["strong"])
+        tot_s, tot_n = s + c["skill"]["score"] * c["skill"]["n"], n + c["skill"]["n"]
+        p, lo, hi = wilson(tot_s, tot_n)
+        ok = p >= sk["min_score"] and lo > 0.5
+        c["skill_confirm"] = {"score": p, "ci": [lo, hi], "n": tot_n, "pass": ok}
+        c["skill"]["pass"] = ok
+        rep["reasons"].append(f"(a-confirm) pooled n={tot_n}: score {p:.2f} [{lo:.2f},{hi:.2f}] -> {'PASS' if ok else 'FAIL'}")
+        ran = True
+    b = c["balance"]
+    if "balance_confirm" not in c and (abs(b["p0_score"] - ba["lo"]) <= band or abs(b["p0_score"] - ba["hi"]) <= band):
+        res = run_matches(game_name, ba["agent"], ba["agent"], ba["n"], base_seed=62000, processes=processes)
+        s, n = seat_score(res)
+        tot_s, tot_n = s + b["p0_score"] * b["n"], n + b["n"]
+        p, lo, hi = wilson(tot_s, tot_n)
+        ok = ba["lo"] <= p <= ba["hi"]
+        c["balance_confirm"] = {"p0_score": p, "ci": [lo, hi], "n": tot_n, "pass": ok}
+        c["balance"]["pass"] = ok
+        rep["reasons"].append(f"(c-confirm) pooled n={tot_n}: first-player score {p:.2f} [{lo:.2f},{hi:.2f}] -> {'PASS' if ok else 'FAIL'}")
+        ran = True
+    if ran:
+        hv = c.get("heuristic_confirm") or c["heuristic"]
+        rep["pass"] = bool(c["skill"]["pass"] and all(v["pass"] for v in hv.values()) and c["balance"]["pass"])
+        if "pass_relevance" in rep:
+            rep["pass_all"] = bool(rep["pass"] and rep["pass_relevance"])
+        path.write_text(json.dumps(rep, indent=2))
+    return rep, ran

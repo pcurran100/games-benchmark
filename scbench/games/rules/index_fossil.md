@@ -25,7 +25,7 @@ Everyone sees all columns, the market, the Relay, hand sizes, deck size and whic
 Exactly 16 draws happen (8 per player), one after each of the first 16 deposits. Afterwards players keep depositing without drawing until both hands are empty: exactly 24 deposits (12 each). Then lineages are revealed.
 
 ## Scoring
-Read each column from the bottom up. A **run** is a maximal stretch of 2 or more stacked tiles whose species follow a consecutive part of your lineage in order. For lineage D -> A -> E -> B, the stacks D-A, A-E-B and D-A-E-B are runs, but A-D and D-E are not. Each run scores by its number of steps:
+Read each column from the bottom up. A **step** is a tile lying directly on a tile whose species comes earlier in your lineage (not necessarily immediately earlier). A **run** is a maximal stretch of 2 or more stacked tiles, each a step on the one below. For lineage D -> A -> E -> B, the stacks D-A, A-B, D-E-B and D-A-E-B are runs, but A-D and D-C are not; in D-E-A the run is just D-E. Each run scores by its number of steps:
 - 1 step = 1 point
 - 2 steps = 3 points
 - 3 steps = 6 points

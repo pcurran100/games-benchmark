@@ -1,18 +1,19 @@
 """Stage 8: subject (LLM condition or baseline) vs ladder opponents.
 
-For every subject move we log:
-  * chosen move (+ LLM reason, parse status, tokens, cost)
-  * engine analysis at the subject's information state, by the analysis
-    agent (default: the strongest ladder level): value of every legal move,
-    visit counts, and the policy probability of the chosen move (surprise proxy)
-  * later (stage `judge`): book-adherence labels
+For every subject move we log the chosen move (+ LLM reason, parse status,
+tokens, cost), the legal moves, the mover's view, and the full action history
+(chance outcomes included) so the exact position can be rebuilt later.
+
+Move analysis is a separate stage, so it can be re-run with better settings
+without replaying (and paying for) the games:
+  * `scbench novelty --exp DIR`  -> DIR/novelty.jsonl  (scbench/novelty.py)
+  * `scbench judge --exp DIR`    -> DIR/book_labels.jsonl (book adherence)
 
 Config (YAML):
   name: exp1
   games: [all_passed] | [game, ...]
   opponents: [ismcts:50, ismcts:200]
   n_games: 20                      # per (condition, opponent, game); seats alternate
-  analysis_agent: ismcts:1000
   conditions:
     - {label: random, agent: random}
     - {label: llm_nobook, agent: llm, llm: {...}, book: false, cot: false}
@@ -33,7 +34,7 @@ from scbench.play import load_game, play_game
 
 
 def _job(job):
-    (game_name, cond, opp_spec, seed, subject_seat, analysis_spec, flat_k) = job
+    (game_name, cond, opp_spec, seed, subject_seat) = job
     from scbench.agents import make_agent
     from scbench.harness.llm_player import LLMAgent
     game = load_game(game_name)
@@ -43,7 +44,6 @@ def _job(job):
         subject = make_agent(cond["agent"], game, seed=seed)
         subject.name = cond["label"]
     opp = make_agent(opp_spec, game, seed=seed + 7919)
-    analyzer = make_agent(analysis_spec, game, seed=seed + 104729) if analysis_spec else None
     agents = [None, None]
     agents[subject_seat] = subject
     agents[1 - subject_seat] = opp
@@ -59,16 +59,7 @@ def _job(job):
              "status": before.status_text(p),
              "history": before.observation_log(p)}
         m.update({k: v for k, v in agent.info().items() if k not in ("visits", "values")})
-        if analyzer is not None and len(before.legal_actions()) > 1:
-            an = analyzer.analyze(before)
-            m["engine_values"] = {str(a): (None if v != v else round(v, 4)) for a, v in an["values"].items()}
-            m["engine_visits"] = {str(a): v for a, v in an["visits"].items()}
-            m["engine_policy_chosen"] = round(an["policy"][action], 4)
-            m["engine_root_value"] = round(an["root_value"], 4)
-            if flat_k:
-                from scbench.agents import flat_action_values
-                fv = flat_action_values(before, k=flat_k, seed=seed * 1000 + before.move_number())
-                m["flat_values"] = {str(a): round(v, 4) for a, v in fv.items()}
+        m["history_actions"] = [int(x) for x in before.history_actions()]
         moves.append(m)
 
     t0 = time.time()
@@ -94,8 +85,7 @@ def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments"
                 for i in range(int(cfg.get("n_games", 10))):
                     # identical deal seeds across conditions => paired comparison
                     seed = base + 100000 * gi + 1000 * oi + i
-                    jobs.append((game_name, cond, opp, seed, i % 2, cfg.get("analysis_agent", "ismcts:1000:h"),
-                                 int(cfg.get("flat_value_k", 0))))
+                    jobs.append((game_name, cond, opp, seed, i % 2))
     processes = processes or int(cfg.get("processes", max(1, (os.cpu_count() or 2) - 1)))
     done = 0
     with open(out / "games.jsonl", "w") as fg, open(out / "moves.jsonl", "w") as fm, \

@@ -1,0 +1,126 @@
+{
+  "game": "silt_stargazers",
+  "config": {
+    "skill": {
+      "strong": "ismcts:1000:h",
+      "weak": "ismcts:50:h",
+      "n": 40,
+      "min_score": 0.65
+    },
+    "heuristic": {
+      "opponent": "ismcts:1000:h",
+      "players": [
+        "random",
+        "first",
+        "greedy"
+      ],
+      "n": 30,
+      "max_score": 0.35
+    },
+    "balance": {
+      "agent": "ismcts:200:h",
+      "n": 80,
+      "lo": 0.4,
+      "hi": 0.6
+    },
+    "random_games": 200
+  },
+  "checks": {
+    "random": {
+      "n": 200,
+      "mean_decisions": 28.0,
+      "max_decisions": 28,
+      "p0_wins": 102,
+      "draws": 7,
+      "p1_wins": 91
+    },
+    "skill": {
+      "strong": "ismcts:1000:h",
+      "weak": "ismcts:50:h",
+      "score": 0.725,
+      "ci": [
+        0.5716474916687543,
+        0.8389214656685692
+      ],
+      "n": 40,
+      "pass": true
+    },
+    "heuristic": {
+      "random": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.113517091390478
+        ],
+        "n": 30,
+        "pass": true
+      },
+      "first": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.113517091390478
+        ],
+        "n": 30,
+        "pass": true
+      },
+      "greedy": {
+        "score": 0.31666666666666665,
+        "ci": [
+          0.1793738816622653,
+          0.4955823851809099
+        ],
+        "n": 30,
+        "pass": true
+      }
+    },
+    "balance": {
+      "agent": "ismcts:200:h",
+      "p0_score": 0.575,
+      "ci": [
+        0.46569091970838705,
+        0.6774361198519266
+      ],
+      "n": 80,
+      "draw_rate": 0.075,
+      "pass": true,
+      "mean_moves": 28.0,
+      "mean_seconds": 36.2953875
+    },
+    "creativity": {
+      "positions": 56,
+      "matters_rate": 0.75,
+      "open_rate": 0.30357142857142855,
+      "mean_sound_when_open": 3.0588235294117645,
+      "mean_unconv_sound_when_open": 1.1764705882352942,
+      "mean_seconds_per_position": 6.683035714285714,
+      "min_open_rate": 0.2,
+      "pass": true
+    },
+    "hidden_info": {
+      "cheat": "cheat:200:h",
+      "honest": "ismcts:200:h",
+      "score": 0.7625,
+      "ci": [
+        0.6114465271532299,
+        0.8675505897403142
+      ],
+      "n": 40,
+      "pass": true
+    }
+  },
+  "reasons": [
+    "(a) ismcts:1000:h vs ismcts:50:h: score 0.72 [0.57,0.84] -> PASS (need >= 0.65 and CI above .5)",
+    "(b) random vs ismcts:1000:h: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)",
+    "(b) first vs ismcts:1000:h: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)",
+    "(b) greedy vs ismcts:1000:h: score 0.32 [0.18,0.50] -> PASS (need <= 0.35)",
+    "(c) first-player score 0.57 [0.47,0.68] in self-play (ismcts:200:h), draws 6/80 -> PASS (need 0.4-0.6)",
+    "(d) open positions 0.30 of 56 (choice matters 0.75; sound moves when open 3.1) -> PASS (need >= 0.2)",
+    "(e) cheat:200:h (sees hidden info) vs ismcts:200:h: score 0.76 [0.61,0.87] -> PASS (need >= 0.6 and CI above .5)"
+  ],
+  "pass": true,
+  "seconds": 1995.3,
+  "pass_relevance": true,
+  "pass_all": true,
+  "relevance_seconds": 160.3
+}

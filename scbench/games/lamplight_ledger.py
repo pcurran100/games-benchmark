@@ -188,6 +188,8 @@ class LamplightState(SCState):
             t = self.ring[s]
             if self.faceup[s]:
                 ring.append(f"{s}: face-up {tname(t)}")
+            elif not self.memory_aids:
+                ring.append(f"{s}: face-down")
             elif t in self.knows[player]:
                 ring.append(f"{s}: face-down (you saw {tname(t)})")
             else:
@@ -195,9 +197,12 @@ class LamplightState(SCState):
         lines.append("Ring: " + "; ".join(ring))
         lines.append("Your ledger: " + ", ".join(f"{i}: {tname(t)}" for i, t in enumerate(self.ledger[player])))
         opp = 1 - player
-        ol = [f"{i}: {tname(t)}" if t in self.knows[player] else f"{i}: unknown"
-              for i, t in enumerate(self.ledger[opp])]
-        lines.append("Opponent ledger (what you can track): " + ", ".join(ol))
+        if self.memory_aids:
+            ol = [f"{i}: {tname(t)}" if t in self.knows[player] else f"{i}: unknown"
+                  for i, t in enumerate(self.ledger[opp])]
+            lines.append("Opponent ledger (what you can track): " + ", ".join(ol))
+        else:
+            lines.append(f"Opponent ledger: {len(self.ledger[opp])} face-down tiles.")
         lines.append(f"Your charter: {COLOURS[self.charter[player]]}")
         sums = {COLOURS[c]: sum(tval(t) for t in self.ledger[player] if tcol(t) == c) for c in range(3)}
         lines.append("Your colour sums: " + ", ".join(f"{k} {v}" for k, v in sums.items()))

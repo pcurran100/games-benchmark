@@ -18,19 +18,21 @@ scbench/
   agents.py         random / first-legal / greedy heuristic / IS-MCTS(budget) agents
   play.py           seeded parallel match runner, Wilson CIs, Bradley-Terry Elo
   design/           Stage 1 prompts (designer, judge) and API runner
-  filters.py        Stage 3 automatic filters
+  filters.py        Stage 3 automatic filters (a-c quality, d-f relevance)
   ladder.py         Stage 4 opponent ladder (round robin + Elo)
   annotate.py       Stage 5 annotated self-play + digest for the book writer
   books.py          Stage 6 strategy books
   harness/          Stage 7 LLM player, memory-method plug-ins, book-adherence judge
-  experiment.py     Stage 8 subject conditions vs ladder opponents, per-move engine analysis
-  report.py         Stage 9 tables + novelty metrics
+  experiment.py     Stage 8 subject conditions vs ladder opponents (logs replayable positions)
+  novelty.py        Stage 8b novelty v2: rollout values, sound / unconventional / open positions
+  report.py         Stage 9 tables
   llm/client.py     provider-agnostic client: anthropic / openai(-compatible) / claude_cli / mock,
                     disk cache, spend ledger, hard budget cap
-configs/            YAML configs (default.yaml, smoke.yaml, exp1_anthropic.yaml)
-designs/            candidates/ (10 designs) and judged/judge_report.md
+configs/            YAML configs (default.yaml, smoke.yaml, exp0_baselines.yaml, exp1_anthropic.yaml)
+designs/            candidates/ (20 designs, 2 batches) and judged/ (one judge report per batch)
 books/<game>/       default.md (+ meta), later variants (weak.md, misleading.md, …)
 results/            filters/, ladder/, annotated/, experiments/, SUMMARY.md
+archive/            superseded results (old novelty metric, old filter versions): do not cite
 tests/              conformance tests run on every game
 ```
 
@@ -61,12 +63,14 @@ All commands: `./run.sh python -m scbench <stage> [--config C] [--games G…|all
 | 1b | originality/diversity judge | `judge-designs` | `designs/judged/judge_report.md` |
 | 2 | implement games; conformance tests | `./run.sh pytest tests/` | — |
 | 3 | filters: (a) skill matters, (b) heuristics lose, (c) seat balance | `filters --games all` | `results/filters/<g>.json` |
+| 3b | relevance: (d) room for creativity, (e) hidden info matters; (f) skill depth is read from the ladder | `relevance --games …` | same JSON (+ `creativity_positions/`) |
 | 4 | IS-MCTS ladder round robin + Elo | `ladder --games passed --n 40` | `results/ladder/<g>.json` |
 | 5 | annotated self-play of strongest agent | `annotate --games passed --n 24` | `results/annotated/<g>.jsonl`, `<g>_digest.md` |
 | 6 | strategy books | `books --games passed` (or `--prompt-only`) | `books/<g>/default.md` |
 | 7 | LLM harness | used by stage 8; debug: `play --games G --agents llm:llm_book ismcts:50` | — |
 | 8 | experiment | `experiment --config configs/exp1_anthropic.yaml` | `results/experiments/<name>/{games,moves}.jsonl` |
-| 8b | book-adherence judge | `judge --exp results/experiments/<name>` | `…/book_labels.jsonl` |
+| 8b | novelty v2 analysis (no API cost) | `novelty --exp results/experiments/<name>` | `…/novelty.jsonl` |
+| 8c | book-adherence judge | `judge --exp results/experiments/<name>` | `…/book_labels.jsonl` |
 | 9 | tables | `report` | `results/REPORT_TABLES.md` |
 | — | spend | `spend` | total from `data/spend_ledger.jsonl` |
 
@@ -101,11 +105,16 @@ All commands: `./run.sh python -m scbench <stage> [--config C] [--games G…|all
   `requires_local_model` and wrap a local model, which is Phase 2). The prompt is rules + (memory-processed)
   book + status + observation history + legal moves with ids; the answer is JSON `{move, reason}`.
   Illegal or unparseable answers get one retry, then a logged random fallback.
-* **Stage 8.** Each subject move is analysed by the analysis agent (default `ismcts:1000`) at the
-  subject's information state: the value of every legal move, visits, and the policy probability of
-  the chosen move (a surprise proxy). Deal seeds are shared across conditions, so comparisons are paired.
-* **Stage 9.** Novelty (first look): *value-preserving* (regret ≤ ε=0.1), *surprising* (analysis
-  policy prob < τ=0.1), *off-book* (not among the judge's book-recommended moves). NOVEL = all three.
+* **Stage 8.** Games only: every subject move is logged with the full action history, so the exact
+  position can be rebuilt. Deal seeds are shared across conditions, so comparisons are paired.
+* **Stage 8b, novelty v2** (`scbench/novelty.py`; settings in `configs/default.yaml → novelty`).
+  Every legal move is valued by rollouts that end in a final score margin, scaled by the game's
+  typical margin, using common random numbers and a staged budget (64 → 256 → 1024 rollouts for moves
+  still in contention). *Sound* = within ε=0.05 of the best move. *Conventional* = the best move, the
+  strong search's choice, the greedy player's choice, or a book move. *Open position* = the choice
+  matters (some move loses ≥ 0.2) and ≥ 2 moves are sound. NOVEL = open, sound and unconventional,
+  compared with the chance level (share of sound moves that are unconventional).
+  The old metric (search visit share < 0.1) was dropped; see `archive/superseded_2026-12-13/README.md`.
 
 ## Reproducibility & cost control
 
@@ -127,6 +136,5 @@ All commands: `./run.sh python -m scbench <stage> [--config C] [--games G…|all
 * Book variants: `books/<g>/<variant>.md`, selected with `book_variant`.
 * Memory plug-ins: register a class in `harness/memory.py`. For KV eviction, add a local-model
   provider in `llm/client.py` and implement `wrap_model`.
-* Formal novelty: `report.move_metrics` already computes regret, surprise and off-book. The
-  counterfactual check (swap the novel move for the book move, re-simulate from the same
-  determinizations) belongs in a new `novelty.py` that uses `state.resample` + `ISMCTSAgent.analyze`.
+* Counterfactual novelty check (deeper search after the novel move vs after the book move, from the
+  same determinizations) can extend `novelty.RolloutValues`.
