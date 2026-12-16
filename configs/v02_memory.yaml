@@ -1,0 +1,29 @@
+# v0.2 track 3: retaining game history (membench). One long game; the memory method acts on the history.
+# Read in REPORT.md: "Forgetting errors" (exact, sensitive) first, then the score.
+# Anchors: full_history = upper, status_only = lower, memory_aids = a perfect memory.
+model: &model
+  provider: hf
+  model: Qwen/Qwen2.5-7B-Instruct
+  device: auto
+  dtype: float16
+  max_tokens: 300
+  cache_dir: data/llm_cache
+  ledger: data/spend_ledger.jsonl
+
+experiment:
+  name: v02_memory
+  games: [glacier_march_2]  # loads 1-4: about 2.7k / 5.4k / 9.3k / 13.8k tokens of history
+  opponents: [greedy]
+  n_games: 4
+  seed: 0
+  processes: 1
+  baseline_condition: full_history
+  conditions:
+    - {label: search_full, agent: "xfmcts:60:kall"}
+    - {label: search_forgetful, agent: "xfmcts:60:k0"}
+    - {label: random, agent: random}
+    - {label: full_history, agent: llm, llm: *model}
+    - {label: memory_aids, agent: llm, llm: *model, memory_aids: true}
+    - {label: status_only, agent: llm, llm: *model, memory: {name: budget, max_tokens: 1, targets: [history]}}
+    - {label: recent_25, agent: llm, llm: *model, memory: {name: budget, ratio: 0.25, targets: [history]}}
+    - {label: kv_snapkv75, agent: llm, llm: {<<: *model, kv_press: {name: SnapKVPress, compression_ratio: 0.75}}}

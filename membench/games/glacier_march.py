@@ -571,6 +571,7 @@ class MarchGame(SCGame):
     SURVEY = 1
     ROPE = 8
     PROBES = 2
+    TYPICAL_DECISIONS = 66                     # measured in self-play (for cost estimates)
     STATE_CLS = MarchState
 
     @classmethod
@@ -595,7 +596,8 @@ def _level(lv, **kw):
 
 LEVELS = {
     1: _level(1),
-    2: _level(2, N=7, ROUNDS=6, HOLLOW=10, QUAKES=1, SURVEY0=4, SURVEY=2, ROPE=11),
-    3: _level(3, N=7, ROUNDS=10, HOLLOW=10, QUAKES=2, SURVEY0=4, SURVEY=2, ROPE=11),
-    4: _level(4, N=9, ROUNDS=12, HOLLOW=20, QUAKES=3, SURVEY0=6, SURVEY=3, ROPE=14, PROBES=3),
+    2: _level(2, N=7, ROUNDS=6, HOLLOW=10, QUAKES=1, SURVEY0=4, SURVEY=2, ROPE=11, TYPICAL_DECISIONS=133),
+    3: _level(3, N=7, ROUNDS=10, HOLLOW=10, QUAKES=2, SURVEY0=4, SURVEY=2, ROPE=11, TYPICAL_DECISIONS=216),
+    4: _level(4, N=9, ROUNDS=12, HOLLOW=20, QUAKES=3, SURVEY0=6, SURVEY=3, ROPE=14, PROBES=3,
+              TYPICAL_DECISIONS=325),
 }

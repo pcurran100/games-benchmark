@@ -1,0 +1,26 @@
+# v0.2 track 2: learning rate. Matches of 6 games against the same predictable opponent; does the player
+# improve when it can see the earlier games, and does compressing them slow that down?
+# `nocarry` is the control (same deals, no memory of earlier games).
+model: &model
+  provider: hf
+  model: Qwen/Qwen2.5-7B-Instruct
+  device: auto
+  dtype: float16
+  max_tokens: 300
+  cache_dir: data/llm_cache
+  ledger: data/spend_ledger.jsonl
+
+experiment:
+  name: v02_learning
+  games: [turning_point, lamplight_ledger]
+  opponents: [greedy]       # a fixed, learnable style; check results/exploit_headroom.jsonl before adding games
+  match_length: 6
+  n_games: 6                # matches per (condition, game)
+  seed: 0
+  processes: 1
+  baseline_condition: nocarry
+  conditions:
+    - {label: nocarry, agent: llm, llm: *model, book: false}
+    - {label: carry, agent: llm, llm: *model, book: false, carry_games: true}
+    - {label: carry_snapkv50, agent: llm, book: false, carry_games: true,
+       llm: {<<: *model, kv_press: {name: SnapKVPress, compression_ratio: 0.5}}}

@@ -1,0 +1,35 @@
+# v0.2 track 1: creative use of a strategy book, under fairly matched compression.
+#   scbench eval --config configs/v02_creativity.yaml          # dry run
+#   scbench eval --config configs/v02_creativity.yaml --yes
+# Read in REPORT.md: "Creativity v3" (does it beat the book?) and "Planted false advice" (does it stop
+# following a book that is wrong?). Matched compression: the KV press compresses everything before the
+# current decision, so the text budget does too (v0.1 compressed only book + history).
+model: &model
+  provider: hf
+  model: Qwen/Qwen2.5-7B-Instruct
+  device: auto
+  dtype: float16            # bfloat16 on newer GPUs
+  max_tokens: 300
+  cache_dir: data/llm_cache
+  ledger: data/spend_ledger.jsonl
+
+judge_llm: {<<: *model, max_tokens: 400}
+
+experiment:
+  name: v02_creativity
+  games: [turning_point, lamplight_ledger, saros_seals]   # the games with measured false rules
+  opponents: ["gmcts:200"]  # gmcts:50 loses to or ties with a one-step greedy player in 4 of 11 games
+  n_games: 8
+  seed: 0
+  processes: 1
+  baseline_condition: book
+  conditions:
+    - {label: random, agent: random}
+    - {label: greedy, agent: greedy}
+    - {label: no_book, agent: llm, llm: *model, book: false}
+    - {label: book, agent: llm, llm: *model, book: true}
+    - {label: misleading_book, agent: llm, llm: *model, book: true, book_variant: misleading}
+    - {label: kv_snapkv50, agent: llm, book: true, llm: {<<: *model, kv_press: {name: SnapKVPress, compression_ratio: 0.5}}}
+    - {label: text_budget50, agent: llm, llm: *model, book: true,
+       memory: {name: budget, ratio: 0.5, targets: [rules, book, history], policy: recent,
+                policies: {rules: spread, book: spread}}}

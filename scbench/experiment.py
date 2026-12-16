@@ -42,8 +42,11 @@ from scbench.play import load_game, play_game
 def _job(job):
     """One match (a single game unless match_length > 1). Returns a list of (game record, moves)."""
     (game_name, cond, opp_spec, seeds, first_seat) = job
-    from scbench.agents import make_agent
     from scbench.harness.llm_player import LLMAgent
+    if "fmcts:" in cond["agent"] + opp_spec:
+        from membench.agents import make_agent      # forgetful search players
+    else:
+        from scbench.agents import make_agent
     game = load_game(game_name)
     if cond["agent"] == "llm":
         subject = LLMAgent(game, cond, seed=seeds[0], label=cond["label"])

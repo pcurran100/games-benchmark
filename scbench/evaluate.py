@@ -26,7 +26,8 @@ def _game_decisions(game):
     if p.exists():
         r = json.loads(p.read_text())
         return float(r["checks"]["random"]["mean_decisions"])
-    return 60.0
+    from scbench.play import load_game
+    return float(getattr(load_game(game), "TYPICAL_DECISIONS", 60))
 
 
 def _prompt_tokens(game, cond):
@@ -132,6 +133,14 @@ def report_card(exp_dir: str, baseline: str) -> str:
     tail = []
     for adv in (["book"] if labels else []) + ["greedy"]:
         tail += ["", table(summarise(nov, adv, labels), adv)]
+    played = {g["game"] for g in games}
+    if (exp / "moves.jsonl").exists():
+        from scbench import traps
+        if played & set(traps.TRAPS) and traps.MEASURED.exists():
+            tail += ["", traps.score_table(exp)]
+        if any(g.startswith("glacier_march") for g in played):
+            from membench.errors import analyse, table as error_table
+            tail += ["", error_table(analyse(json.loads(x) for x in open(exp / "moves.jsonl", encoding="utf-8")))]
     if any("game_index" in g for g in games):
         from scbench.learning import report as learning_report
         tail += ["", learning_report(games, nov)]
