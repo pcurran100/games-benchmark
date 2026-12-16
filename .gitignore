@@ -16,3 +16,6 @@ archive/**/experiments/**/novelty.jsonl
 
 # Scratch output of in-progress work
 membench/results/
+*.egg-info/
+build/
+dist/

@@ -1,0 +1,130 @@
+{
+  "game": "brimful",
+  "config": {
+    "skill": {
+      "strong": "gmcts:1000",
+      "weak": "gmcts:10",
+      "n": 40,
+      "min_score": 0.65
+    },
+    "heuristic": {
+      "opponent": "gmcts:1000",
+      "players": [
+        "random",
+        "first",
+        "greedy"
+      ],
+      "n": 30,
+      "max_score": 0.35
+    },
+    "balance": {
+      "agent": "gmcts:200",
+      "n": 80,
+      "lo": 0.4,
+      "hi": 0.6
+    },
+    "random_games": 200,
+    "creativity": {
+      "agent": "gmcts:200",
+      "n_games": 6,
+      "every": 3,
+      "min_open_rate": 0.2
+    },
+    "hidden_info": {
+      "cheat": "gcheat:200",
+      "honest": "gmcts:200",
+      "n": 40,
+      "min_score": 0.6
+    },
+    "depth": {
+      "min_elo_gap": 400
+    },
+    "keep_with_flags": {
+      "lamplight_ledger": "(d) room for creativity 0.19 vs 0.20 bar (160 positions): choice matters in only 40% of positions",
+      "tidepress": "(f) skill depth 351 Elo vs 400 bar: compressed skill range; also 24% draws"
+    }
+  },
+  "checks": {
+    "random": {
+      "n": 200,
+      "mean_decisions": 133.95,
+      "max_decisions": 134,
+      "p0_wins": 90,
+      "draws": 2,
+      "p1_wins": 108
+    },
+    "balance": {
+      "agent": "gmcts:200",
+      "p0_score": 0.6,
+      "ci": [
+        0.49045264548149986,
+        0.700383407265585
+      ],
+      "n": 80,
+      "draw_rate": 0.15,
+      "pass": false,
+      "mean_moves": 126.225,
+      "mean_seconds": 133.5692375
+    },
+    "heuristic": {
+      "greedy": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      },
+      "random": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      },
+      "first": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      }
+    },
+    "skill": {
+      "strong": "gmcts:1000",
+      "weak": "gmcts:10",
+      "score": 1.0,
+      "ci": [
+        0.7224598312333834,
+        1.0
+      ],
+      "n": 10,
+      "pass": true
+    },
+    "balance_confirm": {
+      "p0_score": 0.60625,
+      "ci": [
+        0.5289037564294747,
+        0.6786137482823933
+      ],
+      "n": 160,
+      "pass": false
+    }
+  },
+  "reasons": [
+    "(a) gmcts:1000 vs gmcts:10: score 1.00 [0.72,1.00] -> PASS (need >= 0.65 and CI above .5; n=10)",
+    "(c) first-player score 0.60 [0.49,0.70] in self-play (gmcts:200), draws 12/80 -> PASS (need 0.4-0.6)",
+    "(b) greedy vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+    "(b) random vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+    "(b) first vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+    "(c-confirm) pooled n=160: first-player score 0.61 [0.53,0.68] -> FAIL"
+  ],
+  "mode": "fast (early stopping)",
+  "pass": false,
+  "seconds": 4036.7
+}

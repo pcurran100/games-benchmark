@@ -14,6 +14,8 @@ Stages
   annotate      Stage 5   annotated self-play of the strongest agent
   books         Stage 6   LLM-written strategy books (or --prompt-only)
   play          debug     play one game between two agent specs, print the log
+  eval                    ONE COMMAND: cost estimate -> experiment -> novelty -> judge -> report card
+                          (dry run unless --yes)
   experiment    Stage 8   subject conditions vs ladder opponents
   margin-scale            typical final score margin of a game (needed by novelty v2)
   novelty       Stage 8b  novelty v2 analysis of an experiment's subject moves
@@ -46,6 +48,8 @@ def resolve_games(arg, cfg=None):
         return G.available_games()
     if arg == ["passed"] or arg == ["all_passed"]:
         return passed_games()
+    if len(arg) == 1 and arg[0] in G.BENCHMARK_SETS:
+        return list(G.BENCHMARK_SETS[arg[0]])
     return arg
 
 
@@ -54,7 +58,7 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stage")
     ap.add_argument("--config", default="configs/default.yaml")
-    ap.add_argument("--games", nargs="*", default=None, help="game names, 'all' or 'passed'")
+    ap.add_argument("--games", nargs="*", default=None, help="game names, 'all', 'passed', or a frozen set such as 'v0.1'")
     ap.add_argument("--n", type=int, default=None, help="number of games (stage-specific)")
     ap.add_argument("--processes", type=int, default=None)
     ap.add_argument("--exp", default=None, help="experiment dir (judge/report)")
@@ -62,6 +66,7 @@ def main(argv=None):
     ap.add_argument("--agents", nargs=2, default=["ismcts:200", "random"])
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--yes", action="store_true", help="eval: actually run (otherwise cost estimate only)")
     a = ap.parse_args(argv)
     cfg = load_cfg(a.config)
 
@@ -176,6 +181,11 @@ def main(argv=None):
                 extra = f"  -- {m['reason']}" if m.get("reason") else ""
                 print(f"P{m['player']} {m['action_str']}{extra}")
         print("returns", r["returns"])
+
+    elif a.stage == "eval":
+        from scbench.evaluate import run_eval
+        games = resolve_games(a.games or cfg["experiment"].get("games", ["passed"]))
+        run_eval(cfg, games, processes=a.processes, yes=a.yes)
 
     elif a.stage == "experiment":
         from scbench.experiment import run_experiment

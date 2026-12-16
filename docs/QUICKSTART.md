@@ -1,0 +1,116 @@
+# scbench quickstart — testing a memory method (v0.1)
+
+scbench measures how an LLM memory-management method (prompt compression, context budgets, and later
+KV-cache eviction) changes **how well** and **how creatively** a model plays newly invented games, given a
+strategy book. This page shows how to run it and how to plug in your own method.
+
+## 1. Setup (once)
+OpenSpiel has no Windows build; use Linux, macOS or WSL.
+```bash
+./setup.sh                         # venv at ~/gr-venv, pinned requirements, runs the ~210 tests
+ant auth login                     # or: export ANTHROPIC_API_KEY=...
+```
+Or with Docker: `docker build -t scbench . && docker run --rm -e ANTHROPIC_API_KEY scbench python -m scbench eval --config configs/pilot_v01.yaml`.
+
+### Install as a package (standard route)
+```bash
+pip install -e ".[api]"      # Claude / OpenAI-compatible APIs
+pip install -e ".[hf]"       # local open-weights models + KV-cache eviction (NVIDIA kvpress); GPU recommended
+scbench --help               # the `scbench` command is installed; `python -m scbench` also works
+```
+Python 3.10–3.12 is recommended for `[hf]` (kvpress pins an old `fire` that breaks on 3.13+; on newer
+Pythons run `pip install "fire>=0.7"` afterwards).
+
+## 2. Run the benchmark
+```bash
+./run.sh python -m scbench eval --config configs/pilot_v01.yaml          # prints a cost estimate, runs nothing
+./run.sh python -m scbench eval --config configs/pilot_v01.yaml --yes    # runs everything
+```
+`eval` does: experiment (each condition plays the opponent ladder on the same deals) → novelty analysis →
+book-adherence judge → report card at `results/experiments/<name>/REPORT.md`. LLM calls are cached on disk,
+so re-running is free; spend is capped by `budget_usd`.
+
+Offline check (mock model, no cost): `./run.sh python -m scbench eval --config configs/smoke_eval.yaml --yes`.
+
+### With local open-weights models (KV-cache eviction)
+```bash
+scbench eval --config configs/v01_open_models.yaml          # lists the conditions (cost $0)
+scbench eval --config configs/v01_open_models.yaml --yes    # runs them (GPU recommended)
+```
+The `hf` provider runs a Hugging Face chat model through NVIDIA **kvpress**. Choose the eviction method per
+condition with `kv_press` (any kvpress press, e.g. `SnapKVPress`, `StreamingLLMPress`, `KnormPress`,
+`ExpectedAttentionPress`, `TOVAPress`, `PyramidKVPress`; other fields go to its constructor):
+```yaml
+- {label: kv_snapkv50, agent: llm, book: true,
+   llm: {provider: hf, model: Qwen/Qwen2.5-7B-Instruct, device: auto, dtype: bfloat16, max_tokens: 300,
+         kv_press: {name: SnapKVPress, compression_ratio: 0.5}}}
+```
+The prompt is split into a **context** (rules, strategy book, game history, own notes), whose KV cache the
+press compresses during prefill, and the **current decision** (situation, legal moves, task), which is never
+compressed. Text-level memory methods act on the same context, so both kinds of method compare directly.
+To add your own KV method, write a kvpress press (subclass `kvpress.BasePress` or `ScorerPress`) and name it
+as `kv_press: {name: "my_package.my_module:MyPress", ...}`. Supported architectures: Llama, Mistral, Phi-3, Qwen2/3, Gemma 3.
+Rough cost: a 7B model on one modern GPU needs a few seconds per move; the full v0.1 config is ~7,800 moves.
+
+## 3. Add your memory method
+A memory method transforms the prompt's parts before every move. Parts: `rules`, `book`, `state` (current
+situation), `history` (everything observed so far), `notes` (the model's own earlier reasoning, if
+`keep_notes: true`), `moves`.
+
+```python
+# scbench/harness/memory.py  (or your own module imported before running)
+from scbench.harness.memory import MemoryMethod, register
+
+@register("my_method")
+class MyMethod(MemoryMethod):
+    def transform(self, text, segment):        # called for each part in `targets`
+        return my_compress(text, ratio=float(self.kw.get("ratio", 0.5)))
+```
+Then add a condition to your config:
+```yaml
+- {label: book_mymethod25, agent: llm, llm: *llm, book: true,
+   memory: {name: my_method, ratio: 0.25, targets: [book, history]}}
+```
+Override `apply(parts)` instead of `transform` if your method needs to see several parts at once (see
+`Budget`). KV-cache methods need a local open-weights model backend (planned; see
+`docs/review/2026-12-15/06_MEMORY_METHODS.md`).
+
+### Built-in methods
+
+| name | what it does |
+|---|---|
+| `identity` | nothing (baseline) |
+| `budget` | cut the combined `targets` to `max_tokens` or `ratio`; policy `recent` (drop oldest lines), `sink` (keep the first lines + the most recent), `head` |
+| `truncate` | per-part truncation (head / tail / sink) |
+| `drop_sections` | remove named book sections |
+| `llm_summary` | an LLM compresses each part to a budget (abstractive compression; costs API calls) |
+
+### Other condition options
+
+| option | meaning |
+|---|---|
+| `book: true/false` | include the strategy book |
+| `strict_book: true` | tell the model to follow the book strictly (conventional-play baseline) |
+| `keep_notes: true` | keep the model's own reasoning from earlier moves in context (`notes_mode: reason/full`) |
+| `memory_aids: true` | the current-situation text also lists remembered facts (upper-bound control) |
+| `cot: true` | ask for step-by-step reasoning before the answer |
+| `tools: true` | allow book / rules lookups |
+
+## 4. Read the report card
+
+| column | meaning |
+|---|---|
+| score | win = 1, draw = 0.5, against the ladder opponents |
+| Δ score vs baseline | paired over identical deals and seats, with a bootstrap 95% CI |
+| mean regret | value lost per move compared with the best move (score-margin scale) |
+| sound at open | share of moves within 0.05 of the best, in positions with a real choice |
+| unconventional when sound (chance) | share of sound moves that no reference player or the book would pick; compare with the chance level in brackets |
+| NOVEL / open | sound and unconventional, per position with a real choice |
+| follows book | share of moves the book judge says follow the book |
+
+A method that **keeps the score but pushes "unconventional when sound" below the no-method baseline** makes
+play more conventional: the effect the benchmark was built to detect.
+
+## 5. Games
+v0.1 games, rules and test results: `docs/GAMES.md` and `results/SUMMARY.md`. Rules for each game:
+`scbench/games/rules/<game>.md`.

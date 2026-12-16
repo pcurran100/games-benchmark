@@ -1,0 +1,55 @@
+{
+  "name": "smoke_eval",
+  "games": [
+    "turning_point"
+  ],
+  "opponents": [
+    "gmcts:10"
+  ],
+  "n_games": 2,
+  "processes": 2,
+  "baseline_condition": "book_full",
+  "conditions": [
+    {
+      "label": "random",
+      "agent": "random"
+    },
+    {
+      "label": "book_full",
+      "agent": "llm",
+      "llm": {
+        "provider": "mock",
+        "model": "mock",
+        "cache_dir": "data/llm_cache_mock",
+        "ledger": "data/spend_ledger.jsonl",
+        "budget_usd": 0
+      },
+      "book": true
+    },
+    {
+      "label": "book_notes_budget25",
+      "agent": "llm",
+      "llm": {
+        "provider": "mock",
+        "model": "mock",
+        "cache_dir": "data/llm_cache_mock",
+        "ledger": "data/spend_ledger.jsonl",
+        "budget_usd": 0
+      },
+      "book": true,
+      "keep_notes": true,
+      "memory": {
+        "name": "budget",
+        "ratio": 0.25,
+        "targets": [
+          "book",
+          "history",
+          "notes"
+        ]
+      }
+    }
+  ],
+  "games_resolved": [
+    "turning_point"
+  ]
+}

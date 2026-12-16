@@ -8,10 +8,10 @@
 - For each player: a secret loft (hand) and face-down Away piles labelled by season.
 
 ## Setup
-Shuffle the pigeons. Deal 5 secretly to each player's loft. Place one card face-up on each crossing as its goal, bonus 0. The other 15 cards form the face-down Wild deck.
+Shuffle the pigeons. Deal secretly 5 to Player 0's loft and 6 to Player 1's (compensation for moving second). Place one card face-up on each crossing as its goal, bonus 0. The other 14 cards form the face-down Wild deck.
 
 ## Seasons
-There are six seasons of 8 turns each (48 turns in total). Player 0 starts seasons 1, 3 and 6; Player 1 starts seasons 2, 4 and 5. Each season:
+There are six seasons of 8 turns each (48 turns in total). Player 0 starts seasons 1, 3 and 5; Player 1 starts seasons 2, 4 and 6. (Whoever ends a season starts the next.) Each season:
 1. **Homing** (seasons 3-6): each player's Away pile from season s-2 returns to their loft.
 2. **Refill**: each empty crossing receives the top Wild card face-up as its goal (while the deck lasts).
 3. **Turns**: players alternate, starting with the season's starter, until each has taken 4 turns.

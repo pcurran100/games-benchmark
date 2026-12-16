@@ -1,0 +1,17 @@
+# Offline end-to-end check of `scbench eval` with the mock model (no API, no cost).
+#   ./run.sh python -m scbench eval --config configs/smoke_eval.yaml --yes
+llm: &llm {provider: mock, model: mock, cache_dir: data/llm_cache_mock, ledger: data/spend_ledger.jsonl, budget_usd: 0}
+novelty: {signal: margin, budgets: [16, 32], max_moves: 12, eps: 0.05, delta: 0.2, z: 2.0,
+          search_agent: "gmcts:20", greedy_agent: greedy, rollout_eps: 0.15, margin_scale: {turning_point: 3.2}}
+experiment:
+  name: smoke_eval
+  games: [turning_point]
+  opponents: ["gmcts:10"]
+  n_games: 2
+  processes: 2
+  baseline_condition: book_full
+  conditions:
+    - {label: random, agent: random}
+    - {label: book_full, agent: llm, llm: *llm, book: true}
+    - {label: book_notes_budget25, agent: llm, llm: *llm, book: true, keep_notes: true,
+       memory: {name: budget, ratio: 0.25, targets: [book, history, notes]}}

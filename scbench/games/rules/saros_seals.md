@@ -9,7 +9,7 @@
 - A face-down Past pile.
 
 ## Setup
-The Sky cards are shuffled face-down onto Days 1-12. Each player secretly looks at one random Day in each Season; the two players never look at the same Day. Scores start at 0.
+The Sky cards are shuffled face-down onto Days 1-12. Each player secretly looks at one random Day in each Season; the two players never look at the same Day. Player 0 starts with 2 points and Player 1 with 0 (compensation for moving first).
 
 ## Turn structure
 There are 12 rounds. Round r ends with the Dawn of Day r. Player 0 leads odd rounds, Player 1 leads even rounds. Each round has four turns in the order leader, other, leader, other, so the game lasts exactly 48 turns. On each turn a player takes exactly one action. Some actions take several consecutive decisions (for example "Claim Day 7", then "type: Sun").

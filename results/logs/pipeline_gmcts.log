@@ -133,3 +133,133 @@
 [homing_season] filters (a-c)
 [homing_season] (a-c) FAIL
 [tollwater_delta] filters (a-c)
+[slag_ledger] filters (a-c)
+[slag_ledger] (a)/(c) near miss -> confirmation
+[slag_ledger] (a-c) FAIL
+[lanternwalk] filters (a-c)
+[slag_ledger] checks skipped earlier now run (a confirmation overturned a failure)
+[slag_ledger] (a-c) PASS
+[slag_ledger] relevance (d, e)
+[slag_ledger] (d, e) PASS
+[slag_ledger] ladder (f)
+  [slag_ledger] random vs gmcts:10: 0.00 [0.00,0.16]
+  [slag_ledger] random vs gmcts:1000: 0.00 [0.00,0.16]
+  [slag_ledger] gmcts:10 vs gmcts:50: 0.12 [0.04,0.33]
+  [slag_ledger] gmcts:50 vs gmcts:200: 0.20 [0.08,0.42]
+  [slag_ledger] gmcts:200 vs gmcts:1000: 0.57 [0.36,0.76]
+[slag_ledger] (f) Elo gap 918
+[lanternwalk] filters (a-c)
+[lanternwalk] (a-c) PASS
+[lanternwalk] relevance (d, e)
+[lanternwalk] (d, e) FAIL
+[tollwater_delta] filters (a-c)
+[tollwater_delta] (a-c) PASS
+[tollwater_delta] relevance (d, e)
+[tollwater_delta] (d, e) FAIL
+[ferrymans_assay] filters (a-c)
+[ferrymans_assay] (a-c) PASS
+[ferrymans_assay] relevance (d, e)
+[ferrymans_assay] (d, e) PASS
+[ferrymans_assay] ladder (f)
+  [ferrymans_assay] random vs gmcts:10: 0.00 [0.00,0.16]
+  [ferrymans_assay] random vs gmcts:1000: 0.00 [0.00,0.16]
+  [ferrymans_assay] gmcts:10 vs gmcts:50: 0.75 [0.53,0.89]
+  [ferrymans_assay] gmcts:50 vs gmcts:200: 0.30 [0.15,0.52]
+  [ferrymans_assay] gmcts:200 vs gmcts:1000: 0.45 [0.26,0.66]
+[ferrymans_assay] (f) Elo gap 643
+[saros_seals] filters (a-c)
+[saros_seals] (a)/(c) near miss -> confirmation
+[saros_seals] (a-c) FAIL
+[ink_interdict] filters (a-c)
+[ink_interdict] (a-c) PASS
+[ink_interdict] relevance (d, e)
+[ink_interdict] (d, e) FAIL
+[meridian_ledger] filters (a-c)
+[meridian_ledger] (b) near miss -> confirmation
+[meridian_ledger] (a)/(c) near miss -> confirmation
+[meridian_ledger] (a-c) PASS
+[meridian_ledger] relevance (d, e)
+[meridian_ledger] (d, e) PASS
+[meridian_ledger] ladder (f)
+  [meridian_ledger] random vs gmcts:10: 0.00 [0.00,0.16]
+  [meridian_ledger] random vs gmcts:1000: 0.00 [0.00,0.16]
+  [meridian_ledger] gmcts:10 vs gmcts:50: 0.30 [0.15,0.52]
+  [meridian_ledger] gmcts:50 vs gmcts:200: 0.30 [0.15,0.52]
+  [meridian_ledger] gmcts:200 vs gmcts:1000: 0.15 [0.05,0.36]
+[meridian_ledger] (f) Elo gap 997
+[hock_thaw] filters (a-c)
+[homing_season] filters (a-c)
+[hock_thaw] (b) near miss -> confirmation
+[hock_thaw] (a-c) FAIL
+[monsoon_ropewalk] filters (a-c)
+[monsoon_ropewalk] (a-c) PASS
+[monsoon_ropewalk] relevance (d, e)
+[monsoon_ropewalk] (d, e) PASS
+[monsoon_ropewalk] ladder (f)
+  [monsoon_ropewalk] random vs gmcts:10: 0.00 [0.00,0.16]
+[homing_season] (a)/(c) near miss -> confirmation
+[homing_season] (a-c) PASS
+[homing_season] relevance (d, e)
+  [monsoon_ropewalk] random vs gmcts:1000: 0.00 [0.00,0.16]
+  [monsoon_ropewalk] gmcts:10 vs gmcts:50: 0.35 [0.18,0.57]
+  [monsoon_ropewalk] gmcts:50 vs gmcts:200: 0.35 [0.18,0.57]
+  [monsoon_ropewalk] gmcts:200 vs gmcts:1000: 0.30 [0.15,0.52]
+[monsoon_ropewalk] (f) Elo gap 835
+[firn_line] filters (a-c)
+[homing_season] (d, e) FAIL
+[homing_season] (a-c) PASS
+[homing_season] (d, e) FAIL
+[firn_line] (a)/(c) near miss -> confirmation
+[firn_line] (a-c) PASS
+[firn_line] relevance (d, e)
+[firn_line] (d, e) FAIL
+[shelfmark] filters (a-c)
+[shelfmark] (b) near miss -> confirmation
+[shelfmark] (a-c) PASS
+[shelfmark] relevance (d, e)
+[shelfmark] (d, e) FAIL
+[brimful] filters (a-c)
+[brimful] (a)/(c) near miss -> confirmation
+[brimful] (a-c) FAIL
+[waggle_toll] filters (a-c)
+[waggle_toll] (a-c) FAIL
+[monsoon_forwards] filters (a-c)
+[monsoon_forwards] (a-c) FAIL
+[slag_ledger] (a-c) PASS
+[slag_ledger] (d, e) PASS
+[slag_ledger] (f) Elo gap 918
+[lanternwalk] (a-c) PASS
+[lanternwalk] (d, e) FAIL
+[tollwater_delta] (a-c) PASS
+[tollwater_delta] (d, e) FAIL
+[ferrymans_assay] (a-c) PASS
+[ferrymans_assay] (d, e) PASS
+[ferrymans_assay] (f) Elo gap 643
+[saros_seals] filters (a-c)
+[saros_seals] (a)/(c) near miss -> confirmation
+[saros_seals] (a-c) PASS
+[saros_seals] relevance (d, e)
+[saros_seals] (d, e) PASS
+[saros_seals] ladder (f)
+  [saros_seals] random vs gmcts:10: 0.05 [0.01,0.24]
+  [saros_seals] random vs gmcts:1000: 0.00 [0.00,0.16]
+  [saros_seals] gmcts:10 vs gmcts:50: 0.25 [0.11,0.47]
+  [saros_seals] gmcts:50 vs gmcts:200: 0.25 [0.11,0.47]
+  [saros_seals] gmcts:200 vs gmcts:1000: 0.17 [0.07,0.39]
+[saros_seals] (f) Elo gap 916
+[ink_interdict] (a-c) PASS
+[ink_interdict] (d, e) FAIL
+[meridian_ledger] (a-c) PASS
+[meridian_ledger] (d, e) PASS
+[meridian_ledger] (f) Elo gap 997
+[hock_thaw] (a-c) FAIL
+[monsoon_ropewalk] (a-c) PASS
+[monsoon_ropewalk] (d, e) PASS
+[monsoon_ropewalk] (f) Elo gap 835
+[firn_line] (a-c) PASS
+[firn_line] (d, e) FAIL
+[shelfmark] (a-c) PASS
+[shelfmark] (d, e) FAIL
+[brimful] (a-c) FAIL
+[waggle_toll] (a-c) FAIL
+[monsoon_forwards] (a-c) FAIL

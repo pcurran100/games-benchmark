@@ -1,404 +1,404 @@
 # Annotated self-play digest: tidepress
-12 games of the strongest agent against itself. Seat-0 wins 6, draws 1, seat-1 wins 5. Mean decisions per game: 20.0.
+12 games of the strongest agent against itself. Seat-0 wins 6, draws 2, seat-1 wins 4. Mean decisions per game: 20.0.
 
 ## Most frequent moves by phase (move description: count)
-- opening: Set your 1 in slot 10: 4, Set your 12 in slot 5: 3, Set your 4 in slot 9: 3, Set your 9 in slot 2 (revealed immediately): 3, Set your 5 in slot 3 (revealed immediately): 3, Set your 11 in slot 10: 2, Set your 7 in slot 4: 2, Set your 1 in slot 7: 2, Set your 11 in slot 8: 2, Set your 3 in slot 4: 2, Set your 10 in slot 6: 2, Set your 11 in slot 9: 2
-- middlegame: Set your 7 in slot 17: 3, Set your 1 in slot 12: 3, Set your 12 in slot 14: 3, Set your 6 in slot 17: 3, Set your 12 in slot 16: 3, Set your 3 in slot 11: 3, Set your 12 in slot 12: 3, Set your 6 in slot 15: 3, Set your 2 in slot 12: 2, Set your 6 in slot 13: 2, Set your 1 in slot 16: 2, Set your 8 in slot 11: 2
-- endgame: Set your 8 in slot 22: 3, Set your 9 in slot 19: 3, Set your 6 in slot 22: 3, Set your 9 in slot 20: 3, Set your 12 in slot 18: 3, Set your 7 in slot 19: 3, Set your 11 in slot 18: 2, Set your 8 in slot 19: 2, Set your 5 in slot 20: 2, Set your 6 in slot 21: 2, Set your 9 in slot 23: 2, Set your 1 in slot 18: 2
+- opening: Set your 9 in slot 4: 4, Set your 5 in slot 4: 2, Set your 12 in slot 9: 2, Set your 2 in slot 10: 2, Set your 12 in slot 6: 2, Set your 1 in slot 8: 2, Set your 9 in slot 9: 2, Set your 7 in slot 6: 2, Set your 1 in slot 9: 2, Set your 8 in slot 1 (revealed immediately): 2, Set your 4 in slot 2 (revealed immediately): 2, Set your 7 in slot 3 (revealed immediately): 2
+- middlegame: Set your 1 in slot 11: 3, Set your 1 in slot 12: 3, Set your 3 in slot 13: 3, Set your 11 in slot 14: 3, Set your 5 in slot 15: 3, Set your 2 in slot 16: 3, Set your 12 in slot 14: 3, Set your 5 in slot 17: 3, Set your 12 in slot 11: 3, Set your 7 in slot 15: 2, Set your 8 in slot 11: 2, Set your 2 in slot 12: 2
+- endgame: Set your 10 in slot 20: 5, Set your 6 in slot 21: 4, Set your 6 in slot 23: 3, Set your 8 in slot 21: 3, Set your 12 in slot 18: 3, Set your 7 in slot 19: 2, Set your 7 in slot 22: 2, Set your 7 in slot 18: 2, Set your 3 in slot 20: 2, Set your 4 in slot 22: 2, Set your 9 in slot 18: 2, Set your 4 in slot 19: 2
 
 ## Critical moments (largest value swings), with the mover's view
-### game 9003, ply 16, player 0: swing +1.44 (vs_opponent_view)
+### game 9002, ply 6, player 1: swing +1.48 (vs_opponent_view)
 Situation:
-Turn 17 of 20 (Player 0 to set; you are Player 0). Pool: slots 17-20; the press reveals slot 17 after this placement.
-Score: you 4, opponent 6. Longest line: you 2, opponent 2.
-Tide: Falling. Open line: length 3, last tile 1, crest you.
+Turn 7 of 20 (Player 1 to set; you are Player 1). Pool: slots 7-10; the press reveals slot 7 after this placement.
+Score: you 0, opponent 0. Longest line: you 0, opponent 0.
+Tide: Rising. Open line: length 3, last tile 12, crest you.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:Y7 2:O9 3:O5 4:Y3 5:Y11 6:O7 7:empty 8:Y8 9:O12 10:O3 11:empty 12:Y9 13:empty 14:O8 15:Y5 16:Y1 17:O? 18:O? 19:Y4(hidden) 20:. 21:. 22:. 23:.
-Your hand: 2, 10
-Opponent hand: 2 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 2, 4, 6, 6, 10, 11, 12
-Chosen: Set your 2 in slot 20 (root value 0.585). Top alternatives: Set your 2 in slot 20 (v=0.621, n=760); Set your 10 in slot 20 (v=0.469, n=239)
+  1:empty 2:empty 3:empty 4:O9 5:Y10 6:Y12 7:O? 8:O? 9:Y5(hidden) 10:. 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 1, 6, 7, 8, 9, 11, 12
+Opponent hand: 7 tiles.
+Chosen: Set your 12 in slot 10 (root value 0.873). Top alternatives: Set your 12 in slot 10 (v=0.903, n=556); Set your 11 in slot 10 (v=0.913, n=362); Set your 8 in slot 10 (v=0.755, n=42); Set your 9 in slot 10 (v=0.544, n=18)
 
-### game 9003, ply 14, player 1: swing +1.44 (vs_opponent_view)
+### game 9002, ply 5, player 1: swing +1.43 (vs_opponent_view)
 Situation:
-Turn 15 of 20 (Player 1 to set; you are Player 1). Pool: slots 15-18; the press reveals slot 15 after this placement.
-Score: you 6, opponent 4. Longest line: you 2, opponent 2.
-Tide: Falling. Open line: length 1, last tile 8, crest you.
+Turn 6 of 20 (Player 1 to set; you are Player 1). Pool: slots 6-9; the press reveals slot 6 after this placement.
+Score: you 0, opponent 0. Longest line: you 0, opponent 0.
+Tide: Rising. Open line: length 2, last tile 10, crest you.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:O7 2:Y9 3:Y5 4:O3 5:O11 6:Y7 7:empty 8:O8 9:Y12 10:Y3 11:empty 12:O9 13:empty 14:Y8 15:O? 16:O? 17:Y6(hidden) 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 1, 6, 12
-Opponent hand: 3 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 2, 2, 4, 4, 5, 10, 10, 11
-Chosen: Set your 12 in slot 18 (root value 0.86). Top alternatives: Set your 12 in slot 18 (v=0.899, n=516); Set your 1 in slot 18 (v=0.872, n=414); Set your 6 in slot 18 (v=0.493, n=69)
+  1:empty 2:empty 3:empty 4:O9 5:Y10 6:Y12(hidden) 7:O? 8:O? 9:. 10:. 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 1, 5, 6, 7, 8, 9, 11, 12
+Opponent hand: 7 tiles.
+Chosen: Set your 5 in slot 9 (root value 0.826). Top alternatives: Set your 5 in slot 9 (v=0.873, n=780); Set your 11 in slot 9 (v=0.714, n=109); Set your 1 in slot 9 (v=0.63, n=56); Set your 7 in slot 9 (v=0.629, n=18)
 
-### game 9003, ply 15, player 0: swing +1.40 (vs_opponent_view)
+### game 9002, ply 4, player 0: swing +1.34 (vs_opponent_view)
 Situation:
-Turn 16 of 20 (Player 0 to set; you are Player 0). Pool: slots 16-19; the press reveals slot 16 after this placement.
-Score: you 4, opponent 6. Longest line: you 2, opponent 2.
-Tide: Falling. Open line: length 2, last tile 5, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:Y7 2:O9 3:O5 4:Y3 5:Y11 6:O7 7:empty 8:Y8 9:O12 10:O3 11:empty 12:Y9 13:empty 14:O8 15:Y5 16:Y1(hidden) 17:O? 18:O? 19:. 20:. 21:. 22:. 23:.
-Your hand: 2, 4, 10
-Opponent hand: 2 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 2, 4, 6, 6, 10, 11, 12
-Chosen: Set your 4 in slot 19 (root value 0.541). Top alternatives: Set your 4 in slot 19 (v=0.588, n=490); Set your 10 in slot 19 (v=0.538, n=346); Set your 2 in slot 19 (v=0.405, n=163)
-
-### game 9003, ply 13, player 1: swing +1.36 (vs_opponent_view)
-Situation:
-Turn 14 of 20 (Player 1 to set; you are Player 1). Pool: slots 14-17; the press reveals slot 14 after this placement.
-Score: you 6, opponent 4. Longest line: you 2, opponent 2.
-Tide: Falling. No line is open.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:O7 2:Y9 3:Y5 4:O3 5:O11 6:Y7 7:empty 8:O8 9:Y12 10:Y3 11:empty 12:O9 13:empty 14:Y8(hidden) 15:O? 16:O? 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 1, 6, 6, 12
-Opponent hand: 3 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 2, 2, 4, 4, 5, 10, 10, 11
-Chosen: Set your 6 in slot 17 (root value 0.782). Top alternatives: Set your 6 in slot 17 (v=0.845, n=850); Set your 12 in slot 17 (v=0.5, n=102); Set your 1 in slot 17 (v=0.255, n=47)
-
-### game 9005, ply 10, player 1: swing +1.20 (vs_opponent_view)
-Situation:
-Turn 11 of 20 (Player 1 to set; you are Player 1). Pool: slots 11-14; the press reveals slot 11 after this placement.
-Score: you 3, opponent 3. Longest line: you 2, opponent 2.
-Tide: Rising. Open line: length 1, last tile 11, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:O12 3:Y12 4:O4 5:empty 6:Y5 7:empty 8:O5 9:Y4 10:Y11 11:O? 12:O? 13:Y3(hidden) 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 1, 6, 7, 10, 10
-Opponent hand: 5 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 2, 2, 3, 6, 7, 8, 8, 9, 9, 11
-Chosen: Set your 10 in slot 14 (root value 0.556). Top alternatives: Set your 10 in slot 14 (v=0.633, n=881); Set your 7 in slot 14 (v=0.058, n=52); Set your 1 in slot 14 (v=0.042, n=48); Set your 6 in slot 14 (v=-0.444, n=18)
-
-### game 9010, ply 16, player 0: swing +1.20 (vs_opponent_view)
-Situation:
-Turn 17 of 20 (Player 0 to set; you are Player 0). Pool: slots 17-20; the press reveals slot 17 after this placement.
-Score: you 6, opponent 5. Longest line: you 2, opponent 1.
-Tide: Rising. Open line: length 2, last tile 12, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:Y10 2:empty 3:O3 4:Y2 5:empty 6:O5 7:empty 8:Y5 9:O7 10:O1 11:Y9 12:Y1 13:O9 14:O4 15:Y6 16:Y12 17:O? 18:O? 19:Y3(hidden) 20:. 21:. 22:. 23:.
-Your hand: 2, 11
-Opponent hand: 2 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 4, 6, 7, 8, 8, 10, 11, 12
-Chosen: Set your 11 in slot 20 (root value 1.0). Top alternatives: Set your 11 in slot 20 (v=1.0, n=500); Set your 2 in slot 20 (v=1.0, n=499)
-
-### game 9010, ply 8, player 0: swing +1.18 (vs_opponent_view)
-Situation:
-Turn 9 of 20 (Player 0 to set; you are Player 0). Pool: slots 9-12; the press reveals slot 9 after this placement.
-Score: you 3, opponent 1. Longest line: you 2, opponent 1.
-Tide: Falling. Open line: length 1, last tile 5, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:Y10 2:empty 3:O3 4:Y2 5:empty 6:O5 7:empty 8:Y5 9:O? 10:O? 11:Y9(hidden) 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 1, 2, 3, 6, 11, 12
-Opponent hand: 6 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 4, 4, 6, 7, 7, 8, 8, 9, 10, 11, 12
-Chosen: Set your 1 in slot 12 (root value 0.832). Top alternatives: Set your 1 in slot 12 (v=0.915, n=284); Set your 2 in slot 12 (v=0.879, n=232); Set your 3 in slot 12 (v=0.868, n=212); Set your 6 in slot 12 (v=0.744, n=121)
-
-### game 9010, ply 15, player 0: swing +1.18 (vs_opponent_view)
-Situation:
-Turn 16 of 20 (Player 0 to set; you are Player 0). Pool: slots 16-19; the press reveals slot 16 after this placement.
-Score: you 6, opponent 5. Longest line: you 2, opponent 1.
-Tide: Rising. Open line: length 1, last tile 6, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:Y10 2:empty 3:O3 4:Y2 5:empty 6:O5 7:empty 8:Y5 9:O7 10:O1 11:Y9 12:Y1 13:O9 14:O4 15:Y6 16:Y12(hidden) 17:O? 18:O? 19:. 20:. 21:. 22:. 23:.
-Your hand: 2, 3, 11
-Opponent hand: 2 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 4, 6, 7, 8, 8, 10, 11, 12
-Chosen: Set your 3 in slot 19 (root value 0.985). Top alternatives: Set your 3 in slot 19 (v=1.0, n=374); Set your 11 in slot 19 (v=1.0, n=374); Set your 2 in slot 19 (v=0.94, n=251)
-
-### game 9010, ply 14, player 1: swing +1.17 (vs_opponent_view)
-Situation:
-Turn 15 of 20 (Player 1 to set; you are Player 1). Pool: slots 15-18; the press reveals slot 15 after this placement.
-Score: you 4, opponent 6. Longest line: you 1, opponent 2.
-Tide: Falling. Open line: length 1, last tile 4, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:O10 2:empty 3:Y3 4:O2 5:empty 6:Y5 7:empty 8:O5 9:Y7 10:Y1 11:O9 12:O1 13:Y9 14:Y4 15:O? 16:O? 17:Y6(hidden) 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 4, 8, 12
-Opponent hand: 3 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 2, 3, 6, 7, 8, 10, 11, 11, 12
-Chosen: Set your 12 in slot 18 (root value 0.199). Top alternatives: Set your 12 in slot 18 (v=0.252, n=917); Set your 4 in slot 18 (v=-0.302, n=53); Set your 8 in slot 18 (v=-0.552, n=29)
-
-### game 9003, ply 12, player 0: swing +1.16 (vs_opponent_view)
-Situation:
-Turn 13 of 20 (Player 0 to set; you are Player 0). Pool: slots 13-16; the press reveals slot 13 after this placement.
-Score: you 3, opponent 6. Longest line: you 2, opponent 2.
+Turn 5 of 20 (Player 0 to set; you are Player 0). Pool: slots 5-8; the press reveals slot 5 after this placement.
+Score: you 0, opponent 0. Longest line: you 0, opponent 0.
 Tide: Rising. Open line: length 1, last tile 9, crest you.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:Y7 2:O9 3:O5 4:Y3 5:Y11 6:O7 7:empty 8:Y8 9:O12 10:O3 11:empty 12:Y9 13:. 14:O? 15:Y5(hidden) 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 1, 2, 4, 10
-Opponent hand: 4 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 2, 4, 6, 6, 8, 10, 11, 12
-Chosen: Set your 1 in slot 16 (root value 0.579). Top alternatives: Set your 1 in slot 16 (v=0.71, n=877); Set your 2 in slot 16 (v=-0.107, n=28); Set your 4 in slot 16 (v=-0.148, n=27); Set your 10 in slot 16 (v=-0.3, n=20)
+  1:empty 2:empty 3:empty 4:Y9 5:O? 6:O? 7:Y2(hidden) 8:. 9:. 10:. 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 1, 2, 3, 4, 4, 5, 8, 10
+Opponent hand: 8 tiles.
+Chosen: Set your 1 in slot 8 (root value 0.605). Top alternatives: Set your 1 in slot 8 (v=0.648, n=946); Set your 2 in slot 8 (v=0.155, n=16); Set your 8 in slot 8 (v=-0.105, n=10); Set your 4 in slot 8 (v=-0.35, n=8)
 
-### game 9008, ply 8, player 0: swing +1.12 (vs_opponent_view)
+### game 9002, ply 3, player 0: swing +1.26 (vs_opponent_view)
 Situation:
-Turn 9 of 20 (Player 0 to set; you are Player 0). Pool: slots 9-12; the press reveals slot 9 after this placement.
-Score: you 3, opponent 1. Longest line: you 2, opponent 1.
-Tide: Falling. Open line: length 1, last tile 1, crest you.
+Turn 4 of 20 (Player 0 to set; you are Player 0). Pool: slots 4-7; the press reveals slot 4 after this placement.
+Score: you 0, opponent 0. Longest line: you 0, opponent 0.
+Tide: Rising. No line is open.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:O8 3:empty 4:Y10 5:empty 6:O7 7:Y8 8:Y1 9:O? 10:O? 11:Y3(hidden) 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 3, 4, 4, 9, 9, 12
-Opponent hand: 6 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 2, 2, 5, 5, 6, 6, 7, 10, 11, 11, 12
-Chosen: Set your 12 in slot 12 (root value 0.594). Top alternatives: Set your 12 in slot 12 (v=0.678, n=859); Set your 3 in slot 12 (v=0.211, n=71); Set your 9 in slot 12 (v=0.044, n=45); Set your 4 in slot 12 (v=-0.25, n=24)
+  1:empty 2:empty 3:empty 4:Y9(hidden) 5:O? 6:O? 7:. 8:. 9:. 10:. 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 1, 2, 2, 3, 4, 4, 5, 8, 10
+Opponent hand: 8 tiles.
+Chosen: Set your 2 in slot 7 (root value 0.528). Top alternatives: Set your 2 in slot 7 (v=0.572, n=947); Set your 8 in slot 7 (v=-0.165, n=17); Set your 4 in slot 7 (v=-0.104, n=11); Set your 10 in slot 7 (v=-0.532, n=11)
 
-### game 9008, ply 14, player 1: swing +1.12 (vs_opponent_view)
+### game 9000, ply 10, player 1: swing +0.90 (vs_opponent_view)
 Situation:
-Turn 15 of 20 (Player 1 to set; you are Player 1). Pool: slots 15-18; the press reveals slot 15 after this placement.
-Score: you 4, opponent 6. Longest line: you 1, opponent 2.
-Tide: Rising. Open line: length 1, last tile 11, crest you.
+Turn 11 of 20 (Player 1 to set; you are Player 1). Pool: slots 11-14; the press reveals slot 11 after this placement.
+Score: you 3, opponent 2. Longest line: you 3, opponent 2.
+Tide: Rising. Open line: length 2, last tile 10, crest you.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:Y8 3:empty 4:O10 5:empty 6:Y7 7:O8 8:O1 9:Y2 10:Y1 11:O3 12:O12 13:Y5 14:Y11 15:O? 16:O? 17:Y11(hidden) 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 2, 5, 10
-Opponent hand: 3 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 3, 4, 4, 6, 6, 7, 9, 9, 12
-Chosen: Set your 2 in slot 18 (root value 0.525). Top alternatives: Set your 2 in slot 18 (v=0.573, n=935); Set your 10 in slot 18 (v=-0.071, n=42); Set your 5 in slot 18 (v=-0.409, n=22)
+  1:empty 2:empty 3:Y4 4:O5 5:Y12 6:O8 7:O3 8:empty 9:Y6 10:Y10 11:O? 12:O? 13:Y3(hidden) 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 2, 7, 8, 11, 11
+Opponent hand: 5 tiles.
+Chosen: Set your 11 in slot 14 (root value 0.656). Top alternatives: Set your 11 in slot 14 (v=0.694, n=964); Set your 2 in slot 14 (v=-0.535, n=15); Set your 8 in slot 14 (v=-0.254, n=11); Set your 7 in slot 14 (v=-0.311, n=9)
 
-### game 9008, ply 6, player 1: swing +1.12 (vs_opponent_view)
+### game 9000, ply 9, player 1: swing +0.86 (vs_opponent_view)
+Situation:
+Turn 10 of 20 (Player 1 to set; you are Player 1). Pool: slots 10-13; the press reveals slot 10 after this placement.
+Score: you 3, opponent 2. Longest line: you 3, opponent 2.
+Tide: Rising. Open line: length 1, last tile 6, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:empty 3:Y4 4:O5 5:Y12 6:O8 7:O3 8:empty 9:Y6 10:Y10(hidden) 11:O? 12:O? 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 2, 3, 7, 8, 11, 11
+Opponent hand: 5 tiles.
+Chosen: Set your 3 in slot 13 (root value 0.624). Top alternatives: Set your 3 in slot 13 (v=0.659, n=811); Set your 2 in slot 13 (v=0.628, n=121); Set your 7 in slot 13 (v=0.282, n=40); Set your 8 in slot 13 (v=0.188, n=19)
+
+### game 9003, ply 6, player 1: swing +0.85 (vs_opponent_view)
 Situation:
 Turn 7 of 20 (Player 1 to set; you are Player 1). Pool: slots 7-10; the press reveals slot 7 after this placement.
 Score: you 1, opponent 1. Longest line: you 1, opponent 1.
-Tide: Rising. Open line: length 1, last tile 7, crest you.
+Tide: Rising. Open line: length 1, last tile 12, crest you.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:Y8 3:empty 4:O10 5:empty 6:Y7 7:O? 8:O? 9:Y2(hidden) 10:. 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 1, 2, 5, 5, 10, 11, 11
-Opponent hand: 7 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 3, 3, 4, 4, 6, 6, 7, 8, 9, 9, 12, 12
-Chosen: Set your 1 in slot 10 (root value 0.529). Top alternatives: Set your 1 in slot 10 (v=0.591, n=369); Set your 10 in slot 10 (v=0.565, n=322); Set your 11 in slot 10 (v=0.533, n=257); Set your 5 in slot 10 (v=-0.061, n=33)
+  1:empty 2:Y8 3:empty 4:O5 5:empty 6:Y12 7:O? 8:O? 9:Y9(hidden) 10:. 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 1, 3, 5, 6, 6, 7, 12
+Opponent hand: 7 tiles.
+Chosen: Set your 3 in slot 10 (root value 0.311). Top alternatives: Set your 3 in slot 10 (v=0.348, n=899); Set your 1 in slot 10 (v=0.175, n=44); Set your 7 in slot 10 (v=0.037, n=28); Set your 6 in slot 10 (v=-0.208, n=16)
 
-### game 9010, ply 7, player 0: swing +1.10 (vs_opponent_view)
+### game 9011, ply 8, player 0: swing +0.84 (vs_opponent_view)
+Situation:
+Turn 9 of 20 (Player 0 to set; you are Player 0). Pool: slots 9-12; the press reveals slot 9 after this placement.
+Score: you 1, opponent 2. Longest line: you 1, opponent 2.
+Tide: Rising. Open line: length 2, last tile 10, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:empty 3:empty 4:Y9 5:O7 6:O1 7:Y8 8:Y10 9:O? 10:O? 11:Y7(hidden) 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 3, 3, 5, 6, 6, 12
+Opponent hand: 6 tiles.
+Chosen: Set your 12 in slot 12 (root value 0.151). Top alternatives: Set your 12 in slot 12 (v=0.176, n=959); Set your 5 in slot 12 (v=-0.281, n=18); Set your 3 in slot 12 (v=-0.581, n=11); Set your 6 in slot 12 (v=-0.638, n=11)
+
+### game 9001, ply 8, player 0: swing +0.84 (vs_opponent_view)
+Situation:
+Turn 9 of 20 (Player 0 to set; you are Player 0). Pool: slots 9-12; the press reveals slot 9 after this placement.
+Score: you 3, opponent 1. Longest line: you 2, opponent 1.
+Tide: Falling. Open line: length 1, last tile 9, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:Y9 2:O6 3:empty 4:empty 5:empty 6:O5 7:Y11 8:Y9 9:O? 10:O? 11:Y1(hidden) 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 1, 3, 7, 8, 10, 10
+Opponent hand: 6 tiles.
+Chosen: Set your 8 in slot 12 (root value 0.683). Top alternatives: Set your 8 in slot 12 (v=0.721, n=825); Set your 7 in slot 12 (v=0.633, n=95); Set your 10 in slot 12 (v=0.493, n=38); Set your 1 in slot 12 (v=0.216, n=21)
+
+### game 9001, ply 7, player 0: swing +0.82 (vs_opponent_view)
 Situation:
 Turn 8 of 20 (Player 0 to set; you are Player 0). Pool: slots 8-11; the press reveals slot 8 after this placement.
-Score: you 3, opponent 1. Longest line: you 2, opponent 1.
-Tide: Falling. No line is open.
+Score: you 1, opponent 1. Longest line: you 1, opponent 1.
+Tide: Rising. Open line: length 2, last tile 11, crest you.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:Y10 2:empty 3:O3 4:Y2 5:empty 6:O5 7:empty 8:Y5(hidden) 9:O? 10:O? 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 1, 2, 3, 6, 9, 11, 12
-Opponent hand: 6 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 4, 4, 6, 7, 7, 8, 8, 9, 10, 11, 12
-Chosen: Set your 9 in slot 11 (root value 0.745). Top alternatives: Set your 9 in slot 11 (v=0.83, n=224); Set your 6 in slot 11 (v=0.822, n=213); Set your 2 in slot 11 (v=0.722, n=133); Set your 12 in slot 11 (v=0.706, n=126)
+  1:Y9 2:O6 3:empty 4:empty 5:empty 6:O5 7:Y11 8:Y9(hidden) 9:O? 10:O? 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 1, 1, 3, 7, 8, 10, 10
+Opponent hand: 6 tiles.
+Chosen: Set your 1 in slot 11 (root value 0.666). Top alternatives: Set your 1 in slot 11 (v=0.677, n=960); Set your 7 in slot 11 (v=0.554, n=24); Set your 10 in slot 11 (v=0.371, n=10); Set your 8 in slot 11 (v=-0.184, n=4)
 
-### game 9008, ply 5, player 1: swing +1.04 (vs_opponent_view)
+### game 9003, ply 12, player 0: swing +0.81 (vs_opponent_view)
+Situation:
+Turn 13 of 20 (Player 0 to set; you are Player 0). Pool: slots 13-16; the press reveals slot 13 after this placement.
+Score: you 4, opponent 4. Longest line: you 2, opponent 1.
+Tide: Falling. Open line: length 1, last tile 2, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:O8 3:empty 4:Y5 5:empty 6:O12 7:Y9 8:Y1 9:O9 10:O3 11:Y8 12:Y2 13:O? 14:O? 15:Y4(hidden) 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 3, 7, 10, 11
+Opponent hand: 4 tiles.
+Chosen: Set your 11 in slot 16 (root value 0.309). Top alternatives: Set your 11 in slot 16 (v=0.344, n=918); Set your 7 in slot 16 (v=-0.049, n=35); Set your 10 in slot 16 (v=-0.067, n=29); Set your 3 in slot 16 (v=-0.203, n=17)
+
+### game 9002, ply 8, player 0: swing +0.81 (vs_opponent_view)
+Situation:
+Turn 9 of 20 (Player 0 to set; you are Player 0). Pool: slots 9-12; the press reveals slot 9 after this placement.
+Score: you 0, opponent 3. Longest line: you 0, opponent 3.
+Tide: Falling. Open line: length 2, last tile 1, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:empty 3:empty 4:Y9 5:O10 6:O12 7:Y2 8:Y1 9:O? 10:O? 11:Y8(hidden) 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 2, 3, 4, 4, 5, 10
+Opponent hand: 6 tiles.
+Chosen: Set your 2 in slot 12 (root value -0.06). Top alternatives: Set your 2 in slot 12 (v=-0.022, n=608); Set your 3 in slot 12 (v=-0.062, n=301); Set your 4 in slot 12 (v=-0.234, n=44); Set your 5 in slot 12 (v=-0.276, n=39)
+
+### game 9011, ply 7, player 0: swing +0.81 (vs_opponent_view)
+Situation:
+Turn 8 of 20 (Player 0 to set; you are Player 0). Pool: slots 8-11; the press reveals slot 8 after this placement.
+Score: you 1, opponent 2. Longest line: you 1, opponent 2.
+Tide: Rising. Open line: length 1, last tile 8, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:empty 3:empty 4:Y9 5:O7 6:O1 7:Y8 8:Y10(hidden) 9:O? 10:O? 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 3, 3, 5, 6, 6, 7, 12
+Opponent hand: 6 tiles.
+Chosen: Set your 7 in slot 11 (root value 0.113). Top alternatives: Set your 7 in slot 11 (v=0.148, n=926); Set your 6 in slot 11 (v=-0.111, n=43); Set your 5 in slot 11 (v=-0.706, n=13); Set your 12 in slot 11 (v=-0.647, n=11)
+
+### game 9005, ply 16, player 0: swing +0.80 (vs_opponent_view)
+Situation:
+Turn 17 of 20 (Player 0 to set; you are Player 0). Pool: slots 17-20; the press reveals slot 17 after this placement.
+Score: you 8, opponent 5. Longest line: you 2, opponent 2.
+Tide: Falling. Open line: length 1, last tile 10, crest opponent.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:Y8 2:O4 3:O7 4:Y9 5:empty 6:Y3 7:O6 8:O12 9:empty 10:Y5 11:Y12 12:O3 13:O11 14:Y4 15:Y11 16:O10 17:O? 18:. 19:Y2(hidden) 20:. 21:. 22:. 23:.
+Your hand: 7, 9
+Opponent hand: 2 tiles.
+Chosen: Set your 7 in slot 18 (root value 0.45). Top alternatives: Set your 7 in slot 18 (v=0.474, n=652); Set your 9 in slot 18 (v=0.458, n=311); Set your 9 in slot 20 (v=0.113, n=25); Set your 7 in slot 20 (v=-0.397, n=11)
+
+### game 9005, ply 15, player 0: swing +0.79 (vs_opponent_view)
+Situation:
+Turn 16 of 20 (Player 0 to set; you are Player 0). Pool: slots 16-19; the press reveals slot 16 after this placement.
+Score: you 7, opponent 5. Longest line: you 2, opponent 2.
+Tide: Rising. Open line: length 1, last tile 11, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:Y8 2:O4 3:O7 4:Y9 5:empty 6:Y3 7:O6 8:O12 9:empty 10:Y5 11:Y12 12:O3 13:O11 14:Y4 15:Y11 16:O? 17:O? 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 2, 7, 9
+Opponent hand: 2 tiles.
+Chosen: Set your 2 in slot 19 (root value 0.442). Top alternatives: Set your 2 in slot 19 (v=0.48, n=665); Set your 9 in slot 19 (v=0.415, n=140); Set your 7 in slot 19 (v=0.362, n=71); Set your 9 in slot 18 (v=0.341, n=43)
+
+### game 9003, ply 11, player 0: swing +0.77 (vs_opponent_view)
+Situation:
+Turn 12 of 20 (Player 0 to set; you are Player 0). Pool: slots 12-15; the press reveals slot 12 after this placement.
+Score: you 3, opponent 4. Longest line: you 2, opponent 1.
+Tide: Rising. Open line: length 1, last tile 8, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:O8 3:empty 4:Y5 5:empty 6:O12 7:Y9 8:Y1 9:O9 10:O3 11:Y8 12:Y2(hidden) 13:O? 14:O? 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 3, 4, 7, 10, 11
+Opponent hand: 4 tiles.
+Chosen: Set your 4 in slot 15 (root value 0.269). Top alternatives: Set your 4 in slot 15 (v=0.299, n=532); Set your 3 in slot 15 (v=0.264, n=380); Set your 10 in slot 15 (v=0.184, n=47); Set your 7 in slot 15 (v=0.131, n=34)
+
+### game 9003, ply 10, player 1: swing +0.77 (vs_opponent_view)
+Situation:
+Turn 11 of 20 (Player 1 to set; you are Player 1). Pool: slots 11-14; the press reveals slot 11 after this placement.
+Score: you 3, opponent 3. Longest line: you 1, opponent 2.
+Tide: Falling. Open line: length 1, last tile 3, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:Y8 3:empty 4:O5 5:empty 6:Y12 7:O9 8:O1 9:Y9 10:Y3 11:O? 12:O? 13:Y7(hidden) 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 1, 5, 6, 6, 12
+Opponent hand: 5 tiles.
+Chosen: Set your 12 in slot 14 (root value 0.505). Top alternatives: Set your 12 in slot 14 (v=0.533, n=932); Set your 1 in slot 14 (v=0.303, n=40); Set your 6 in slot 14 (v=-0.057, n=16); Set your 5 in slot 14 (v=-0.276, n=11)
+
+### game 9010, ply 12, player 0: swing +0.77 (vs_opponent_view)
+Situation:
+Turn 13 of 20 (Player 0 to set; you are Player 0). Pool: slots 13-16; the press reveals slot 13 after this placement.
+Score: you 5, opponent 3. Longest line: you 3, opponent 2.
+Tide: Falling. Open line: length 1, last tile 1, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:O4 3:empty 4:Y9 5:O5 6:Y2 7:Y12 8:O4 9:O3 10:empty 11:Y6 12:Y1 13:O? 14:O? 15:Y11(hidden) 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 2, 3, 5, 10
+Opponent hand: 4 tiles.
+Chosen: Set your 2 in slot 16 (root value 0.809). Top alternatives: Set your 2 in slot 16 (v=0.826, n=381); Set your 5 in slot 16 (v=0.821, n=335); Set your 3 in slot 16 (v=0.813, n=267); Set your 10 in slot 16 (v=0.055, n=16)
+
+### game 9000, ply 11, player 0: swing -0.76 (self)
+Situation:
+Turn 12 of 20 (Player 0 to set; you are Player 0). Pool: slots 12-15; the press reveals slot 12 after this placement.
+Score: you 2, opponent 5. Longest line: you 2, opponent 3.
+Tide: Falling. Open line: length 1, last tile 1, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:empty 3:O4 4:Y5 5:O12 6:Y8 7:Y3 8:empty 9:O6 10:O10 11:Y1 12:Y1(hidden) 13:O? 14:O? 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 2, 5, 6, 7, 9
+Opponent hand: 4 tiles.
+Chosen: Set your 5 in slot 15 (root value -0.514). Top alternatives: Set your 5 in slot 15 (v=-0.484, n=731); Set your 6 in slot 15 (v=-0.502, n=196); Set your 9 in slot 15 (v=-0.801, n=30); Set your 7 in slot 15 (v=-0.831, n=26)
+
+### game 9002, ply 7, player 0: swing -0.75 (self)
+Situation:
+Turn 8 of 20 (Player 0 to set; you are Player 0). Pool: slots 8-11; the press reveals slot 8 after this placement.
+Score: you 0, opponent 3. Longest line: you 0, opponent 3.
+Tide: Falling. Open line: length 1, last tile 2, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:empty 3:empty 4:Y9 5:O10 6:O12 7:Y2 8:Y1(hidden) 9:O? 10:O? 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 2, 3, 4, 4, 5, 8, 10
+Opponent hand: 6 tiles.
+Chosen: Set your 8 in slot 11 (root value -0.149). Top alternatives: Set your 8 in slot 11 (v=-0.121, n=751); Set your 10 in slot 11 (v=-0.122, n=130); Set your 4 in slot 11 (v=-0.305, n=37); Set your 2 in slot 11 (v=-0.35, n=29)
+
+### game 9010, ply 11, player 0: swing +0.75 (vs_opponent_view)
+Situation:
+Turn 12 of 20 (Player 0 to set; you are Player 0). Pool: slots 12-15; the press reveals slot 12 after this placement.
+Score: you 4, opponent 3. Longest line: you 3, opponent 2.
+Tide: Rising. Open line: length 1, last tile 6, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:O4 3:empty 4:Y9 5:O5 6:Y2 7:Y12 8:O4 9:O3 10:empty 11:Y6 12:Y1(hidden) 13:O? 14:O? 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 2, 3, 5, 10, 11
+Opponent hand: 4 tiles.
+Chosen: Set your 11 in slot 15 (root value 0.786). Top alternatives: Set your 11 in slot 15 (v=0.803, n=881); Set your 5 in slot 15 (v=0.751, n=69); Set your 10 in slot 15 (v=0.642, n=29); Set your 3 in slot 15 (v=0.5, n=16)
+
+### game 9008, ply 18, player 1: swing +0.75 (vs_opponent_view)
+Situation:
+Turn 19 of 20 (Player 1 to set; you are Player 1). Pool: slots 19-22; the press reveals slot 19 after this placement.
+Score: you 7, opponent 8. Longest line: you 1, opponent 2.
+Tide: Falling. Open line: length 1, last tile 9, crest opponent.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:empty 3:Y7 4:O10 5:Y1 6:O4 7:O1 8:Y10 9:Y2 10:O3 11:O12 12:Y5 13:Y11 14:O3 15:O8 16:Y2 17:Y11 18:O9 19:O? 20:Y5(hidden) 21:. 22:. 23:.
+Your hand: 8
+Opponent hand: 1 tiles.
+Chosen: Set your 8 in slot 21 (root value -0.106). Top alternatives: Set your 8 in slot 21 (v=-0.091, n=788); Set your 8 in slot 22 (v=-0.163, n=211)
+
+### game 9011, ply 10, player 1: swing +0.74 (vs_opponent_view)
+Situation:
+Turn 11 of 20 (Player 1 to set; you are Player 1). Pool: slots 11-14; the press reveals slot 11 after this placement.
+Score: you 2, opponent 3. Longest line: you 2, opponent 2.
+Tide: Falling. Open line: length 2, last tile 2, crest you.
+Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
+  1:empty 2:empty 3:empty 4:O9 5:Y7 6:Y1 7:O8 8:O10 9:Y9 10:Y2 11:O? 12:O? 13:Y2(hidden) 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 4, 4, 5, 11, 12
+Opponent hand: 5 tiles.
+Chosen: Set your 12 in slot 14 (root value 0.591). Top alternatives: Set your 12 in slot 14 (v=0.628, n=930); Set your 11 in slot 14 (v=0.203, n=27); Set your 4 in slot 14 (v=0.044, n=22); Set your 5 in slot 14 (v=0.022, n=20)
+
+### game 9003, ply 5, player 1: swing +0.74 (vs_opponent_view)
 Situation:
 Turn 6 of 20 (Player 1 to set; you are Player 1). Pool: slots 6-9; the press reveals slot 6 after this placement.
 Score: you 1, opponent 1. Longest line: you 1, opponent 1.
 Tide: Rising. No line is open.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:Y8 3:empty 4:O10 5:empty 6:Y7(hidden) 7:O? 8:O? 9:. 10:. 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 1, 2, 2, 5, 5, 10, 11, 11
-Opponent hand: 7 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 3, 3, 4, 4, 6, 6, 7, 8, 9, 9, 12, 12
-Chosen: Set your 2 in slot 9 (root value 0.454). Top alternatives: Set your 2 in slot 9 (v=0.574, n=500); Set your 5 in slot 9 (v=0.438, n=224); Set your 10 in slot 9 (v=0.341, n=135); Set your 11 in slot 9 (v=0.207, n=82)
+  1:empty 2:Y8 3:empty 4:O5 5:empty 6:Y12(hidden) 7:O? 8:O? 9:. 10:. 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 1, 3, 5, 6, 6, 7, 9, 12
+Opponent hand: 7 tiles.
+Chosen: Set your 9 in slot 9 (root value 0.199). Top alternatives: Set your 9 in slot 9 (v=0.258, n=740); Set your 6 in slot 9 (v=0.127, n=166); Set your 12 in slot 9 (v=-0.057, n=46); Set your 5 in slot 9 (v=-0.188, n=16)
 
-### game 9003, ply 17, player 1: swing -1.04 (self)
-Situation:
-Turn 18 of 20 (Player 1 to set; you are Player 1). Pool: slots 18-21; the press reveals slot 18 after this placement.
-Score: you 6, opponent 7. Longest line: you 2, opponent 3.
-Tide: Rising. Open line: length 1, last tile 6, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:O7 2:Y9 3:Y5 4:O3 5:O11 6:Y7 7:empty 8:O8 9:Y12 10:Y3 11:empty 12:O9 13:empty 14:Y8 15:O5 16:O1 17:Y6 18:Y12(hidden) 19:O? 20:O? 21:. 22:. 23:.
-Your hand: 1, 6
-Opponent hand: 1 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 2, 2, 4, 4, 10, 10, 11
-Chosen: Set your 1 in slot 21 (root value -0.179). Top alternatives: Set your 1 in slot 21 (v=-0.144, n=914); Set your 6 in slot 21 (v=-0.553, n=85)
-
-### game 9010, ply 13, player 1: swing +1.03 (vs_opponent_view)
-Situation:
-Turn 14 of 20 (Player 1 to set; you are Player 1). Pool: slots 14-17; the press reveals slot 14 after this placement.
-Score: you 3, opponent 6. Longest line: you 1, opponent 2.
-Tide: Rising. Open line: length 1, last tile 9, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:O10 2:empty 3:Y3 4:O2 5:empty 6:Y5 7:empty 8:O5 9:Y7 10:Y1 11:O9 12:O1 13:Y9 14:Y4(hidden) 15:O? 16:O? 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 4, 6, 8, 12
-Opponent hand: 3 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 2, 3, 6, 7, 8, 10, 11, 11, 12
-Chosen: Set your 6 in slot 17 (root value 0.063). Top alternatives: Set your 6 in slot 17 (v=0.15, n=560); Set your 4 in slot 17 (v=0.025, n=242); Set your 8 in slot 17 (v=-0.049, n=162); Set your 12 in slot 17 (v=-0.543, n=35)
-
-### game 9000, ply 15, player 0: swing -1.02 (self)
-Situation:
-Turn 16 of 20 (Player 0 to set; you are Player 0). Pool: slots 16-19; the press reveals slot 16 after this placement.
-Score: you 4, opponent 7. Longest line: you 2, opponent 3.
-Tide: Rising. Open line: length 1, last tile 3, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:empty 3:Y6 4:O4 5:O12 6:Y1 7:empty 8:Y9 9:O10 10:O11 11:Y7 12:Y2 13:O6 14:O2 15:Y3 16:Y1(hidden) 17:O? 18:O? 19:. 20:. 21:. 22:. 23:.
-Your hand: 5, 5, 8
-Opponent hand: 2 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 3, 4, 7, 8, 9, 10, 11, 12
-Chosen: Set your 8 in slot 19 (root value -0.868). Top alternatives: Set your 8 in slot 19 (v=-0.833, n=743); Set your 5 in slot 19 (v=-0.969, n=256)
-
-### game 9010, ply 6, player 1: swing +1.02 (vs_opponent_view)
-Situation:
-Turn 7 of 20 (Player 1 to set; you are Player 1). Pool: slots 7-10; the press reveals slot 7 after this placement.
-Score: you 0, opponent 3. Longest line: you 0, opponent 2.
-Tide: Rising. Open line: length 1, last tile 5, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:O10 2:empty 3:Y3 4:O2 5:empty 6:Y5 7:. 8:O? 9:Y7(hidden) 10:. 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 1, 4, 4, 6, 8, 9, 12
-Opponent hand: 7 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 11, 12
-Chosen: Set your 1 in slot 10 (root value 0.352). Top alternatives: Set your 1 in slot 10 (v=0.564, n=798); Set your 8 in slot 10 (v=-0.182, n=33); Set your 4 in slot 7 (revealed immediately) (v=-0.25, n=28); Set your 4 in slot 10 (v=-0.348, n=23)
-
-### game 9005, ply 9, player 1: swing +1.02 (vs_opponent_view)
-Situation:
-Turn 10 of 20 (Player 1 to set; you are Player 1). Pool: slots 10-13; the press reveals slot 10 after this placement.
-Score: you 1, opponent 3. Longest line: you 1, opponent 2.
-Tide: Falling. Open line: length 2, last tile 4, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:O12 3:Y12 4:O4 5:empty 6:Y5 7:empty 8:O5 9:Y4 10:Y11(hidden) 11:O? 12:O? 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 1, 3, 6, 7, 10, 10
-Opponent hand: 5 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 2, 2, 3, 6, 7, 8, 8, 9, 9, 11
-Chosen: Set your 3 in slot 13 (root value 0.372). Top alternatives: Set your 3 in slot 13 (v=0.417, n=278); Set your 7 in slot 13 (v=0.409, n=269); Set your 6 in slot 13 (v=0.407, n=268); Set your 10 in slot 13 (v=0.287, n=143)
-
-### game 9008, ply 13, player 1: swing +1.01 (vs_opponent_view)
-Situation:
-Turn 14 of 20 (Player 1 to set; you are Player 1). Pool: slots 14-17; the press reveals slot 14 after this placement.
-Score: you 3, opponent 6. Longest line: you 1, opponent 2.
-Tide: Falling. Open line: length 1, last tile 5, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:Y8 3:empty 4:O10 5:empty 6:Y7 7:O8 8:O1 9:Y2 10:Y1 11:O3 12:O12 13:Y5 14:Y11(hidden) 15:O? 16:O? 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 2, 5, 10, 11
-Opponent hand: 3 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 3, 4, 4, 6, 6, 7, 9, 9, 12
-Chosen: Set your 11 in slot 17 (root value 0.42). Top alternatives: Set your 11 in slot 17 (v=0.515, n=791); Set your 10 in slot 17 (v=0.128, n=86); Set your 5 in slot 17 (v=0.059, n=68); Set your 2 in slot 17 (v=-0.037, n=54)
-
-### game 9005, ply 8, player 0: swing +1.00 (vs_opponent_view)
+### game 9008, ply 8, player 0: swing +0.74 (vs_opponent_view)
 Situation:
 Turn 9 of 20 (Player 0 to set; you are Player 0). Pool: slots 9-12; the press reveals slot 9 after this placement.
-Score: you 3, opponent 1. Longest line: you 2, opponent 1.
-Tide: Falling. Open line: length 1, last tile 5, crest you.
+Score: you 4, opponent 1. Longest line: you 2, opponent 1.
+Tide: Rising. Open line: length 1, last tile 10, crest opponent.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:Y12 3:O12 4:Y4 5:empty 6:O5 7:empty 8:Y5 9:O? 10:O? 11:Y3(hidden) 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 2, 7, 8, 9, 9, 11
-Opponent hand: 6 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 1, 2, 3, 4, 6, 6, 7, 8, 10, 10, 11
-Chosen: Set your 11 in slot 12 (root value 0.644). Top alternatives: Set your 11 in slot 12 (v=0.747, n=799); Set your 9 in slot 12 (v=0.44, n=116); Set your 8 in slot 12 (v=0.1, n=40); Set your 7 in slot 12 (v=-0.067, n=30)
-
-### game 9008, ply 7, player 0: swing +1.00 (vs_opponent_view)
-Situation:
-Turn 8 of 20 (Player 0 to set; you are Player 0). Pool: slots 8-11; the press reveals slot 8 after this placement.
-Score: you 1, opponent 1. Longest line: you 1, opponent 1.
-Tide: Rising. Open line: length 2, last tile 8, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:O8 3:empty 4:Y10 5:empty 6:O7 7:Y8 8:Y1(hidden) 9:O? 10:O? 11:. 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
-Your hand: 3, 3, 4, 4, 9, 9, 12
-Opponent hand: 6 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 1, 2, 2, 5, 5, 6, 6, 7, 10, 11, 11, 12
-Chosen: Set your 3 in slot 11 (root value 0.468). Top alternatives: Set your 3 in slot 11 (v=0.57, n=581); Set your 4 in slot 11 (v=0.408, n=218); Set your 9 in slot 11 (v=0.272, n=114); Set your 12 in slot 11 (v=0.198, n=86)
-
-### game 9008, ply 15, player 0: swing +0.98 (vs_opponent_view)
-Situation:
-Turn 16 of 20 (Player 0 to set; you are Player 0). Pool: slots 16-19; the press reveals slot 16 after this placement.
-Score: you 6, opponent 5. Longest line: you 2, opponent 1.
-Tide: Falling. Open line: length 1, last tile 9, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:O8 3:empty 4:Y10 5:empty 6:O7 7:Y8 8:Y1 9:O2 10:O1 11:Y3 12:Y12 13:O5 14:O11 15:Y9 16:Y4(hidden) 17:O? 18:O? 19:. 20:. 21:. 22:. 23:.
-Your hand: 3, 4, 9
-Opponent hand: 2 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 2, 5, 6, 6, 7, 10, 11, 12
-Chosen: Set your 9 in slot 19 (root value 0.452). Top alternatives: Set your 9 in slot 19 (v=0.479, n=405); Set your 4 in slot 19 (v=0.457, n=352); Set your 3 in slot 19 (v=0.401, n=242)
-
-### game 9008, ply 16, player 0: swing +0.98 (vs_opponent_view)
-Situation:
-Turn 17 of 20 (Player 0 to set; you are Player 0). Pool: slots 17-20; the press reveals slot 17 after this placement.
-Score: you 6, opponent 5. Longest line: you 2, opponent 1.
-Tide: Falling. Open line: length 2, last tile 4, crest you.
-Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:O8 3:empty 4:Y10 5:empty 6:O7 7:Y8 8:Y1 9:O2 10:O1 11:Y3 12:Y12 13:O5 14:O11 15:Y9 16:Y4 17:O? 18:O? 19:Y9(hidden) 20:. 21:. 22:. 23:.
-Your hand: 3, 4
-Opponent hand: 2 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 2, 5, 6, 6, 7, 10, 11, 12
-Chosen: Set your 4 in slot 20 (root value 0.451). Top alternatives: Set your 4 in slot 20 (v=0.45, n=500); Set your 3 in slot 20 (v=0.453, n=499)
+  1:empty 2:empty 3:O7 4:Y10 5:O1 6:Y4 7:Y1 8:O10 9:O? 10:. 11:Y12(hidden) 12:. 13:. 14:. 15:. 16:. 17:. 18:. 19:. 20:. 21:. 22:. 23:.
+Your hand: 3, 3, 4, 8, 9, 9
+Opponent hand: 6 tiles.
+Chosen: Set your 3 in slot 10 (root value 0.696). Top alternatives: Set your 3 in slot 10 (v=0.735, n=868); Set your 4 in slot 10 (v=0.665, n=92); Set your 9 in slot 10 (v=0.141, n=11); Set your 4 in slot 12 (v=0.157, n=8)
 
 ## Example complete games (move list with values)
 ### game 9000 result [-1.0, 1.0]
- 0 P0: Set your 6 in slot 3  (v=-0.211)
- 1 P1: Set your 4 in slot 4  (v=-0.036)
- 2 P1: Set your 12 in slot 5  (v=-0.004)
- 3 P0: Set your 1 in slot 6  (v=-0.313)
- 4 P0: Set your 9 in slot 8  (v=-0.115)
- 5 P1: Set your 10 in slot 9  (v=-0.113)
- 6 P1: Set your 11 in slot 10  (v=0.089)
- 7 P0: Set your 7 in slot 11  (v=0.269)
- 8 P0: Set your 2 in slot 12  (v=0.467)
- 9 P1: Set your 6 in slot 13  (v=0.309)
-10 P1: Set your 2 in slot 14  (v=0.394)
-11 P0: Set your 3 in slot 15  (v=0.148)
-12 P0: Set your 1 in slot 16  (v=0.149)
-13 P1: Set your 7 in slot 17  (v=0.592)
-14 P1: Set your 11 in slot 18  (v=0.63)
-15 P0: Set your 8 in slot 19  (v=-0.868)
-16 P0: Set your 5 in slot 20  (v=None)
-17 P1: Set your 3 in slot 21  (v=0.793)
-18 P1: Set your 8 in slot 22  (v=None)
-19 P0: Set your 5 in slot 23  (v=None)
+ 0 P0: Set your 5 in slot 4  (v=-0.16)
+ 1 P1: Set your 4 in slot 3  (v=0.159)
+ 2 P1: Set your 12 in slot 5  (v=0.127)
+ 3 P0: Set your 3 in slot 7  (v=-0.087)
+ 4 P0: Set your 8 in slot 6  (v=-0.129)
+ 5 P1: Set your 6 in slot 9  (v=0.28)
+ 6 P1: Set your 10 in slot 10  (v=0.194)
+ 7 P0: Set your 1 in slot 11  (v=0.26)
+ 8 P0: Set your 1 in slot 12  (v=0.241)
+ 9 P1: Set your 3 in slot 13  (v=0.624)
+10 P1: Set your 11 in slot 14  (v=0.656)
+11 P0: Set your 5 in slot 15  (v=-0.514)
+12 P0: Set your 2 in slot 16  (v=-0.499)
+13 P1: Set your 8 in slot 17  (v=0.791)
+14 P1: Set your 2 in slot 18  (v=0.833)
+15 P0: Set your 7 in slot 19  (v=-0.852)
+16 P0: Set your 9 in slot 20  (v=-0.857)
+17 P1: Set your 11 in slot 21  (v=0.877)
+18 P1: Set your 7 in slot 22  (v=None)
+19 P0: Set your 6 in slot 23  (v=None)
 Final position:
-history=[4, 7, 0, 2, 5, 9, 2, 5, 6, 11, 0, 10, 1, 10, 4, 6, 7, 3, 8, 1, 22, 14, 46, 2, 35, 39, 43, 27, 7, 23, 7, 11, 3, 27, 43, 31, 19, 11, 31, 19]
+history=[4, 7, 0, 2, 5, 9, 2, 5, 6, 11, 0, 10, 1, 10, 4, 6, 7, 3, 8, 1, 19, 13, 46, 11, 29, 23, 39, 3, 3, 11, 43, 19, 7, 31, 7, 27, 35, 43, 27, 23]
 P0 view:
 Game over.
 Score: you 7, opponent 13. Longest line: you 2, opponent 3.
 Tide: Falling. No line is open.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:empty 3:Y6 4:O4 5:O12 6:Y1 7:empty 8:Y9 9:O10 10:O11 11:Y7 12:Y2 13:O6 14:O2 15:Y3 16:Y1 17:O7 18:O11 19:Y8 20:Y5 21:O3 22:O8 23:Y5
+  1:empty 2:empty 3:O4 4:Y5 5:O12 6:Y8 7:Y3 8:empty 9:O6 10:O10 11:Y1 12:Y1 13:O3 14:O11 15:Y5 16:Y2 17:O8 18:O2 19:Y7 20:Y9 21:O11 22:O7 23:Y6
 Your hand: empty
-Opponent hand: 0 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 4, 9, 10, 12
+Opponent hand: 0 tiles.
 P1 view:
 Game over.
 Score: you 13, opponent 7. Longest line: you 3, opponent 2.
 Tide: Falling. No line is open.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:empty 3:O6 4:Y4 5:Y12 6:O1 7:empty 8:O9 9:Y10 10:Y11 11:O7 12:O2 13:Y6 14:Y2 15:O3 16:O1 17:Y7 18:Y11 19:O8 20:O5 21:Y3 22:Y8 23:O5
+  1:empty 2:empty 3:Y4 4:O5 5:Y12 6:O8 7:O3 8:empty 9:Y6 10:Y10 11:O1 12:O1 13:Y3 14:Y11 15:O5 16:O2 17:Y8 18:Y2 19:O7 20:O9 21:Y11 22:Y7 23:O6
 Your hand: empty
-Opponent hand: 0 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 4, 9, 10, 12
+Opponent hand: 0 tiles.
 
 ### game 9001 result [1.0, -1.0]
- 0 P0: Set your 7 in slot 4  (v=0.241)
- 1 P1: Set your 12 in slot 5  (v=-0.227)
- 2 P1: Set your 2 in slot 6  (v=-0.034)
- 3 P0: Set your 1 in slot 7  (v=0.476)
- 4 P0: Set your 11 in slot 8  (v=0.616)
- 5 P1: Set your 4 in slot 9  (v=-0.33)
- 6 P1: Set your 8 in slot 10  (v=-0.301)
- 7 P0: Set your 8 in slot 11  (v=0.436)
- 8 P0: Set your 1 in slot 12  (v=0.625)
- 9 P1: Set your 7 in slot 13  (v=-0.059)
-10 P1: Set your 12 in slot 14  (v=0.098)
-11 P0: Set your 10 in slot 15  (v=0.114)
-12 P0: Set your 3 in slot 16  (v=0.22)
-13 P1: Set your 4 in slot 17  (v=-0.568)
-14 P1: Set your 5 in slot 18  (v=-0.609)
-15 P0: Set your 9 in slot 19  (v=-0.171)
-16 P0: Set your 10 in slot 20  (v=-0.047)
-17 P1: Set your 6 in slot 21  (v=None)
-18 P1: Set your 6 in slot 22  (v=None)
-19 P0: Set your 9 in slot 23  (v=None)
+ 0 P0: Set your 9 in slot 1 (revealed immediately)  (v=0.317)
+ 1 P1: Set your 6 in slot 2 (revealed immediately)  (v=-0.21)
+ 2 P1: Set your 5 in slot 6  (v=-0.226)
+ 3 P0: Set your 11 in slot 7  (v=0.361)
+ 4 P0: Set your 9 in slot 8  (v=0.434)
+ 5 P1: Set your 12 in slot 9  (v=0.103)
+ 6 P1: Set your 2 in slot 10  (v=0.157)
+ 7 P0: Set your 1 in slot 11  (v=0.666)
+ 8 P0: Set your 8 in slot 12  (v=0.683)
+ 9 P1: Set your 4 in slot 13  (v=-0.328)
+10 P1: Set your 12 in slot 14  (v=-0.213)
+11 P0: Set your 7 in slot 15  (v=0.887)
+12 P0: Set your 1 in slot 16  (v=0.924)
+13 P1: Set your 6 in slot 17  (v=-0.868)
+14 P1: Set your 7 in slot 18  (v=-0.889)
+15 P0: Set your 10 in slot 19  (v=0.942)
+16 P0: Set your 3 in slot 20  (v=0.952)
+17 P1: Set your 8 in slot 21  (v=-0.952)
+18 P1: Set your 4 in slot 22  (v=None)
+19 P0: Set your 10 in slot 23  (v=None)
 Final position:
-history=[0, 3, 7, 6, 8, 5, 9, 11, 6, 5, 9, 11, 2, 4, 0, 3, 10, 7, 8, 1, 27, 47, 7, 3, 43, 15, 31, 31, 3, 27, 47, 39, 11, 15, 19, 35, 39, 23, 23, 35]
+history=[0, 3, 7, 6, 8, 5, 9, 11, 6, 5, 9, 11, 2, 4, 0, 3, 10, 7, 8, 1, 32, 20, 19, 43, 35, 47, 7, 3, 31, 15, 47, 27, 3, 23, 27, 39, 11, 31, 15, 39]
 P0 view:
 Game over.
-Score: you 13, opponent 7. Longest line: you 4, opponent 2.
+Score: you 14, opponent 6. Longest line: you 3, opponent 1.
 Tide: Rising. No line is open.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:empty 3:empty 4:Y7 5:O12 6:O2 7:Y1 8:Y11 9:O4 10:O8 11:Y8 12:Y1 13:O7 14:O12 15:Y10 16:Y3 17:O4 18:O5 19:Y9 20:Y10 21:O6 22:O6 23:Y9
+  1:Y9 2:O6 3:empty 4:empty 5:empty 6:O5 7:Y11 8:Y9 9:O12 10:O2 11:Y1 12:Y8 13:O4 14:O12 15:Y7 16:Y1 17:O6 18:O7 19:Y10 20:Y3 21:O8 22:O4 23:Y10
 Your hand: empty
-Opponent hand: 0 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 2, 3, 5, 11
+Opponent hand: 0 tiles.
 P1 view:
 Game over.
-Score: you 7, opponent 13. Longest line: you 2, opponent 4.
+Score: you 6, opponent 14. Longest line: you 1, opponent 3.
 Tide: Rising. No line is open.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:empty 3:empty 4:O7 5:Y12 6:Y2 7:O1 8:O11 9:Y4 10:Y8 11:O8 12:O1 13:Y7 14:Y12 15:O10 16:O3 17:Y4 18:Y5 19:O9 20:O10 21:Y6 22:Y6 23:O9
+  1:O9 2:Y6 3:empty 4:empty 5:empty 6:Y5 7:O11 8:O9 9:Y12 10:Y2 11:O1 12:O8 13:Y4 14:Y12 15:O7 16:O1 17:Y6 18:Y7 19:O10 20:O3 21:Y8 22:Y4 23:O10
 Your hand: empty
-Opponent hand: 0 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 2, 3, 5, 11
+Opponent hand: 0 tiles.
 
 ### game 9002 result [-1.0, 1.0]
- 0 P0: Set your 3 in slot 4  (v=-0.117)
- 1 P1: Set your 5 in slot 3  (v=0.219)
- 2 P1: Set your 12 in slot 5  (v=0.237)
- 3 P0: Set your 1 in slot 7  (v=-0.171)
- 4 P0: Set your 10 in slot 6  (v=0.019)
- 5 P1: Set your 8 in slot 8  (v=0.209)
- 6 P1: Set your 11 in slot 9  (v=0.366)
- 7 P0: Set your 4 in slot 10  (v=-0.216)
- 8 P0: Set your 2 in slot 12  (v=-0.223)
- 9 P1: Set your 10 in slot 13  (v=0.432)
-10 P1: Set your 12 in slot 14  (v=0.714)
-11 P0: Set your 8 in slot 15  (v=-0.321)
-12 P0: Set your 2 in slot 16  (v=-0.094)
-13 P1: Set your 7 in slot 17  (v=0.751)
-14 P1: Set your 1 in slot 18  (v=0.765)
-15 P0: Set your 5 in slot 19  (v=-0.589)
-16 P0: Set your 9 in slot 20  (v=-0.62)
-17 P1: Set your 6 in slot 21  (v=0.776)
-18 P1: Set your 9 in slot 22  (v=None)
+ 0 P0: Set your 9 in slot 4  (v=-0.042)
+ 1 P1: Set your 10 in slot 5  (v=0.625)
+ 2 P1: Set your 12 in slot 6  (v=0.732)
+ 3 P0: Set your 2 in slot 7  (v=0.528)
+ 4 P0: Set your 1 in slot 8  (v=0.605)
+ 5 P1: Set your 5 in slot 9  (v=0.826)
+ 6 P1: Set your 12 in slot 10  (v=0.873)
+ 7 P0: Set your 8 in slot 11  (v=-0.149)
+ 8 P0: Set your 2 in slot 12  (v=-0.06)
+ 9 P1: Set your 8 in slot 13  (v=0.728)
+10 P1: Set your 11 in slot 14  (v=0.779)
+11 P0: Set your 5 in slot 15  (v=-0.185)
+12 P0: Set your 3 in slot 16  (v=-0.16)
+13 P1: Set your 1 in slot 17  (v=0.607)
+14 P1: Set your 9 in slot 18  (v=0.63)
+15 P0: Set your 4 in slot 19  (v=-0.423)
+16 P0: Set your 10 in slot 20  (v=-0.432)
+17 P1: Set your 6 in slot 21  (v=0.898)
+18 P1: Set your 7 in slot 22  (v=None)
 19 P0: Set your 4 in slot 23  (v=None)
 Final position:
-history=[3, 4, 1, 5, 7, 11, 2, 11, 0, 0, 1, 7, 4, 8, 8, 6, 9, 9, 3, 10, 11, 17, 46, 3, 37, 30, 42, 14, 7, 39, 47, 31, 7, 27, 3, 19, 35, 23, 35, 15]
+history=[3, 4, 1, 5, 7, 11, 2, 11, 0, 0, 1, 7, 4, 8, 8, 6, 9, 9, 3, 10, 35, 39, 47, 7, 3, 19, 47, 31, 7, 31, 43, 19, 11, 3, 35, 15, 39, 23, 27, 15]
 P0 view:
 Game over.
-Score: you 9, opponent 11. Longest line: you 2, opponent 3.
+Score: you 7, opponent 13. Longest line: you 2, opponent 3.
 Tide: Falling. No line is open.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:empty 3:O5 4:Y3 5:O12 6:Y10 7:Y1 8:O8 9:O11 10:Y4 11:empty 12:Y2 13:O10 14:O12 15:Y8 16:Y2 17:O7 18:O1 19:Y5 20:Y9 21:O6 22:O9 23:Y4
+  1:empty 2:empty 3:empty 4:Y9 5:O10 6:O12 7:Y2 8:Y1 9:O5 10:O12 11:Y8 12:Y2 13:O8 14:O11 15:Y5 16:Y3 17:O1 18:O9 19:Y4 20:Y10 21:O6 22:O7 23:Y4
 Your hand: empty
-Opponent hand: 0 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 3, 6, 7, 11
+Opponent hand: 0 tiles.
 P1 view:
 Game over.
-Score: you 11, opponent 9. Longest line: you 3, opponent 2.
+Score: you 13, opponent 7. Longest line: you 3, opponent 2.
 Tide: Falling. No line is open.
 Bed (Y = yours, O = opponent's, ? = face-down unknown, (hidden) = your face-down tile, . = empty unrevealed slot):
-  1:empty 2:empty 3:Y5 4:O3 5:Y12 6:O10 7:O1 8:Y8 9:Y11 10:O4 11:empty 12:O2 13:Y10 14:Y12 15:O8 16:O2 17:Y7 18:Y1 19:O5 20:O9 21:Y6 22:Y9 23:O4
+  1:empty 2:empty 3:empty 4:O9 5:Y10 6:Y12 7:O2 8:O1 9:Y5 10:Y12 11:O8 12:O2 13:Y8 14:Y11 15:O5 16:O3 17:Y1 18:Y9 19:O4 20:O10 21:Y6 22:Y7 23:O4
 Your hand: empty
-Opponent hand: 0 tiles. Values not yet seen by you (opponent's hand/face-down tiles or the 4 set-aside): 3, 6, 7, 11
+Opponent hand: 0 tiles.

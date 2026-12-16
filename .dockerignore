@@ -1,0 +1,10 @@
+.git
+**/__pycache__
+.pytest_cache
+data/llm_cache
+data/llm_cache_mock
+data/spend_ledger.jsonl
+archive
+membench/results
+results/experiments/**/moves.jsonl
+results/experiments/**/novelty.jsonl

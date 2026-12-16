@@ -1,51 +1,49 @@
 ## Core principles
-
-- **Every farm has a deadline: field elevation e means you must harvest by your last action in round e.** Losing a token to a flood loses the points and also a third of your sowing capacity for the rest of the game.
-- **Growth 3 needs three round-ends, so sow on fields with elevation at least current round + 3.** A farm sown in round r on elevation e can reach growth e − r at most.
-- **Keep all three farms working.** An idle token in supply earns nothing. After each harvest, resow at once, ideally in the same round.
-- **Silt is the bonus that decides close games.** Fields that sit beside several floods pile up silt. Harvesting resets silt, so a long-lived farm on a silty field is worth 5-6 points.
-- **Know where elevation 8 is.** The elevation-8 field never floods, collects silt all game, and scores automatically at the end. Holding it is the single biggest edge.
-- **Survey only when the answer changes what you do.** A survey costs an action and tells the opponent that you did not know that field.
-- **Passing is a real move.** Once your farms are placed and nothing is due this round, pass. Don't waste an action on a pointless early harvest.
+- **Farms, not actions, are scarce.** Strong games are full of Passes; a flooded farm loses its crop and every future crop.
+- **Sow where elevation ≥ current round + 3.** A farm needs three round-ends to reach growth 3, so a round-r farm is fully harvestable only if its field survives to round r+3.
+- **Bank full-grown farms on fields that might flood.** Past growth 3, waiting adds only silt (0-1 a round) while risking 4-5 points and the token.
+- **Never leave a farm idle in supply midgame.** Surveying or passing instead wastes a round of growth.
+- **Silt follows floods.** Fields beside low-elevation fields, or stranded between flooded gaps, collect silt. Among safe fields, prefer those.
+- **The elevation-8 field is the best real estate.** It never floods, collects silt from many floods, and its farm scores automatically at the end.
+- **Survey to make a decision.** Good surveys target a field holding your own farm (harvest now or wait?) or one you are about to sow.
 
 ## Openings
-
-- In round 1, sow on the fields you were dealt with high elevations (5-8). Every early round-end adds growth, so tempo matters most here.
-- If you were dealt only low fields, sow on unknown fields instead. Each unseen field is more likely high than low once you know where the low ones are. Fields next to a known low field are good picks because they will collect silt when it floods.
-- Never sow on a field you know has elevation 1 or 2 unless you plan to harvest it right away for silt.
-- Use the spare action in rounds 1-2 to survey a field you are thinking of sowing, or to find the elevation-8 field.
+Round 1 is almost all Sows. Get all three farms on the board by early round 2, because each needs three round-ends to mature.
+- Sow your known elevation 4-7 fields first, preferring ones next to a known low field (1-3), which will feed them silt. A round-1 farm there is harvested at growth 3 in round 4. On elevation 7 you can re-sow in round 4 for a second full crop in round 7.
+- If you were shown the elevation-8 field, claim it in round 1 or 2.
+- Player 0 sows the single best field first. Player 1 then has two Sows in a row and should take its two best fields immediately.
+- A known elevation-3 field is an acceptable third Sow (harvest in round 3 for growth 2 + silt). Never sow a known 1 or 2.
+- Without a third safe field, sow an unknown field the opponent has neither sown nor surveyed, and plan to Survey it in round 2-3.
+- With all farms out, Pass or Survey in round 2. Don't harvest a growth-0/1 farm just to act.
 
 ## Key situations
-
-1. **Deadline round for your farm.** Its field's elevation equals the current round. Harvest it now, even at growth 1-2, then resow the freed token on a high field.
-2. **Mature farm on a high field.** Growth 3, plenty of rounds left. Harvest it if the token could start a new full-growth farm somewhere else. Leave it if no good field is open, since silt keeps building.
-3. **Unknown field under your farm in the middle game.** Count which elevations are still unlocated. If the field could flood this round, survey it or harvest it. If every remaining possibility is high, leave it alone.
-4. **Elevation-8 field is open.** Sow it right away, even late; it blocks the opponent and pays out at the end. If the opponent holds it, don't spend actions trying to take it.
-5. **Late open high field (elevation 6-7) in rounds 4-5.** Sowing it is often the best move on the board: it banks 2-3 growth plus silt from neighbouring floods.
-6. **All farms placed, nothing due.** Pass, or survey a field you might sow after your next harvest.
-7. **Silty neighbour about to flood.** If the field next to a coming flood holds your mature farm, wait one more round-end for the extra silt.
+1. **Growth-3 farm on a field of unknown elevation, rounds 4-5.** Harvest now. Banking 4-5 points clearly beats surveying or passing for silt.
+2. **Your field floods this round.** If your farm's field is (or must be) elevation r in round r, harvest it by your last action of the round, whatever its growth. For the Other player that is action 3.
+3. **Spare farm in supply.** Sow it at once on the safest empty field, ideally one surviving three more round-ends.
+4. **Blind farm on the board.** Survey its field before the harvest decision arrives. That settles whether to harvest early or wait.
+5. **Deducing the next flood.** In round r, list the unflooded fields and strike those whose elevation you know is not r. If one candidate remains, or the opponent harvests a field early, you know which field floods.
+6. **Harvest-and-resow.** A round-4 harvest frees a token. Re-sow on elevation ≥7 for another full crop, or on any field surviving the next round-end for 1-2 quick points. As the Other player, harvest and re-sow with your consecutive actions so the field never sits open.
+7. **High-silt field.** A field with silt 2+ is worth 5-7 at growth 3. Take it when it is empty and known safe.
 
 ## Reading the opponent
-
-- **A survey of field f means the opponent was not dealt f.** Their surveys tell you which fields they were dealt, and therefore which elevations they may know.
-- **Sowing without surveying first usually means they know the field is high.** Treat it as a hint that the field is elevation 5+, or even 8.
-- **An early or partial harvest (growth 1-2) means that field floods this round or next.** Use it to narrow down where the unlocated elevations are.
-- **A farm they leave untouched for a long time** suggests a very high field, often the elevation-8 field.
-- **Your moves leak the same information.** Sow known-high fields early, before they can be read as a signal. Now and then harvest on a schedule that doesn't give away the exact elevation. Don't survey a field and then sow it at once if you can help it.
+- **A Survey of field f** proves they were not shown f. Each Survey narrows down their three known fields.
+- **Early Sows** are usually on fields they know are high. A growth-3 farm they leave alone while a flood threatens is probably on elevation 7 or 8.
+- **A Harvest below growth 3** almost always means that field floods this round, so your other farms are safe from this flood.
+- **An empty, silted field they avoid** may be one they know is low.
+- **A late Sow they keep** (round 4+) suggests elevation 7 or 8.
+- **Your actions leak the same.** A Sow announces a safe field but also blocks it, so that leak is cheap. The costly leak is harvesting a known-high field and leaving it empty for the opponent.
 
 ## Common mistakes
-
-- **Letting a farm flood.** Track every farm's deadline. In rounds where the opponent acts last, your last action comes earlier than you think.
-- **Sowing late on a low field.** In round 4, a field with elevation 5 gives at most 1 growth. Sow higher, or pass.
-- **Harvesting at growth 3 too early on a field with rounds of life left.** If you have nowhere to resow, waiting costs nothing and adds silt.
-- **Over-surveying.** Three surveys in a row while tokens sit in supply loses tempo. Sow first and survey with spare actions.
-- **Leaving tokens in supply in rounds 1-3.** Early sows are worth the most growth.
-- **Ignoring the elevation-8 field.** Finding it and sowing it late still beats a harvest worth 2 points.
+1. **Sowing blind while known-high fields are free.** Use your known elevation 4-8 fields first.
+2. **Holding a growth-3 farm for silt on an uncertain field.** Bank it unless you know it is above the current round.
+3. **Harvesting early with no flood threat.** Wait for growth 3.
+4. **Missing the deadline in snake order.** Harvest a farm on elevation e by your final action in round e.
+5. **Surveys that change nothing**, such as fields you will never farm or ones already deducible from floods.
+6. **Leaving the elevation-8 field empty late.** Occupy it by round 5 if you can.
+7. **Harvesting your elevation-8 farm in round 7.** That throws away the last growth tick and silt. Let it score automatically.
 
 ## Endgame
-
-- From round 5 on, few fields remain. Most actions are passes, a final harvest just before each flood, and resowing on whatever high field is left.
-- Count exact points. Each field left is worth its growth plus silt, and the elevation-8 farm scores automatically. Know who wins before you choose.
-- Remember the action order: odd rounds end with P0, even rounds end with P1. The player who acts last can harvest and resow after seeing the other's moves.
-- In round 7, a farm on the elevation-8 field is the only one that matters after the last flood. Make sure yours is on it before the opponent sows there.
-- Low-value grabs (sow, then harvest for 0-1 points) are fine late if they deny the opponent a field or win by one point.
+From round 5, few fields remain and elevations are mostly known by elimination: after round 5's flood, three fields hold elevations 6, 7 and 8. Most actions become Passes.
+- Harvest each remaining farm in its flood round, and leave the elevation-8 farm alone.
+- Tokens are worthless after the game, so a lost one costs almost nothing now. Sow any empty field that survives one more round-end. A round-6 Sow on the elevation-7 field harvests in round 7 for growth 1 + silt, and a round-7 Sow on an empty elevation-8 field scores growth 1 + silt automatically.
+- Count the score every round. Ties are draws, and Player 0's 1-point komi decides close games. When ahead, occupy the elevation-8 and high-silt fields to deny them. When behind, take risks: sow unknown fields and delay banking for silt.

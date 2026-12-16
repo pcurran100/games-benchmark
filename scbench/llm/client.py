@@ -3,6 +3,15 @@
 Providers
 ---------
 anthropic   Anthropic Messages API (needs ANTHROPIC_API_KEY or SDK-resolvable creds)
+python      bring your own model: extra field `callable: "my_package.my_module:generate"`, a function
+            generate(context: str, question: str, max_new_tokens: int, **kwargs) -> str. Same
+            context/question split as hf; any other config fields are passed as kwargs. Use this
+            to plug in a model or KV-cache method that is not built on kvpress.
+hf          local open-weights model (Hugging Face transformers) run through NVIDIA kvpress, with an
+            optional KV-cache compression "press" (extra field kv_press: {name: SnapKVPress,
+            compression_ratio: 0.5, ...}); fields device ("auto"/"cuda"/"cpu"), dtype ("bfloat16"/...)
+            Needs the [hf] extra. The prompt is split at QUESTION_MARKER: everything before it is the
+            context the press compresses, everything after it (current decision) is never compressed.
 openai      OpenAI Chat Completions; also any OpenAI-compatible server via base_url
             (vLLM, OpenRouter, Together, local llama.cpp ...)
 claude_cli  shells out to `claude -p` (uses a logged-in Claude Code; no key)
@@ -43,6 +52,29 @@ PRICES = {
     "gpt-4o-mini": (0.15, 0.6),
     "mock": (0.0, 0.0),
 }
+
+
+# Models that accept the server-side refusal fallback ("fallbacks": "default").
+FALLBACK_MODELS = {"claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
+
+
+# The harness puts this line between the compressible context (rules, book, history, notes) and the
+# current decision (situation, legal moves, task). The hf provider compresses only the part before it.
+QUESTION_MARKER = "=== CURRENT DECISION ==="
+
+_HF_PIPES = {}  # (model, device, dtype) -> kvpress pipeline, one per process
+
+
+def _import_target(target: str):
+    """'pkg.module:attr' -> attr. The working directory is importable, as with `python -m`, so user code in
+    the run directory (e.g. examples/my_model.py) is found when running the installed `scbench` command."""
+    import importlib
+    import os
+    import sys
+    if os.getcwd() not in sys.path:
+        sys.path.insert(0, os.getcwd())
+    mod, attr = target.split(":", 1)
+    return getattr(importlib.import_module(mod), attr)
 
 
 class BudgetExceeded(RuntimeError):
@@ -98,7 +130,7 @@ class SpendTracker:
         return s
 
     def check(self, provider: str, model: str):
-        if provider == "mock":
+        if provider in ("mock", "hf", "python"):  # offline / local models cost nothing
             return
         if PRICES.get(model, (1, 1)) == (0.0, 0.0):
             return
@@ -134,6 +166,8 @@ class LLMClient:
         cfg = self.cfg
         params = {"max_tokens": max_tokens or cfg.max_tokens, "effort": cfg.effort,
                   "temperature": cfg.temperature, "seed": seed, "salt": cfg.cache_salt}
+        if cfg.extra:
+            params["extra"] = cfg.extra          # e.g. kv_press settings, device: part of the cache key
         key = hashlib.sha256(json.dumps(
             [cfg.provider, cfg.model, system, messages, params], sort_keys=True).encode()).hexdigest()
         path = self.cache_dir / key[:2] / f"{key}.json"
@@ -174,7 +208,13 @@ class LLMClient:
             kw["system"] = system
         if params["effort"]:
             kw["output_config"] = {"effort": params["effort"]}
-        r = self._client.messages.create(**kw)
+        if self.cfg.model in FALLBACK_MODELS:
+            # Server-side refusal fallback (beta): a refused move is retried on a fallback model chosen
+            # by refusal category, instead of becoming an unparseable answer.
+            r = self._client.beta.messages.create(**kw, betas=["server-side-fallback-2026-07-01"],
+                                                  fallbacks="default")
+        else:
+            r = self._client.messages.create(**kw)
         if r.stop_reason == "refusal":
             text = ""
         else:
@@ -198,6 +238,70 @@ class LLMClient:
                            output_tokens=getattr(u, "completion_tokens", 0),
                            model=self.cfg.model, provider="openai",
                            stop_reason=r.choices[0].finish_reason or "")
+
+    def _call_hf(self, messages, system, params):
+        """Local open-weights model through kvpress. Greedy decoding (deterministic)."""
+        import kvpress  # noqa: F401  (registers the "kv-press-text-generation" pipeline)
+        import torch
+        from transformers import pipeline
+        ex = self.cfg.extra
+        device = ex.get("device", "auto")
+        dtype = ex.get("dtype", "auto")
+        key = (self.cfg.model, device, dtype)
+        if key not in _HF_PIPES:
+            kw = {"model": self.cfg.model, "model_kwargs": {"dtype": dtype if dtype == "auto" else getattr(torch, dtype)}}
+            if device == "auto":
+                kw["device_map"] = "auto"
+            else:
+                kw["device"] = device
+            _HF_PIPES[key] = pipeline("kv-press-text-generation", **kw)
+        pipe = _HF_PIPES[key]
+        # first user message holds context + marker + question; later turns (retries, tool results) are
+        # appended to the uncompressed question
+        first = messages[0]["content"]
+        if QUESTION_MARKER in first:
+            context, question = first.split(QUESTION_MARKER, 1)
+            question = QUESTION_MARKER + question
+        else:
+            context, question = "", first
+        if system:
+            context = system + "\n\n" + context
+        for m in messages[1:]:
+            question += f"\n\n[{m['role']}]\n{m['content']}"
+        press = None
+        spec = ex.get("kv_press")
+        if spec:
+            spec = dict(spec)
+            name = spec.pop("name")
+            if ":" in name:                       # your own press: "my_package.my_module:MyPress"
+                press = _import_target(name)(**spec)
+            else:                                 # any press shipped with kvpress
+                press = getattr(kvpress, name)(**spec)
+        out = pipe(context, question=question, press=press, max_new_tokens=params["max_tokens"])
+        text = out["answer"]
+        tok = pipe.tokenizer
+        return LLMResponse(text=text, input_tokens=len(tok.encode(context + question)),
+                           output_tokens=len(tok.encode(text)), model=self.cfg.model, provider="hf",
+                           stop_reason="end_turn")
+
+    def _call_python(self, messages, system, params):
+        """Bring-your-own-model adapter (see module docstring)."""
+        ex = dict(self.cfg.extra)
+        gen = _import_target(ex.pop("callable"))
+        first = messages[0]["content"]
+        if QUESTION_MARKER in first:
+            context, question = first.split(QUESTION_MARKER, 1)
+            question = QUESTION_MARKER + question
+        else:
+            context, question = "", first
+        if system:
+            context = system + "\n\n" + context
+        for m in messages[1:]:
+            question += f"\n\n[{m['role']}]\n{m['content']}"
+        text = gen(context, question, params["max_tokens"], **ex)
+        return LLMResponse(text=str(text), input_tokens=len(context + question) // 4,
+                           output_tokens=len(str(text)) // 4, model=self.cfg.model, provider="python",
+                           stop_reason="end_turn")
 
     def _call_claude_cli(self, messages, system, params):
         prompt = "\n\n".join(m["content"] if isinstance(m["content"], str) else json.dumps(m["content"])

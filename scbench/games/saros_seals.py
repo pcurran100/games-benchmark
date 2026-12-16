@@ -35,6 +35,21 @@ Chance outcomes:
   steps 0-11: card id placed on Day 0..11 (cards 0-5 Sun 1-6, 6-11 Moon 1-6)
   steps 12-17: look Day (0-11) for P0 Season 1, P1 Season 1, P0 S2, P1 S2, P0 S3, P1 S3
                (P1's look avoids P0's Day in that Season)
+
+Revision v2 (15 Dec 2026)
+  * What changed: Player 0 starts the game with 2 points (KOMI); Player 1 starts with 0. Both
+    players are told this at setup and it shows in the scores. Nothing else changed.
+  * Why: filter (c) seat balance failed: in gmcts:200 self-play Player 0 scored 0.33 [0.26, 0.40]
+    over 160 games. Diagnosis (36 instrumented gmcts:200 self-play games): Player 0's mean final
+    margin was -2.1 points. No single round or action type caused it (own-claim points -0.5,
+    response points -0.8, the rest spread across the game; the first two Dawns showed no clear
+    gap). The edge is the second-mover advantage built into the fixed turn order: Player 0 must
+    commit first (it opens with a Claim or a Veil in ~95% of games, which reveals which Days it
+    knows before Player 1 has revealed anything), Player 1 always answers, and Player 1 is the
+    first to act after 6 of the 11 mid-game Dawns against 5 for Player 0 (Player 0's extra
+    first turn is round 1, before any card has been revealed). The alternating leads and the
+    unanswerable last turn of each round are central to the design, so the minimal fix is a
+    fixed starting compensation equal to the measured margin. Targets filter (c) only.
 """
 
 from __future__ import annotations
@@ -64,6 +79,7 @@ KW = 2.0        # heuristic value of a usable known (unclaimed, undawned) Day
 LANT_W = 0.8
 VEIL_W = 0.5
 SEAL_W = 0.4    # a free Seal (keeps rollouts from tying Seals up in zero-value guesses)
+KOMI = 2        # Revision v2: Player 0's starting points (compensation for moving first)
 
 
 def cname(c):
@@ -93,7 +109,7 @@ class SarosState(SCState):
         self.seals = [4, 4]                  # free Seals
         self.lant = [3, 3]
         self.veils = [3, 3]
-        self.score = [0, 0]
+        self.score = [KOMI, 0]               # Revision v2: first-player compensation
         self.ncorrect = [0, 0]               # correct number claims (tie-break)
         self.dawn_cards = []
         self.know = [{}, {}]                 # Day -> card each player is certain of (heuristic only)
@@ -172,7 +188,9 @@ class SarosState(SCState):
                 j = k - N_DAYS
                 s, p = j // 2, j % 2
                 if j < 2:
-                    self.emit(p, f"You are Player {p}. Player 0 leads odd rounds, Player 1 even rounds.")
+                    self.emit(p, f"You are Player {p}. Player 0 leads odd rounds, Player 1 even rounds. "
+                                 f"Player 0 starts with {KOMI} points and Player 1 with 0 "
+                                 f"(compensation for moving first).")
                 self.looks[p][s] = a
                 c = self.layout[a]
                 self.know[p][a] = c

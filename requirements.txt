@@ -1,0 +1,8 @@
+# scbench v0.1 — exact versions used to produce the v0.1 results (Python 3.14, Linux/WSL)
+open-spiel==2.0.2
+numpy==2.5.5
+scipy==1.18.1
+PyYAML==6.0.4
+anthropic==2.19.0
+openai==3.66.0
+pytest==9.2.0

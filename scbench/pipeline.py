@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 from scbench.filters import (DEFAULTS, confirm_creativity, confirm_heuristic, confirm_hidden_info,
-                             confirm_skill_balance, rerun_skill_check, run_filters, run_relevance)
+                             complete_skipped, confirm_skill_balance, rerun_skill_check, run_filters, run_filters_fast, run_relevance)
 from scbench.ladder import run_ladder
 
 
@@ -38,7 +38,7 @@ def run_game_pipeline(game, cfg, processes=None, log=print):
     rep = _load(path)
     if not _current(rep, fcfg):
         log(f"[{game}] filters (a-c)")
-        rep = run_filters(game, fcfg, processes=processes)
+        rep = run_filters_fast(game, fcfg, processes=processes)
     elif rep["checks"]["skill"].get("weak") != fcfg["skill"]["weak"]:
         log(f"[{game}] (a) re-run with weak agent {fcfg['skill']['weak']}")
         rep = rerun_skill_check(game, fcfg, processes=processes)
@@ -52,6 +52,10 @@ def run_game_pipeline(game, cfg, processes=None, log=print):
     rep, ran = confirm_skill_balance(game, fcfg, processes=processes)
     if ran:
         log(f"[{game}] (a)/(c) near miss -> confirmation")
+    rep, ran = complete_skipped(game, fcfg, processes=processes)
+    if ran:
+        log(f"[{game}] checks skipped earlier now run (a confirmation overturned a failure)")
+        rep, _ = confirm_skill_balance(game, fcfg, processes=processes)
     log(f"[{game}] (a-c) {'PASS' if rep['pass'] else 'FAIL'}")
     if not rep["pass"]:
         return rep
@@ -68,7 +72,8 @@ def run_game_pipeline(game, cfg, processes=None, log=print):
     if rep["pass_relevance"] or game in (fcfg.get("keep_with_flags") or {}):
         if lad is None or lad.get("levels") != levels:
             log(f"[{game}] ladder (f)")
-            lad = run_ladder(game, levels, lcfg.get("n_per_pair", 20), processes=processes)
+            lad = run_ladder(game, levels, lcfg.get("n_per_pair", 20), processes=processes,
+                             pairs=lcfg.get("pairs", "all"))
         gap = lad["elo"][lad["levels"][-1]] - lad["elo"][lad["levels"][0]]
         log(f"[{game}] (f) Elo gap {gap:.0f}")
     return rep

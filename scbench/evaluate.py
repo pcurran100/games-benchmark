@@ -1,0 +1,164 @@
+"""One-command evaluation for teammates (15 Dec 2026).
+
+    ./run.sh python -m scbench eval --config configs/pilot_v01.yaml          # prints the cost estimate
+    ./run.sh python -m scbench eval --config configs/pilot_v01.yaml --yes    # runs everything
+
+Steps: cost estimate -> experiment (LLM + baseline conditions vs ladder opponents) -> novelty v2 analysis
+-> book-adherence judge (if a judge LLM is configured) -> report card
+(results/experiments/<name>/REPORT.md).
+
+The report card compares every condition with `baseline_condition` on the SAME deals and seats (paired):
+score difference with a bootstrap 95% CI, and differences in novelty / soundness / book adherence.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+from collections import defaultdict
+from pathlib import Path
+
+from scbench.llm.client import PRICES
+
+
+def _game_decisions(game):
+    p = Path("results/filters", f"{game}.json")
+    if p.exists():
+        r = json.loads(p.read_text())
+        return float(r["checks"]["random"]["mean_decisions"])
+    return 60.0
+
+
+def _prompt_tokens(game, cond):
+    """Average prompt tokens per move: rules + book + half the final history (+ notes)."""
+    from scbench.play import load_game
+    g = load_game(game)
+    rules = len(g.RULES) / 4
+    book = 0
+    if cond.get("book"):
+        bp = Path("books", game, f"{cond.get('book_variant', 'default')}.md")
+        book = len(bp.read_text(encoding="utf-8")) / 4 if bp.exists() else 1300
+    hist = 25 * _game_decisions(game) / 2          # ~25 tokens of log per decision, half on average
+    notes = (40 if cond.get("notes_mode") != "full" else 300) * _game_decisions(game) / 4 if cond.get("keep_notes") else 0
+    mem = cond.get("memory") or {}
+    keep = 1.0
+    if isinstance(mem, dict) and mem.get("name") in ("budget", "truncate", "llm_summary"):
+        keep = float(mem.get("ratio", 0.5)) if mem.get("ratio") else 0.6
+    return rules + book + (hist + notes) * keep + 300
+
+
+def estimate_cost(cfg: dict, games: list) -> dict:
+    ex = cfg["experiment"]
+    out = {"rows": [], "total_usd": 0.0, "llm_moves": 0}
+    for cond in ex["conditions"]:
+        if cond.get("agent") != "llm":
+            continue
+        model = cond["llm"]["model"]
+        pin, pout = PRICES.get(model, (0.0, 0.0))
+        # output includes thinking tokens on current models (billed as output); override per condition
+        out_tok = int(cond.get("est_output_tokens", 2000 if cond.get("cot") else 800))
+        moves = usd = 0.0
+        for g in games:
+            n = len(ex["opponents"]) * int(ex.get("n_games", 10))
+            m = n * _game_decisions(g) / 2
+            moves += m
+            usd += m * (_prompt_tokens(g, cond) * pin + out_tok * pout) / 1e6
+        press = (cond["llm"].get("kv_press") or {}).get("name", "")
+        out["rows"].append({"condition": cond["label"], "model": model + (f" + {press}" if press else ""),
+                            "moves": int(moves), "usd": round(usd, 2)})
+        out["total_usd"] += usd
+        out["llm_moves"] += int(moves)
+    out["total_usd"] = round(out["total_usd"] * 1.15, 2)   # +15% for retries, judge calls, summaries
+    return out
+
+
+def _bootstrap_ci(diffs, n=2000, seed=0):
+    if not diffs:
+        return float("nan"), float("nan"), float("nan")
+    rng = random.Random(seed)
+    m = sum(diffs) / len(diffs)
+    bs = sorted(sum(rng.choice(diffs) for _ in diffs) / len(diffs) for _ in range(n))
+    return m, bs[int(0.025 * n)], bs[int(0.975 * n)]
+
+
+def report_card(exp_dir: str, baseline: str) -> str:
+    """Paired comparison of every condition against `baseline`."""
+    from scbench.novelty import finalize
+    exp = Path(exp_dir)
+    games = [json.loads(l) for l in open(exp / "games.jsonl")]
+    nov_p = exp / "novelty.jsonl"
+    nov = [json.loads(l) for l in open(nov_p)] if nov_p.exists() else []
+    lab_p = exp / "book_labels.jsonl"
+    labels = {json.loads(l)["key"]: json.loads(l) for l in open(lab_p)} if lab_p.exists() else {}
+    sc = lambda r: 1.0 if r > 0 else (0.5 if r == 0 else 0.0)
+    by = defaultdict(dict)  # (game, opp, seed) -> cond -> score
+    cost = defaultdict(float)
+    for g in games:
+        by[(g["game"], g["opponent"], g["seed"])][g["condition"]] = sc(g["subject_return"])
+        cost[g["condition"]] += g.get("cost_usd", 0.0)
+    conds = sorted({g["condition"] for g in games})
+    # per-condition novelty aggregates
+    agg = defaultdict(lambda: defaultdict(float))
+    for r in nov:
+        lab = labels.get(r["key"])
+        f = finalize(r, lab["book_moves"] if lab else None)
+        a = agg[r["condition"]]
+        a["n"] += 1; a["regret"] += f["regret"]; a["open"] += f["open"]
+        if f["open"]:
+            a["sound"] += f["sound"]; a["novel"] += f["novel"]
+            if f["sound"]:
+                a["unconv"] += f["unconventional"]; a["chance"] += f["chance_unconv"]
+        if lab:
+            a["lab"] += 1; a["follows"] += lab.get("follows_book") == "yes"
+    rows = ["| condition | games | score | Δ score vs baseline [95% CI] | mean regret | sound at open | "
+            "unconventional when sound (chance) | NOVEL / open | follows book | API $ |",
+            "|---|---|---|---|---|---|---|---|---|---|"]
+    for c in conds:
+        cells = [by[k][c] for k in by if c in by[k]]
+        diffs = [by[k][c] - by[k][baseline] for k in by if c in by[k] and baseline in by[k]]
+        m, lo, hi = _bootstrap_ci(diffs)
+        a = agg[c]
+        f = lambda x, d: f"{x / d:.3f}" if d else "-"
+        delta = "—" if c == baseline else (f"{m:+.3f} [{lo:+.3f},{hi:+.3f}]" if diffs else "-")
+        rows.append(f"| {c} | {len(cells)} | {sum(cells) / len(cells):.3f} | {delta} | {f(a['regret'], a['n'])} | "
+                    f"{f(a['sound'], a['open'])} | {f(a['unconv'], a['sound'])} ({f(a['chance'], a['sound'])}) | "
+                    f"{f(a['novel'], a['open'])} | {f(a['follows'], a['lab'])} | {cost[c]:.2f} |")
+    head = (f"# Report card: `{exp.name}`\n\nBaseline condition: **{baseline}**. Δ score is paired over identical "
+            "deals and seats (bootstrap 95% CI). Novelty v2 definitions: scbench/novelty.py. 'Chance' is the "
+            "unconventional rate a random choice among sound moves would give.\n\n")
+    return head + "\n".join(rows) + "\n"
+
+
+def _novelty_cfg(cfg):
+    """Novelty settings: the config's own block, completed from configs/default.yaml (margin scales etc.)."""
+    import yaml
+    base = (yaml.safe_load(open(Path(__file__).resolve().parent.parent / "configs" / "default.yaml")) or {}).get("novelty", {})
+    own = cfg.get("novelty") or {}
+    merged = {**base, **own}
+    merged["margin_scale"] = {**base.get("margin_scale", {}), **own.get("margin_scale", {})}
+    return merged
+
+
+def run_eval(cfg: dict, games: list, processes=None, yes=False, log=print):
+    est = estimate_cost(cfg, games)
+    log(f"Cost estimate for {len(games)} games, {est['llm_moves']} LLM moves: ${est['total_usd']:.2f} (incl. 15% margin)")
+    for r in est["rows"]:
+        log(f"   {r['condition']:28s} {r['model']:20s} {r['moves']:6d} moves  ${r['usd']:.2f}")
+    budget = max([float((c.get("llm") or {}).get("budget_usd", 0)) for c in cfg["experiment"]["conditions"]] + [0])
+    if est["total_usd"] > budget > 0:
+        log(f"WARNING: estimate exceeds budget_usd {budget:.2f}; the client stops at the budget.")
+    if not yes:
+        log("Dry run only. Re-run with --yes to execute.")
+        return None
+    from scbench.experiment import run_experiment
+    from scbench.novelty import analyse_experiment
+    out = run_experiment(cfg["experiment"], games, processes=processes)
+    analyse_experiment(out, _novelty_cfg(cfg), processes=processes or 4)
+    jl = cfg.get("judge_llm") or {}
+    if jl and jl.get("provider") not in (None, "mock") and any(c.get("book") for c in cfg["experiment"]["conditions"]):
+        from scbench.harness.judge_book import judge_moves
+        judge_moves(str(out), jl)
+    card = report_card(str(out), cfg["experiment"].get("baseline_condition", cfg["experiment"]["conditions"][0]["label"]))
+    (Path(out) / "REPORT.md").write_text(card, encoding="utf-8")
+    log(card)
+    return out

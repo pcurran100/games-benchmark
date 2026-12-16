@@ -1,0 +1,50 @@
+# scbench v0.1 with LOCAL open-weights models (no API key needed) — KV-cache eviction via NVIDIA kvpress.
+#   pip install -e ".[hf]"            (GPU recommended; see pyproject.toml note on Python versions)
+#   scbench eval --config configs/v01_open_models.yaml          # dry run: lists conditions, $0 cost
+#   scbench eval --config configs/v01_open_models.yaml --yes    # run
+#
+# How KV eviction is applied: the prompt is split into a CONTEXT (rules, strategy book, game history,
+# own notes) and the CURRENT DECISION (situation, legal moves, task). The press compresses the context's
+# KV cache during prefill; the current decision is never compressed. Text-level methods (memory: ...) act
+# on the same context, so both kinds of method are compared on equal terms.
+# Any kvpress press can be named (SnapKVPress, StreamingLLMPress, KnormPress, ExpectedAttentionPress,
+# TOVAPress, PyramidKVPress, ...); extra fields are passed to its constructor.
+# Supported architectures (kvpress): Llama, Mistral, Phi-3, Qwen2/Qwen3, Gemma 3.
+
+model: &model
+  provider: hf
+  model: Qwen/Qwen2.5-7B-Instruct   # any supported chat model; keep the same model across conditions
+  device: auto                      # auto | cuda | cpu
+  dtype: bfloat16
+  max_tokens: 300                   # answer = JSON {"move", "reason"}
+  cache_dir: data/llm_cache
+  ledger: data/spend_ledger.jsonl
+
+# The book judge labels which legal moves the strategy book recommends (scoring only; the player never
+# sees it). Keep ONE judge fixed across all experiments you want to compare. A local judge needs no key.
+judge_llm: {<<: *model, max_tokens: 400}
+
+experiment:
+  name: v01_open_models
+  # the frozen v0.1 game set (11 games; Tidepress is kept with a flag, see results/SUMMARY.md)
+  games: [v0.1]                     # = scbench.games.BENCHMARK_SETS["v0.1"]
+  opponents: ["gmcts:50"]
+  n_games: 4                        # per (condition, game); seats alternate; same deals for all conditions
+  seed: 0
+  processes: 1                      # one GPU process; raise only with several GPUs
+  baseline_condition: book_full
+  conditions:
+    - {label: random, agent: random}
+    - {label: no_book, agent: llm, llm: *model, book: false}
+    - {label: book_full, agent: llm, llm: *model, book: true}
+    - {label: book_strict, agent: llm, llm: *model, book: true, strict_book: true}
+    # KV-cache eviction (kvpress), 50% and 75% of the context's KV cache evicted
+    - {label: kv_snapkv50, agent: llm, book: true, llm: {<<: *model, kv_press: {name: SnapKVPress, compression_ratio: 0.5}}}
+    - {label: kv_snapkv75, agent: llm, book: true, llm: {<<: *model, kv_press: {name: SnapKVPress, compression_ratio: 0.75}}}
+    - {label: kv_streaming50, agent: llm, book: true, llm: {<<: *model, kv_press: {name: StreamingLLMPress, compression_ratio: 0.5}}}
+    - {label: kv_knorm50, agent: llm, book: true, llm: {<<: *model, kv_press: {name: KnormPress, compression_ratio: 0.5}}}
+    # text-level budget at the same keep ratio, for comparison with the KV methods
+    - {label: text_budget50, agent: llm, llm: *model, book: true,
+       memory: {name: budget, ratio: 0.5, policy: recent, targets: [book, history]}}
+    # upper-bound control: the situation text also lists remembered facts
+    - {label: book_memory_aids, agent: llm, llm: *model, book: true, memory_aids: true}

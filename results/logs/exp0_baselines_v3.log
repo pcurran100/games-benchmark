@@ -1,0 +1,33 @@
+  [exp0_baselines_v3] 10/72 games
+  [exp0_baselines_v3] 20/72 games
+  [exp0_baselines_v3] 30/72 games
+  [exp0_baselines_v3] 40/72 games
+  [exp0_baselines_v3] 50/72 games
+  [exp0_baselines_v3] 60/72 games
+  [exp0_baselines_v3] 70/72 games
+  [exp0_baselines_v3] 72/72 games
+== results in results/experiments/exp0_baselines_v3
+  [novelty] 1041 positions to analyse (0 already done)
+  [novelty] 50/1041
+  [novelty] 100/1041
+  [novelty] 150/1041
+  [novelty] 200/1041
+  [novelty] 250/1041
+  [novelty] 300/1041
+  [novelty] 350/1041
+  [novelty] 400/1041
+  [novelty] 450/1041
+  [novelty] 500/1041
+  [novelty] 550/1041
+  [novelty] 600/1041
+  [novelty] 650/1041
+  [novelty] 700/1041
+  [novelty] 750/1041
+  [novelty] 800/1041
+  [novelty] 850/1041
+  [novelty] 900/1041
+  [novelty] 950/1041
+  [novelty] 1000/1041
+  [novelty] 1041/1041
+== novelty records in results/experiments/exp0_baselines_v3/novelty.jsonl
+results/REPORT_TABLES.md

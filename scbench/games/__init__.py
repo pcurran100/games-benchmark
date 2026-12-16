@@ -74,3 +74,12 @@ _register()
 
 def available_games():
     return sorted(GAMES)
+
+
+# Frozen benchmark game sets. Use `--games v0.1` or `games: [v0.1]` in a config.
+# Tidepress is kept with a flag (skill depth 306 Elo < 400); see results/SUMMARY.md.
+BENCHMARK_SETS = {
+    "v0.1": ["turning_point", "mirror_locks", "lamplight_ledger", "gaffers_frontier", "silt_stargazers",
+             "slag_ledger", "ferrymans_assay", "meridian_ledger", "monsoon_ropewalk", "saros_seals",
+             "tidepress"],
+}

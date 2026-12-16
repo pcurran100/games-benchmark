@@ -171,8 +171,8 @@ def run_relevance(game_name: str, cfg: dict | None = None, novelty_cfg: dict | N
         f"-> {'PASS' if ok_d else 'FAIL'} (need >= {cr['min_open_rate']})")
 
     hi = cfg["hidden_info"]
-    res = run_matches(game_name, hi["cheat"], hi["honest"], hi["n"], base_seed=seed + 500, processes=processes)
-    s_, n = score_for(res, hi["cheat"])
+    dec_e = lambda p, lo, h_: True if lo >= hi["min_score"] else (False if h_ < hi["min_score"] else None)
+    res, s_, n = _seq_matches(game_name, hi["cheat"], hi["honest"], hi["n"], seed + 500, dec_e, processes)
     p, lo, hi_ = wilson(s_, n)
     ok_e = p >= hi["min_score"] and lo > 0.5
     rep["checks"]["hidden_info"] = {"cheat": hi["cheat"], "honest": hi["honest"], "score": p, "ci": [lo, hi_],
@@ -324,3 +324,128 @@ def confirm_skill_balance(game_name: str, cfg: dict | None = None, out_dir: str 
             rep["pass_all"] = bool(rep["pass"] and rep["pass_relevance"])
         path.write_text(json.dumps(rep, indent=2))
     return rep, ran
+
+
+# ---------------- fast filters (15 Dec 2026): early stopping + stop at first failure ----------------
+# Same tests and thresholds as run_filters; only the number of games changes. Games are played in blocks
+# with the same seeds run_matches would use; after each block a check stops when its 95% Wilson interval
+# is clearly on one side of the threshold. A game's remaining (a-c) checks are skipped after the first
+# clear failure. Disclosed in docs/DECISIONS.md.
+
+def _seq_matches(game, a, b, n_max, base_seed, decide, processes, block=10, score_seat0=False):
+    """Play up to n_max games in blocks; decide(p, lo, hi) -> True (pass) / False (fail) / None (go on)."""
+    res = []
+    while len(res) < n_max:
+        k = min(block, n_max - len(res))
+        res += run_matches(game, a, b, k, base_seed=base_seed + len(res), processes=processes)
+        s, n = seat_score(res) if score_seat0 else score_for(res, a)
+        p, lo, hi = wilson(s, n)
+        if decide(p, lo, hi) is not None:
+            break
+    s, n = seat_score(res) if score_seat0 else score_for(res, a)
+    return res, s, n
+
+
+def _skipped(note="skipped after an earlier clear failure"):
+    return {"score": float("nan"), "ci": [float("nan"), float("nan")], "n": 0, "pass": False, "skipped": note}
+
+
+def run_filters_fast(game_name: str, cfg: dict | None = None, out_dir: str = "results/filters",
+                     processes=None, seed: int = 1000) -> dict:
+    cfg = {**DEFAULTS, **(cfg or {})}
+    t0 = time.time()
+    rep = {"game": game_name, "config": cfg, "checks": {}, "reasons": [], "mode": "fast (early stopping)"}
+    rep["checks"]["random"] = random_sanity(game_name, cfg["random_games"])
+    sk, he, ba = cfg["skill"], cfg["heuristic"], cfg["balance"]
+    failed = False
+
+    # (c) balance first: cheapest (gmcts:200) and a common failure
+    def dec_c(p, lo, hi):
+        if lo >= ba["lo"] and hi <= ba["hi"]:
+            return True
+        if lo > ba["hi"] or hi < ba["lo"]:
+            return False
+        return None
+    res, s, n = _seq_matches(game_name, ba["agent"], ba["agent"], ba["n"], seed + 200, dec_c, processes,
+                             block=20, score_seat0=True)
+    p, lo, hi = wilson(s, n)
+    draws = sum(1 for r in res if r["returns"][0] == 0)
+    ok_c = ba["lo"] <= p <= ba["hi"]
+    rep["checks"]["balance"] = {"agent": ba["agent"], "p0_score": p, "ci": [lo, hi], "n": n,
+                                "draw_rate": draws / n, "pass": ok_c,
+                                "mean_moves": sum(r["num_moves"] for r in res) / n,
+                                "mean_seconds": sum(r["seconds"] for r in res) / n}
+    rep["reasons"].append(f"(c) first-player score {p:.2f} [{lo:.2f},{hi:.2f}] in self-play ({ba['agent']}), "
+                          f"draws {draws}/{n} -> {'PASS' if ok_c else 'FAIL'} (need {ba['lo']}-{ba['hi']})")
+    near = lambda x, t: abs(x - t) <= 0.05
+    failed = not ok_c and not (near(p, ba["lo"]) or near(p, ba["hi"]))  # near misses are confirmed later
+
+    # (b) greedy first (the usual failure), then random / first
+    rep["checks"]["heuristic"] = {}
+    order = [h for h in he["players"] if h == "greedy"] + [h for h in he["players"] if h != "greedy"]
+    for h in order:
+        if failed:
+            rep["checks"]["heuristic"][h] = _skipped()
+            continue
+        dec_b = lambda p, lo, hi: True if hi <= he["max_score"] else (False if lo > he["max_score"] else None)
+        res, s, n = _seq_matches(game_name, h, he["opponent"], he["n"], seed + 100, dec_b, processes)
+        p, lo, hi = wilson(s, n)
+        ok = p <= he["max_score"]
+        rep["checks"]["heuristic"][h] = {"score": p, "ci": [lo, hi], "n": n, "pass": ok}
+        rep["reasons"].append(f"(b) {h} vs {he['opponent']}: score {p:.2f} [{lo:.2f},{hi:.2f}] -> "
+                              f"{'PASS' if ok else 'FAIL'} (need <= {he['max_score']}; n={n})")
+        failed = failed or (not ok and not near(p, he["max_score"]))
+
+    # (a) skill
+    if failed:
+        rep["checks"]["skill"] = {**_skipped(), "strong": sk["strong"], "weak": sk["weak"]}
+    else:
+        dec_a = lambda p, lo, hi: True if lo >= sk["min_score"] else (False if hi < sk["min_score"] else None)
+        res, s, n = _seq_matches(game_name, sk["strong"], sk["weak"], sk["n"], seed, dec_a, processes)
+        p, lo, hi = wilson(s, n)
+        ok_a = p >= sk["min_score"] and lo > 0.5
+        rep["checks"]["skill"] = {"strong": sk["strong"], "weak": sk["weak"], "score": p, "ci": [lo, hi], "n": n, "pass": ok_a}
+        rep["reasons"].insert(0, f"(a) {sk['strong']} vs {sk['weak']}: score {p:.2f} [{lo:.2f},{hi:.2f}] -> "
+                                 f"{'PASS' if ok_a else 'FAIL'} (need >= {sk['min_score']} and CI above .5; n={n})")
+        failed = not ok_a
+    c = rep["checks"]
+    rep["pass"] = bool(c["skill"]["pass"] and all(v["pass"] for v in c["heuristic"].values()) and c["balance"]["pass"])
+    rep["seconds"] = round(time.time() - t0, 1)
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    Path(out_dir, f"{game_name}.json").write_text(json.dumps(rep, indent=2))
+    return rep
+
+
+
+def complete_skipped(game_name: str, cfg: dict | None = None, out_dir: str = "results/filters",
+                     processes=None, seed: int = 1000):
+    """Run (a)/(b) checks that run_filters_fast skipped, if no remaining check has failed
+    (e.g. a near-miss confirmation overturned the failure that caused the skip). Returns (rep, ran)."""
+    cfg = {**DEFAULTS, **(cfg or {})}
+    path = Path(out_dir, f"{game_name}.json")
+    rep = json.loads(path.read_text())
+    c = rep["checks"]
+    skipped = [h for h, v in c["heuristic"].items() if v.get("skipped")] + (["skill"] if c["skill"].get("skipped") else [])
+    live_fail = (not c["balance"]["pass"]) or any(not v["pass"] for v in c["heuristic"].values() if not v.get("skipped"))
+    if not skipped or live_fail:
+        return rep, False
+    sk, he = cfg["skill"], cfg["heuristic"]
+    for h in [x for x in skipped if x != "skill"]:
+        dec_b = lambda p, lo, hi: True if hi <= he["max_score"] else (False if lo > he["max_score"] else None)
+        res, s_, n = _seq_matches(game_name, h, he["opponent"], he["n"], seed + 100, dec_b, processes)
+        p, lo, hi = wilson(s_, n)
+        c["heuristic"][h] = {"score": p, "ci": [lo, hi], "n": n, "pass": p <= he["max_score"]}
+        rep["reasons"].append(f"(b) {h} vs {he['opponent']}: score {p:.2f} [{lo:.2f},{hi:.2f}] -> "
+                              f"{'PASS' if p <= he['max_score'] else 'FAIL'} (need <= {he['max_score']}; n={n}; run after confirmation)")
+    if "skill" in skipped:
+        dec_a = lambda p, lo, hi: True if lo >= sk["min_score"] else (False if hi < sk["min_score"] else None)
+        res, s_, n = _seq_matches(game_name, sk["strong"], sk["weak"], sk["n"], seed, dec_a, processes)
+        p, lo, hi = wilson(s_, n)
+        ok_a = p >= sk["min_score"] and lo > 0.5
+        c["skill"] = {"strong": sk["strong"], "weak": sk["weak"], "score": p, "ci": [lo, hi], "n": n, "pass": ok_a}
+        rep["reasons"].insert(0, f"(a) {sk['strong']} vs {sk['weak']}: score {p:.2f} [{lo:.2f},{hi:.2f}] -> "
+                                 f"{'PASS' if ok_a else 'FAIL'} (need >= {sk['min_score']} and CI above .5; n={n}; run after confirmation)")
+    hv = c.get("heuristic_confirm") or c["heuristic"]
+    rep["pass"] = bool(c["skill"]["pass"] and all(v["pass"] for v in hv.values()) and c["balance"]["pass"])
+    path.write_text(json.dumps(rep, indent=2))
+    return rep, True

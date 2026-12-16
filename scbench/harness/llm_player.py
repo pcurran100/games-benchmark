@@ -9,6 +9,10 @@ Config (dict, usually from YAML):
     tools:        bool, allow text-protocol tool calls (book_search, rules)
     max_tool_calls: int
     memory:       memory-method spec applied to context parts (see memory.py)
+    memory_aids:  bool, status shows remembered facts (upper-bound control; default off)
+    keep_notes:   bool, keep the model's own reasoning from earlier moves in context
+                  (context setup B); notes_mode "reason" (one line per move, default) or
+                  "full" (the whole reasoning text; use with cot: true)
 
 The engine analysis (values of all legal moves, strongest agent's policy) and
 book-adherence labels are NOT computed here; the experiment runner computes
@@ -68,6 +72,26 @@ def _search(text: str, query: str, k: int = 3) -> str:
     return "\n\n".join(scored[:k]) if scored else "(no match)"
 
 
+def _parse_move(mv, legal, state, player):
+    """Move id from the model's answer. Accepts an integer id, a string starting with an id ("12",
+    "[12] ..."), or the exact description of a legal move (smaller open models often answer with the
+    description instead of the id)."""
+    if isinstance(mv, bool):
+        return None
+    if isinstance(mv, (int, float)) and int(mv) == mv:
+        return int(mv)
+    if isinstance(mv, str):
+        t = mv.strip()
+        m = re.match(r"^\[?(\d+)\]?", t)
+        if m and int(m.group(1)) in legal:
+            return int(m.group(1))
+        low = t.lower().rstrip(".")
+        for a in legal:
+            if state.action_to_string(player, a).strip().lower().rstrip(".") == low:
+                return a
+    return None
+
+
 class LLMAgent(Agent):
     def __init__(self, game, cfg: dict, seed: int = 0, label: Optional[str] = None):
         self.game = game
@@ -84,9 +108,11 @@ class LLMAgent(Agent):
         self.name = label or cfg.get("label", "llm")
         self._info = {}
         self.move_index = 0
+        self.notes: List[str] = []
 
     def reset(self):
         self.move_index = 0
+        self.notes = []
 
     # ---------------- prompt -----------------
     def context_parts(self, state, player) -> Dict[str, str]:
@@ -97,6 +123,7 @@ class LLMAgent(Agent):
             "book": self.book,
             "state": self._status(state, player),
             "history": "\n".join(state.observation_log(player)),
+            "notes": "\n".join(self.notes) if self.cfg.get("keep_notes") else "",
             "moves": moves,
         }
 
@@ -111,13 +138,22 @@ class LLMAgent(Agent):
         return s.status_text(player)
 
     def build_prompt(self, state, player) -> str:
-        parts = self.memory.apply(self.context_parts(state, player))
+        raw_parts = self.context_parts(state, player)
+        parts = self.memory.apply(raw_parts)
+        self._sizes = {"before": sum(len(v) for v in raw_parts.values() if v) // 4,
+                       "after": sum(len(v) for v in parts.values() if v) // 4}
         cfg = self.cfg
+        from scbench.llm.client import QUESTION_MARKER
+        # Context first (what memory methods may compress), then the current decision (never compressed).
         sec = [f"# Game rules\n{parts['rules']}"]
         if parts.get("book"):
             sec.append(f"# Strategy book\n{parts['book']}")
-        sec.append(f"# You are Player {player}\n## Current situation (your view)\n{parts['state']}")
-        sec.append(f"## Everything you have observed so far (oldest first)\n{parts['history'] or '(nothing yet)'}")
+        sec.append(f"# You are Player {player}\n## Everything you have observed so far (oldest first)\n"
+                   f"{parts['history'] or '(nothing yet)'}")
+        if self.cfg.get("keep_notes"):
+            sec.append(f"## Your own notes from earlier moves (oldest first)\n{parts.get('notes') or '(none yet)'}")
+        sec.append(QUESTION_MARKER)
+        sec.append(f"## Current situation (your view)\n{parts['state']}")
         sec.append(f"## Legal moves (id and description)\n{parts['moves']}")
         instr = []
         if cfg.get("strict_book") and parts.get("book"):
@@ -152,11 +188,7 @@ class LLMAgent(Agent):
                 messages += [{"role": "assistant", "content": raw},
                              {"role": "user", "content": f"Tool result:\n{result}\n\nNow continue."}]
                 continue
-            mv = obj.get("move")
-            try:
-                mv = int(mv)
-            except (TypeError, ValueError):
-                mv = None
+            mv = _parse_move(obj.get("move"), legal, state, player)
             if mv in legal:
                 move, reason, parse_ok = mv, str(obj.get("reason", "")), True
                 break
@@ -166,9 +198,13 @@ class LLMAgent(Agent):
             move = self.rng.choice(legal)
             reason = "FALLBACK: unparseable/illegal answer; random legal move"
         self.move_index += 1
+        if self.cfg.get("keep_notes"):
+            note = raw.strip() if self.cfg.get("notes_mode") == "full" else reason
+            self.notes.append(f"Move {self.move_index} ({state.action_to_string(player, move)}): {note}")
         self._info = {"reason": reason, "parse_ok": parse_ok, "cost_usd": round(cost, 6),
                       "in_tokens": tin, "out_tokens": tout, "tool_calls": tool_calls,
-                      "raw": raw[-1500:]}
+                      "raw": raw[-1500:], "context_tokens_before_memory": self._sizes["before"],
+                      "context_tokens_after_memory": self._sizes["after"]}
         return move
 
     def info(self):

@@ -60,3 +60,65 @@ def test_elo_and_wilson():
     assert e["a"] == 0 and e["c"] > e["b"] > 0
     p, lo, hi = wilson(30, 40)
     assert lo < 0.75 < hi
+
+
+def test_budget_memory():
+    hist = "\n".join(f"event {i} " + "y" * 36 for i in range(200))   # ~10 tokens per line
+    notes = "\n".join(f"note {i} " + "z" * 36 for i in range(50))
+    parts = {"history": hist, "notes": notes, "book": "B" * 400}
+    o = make_memory({"name": "budget", "max_tokens": 500, "targets": ["history", "notes"]}).apply(parts)
+    tot = (len(o["history"]) + len(o["notes"])) // 4
+    assert tot <= 560 and o["book"] == parts["book"]
+    assert "event 199" in o["history"] and "event 0 " not in o["history"] and "omitted" in o["history"]
+    o = make_memory({"name": "budget", "ratio": 0.2, "policy": "sink", "targets": ["history"]}).apply(parts)
+    assert "event 0 " in o["history"] and "event 199" in o["history"] and "event 100 " not in o["history"]
+    o = make_memory({"name": "budget", "max_tokens": 10_000, "targets": ["history"]}).apply(parts)
+    assert o == parts
+
+
+def test_llm_agent_keeps_notes(tmp_path):
+    game = pyspiel.load_game("turning_point")
+    cfg = {"llm": {"provider": "mock", "model": "mock", "cache_dir": str(tmp_path / "c"),
+                   "ledger": str(tmp_path / "l.jsonl")}, "book": False, "keep_notes": True,
+           "memory": {"name": "budget", "max_tokens": 300, "targets": ["history", "notes"]}}
+    a = LLMAgent(game, cfg, seed=0)
+    r = play_game(game, [a, make_agent("random", game, 1)], seed=0, log_moves=True)
+    assert len(a.notes) == sum(1 for m in r["moves"] if m["player"] == 0)
+    info = a.info()
+    assert info["context_tokens_after_memory"] <= info["context_tokens_before_memory"]
+
+
+def test_python_provider_adapter(tmp_path):
+    game = pyspiel.load_game("turning_point")
+    cfg = {"llm": {"provider": "python", "model": "example", "callable": "examples.my_model:generate",
+                   "cache_dir": str(tmp_path / "c"), "ledger": str(tmp_path / "l.jsonl")}, "book": True}
+    a = LLMAgent(game, cfg, seed=0)
+    r = play_game(game, [a, make_agent("random", game, 1)], seed=0)
+    assert a.info()["parse_ok"] and r["num_moves"] > 0
+
+
+def test_parse_move_accepts_descriptions():
+    from scbench.harness.llm_player import _parse_move
+    game = pyspiel.load_game("turning_point")
+    s = game.new_initial_state()
+    import random as _r
+    rng = _r.Random(0)
+    while s.is_chance_node():
+        o, p = zip(*s.chance_outcomes()); s.apply_action(rng.choices(o, p)[0])
+    legal = s.legal_actions(); pl = s.current_player(); a = legal[-1]
+    assert _parse_move(a, legal, s, pl) == a
+    assert _parse_move(f"[{a}] something", legal, s, pl) == a
+    assert _parse_move(s.action_to_string(pl, a), legal, s, pl) == a
+    assert _parse_move("nonsense", legal, s, pl) is None
+
+
+def test_v01_set_is_frozen_and_complete():
+    import os
+    import scbench.games as G
+    from scbench.__main__ import resolve_games
+    v = resolve_games(["v0.1"])
+    assert len(v) == 11 and set(v) <= set(G.available_games())
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for g in v:
+        assert os.path.exists(os.path.join(root, "books", g, "default.md")), g
+        assert os.path.exists(os.path.join(root, "scbench", "games", "rules", f"{g}.md")), g

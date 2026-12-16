@@ -1,0 +1,120 @@
+{
+  "game": "waggle_toll",
+  "config": {
+    "skill": {
+      "strong": "gmcts:1000",
+      "weak": "gmcts:10",
+      "n": 40,
+      "min_score": 0.65
+    },
+    "heuristic": {
+      "opponent": "gmcts:1000",
+      "players": [
+        "random",
+        "first",
+        "greedy"
+      ],
+      "n": 30,
+      "max_score": 0.35
+    },
+    "balance": {
+      "agent": "gmcts:200",
+      "n": 80,
+      "lo": 0.4,
+      "hi": 0.6
+    },
+    "random_games": 200,
+    "creativity": {
+      "agent": "gmcts:200",
+      "n_games": 6,
+      "every": 3,
+      "min_open_rate": 0.2
+    },
+    "hidden_info": {
+      "cheat": "gcheat:200",
+      "honest": "gmcts:200",
+      "n": 40,
+      "min_score": 0.6
+    },
+    "depth": {
+      "min_elo_gap": 400
+    },
+    "keep_with_flags": {
+      "lamplight_ledger": "(d) room for creativity 0.19 vs 0.20 bar (160 positions): choice matters in only 40% of positions",
+      "tidepress": "(f) skill depth 351 Elo vs 400 bar: compressed skill range; also 24% draws"
+    }
+  },
+  "checks": {
+    "random": {
+      "n": 200,
+      "mean_decisions": 46.44,
+      "max_decisions": 48,
+      "p0_wins": 123,
+      "draws": 3,
+      "p1_wins": 74
+    },
+    "balance": {
+      "agent": "gmcts:200",
+      "p0_score": 1.0,
+      "ci": [
+        0.8388698745050667,
+        1.0
+      ],
+      "n": 20,
+      "draw_rate": 0.0,
+      "pass": false,
+      "mean_moves": 44.85,
+      "mean_seconds": 29.570249999999998
+    },
+    "heuristic": {
+      "greedy": {
+        "score": NaN,
+        "ci": [
+          NaN,
+          NaN
+        ],
+        "n": 0,
+        "pass": false,
+        "skipped": "skipped after an earlier clear failure"
+      },
+      "random": {
+        "score": NaN,
+        "ci": [
+          NaN,
+          NaN
+        ],
+        "n": 0,
+        "pass": false,
+        "skipped": "skipped after an earlier clear failure"
+      },
+      "first": {
+        "score": NaN,
+        "ci": [
+          NaN,
+          NaN
+        ],
+        "n": 0,
+        "pass": false,
+        "skipped": "skipped after an earlier clear failure"
+      }
+    },
+    "skill": {
+      "score": NaN,
+      "ci": [
+        NaN,
+        NaN
+      ],
+      "n": 0,
+      "pass": false,
+      "skipped": "skipped after an earlier clear failure",
+      "strong": "gmcts:1000",
+      "weak": "gmcts:10"
+    }
+  },
+  "reasons": [
+    "(c) first-player score 1.00 [0.84,1.00] in self-play (gmcts:200), draws 0/20 -> FAIL (need 0.4-0.6)"
+  ],
+  "mode": "fast (early stopping)",
+  "pass": false,
+  "seconds": 84.9
+}

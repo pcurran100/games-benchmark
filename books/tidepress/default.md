@@ -1,38 +1,51 @@
 ## Core principles
 
-- **Points go to the crest, not the builder.** A line scores only for whoever owns its last tile when it breaks, so you want to own that last tile, not just add tiles to the line.
-- **Set into the far slot (t+3) by default.** It keeps your value hidden for the longest time and lets you see three more reveals before it matters.
-- **Your turns come in pairs, so your tiles come in pairs.** In the snake order each player usually fills two adjacent slots (Y Y O O Y Y...). Plan both tiles of a pair together: the first one extends or starts a line, the second one closes it.
-- **Extremes lock the crest.** A 12 revealed on a Rising tide, or a 1 on a Falling tide, can never be followed. The next tile, or an empty slot, must break the line and pay you.
-- **Empty slots are weapons.** If you are the crest and nobody fills slot t, the line cashes for you. If the opponent is the crest, make sure something sits in slot t, or accept that they score.
-- **Short lines decide the game.** Most lines are 1-3 long and the total is always 20. Banking a sure 2 beats gambling on a 4 the opponent can steal.
-- **Track the deck.** Each value exists twice, and 4 tiles are never seen. Count which 1s, 2s, 11s and 12s are still unaccounted for before trusting any "safe" closer.
+- **Every revealed tile becomes the crest, and a break pays the owner of the tile just before it.** So you score when the tile *after* yours cannot follow.
+- **Think in pairs.** If slots 1-3 stay empty (usual), every Set is forced into slot t+3: P0 has slot 4, P1 5-6, P0 7-8, and so on, with P0 alone in slot 23. Your first tile (A) meets their hidden pair; your second (B) meets their next tile.
+- **Make B an extreme.** When B is revealed the crest is your own A, so B either extends your line or breaks it and banks it for you. Nothing can follow a 12 or 1 (equal tiles break), and only one value can follow an 11 or 2.
+- **Use middle tiles (4-9) as A.** A steals an uncapped incoming line, or starts a fresh line for B.
+- **Ration extremes.** You have about five B slots but only about three tiles from {1,2,11,12}. Spend a 12 or 1 on long lines, and a 10 or 3 when one point is at stake.
+- **Count tiles.** Every unseen tile is in their hand or among the four set-asides. With both 12s accounted for, 11 locks a Rising line; with both 1s accounted for, 2 locks a Falling line.
+- **There are exactly three empty slots per game.** Each one breaks the line for the current crest, so you want gaps behind your crest, not theirs.
 
 ## Openings
 
-Slots 1-3 often stay empty, and early empties with no open line do nothing, so there is no rush. Standard first moves set a tile in slot t+3 (Player 0's slot 4; Player 1's slots 5 and 6). Open a line with a middling tile (4-9) so either tide can continue it, and keep your 1s and 12s for closing later. A strong early pattern is a high tile followed by a 1 in your pair, or a low tile followed by a 12. The first tile starts or follows the line and the extreme caps it.
+- The tide starts Rising, so any higher tile steals the first line.
+- **P0, turn 1:** set a hidden 8-10 in slot 4, so P1 needs 10+ to steal. Don't waste a 12 or 1 on a lone tile, or reveal it in slot 1.
+- **P1, turns 2-3:** climb in slots 5-6 (10-11, then a 12 or 11 cap) for a 3-line. Or sandwich P0's tile: low in slot 3, high cap in slot 5.
+- **P0, turns 4-5:** P1 probably capped high, so descend, e.g. 2 then 1: the 2 breaks, the tide falls, and the 1 locks your 2-line.
+- Fill slots 1-3 only for a concrete gain; it moves an empty slot into the midgame.
+
 ## Key situations
 
-1. **You are crest, tide Falling, last tile 1 (or Rising, last 12).** The line will pay you whatever happens next. Don't waste a tile extending it. Set your next tile far away to begin the next line.
-2. **You are crest of a live line and the opponent's two hidden tiles are next.** Expect them to try to follow and steal it. Make your own next pair's last tile an extreme in the direction the tide will likely have after their tiles: guess whether they break (tide flips) or follow (tide stays).
-3. **Opponent is crest and your tile is next.** Follow if you can (your tile then becomes the crest). If you can't, breaking with your tile gives them only the current length and gives you a fresh line start.
-4. **Your pair is about to reveal back-to-back.** Order them so the second follows the first (both continue the tide) and the second is as extreme as possible. That lengthens the line and leaves the opponent almost no following values.
-5. **The tide is about to flip.** A break flips the tide, so a tile that is "high" on a Rising line becomes a starter for a Falling one. Before you commit a 12 or a 1, work out which tide it will be revealed under.
-6. **An unfilled slot t is coming.** If the open line is yours, leave it empty and bank the points. If it's theirs and short, letting it cash can still be cheaper than spending a good tile.
+1. **You know the tide they inherit.** You know the line through your own last tile; they don't. If your B was a 1, their first tile must break, so their pair starts Rising. Play A high (10-11) to overtake their crest, then bank with a low B. Mirror this after your 12.
+2. **Their pair probably ended on an extreme.** You can't follow it, so take 2 with a same-direction pair ending on an extreme: (3,1), (2,1), (10,12), (11,12). B either follows to a lock or banks A and starts an unfollowable line.
+3. **Their crest is probably mid-value** (they are out of extremes, or the line is long). Steal: A follows past their crest, then B caps in the same direction or banks in reverse (high-low when Rising, low-high when Falling).
+4. **Cap or bank?** With a lock in the tide's direction, extend: you score L+1 and build toward the longest-line tiebreak. Without one, bank by reversing with B, ideally with a B extreme in the new direction. If only middle tiles remain, always bank, so a steal takes one point.
+5. **The pool has a hole.** If slot t is empty on your turn, the crest is visible. Leave the slot empty if the crest is yours; fill it with a follower if it is theirs. Fill any hole directly behind an opponent's tile.
+6. **A long opponent line (3+) ends on a non-extreme crest.** The biggest swing available: spend a good A to follow it.
 
 ## Reading the opponent
 
-Owners are public, so the bed shows where the opponent is committing. A tile set into slot t (revealed at once) shows they wanted an immediate effect, usually a steal or a break. A tile set at t+3 shows patience, and it is often a closer meant for their pair. Count the unseen values. If both 12s are gone, a Rising line can only be capped by tiles you can rule out. If the opponent keeps saving tiles and you've seen few 1s and 12s, assume they hold extremes for their closing slots. Your own play leaks too: if you always cap with the second tile of your pair, mix in caps with the first.
+- Keep an unseen list: the 14 tiles you don't hold, minus their revealed tiles. Their hand is all but four of it. Track 1s, 2s, 11s and 12s.
+- Their pairs target the line through their own last tile, blind to yours. If their recent B tiles were middle values, or no locks remain unseen, they can no longer cap, so steal.
+- With free slot choice, an immediate reveal (slot t) means they hold a tile that profits against the visible crest; a deliberate gap means the crest is theirs.
+- Your revealed tiles teach them the same. Vary pair shapes and keep a lock hidden for late pairs: once you are visibly out of extremes, they will follow your crests.
 
 ## Common mistakes
 
-- **Building a long line for the opponent.** Before you extend, check who owns the next unrevealed tile. If it's theirs and can follow, you are feeding them.
-- **Spending extremes early.** A 12 used to start a line wastes a guaranteed cap. Hold 1s and 12s until they close a line you own.
-- **Ignoring the flip.** A 1 revealed after a break on a Falling line is now Rising and easy to follow. Always predict the tide at the reveal.
-- **Filling slot t when you are crest.** That cancels your free cash-in. Set far instead.
-- **Forgetting that equal values break.** Your second copy of a value can't follow the first.
-- **Assuming a closer is safe without counting.** A Rising 11 is only safe once both 12s are accounted for.
+1. **Middle tile as B.** They follow it and take the line. Play an extreme or a reversing bank.
+2. **Spending a 12 or 1 as A, or on a lone 1-tile line.** Save it for a B that protects a long line.
+3. **Expecting an equal tile to follow.** Following must be strictly higher or lower.
+4. **Extending without a lock.** It only enlarges the line they steal, so bank instead.
+5. **Choosing A without working out the tide their pair inherits.** You miss the steals in situations 1 and 3.
+6. **Letting an empty slot fall behind their crest, or forgetting the last-tile rule** (see Endgame).
 
 ## Endgame
 
-From turn 17 on, every slot matters. Slots 21-23 are revealed with no further placements, and any empty one breaks the line. The open line is printed at the end and its crest scores. Player 0 has the last turn (turn 20, pool 20-23) and so the last word. Player 1 must use turns 18-19 to take slots 21-22 with tiles that either cap their own line or make sure Player 0's final tile can't follow. With one or two tiles left, list every remaining unseen value and check which of your options still cap if the opponent follows or breaks. Prefer the move that wins in both cases, even if it scores less. When scores are close, remember the tiebreak: longest single line.
+- Normally P1 sets slots 21-22 on turns 18-19 and P0 sets slot 23 on turn 20. Nothing follows the last tile, so P0 always scores the final open line.
+- **P0:** keep a last tile able to follow P1's slot-22 tile (high if Rising, low if Falling). That steals the final line; a break still scores 1.
+- **P1:** save a 12 or 1 for slot 22. Without one, bank inside your last pair so only one point is exposed.
+- By turn 16, deduce their last tiles from the unseen list and play exactly.
+- Scores total 20, so 11 wins. At 10-10 the longest line decides: when level, prefer extend-and-cap over two banked short lines.
+- Any empty slots still to come must fall late; make them land behind your crest.

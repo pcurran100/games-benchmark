@@ -276,8 +276,16 @@ class TurningPointState(SCState):
         n_in_hand = bin(self.hand[opp]).count("1")
         unrev_txt = (f"; values not yet revealed {unrev} (spread over their hand and face-down Flocks)"
                      if self.memory_aids else "")
+        # Opponent's Gusts as publicly known: a Gust the opponent has chosen this swing but that is not
+        # yet revealed is still counted (fix 15 Dec 2026: the status leaked the secret choice).
+        og = list(self.gusts[opp])
+        if self.pending is not None and self.step == 3 and self.swing % 2 == opp:
+            if self.pending == PLUS:
+                og[0] += 1
+            elif self.pending == MINUS:
+                og[1] += 1
         lines.append(f"Opponent: {n_in_hand} Flocks in hand{unrev_txt}. Opponent Gusts: "
-                     f"{self.gusts[opp][0]}x(+1), {self.gusts[opp][1]}x(-1).")
+                     f"{og[0]}x(+1), {og[1]}x(-1).")
         lines.append(f"Your secret Nest: {GROUNDS[self.nest[player]]} (wins there count double at the end).")
         lines.append(f"Public scores: you {self.score[player]}, opponent {self.score[opp]}."
                      + (f" Your Nest bonus so far: {self.bonus[player]}." if self.memory_aids else ""))

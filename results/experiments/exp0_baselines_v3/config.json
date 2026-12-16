@@ -1,0 +1,39 @@
+{
+  "name": "exp0_baselines_v3",
+  "games": [
+    "lamplight_ledger",
+    "gaffers_frontier",
+    "mirror_locks",
+    "turning_point",
+    "tidepress",
+    "silt_stargazers"
+  ],
+  "opponents": [
+    "gmcts:50"
+  ],
+  "n_games": 4,
+  "seed": 0,
+  "processes": 2,
+  "conditions": [
+    {
+      "label": "random",
+      "agent": "random"
+    },
+    {
+      "label": "greedy_heuristic",
+      "agent": "greedy"
+    },
+    {
+      "label": "gmcts_200_subject",
+      "agent": "gmcts:200"
+    }
+  ],
+  "games_resolved": [
+    "lamplight_ledger",
+    "gaffers_frontier",
+    "mirror_locks",
+    "turning_point",
+    "tidepress",
+    "silt_stargazers"
+  ]
+}

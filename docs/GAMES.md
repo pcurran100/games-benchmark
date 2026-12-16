@@ -1,5 +1,57 @@
 # scbench game catalogue
 
+## v0.1 game set (15 Dec 2026)
+
+Results with the guided reference player: `results/SUMMARY.md` §3. Each game has a strategy book in
+`books/<game>/default.md` and one-page rules in `scbench/games/rules/<game>.md`.
+
+| game | idea | decisions | status |
+|---|---|---|---|
+| Turning Point | face-down bids; a jointly steered pendulum decides which ground scores | 24 | passes all |
+| Mirror Locks | shared barges in a canal of mirror-coupled water levels; secret charters | 24 | passes all (many draws) |
+| Lamplight Ledger | swap tiles from a shared rotating ring into a secret ledger | 40 | passes all |
+| Gaffer's Frontier | 5×5 tile laying, open or hidden; colour groups scored by majority | 40 | passes all |
+| Silt & Stargazers | farm fields that flood in a hidden order | 28 | passes all |
+| **Slag Ledger** (new) | engine building: cast ingots at falling prices onto shared slag heaps that feed everyone's furnaces; forced loans probe the rival's hidden hand | ~65 | passes all |
+| Ferryman's Assay | trade five goods whose prices move; hidden assay seals (−4 to +3) decide each good's final value | 58 | passes all |
+| Meridian Ledger | buy sky cards from a sliding market; secretly file each as income or points; rival's payments are the evidence | ~36 | passes all |
+| Monsoon Ropewalk | hang hidden-value coils in five sheds; a partly-seen cloud deck decides which sheds get rained on | ~95 | passes all |
+| **Saros Seals** (v2) | claim, back or challenge predictions about face-down sky cards dawning one per round; scout and secretly swap cards | 48 | passes all |
+| Tidepress | hidden number tiles ahead of a reveal press; rising/falling runs | 20 | kept, flagged (skill depth 306 Elo) |
+
+### Slag Ledger
+**Pitch.** Two foundries cast ingots of four metals. Each cast sells at a price that falls as more of that
+metal is sold, and every cast ingot goes onto a shared slag heap that feeds whoever has built furnaces for that
+metal, the rival included. A player can force a loan of a metal out of the rival's hidden hand.
+**A turn.** Mine (market or blind draws), Build a furnace, Cast a set, Borrow, Repay, or Discard down to the hand
+limit. 44 turns.
+**Hidden.** Hands; what was drawn blind. Every card going in or out of a hand is a log event, so tracking the
+rival's hand is a memory task (the status shows only hand sizes).
+**What makes it interesting.** Early furnaces compound (engine building), but every cast feeds the rival's
+furnaces too; selling first beats falling prices; loans both gain cards and reveal information.
+**Measured.** Skill 1.00, greedy 0.00, seat balance 0.43 (n=160), open positions 0.44, seer 0.69, Elo gap 918.
+**Closest known games.** Jaipur (falling set prices), Splendor (engine), Go Fish (forced asks).
+
+### Saros Seals (v2)
+**Pitch.** Twelve face-down sky cards dawn one per round. Players stake Seals on predictions (a colour, or a
+number) about cards that will dawn later, back or challenge each other's claims, privately scout cards, and
+secretly swap adjacent cards with Veils.
+**A turn.** Claim, Back, Challenge, Scout, Veil or Rest; 12 rounds × 4 turns = 48 decisions. Player 0 starts
+with 2 points (v2 change; v1 seat balance was 0.33).
+**Hidden.** Each player's three Season looks, Scout results and whether a Veil swapped. Dawned cards are shown
+once and then go to a face-down Past pile, so **card counting is a memory task** (the status shows only the
+current table).
+**What makes it interesting.** Bluff claims on cards you have seen, deduce from what the rival claims, scouts and
+veils, and count the cards already dawned to narrow what is left.
+**Measured.** Skill 1.00, greedy/random/first 0.00, seat balance 0.46 (n=160), open positions 0.30, seer 1.00,
+Elo gap 916. Strongest memory dependence in membench phase A (full vs forgetful search 0.90).
+**Closest known games.** Liar's-dice-style claim/challenge; card counting.
+
+---
+
+*The sections below describe the original 12 games as of 13 Dec 2026 (results there are from the old reference
+player).*
+
 *13 Dec 2026. Full one-page rules: `scbench/games/rules/<game>.md`. Original design documents:
 `designs/candidates/`. Filter numbers: `results/SUMMARY.md` §3.*
 

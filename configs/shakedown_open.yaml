@@ -1,0 +1,38 @@
+# v0.1 SHAKEDOWN with a local open-weights model (one GPU, a few hours, no API key).
+# Purpose: check the benchmark gives meaningful signal before the full run (configs/v01_open_models.yaml).
+#   scbench eval --config configs/shakedown_open.yaml          # dry run
+#   scbench eval --config configs/shakedown_open.yaml --yes    # run; report: results/experiments/shakedown_open/REPORT.md
+#
+# Pass criteria (see docs/DECISIONS.md, 15 Dec 2026):
+#   1. book_full scores clearly above random (CI of the difference excludes 0)
+#   2. >95% of LLM answers parse to a legal move (moves.jsonl: parse_ok)
+#   3. at least one condition differs from book_full beyond its 95% CI (no_book or the KV press)
+#   4. speed / GPU memory workable; report card complete
+# If 1 fails: try a larger model (e.g. Qwen2.5-14B/32B-Instruct) or a weaker opponent (gmcts:10).
+# If 3 fails with 1 passing: raise n_games.
+
+model: &model
+  provider: hf
+  model: Qwen/Qwen2.5-7B-Instruct
+  device: auto
+  dtype: bfloat16
+  max_tokens: 300
+  cache_dir: data/llm_cache
+  ledger: data/spend_ledger.jsonl
+
+judge_llm: {<<: *model, max_tokens: 400}
+
+experiment:
+  name: shakedown_open
+  # short, medium and long game; different mechanics
+  games: [turning_point, lamplight_ledger, saros_seals]
+  opponents: ["gmcts:50"]
+  n_games: 8                        # per (condition, game); seats alternate; same deals for all conditions
+  seed: 0
+  processes: 1
+  baseline_condition: book_full
+  conditions:
+    - {label: random, agent: random}
+    - {label: no_book, agent: llm, llm: *model, book: false}
+    - {label: book_full, agent: llm, llm: *model, book: true}
+    - {label: kv_snapkv50, agent: llm, book: true, llm: {<<: *model, kv_press: {name: SnapKVPress, compression_ratio: 0.5}}}

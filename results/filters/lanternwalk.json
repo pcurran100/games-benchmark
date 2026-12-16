@@ -1,0 +1,154 @@
+{
+  "game": "lanternwalk",
+  "config": {
+    "skill": {
+      "strong": "gmcts:1000",
+      "weak": "gmcts:10",
+      "n": 40,
+      "min_score": 0.65
+    },
+    "heuristic": {
+      "opponent": "gmcts:1000",
+      "players": [
+        "random",
+        "first",
+        "greedy"
+      ],
+      "n": 30,
+      "max_score": 0.35
+    },
+    "balance": {
+      "agent": "gmcts:200",
+      "n": 80,
+      "lo": 0.4,
+      "hi": 0.6
+    },
+    "random_games": 200,
+    "creativity": {
+      "agent": "gmcts:200",
+      "n_games": 6,
+      "every": 3,
+      "min_open_rate": 0.2
+    },
+    "hidden_info": {
+      "cheat": "gcheat:200",
+      "honest": "gmcts:200",
+      "n": 40,
+      "min_score": 0.6
+    },
+    "depth": {
+      "min_elo_gap": 400
+    },
+    "keep_with_flags": {
+      "lamplight_ledger": "(d) room for creativity 0.19 vs 0.20 bar (160 positions): choice matters in only 40% of positions",
+      "tidepress": "(f) skill depth 351 Elo vs 400 bar: compressed skill range; also 24% draws"
+    }
+  },
+  "checks": {
+    "random": {
+      "n": 200,
+      "mean_decisions": 142.94,
+      "max_decisions": 160,
+      "p0_wins": 108,
+      "draws": 3,
+      "p1_wins": 89
+    },
+    "balance": {
+      "agent": "gmcts:200",
+      "p0_score": 0.51875,
+      "ci": [
+        0.41093498411698265,
+        0.6248467757730959
+      ],
+      "n": 80,
+      "draw_rate": 0.0125,
+      "pass": true,
+      "mean_moves": 96.1625,
+      "mean_seconds": 93.1594125
+    },
+    "heuristic": {
+      "greedy": {
+        "score": 0.26666666666666666,
+        "ci": [
+          0.14182495553910618,
+          0.4444830204431169
+        ],
+        "n": 30,
+        "pass": true
+      },
+      "random": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      },
+      "first": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      }
+    },
+    "skill": {
+      "strong": "gmcts:1000",
+      "weak": "gmcts:10",
+      "score": 0.95,
+      "ci": [
+        0.7638641064874331,
+        0.9911187805671268
+      ],
+      "n": 20,
+      "pass": true
+    },
+    "creativity": {
+      "positions": 201,
+      "matters_rate": 0.43781094527363185,
+      "open_rate": 0.19900497512437812,
+      "mean_sound_when_open": 2.55,
+      "mean_unconv_sound_when_open": 0.8,
+      "mean_seconds_per_position": 25.06233830845771,
+      "min_open_rate": 0.2,
+      "pass": false
+    },
+    "hidden_info": {
+      "cheat": "gcheat:200",
+      "honest": "gmcts:200",
+      "score": 0.9,
+      "ci": [
+        0.6989617935882066,
+        0.9721341060158468
+      ],
+      "n": 20,
+      "pass": true
+    },
+    "creativity_confirm": {
+      "positions": 414,
+      "open_rate": 0.17149758454106281,
+      "matters_rate": 0.4492753623188406,
+      "extra_open_rate": 0.14553990610328638,
+      "pass": false
+    }
+  },
+  "reasons": [
+    "(a) gmcts:1000 vs gmcts:10: score 0.95 [0.76,0.99] -> PASS (need >= 0.65 and CI above .5; n=20)",
+    "(c) first-player score 0.52 [0.41,0.62] in self-play (gmcts:200), draws 1/80 -> PASS (need 0.4-0.6)",
+    "(b) greedy vs gmcts:1000: score 0.27 [0.14,0.44] -> PASS (need <= 0.35; n=30)",
+    "(b) random vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+    "(b) first vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+    "(d) open positions 0.20 of 201 (choice matters 0.44; sound moves when open 2.5) -> FAIL (need >= 0.2)",
+    "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 0.90 [0.70,0.97] -> PASS (need >= 0.6 and CI above .5)",
+    "(d-confirm) pooled 414 positions: open 0.17 -> FAIL"
+  ],
+  "mode": "fast (early stopping)",
+  "pass": true,
+  "seconds": 2444.6,
+  "pass_relevance": false,
+  "pass_all": false,
+  "relevance_seconds": 949.0
+}

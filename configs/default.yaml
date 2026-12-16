@@ -32,8 +32,8 @@ filters:
   depth: {min_elo_gap: 400}                                                          # (f) from the ladder
   # Games kept despite failing one filter (project decision, 13 Dec 2026). Reported with the flag.
   keep_with_flags:
-    lamplight_ledger: "(d) room for creativity 0.19 vs 0.20 bar (160 positions): choice matters in only 40% of positions"
-    tidepress: "(f) skill depth 351 Elo vs 400 bar: compressed skill range; also 24% draws"
+    # lamplight_ledger was flagged under the old agent ((d) 0.19); it passes all filters with gmcts (15 Dec 2026)
+    tidepress: "(f) skill depth 306 Elo (gmcts ladder) vs 400 bar: compressed skill range; 16% draws"
 
 # Novelty v2 (scbench/novelty.py). Values = mean of rollouts that end in a final score
 # margin, divided by the game's typical margin (margin_scale, in points) and clipped to
@@ -59,6 +59,7 @@ novelty: &novelty
 ladder:
   levels: [random, "gmcts:10", "gmcts:50", "gmcts:200", "gmcts:1000"]
   n_per_pair: 20
+  pairs: adjacent   # 15 Dec 2026: neighbouring levels + random vs top (was full round robin)
 
 annotate:
   agent: "gmcts:1000"

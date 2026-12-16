@@ -1,52 +1,56 @@
 ## Core principles
 
-- **Win your charter colour first.** It is worth 2 points, as much as both other colours together.
-- **Aim for two colours, not three.** Four ledger slots cannot cover three colours well. A clear lead in your charter plus one more colour usually wins.
-- **Hold course is your default Log.** Every Swap puts one of your tiles face-up for the opponent and shows which ledger position changed.
-- **Information is a resource.** A face-down tile you have illuminated stays known to you until someone swaps it out. Use early Sweeps to look at unknown slots.
-- **Pick the Sweep for the Log you want.** Choose the step (1, 2 or 3) by the slot you want lit: a known strong tile, an unknown slot to scout, or a harmless slot where Hold is safe.
-- **Get rid of -2 tiles in your colours.** One -2 can wipe out a lead.
-- **Keep the tiebreaker in mind.** Tied points go to the higher total ledger value, so even off-colour +4s count.
+- **Build your charter colour first.** It is worth 2 of the 4 points, and each colour totals only 8, so a charter 4 and 3 (7) beat anything the opponent can hold.
+- **Concentrate on two colours.** The usual winning ledger is two strong charter tiles plus a pair in one other colour, which wins 3 points to at most 1.
+- **Count tiles to know when a colour is locked.** Each colour is {-2, 1, 2, 3, 4}. Take away what you hold and what you have seen; if your sum beats the best the opponent can still hold, stop investing there.
+- **A -2 in your ledger is poison.** It loses a colour to an empty ledger (0 beats -2) and lowers the total-value tiebreak.
+- **Hold course after the opening.** Each Swap puts a tile face-up and shows which position changed, so swap only to change who wins a colour or the tiebreak.
+- **Your Sweep sets the opponent's options.** If you stop on slot b, they can only light b+1 to b+3. Keep tiles they want out of that window.
+- **Sweep to scout.** Lighting an unseen face-down tile gives you knowledge that lasts until someone moves it.
 
 ## Openings
 
-- In your first 3-4 turns, Swap freely. Your starting ledger is random, and early swaps tell the opponent little. Replace any -2 and off-colour low tiles first.
-- On turn 1, Sweep 1 or 2. With nothing known, no slot is better than another. After that, favour slots that are still unknown to you.
-- If the lit tile is a +3 or +4 in your charter colour, take it. A +3 or +4 in another colour is still usually worth more than a 1 or a -2.
-- When you Swap, give up the tile the opponent can use least. A face-up +4 helps whoever lights that slot next.
-- By about turn 5, settle on your two colours. Swaps after that should improve only those.
+The opening is the time to swap. In strong play about two-thirds of opening Log decisions are Swaps, and Hold takes over afterwards. Aim to have your ledger shaped by about your fifth turn.
+
+- **First sweeps:** every ring tile starts face-down, so every step scouts. Swap for a charter 3 or 4, or a clear upgrade on your weakest tile. Otherwise Hold and remember the tile.
+- **Discard:** first a -2, then a lone 1 or 2 in a colour you won't contest. Never leave a face-up 3 or 4 within the opponent's reach, because it may be their charter.
+- **Take:** prefer face-down tiles the opponent has not lit, so your ledger stays hidden. A face-up take tells them exactly what is in that position.
+- **Second colour:** once two charter tiles are in place, build the off-colour you are already strongest in.
 
 ## Key situations
 
-1. **A known good tile is within reach.** You privately saw a face-down +3/+4 in your colour 1-3 slots ahead. Sweep onto it and Swap. The opponent cannot see what you took unless they had seen it too.
-2. **A strong tile lies face-up.** Take it if it helps you. If not, remember it is the opponent's to take next, and count whether their 1-3 step reaches it.
-3. **No useful Swap is available.** Sweep to an unknown slot to scout it, or to a tile you already know is bad, and then Hold.
-4. **Your ledger is settled.** Once you lead in two colours, Hold every turn. A closed ledger tells the opponent nothing.
-5. **You hold a -2 and a fix is lit.** Swap the -2 out even for a +1 in the same colour. The 3-point swing often decides the colour.
-6. **The opponent is contesting a colour.** Add up what you can track of their ledger. If your lead survives strong unknown tiles, stop adding to that colour and build up the other one.
-7. **Denial.** Holding on a face-down tile keeps it hidden. Never drop a useful tile face-up within the opponent's 1-3 step reach.
+1. **A -2 in your ledger.** Swap it out at the first chance, even for a 1. This is usually the best swap you will make.
+2. **Your charter is locked** (4+3, or 4+2 with the 3 seen face-up). Stop improving it and spend swaps elsewhere.
+3. **A useful discard is face-up.** Take it now if it is 1-3 slots ahead of the beam. Otherwise plan to reach it, but do not stop where it lands in the opponent's window.
+4. **A strong tile of the opponent's likely charter is face-up.** Keep it out of their window. If you can reach it and have a weak tile to drop, take it: you deny them and score.
+5. **Both charters are secure.** The colour neither player chartered decides, then total value. A +1 swing there beats +3 in a locked colour.
+6. **You are ahead late.** Hold, scout unseen tiles, and stop the beam next to junk such as face-up -2s.
+7. **You are behind late.** Find the one colour you can flip, such as a tie, a small deficit or a -2 you can remove, and steer towards the tile that does it.
 
 ## Reading the opponent
 
-- **What they take shows their charter.** If they keep collecting one colour, it is probably their charter. The third charter is set aside unseen, so treat this as likely, not certain.
-- **What they drop shows what they've given up on.** Dropping a high tile face-up means they have abandoned that colour.
-- **Track their positions.** You know the contents of any position that received a face-up tile or one you had illuminated. Update it after every Swap into that position.
-- **Watch their Holds.** Repeated Holds mean they are content. Late swapping means they are short somewhere and fighting for it.
-- **You give away the same signals.** Prefer taking tiles from face-down slots, which the opponent may never have seen, over face-up tiles they can track.
+- **Discards** show colours they are giving up. Their charter is one of your two off-colours and is never discarded.
+- **Face-up takes** fix a ledger position exactly. Track positions; a later Swap into that position ejects that tile face-up.
+- **Takes of tiles you lit** are known to you as well, which is another reason to scout. Taking an unseen face-down tile usually means a 3 or 4 they want.
+- **Hold after lighting a face-down tile** means the tile is probably low or in their weakest colour. Repeated late Holds mean they think their colours are settled.
+- **Your signals** leak the same way. Prefer unseen face-down takes, discard junk rather than mid-value tiles, and take face-up charter tiles only when the gain outweighs what they reveal.
 
 ## Common mistakes
 
-- **Swapping too often.** Hold unless the Swap clearly helps a colour you are contesting.
-- **Spreading across three colours.** You end up winning none. Commit to two.
-- **Dropping a high tile within reach.** Give up low or negative tiles in colours the opponent is not chasing.
-- **Ignoring tracked opponent tiles.** Before chasing a colour, add up what you know is in their ledger.
-- **Forgetting the -2s.** A -2 left in a contested colour loses close races.
-- **Wasting Sweeps.** Early on, re-lighting a tile you already know wastes a chance to scout an unknown one.
+1. **Keeping an off-colour -2.** It hands that colour to an opponent who holds nothing there. Dump it.
+2. **Swapping by habit later on.** Swaps leak information and can lower sums. Most middlegame and endgame decisions should be Hold.
+3. **Ignoring the opponent's window.** Check b+1 to b+3 before every stop.
+4. **Discarding 3s and 4s face-up.** They become the opponent's next take. Discard low tiles.
+5. **Spreading over three colours.** Single tiles in each colour lose to a focused ledger.
+6. **Feeding a locked colour.** It only adds tiebreak value. Swap where a colour's result can still change.
+7. **Forgetting the tiebreak.** With points level, swapping a 1 for an off-colour 4 can decide the game.
 
 ## Endgame
 
-- In the last 3-4 turns, scouting stops paying off. Every Log should aim at the final colour results.
-- **Turn 20 (Player 1's last move) is pure calculation.** No one moves after it, so dropping a tile face-up costs nothing. Swap only if it improves a colour result or the tiebreak. Otherwise Hold.
-- **Player 0's turn 19 is the last chance to block.** Do not drop a tile that Player 1 could reach with a 1-3 step and use. Holding is often best.
-- Before each late Sweep, check all three reachable slots and the best Log at each one. Sometimes the best choice is the slot that just lets you Hold safely.
-- If you are ahead, keep your ledger as it is. If you are behind, look for the one Swap that flips a colour, ideally your charter for the 2 points.
+From about turn 15, swaps are rare and beam control decides most games.
+
+- **Audit every colour.** Mark each colour locked, lost, tied or open. Swap only to flip one of these or the tiebreak.
+- **Check swaps exactly.** A swap removes the tile in that position, so recompute all three sums first. Late swaps into the wrong position are costly.
+- **Player 0's turn 19 is their last decision**, and Player 1 answers on turn 20 with no reply possible. Player 0 should leave slots b+1 to b+3 holding only tiles that do not help Player 1.
+- **Player 1 on turn 20** should make any swap that strictly improves the result, since information no longer matters. Otherwise Hold.
+- **Keep scouting.** Knowing the face-down tiles tells you where it is safe to park the beam.

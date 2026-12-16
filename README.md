@@ -6,7 +6,35 @@ Testbed: newly designed two-player hidden-information strategy games, each with 
 "strategy book" (conventional wisdom). Creativity = play that goes beyond the book
 while staying sound (good **and** novel).
 
-Results of the first run: **[results/SUMMARY.md](results/SUMMARY.md)**.
+**Status (15 Dec 2026): v0.1 — 11 games, each with rules and a strategy book** — see
+**[results/SUMMARY.md](results/SUMMARY.md)** and [docs/GAMES.md](docs/GAMES.md).
+Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md). Review pack:
+[docs/review/2026-12-15/](docs/review/2026-12-15/). A second benchmark for memory of long game histories is in
+progress: [docs/membench/](docs/membench/).
+
+## Quick start
+
+Linux/macOS (OpenSpiel has no Windows wheels; on Windows use WSL or Docker). Python 3.10–3.12 recommended.
+
+```bash
+pip install -e ".[hf]"          # local open-weights models + KV-cache eviction (NVIDIA kvpress); GPU recommended
+pip install -e ".[api]"         # or: Claude / OpenAI-compatible APIs
+scbench eval --config configs/v01_open_models.yaml          # dry run: lists the conditions and cost
+scbench eval --config configs/v01_open_models.yaml --yes    # play, analyse, write the report card
+```
+
+Or `./setup.sh` (venv + pinned `requirements.txt` + tests), or `docker build -t scbench .`.
+**Full guide, including how to plug in your own memory method, KV press or model:
+[docs/QUICKSTART.md](docs/QUICKSTART.md).**
+
+| What you want to test | How |
+|---|---|
+| KV-cache eviction | `provider: hf` + `kv_press: {name: SnapKVPress, compression_ratio: 0.5}` (any kvpress press, or your own `module:Class`) |
+| Prompt compression / context budgets | `memory: {name: budget, ratio: 0.5, ...}` or register your own method in `scbench/harness/memory.py` |
+| Your own model or inference stack | `provider: python, callable: "my_pkg.my_mod:generate"` (see `examples/my_model.py`) |
+| Claude | `provider: anthropic` (`configs/pilot_v01.yaml`, needs an API key) |
+
+The game set is frozen as `v0.1` (`--games v0.1`, defined in `scbench/games/__init__.py`).
 
 ## Layout
 
@@ -26,9 +54,12 @@ scbench/
   experiment.py     Stage 8 subject conditions vs ladder opponents (logs replayable positions)
   novelty.py        Stage 8b novelty v2: rollout values, sound / unconventional / open positions
   report.py         Stage 9 tables
-  llm/client.py     provider-agnostic client: anthropic / openai(-compatible) / claude_cli / mock,
+  llm/client.py     provider-agnostic client: anthropic / openai(-compatible) / hf (local + kvpress) /
+                    python (bring your own model) / claude_cli / mock,
                     disk cache, spend ledger, hard budget cap
-configs/            YAML configs (default.yaml, smoke.yaml, exp0_baselines.yaml, exp1_anthropic.yaml)
+configs/            YAML configs (default.yaml; v01_open_models.yaml, pilot_v01.yaml = the v0.1 runs;
+                    smoke_eval.yaml = offline check; exp0_baselines.yaml)
+examples/           bring-your-own-model adapter
 designs/            candidates/ (20 designs, 2 batches) and judged/ (one judge report per batch)
 books/<game>/       default.md (+ meta), later variants (weak.md, misleading.md, …)
 results/            filters/, ladder/, annotated/, experiments/, SUMMARY.md
@@ -36,14 +67,12 @@ archive/            superseded results (old novelty metric, old filter versions)
 tests/              conformance tests run on every game
 ```
 
-## Setup
+## Development setup (this machine)
 
-OpenSpiel has wheels for Linux/macOS (x86_64, aarch64), not Windows. On this machine
-everything runs in WSL Ubuntu with a venv at `~/gr-venv`:
+Everything runs in WSL Ubuntu with a venv at `~/gr-venv` (`./setup.sh` creates it):
 
 ```bash
-python3 -m venv ~/gr-venv && ~/gr-venv/bin/pip install open_spiel numpy scipy pyyaml anthropic openai pytest
-# (if the system python lacks ensurepip: create with --without-pip and bootstrap pip from its wheel)
+./setup.sh                                # venv + pinned requirements + tests
 ./run.sh pytest -q tests/                 # run.sh = venv python + PYTHONPATH
 ```
 

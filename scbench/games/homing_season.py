@@ -2,7 +2,8 @@
 
 28 pigeon cards, card id c = breed*7 + (value-1); breeds Rock, Tumbler, Fantail,
 Pouter; values 1-7.  Three crossings A, B, C.  Six seasons of 8 turns.  Design "P1"
-is Player 0 (starts seasons 1, 3, 6); design "P2" is Player 1 (starts 2, 4, 5).
+is Player 0 (starts seasons 1, 3, 5); design "P2" is Player 1 (starts 2, 4, 6); see
+Revision v2 below (the original design had 1, 3, 6 and 2, 4, 5).
 
 Action ids (players):
   0        Forage (draw a secret Wild card)
@@ -12,13 +13,14 @@ Action ids (players):
   11-38    card 0-27: pigeon to place (after Lure) or pigeon to add (during a Fly)
   39       Land the flight
 Chance outcomes: card id 0-27, uniform over the cards not yet drawn.  Setup deals
-item by item: 5 cards to Player 0 (seen by P0), 5 to Player 1 (seen by P1), then
+item by item: 5 cards to Player 0 (seen by P0), 6 to Player 1 (seen by P1; v2), then
 goals for A, B, C (public).  Later chance nodes: refills of empty crossings at the
 start of each season (public) and Forage draws (seen only by the forager).  The
 Wild deck is drawn lazily, so its order is never fixed in advance.
 
 Interpretation choices
-  * 28 - 10 - 3 = 15 Wild cards at the start (the design text says 13; arithmetic wins).
+  * 28 - 11 - 3 = 14 Wild cards at the start (v1: 28 - 10 - 3 = 15; the design text
+    says 13; arithmetic wins).
   * Fly is factored: crossing+attribute, then one decision per added pigeon, then an
     explicit Land (legal once at least one pigeon was added).  Nothing is applied
     automatically, because a forced Land would reveal that the flyer had no further
@@ -37,7 +39,35 @@ Interpretation choices
     then the history is replayed.  Every player action names only public cards, and
     loft sizes are preserved, so all actions stay legal.  Negative evidence (passes)
     is not used to weight samples.
-No rule adjustments were made.
+No rule adjustments were made in v1.
+
+Revision v2 (15 Dec 2026)
+  One seat-balance revision targeting filter (c) (Player 0 scored 0.66 [0.55, 0.76] in
+  gmcts:200 self-play).  Two parts, nothing else changed:
+  1. Season start order: Player 0 now starts seasons 1, 3 and 5 and Player 1 starts
+     seasons 2, 4 and 6 (was 1, 3, 6 and 2, 4, 5).  Equivalently, the player who takes
+     the last turn of a season takes the first turn of the next one.
+  2. Second-player compensation: Player 1 is dealt 6 starting cards instead of 5
+     (HAND = (5, 6)), so the Wild deck starts with 14 cards.  The extra card is worth
+     one free Forage, i.e. one turn of tempo, against Player 0's first move.
+  Why: instrumented self-play showed that Player 0's edge comes from first access to
+  crossings.  Each season's starter gets first pick of the crossings just boosted by
+  the Roost, the refills and the pigeons that just came home, worth about 10-17 net
+  points on turn 1, most of all when the starter also took the previous season's
+  last turn (a double turn across the Roost).  Under the old order Player 0 started
+  the valuable seasons 3 (season-1 flights come home) and 6 (final, nothing returns)
+  with double turns, while Player 1's season-5 start followed Player 0's last turn of
+  season 4 and was worth almost nothing (net -2 points).  With strict alternation
+  every season start is a double turn for its starter and the late starts are shared
+  (Player 0 season 5, Player 1 season 6).  In gmcts:100 self-play this cut Player 0's
+  mean margin from +13.4 to about +2.5 points (seat-0 score 0.70 -> 0.55).  What is
+  left is the first move of the game: Player 0 flies first at the three opening goals
+  and nets about +7-8 points in season 1 under every start order tried.  At gmcts:200
+  the order change alone left Player 0 at 0.62 (60 games; order 1,4,6 / 2,3,5 gave
+  0.61), and a 6-point komi did not move the win rate (0.63), because the edge is
+  tempo (who reaches a crossing first) rather than points.  A tempo compensation does
+  move it: with both parts Player 0 scored 0.57 [0.44, 0.68] (60 games, mean margin
+  +3.5 points).  Player 0 keeps the first turn of the game and now also has the last.
 """
 
 from __future__ import annotations
@@ -54,9 +84,11 @@ XN = "ABC"
 SEASONS = 6
 TURNS_PER_SEASON = 8
 TOTAL_TURNS = SEASONS * TURNS_PER_SEASON
-STARTER = {1: 0, 2: 1, 3: 0, 4: 1, 5: 1, 6: 0}
+STARTER = {1: 0, 2: 1, 3: 0, 4: 1, 5: 0, 6: 1}  # v2: strict alternation (was 5: 1, 6: 0)
+HAND = (5, 6)               # v2: starting loft sizes (was 5 and 5)
+N_DEAL = HAND[0] + HAND[1]
 FORAGE, REST, LURE0, FLY0, CARD0, LAND = 0, 1, 2, 5, 11, 39
-N_SETUP = 13
+N_SETUP = N_DEAL + 3
 CHANCE = pyspiel.PlayerId.CHANCE
 TERMINAL = pyspiel.PlayerId.TERMINAL
 
@@ -153,8 +185,8 @@ class HomingState(SCState):
         if actor >= 0:
             return (True, True)
         if self.deal_step < N_SETUP:
-            if self.deal_step < 10:
-                o = self.deal_step // 5
+            if self.deal_step < N_DEAL:
+                o = 0 if self.deal_step < HAND[0] else 1
                 return (o == 0, o == 1)
             return (True, True)
         if self.forage_for >= 0:
@@ -215,14 +247,14 @@ class HomingState(SCState):
             self.undrawn.discard(a)
             if self.deal_step < N_SETUP:
                 k = self.deal_step
-                if k < 10:
-                    o = k // 5
+                if k < N_DEAL:
+                    o = 0 if k < HAND[0] else 1
                     self.loft[o].append(a)
                     self.loft[o].sort()
                     self.knows[o].add(a)
                     self.emit(o, f"Setup: you are dealt {cname(a)}.")
                 else:
-                    c = k - 10
+                    c = k - N_DEAL
                     self.goal[c] = a
                     self.knows[0].add(a)
                     self.knows[1].add(a)

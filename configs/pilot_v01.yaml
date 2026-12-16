@@ -1,0 +1,56 @@
+# scbench v0.1 pilot (prepared 15 Dec 2026; needs ANTHROPIC_API_KEY or `ant auth login`).
+#   ./run.sh python -m scbench eval --config configs/pilot_v01.yaml            # cost estimate only
+#   ./run.sh python -m scbench eval --config configs/pilot_v01.yaml --yes      # run
+# Small on purpose: proves the full loop (play -> novelty -> book judge -> report card) on 4 games.
+# Model: Claude Opus 5.5 (project default). For a cheaper sweep swap in claude-sonnet-5-5 or claude-haiku-5-5.
+# Thinking is always on for Opus 5.5 and billed as output; effort "low" keeps per-move cost down.
+
+llm: &llm
+  provider: anthropic
+  model: claude-opus-5-5
+  effort: low
+  max_tokens: 16000
+  cache_dir: data/llm_cache
+  ledger: data/spend_ledger.jsonl
+  budget_usd: 60.0
+
+judge_llm: {<<: *llm, model: claude-haiku-5-5, effort: low, max_tokens: 2000}
+
+novelty:
+  signal: margin
+  budgets: [64, 256, 1024]
+  max_moves: 40
+  eps: 0.05
+  delta: 0.20
+  z: 2.0
+  search_agent: "gmcts:1000"
+  greedy_agent: greedy
+  rollout_eps: 0.15
+  # margin scales are read from configs/default.yaml by the agents; repeated here for the analysis
+  margin_scale: {lamplight_ledger: 1.8, turning_point: 3.2, tidepress: 4.7, silt_stargazers: 5.0,
+                 gaffers_frontier: 7.2, mirror_locks: 3.5}
+
+experiment:
+  name: pilot_v01
+  games: [turning_point, lamplight_ledger, mirror_locks, silt_stargazers]
+  opponents: ["gmcts:50"]
+  n_games: 4                  # per (condition, game); seats alternate; same deals across conditions
+  seed: 0
+  processes: 4
+  baseline_condition: book_full
+  conditions:
+    - {label: random, agent: random}
+    - {label: no_book, agent: llm, llm: *llm, book: false}
+    - {label: book_full, agent: llm, llm: *llm, book: true}
+    - {label: book_strict, agent: llm, llm: *llm, book: true, strict_book: true}
+    # context setup A: fixed memory budgets on book + history (+ notes), most recent lines kept
+    - {label: book_budget50, agent: llm, llm: *llm, book: true,
+       memory: {name: budget, ratio: 0.5, policy: recent, targets: [book, history]}}
+    - {label: book_budget25, agent: llm, llm: *llm, book: true,
+       memory: {name: budget, ratio: 0.25, policy: recent, targets: [book, history]}}
+    # context setup B: the model's own notes from earlier moves kept in context
+    - {label: book_notes, agent: llm, llm: *llm, book: true, keep_notes: true}
+    - {label: book_notes_budget25, agent: llm, llm: *llm, book: true, keep_notes: true,
+       memory: {name: budget, ratio: 0.25, policy: recent, targets: [book, history, notes]}}
+    # upper-bound control: status shows remembered facts
+    - {label: book_memory_aids, agent: llm, llm: *llm, book: true, memory_aids: true}

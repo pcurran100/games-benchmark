@@ -1,0 +1,6 @@
+{"game": "turning_point", "condition": "random", "opponent": "gmcts:10", "seed": 1, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 0.2, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "random", "opponent": "gmcts:10", "seed": 0, "subject_seat": 0, "subject_return": -1.0, "num_moves": 24, "seconds": 0.2, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "book_full", "opponent": "gmcts:10", "seed": 1, "subject_seat": 1, "subject_return": 1.0, "num_moves": 24, "seconds": 0.62, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "book_full", "opponent": "gmcts:10", "seed": 0, "subject_seat": 0, "subject_return": -1.0, "num_moves": 24, "seconds": 0.63, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "book_notes_budget25", "opponent": "gmcts:10", "seed": 0, "subject_seat": 0, "subject_return": -1.0, "num_moves": 24, "seconds": 0.72, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "book_notes_budget25", "opponent": "gmcts:10", "seed": 1, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 1.09, "cost_usd": 0.0, "fallbacks": 0}

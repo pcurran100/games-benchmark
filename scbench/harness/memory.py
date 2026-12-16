@@ -113,6 +113,93 @@ class DropSections(MemoryMethod):
         return "\n".join(out)
 
 
+@register("budget")
+class Budget(MemoryMethod):
+    """Fixed memory budget across several context parts (context setup A, 15 Dec 2026).
+
+    The combined size of `targets` is cut to `max_tokens` (absolute) or `ratio` (fraction of their
+    current size). Line-level, so the text stays readable. Policies:
+      recent  keep the most recent lines (drop oldest first)          -- recency / sliding window
+      sink    keep the first `sink_lines` lines + the most recent     -- StreamingLLM-like
+      head    keep the earliest lines                                  -- naive truncation
+    Parts are cut in proportion to their size; a cut part gets a "[... N lines omitted ...]" marker.
+    """
+
+    def apply(self, parts):
+        out = dict(parts)
+        tg = [t for t in self.targets if out.get(t)]
+        total = sum(_approx_tokens(out[t]) for t in tg)
+        if not tg or total == 0:
+            return out
+        if self.kw.get("max_tokens") is not None:
+            budget = int(self.kw["max_tokens"])
+        else:
+            budget = int(total * float(self.kw.get("ratio", 0.5)))
+        if budget >= total:
+            return out
+        policy = self.kw.get("policy", "recent")
+        for t in tg:
+            share = max(1, int(budget * _approx_tokens(out[t]) / total))
+            out[t] = _cut_lines(out[t], share, policy, int(self.kw.get("sink_lines", 3)))
+        return out
+
+
+def _cut_lines(text, keep_tokens, policy, sink_lines=3):
+    lines = text.splitlines()
+    if _approx_tokens(text) <= keep_tokens:
+        return text
+    kept, used = [], 0
+    if policy == "head":
+        for ln in lines:
+            if used + _approx_tokens(ln) > keep_tokens:
+                break
+            kept.append(ln); used += _approx_tokens(ln)
+        omitted = len(lines) - len(kept)
+        return "\n".join(kept + [f"[... {omitted} later lines omitted ...]"])
+    head = lines[:sink_lines] if policy == "sink" else []
+    used = sum(_approx_tokens(ln) for ln in head)
+    tail = []
+    for ln in reversed(lines[len(head):]):
+        if used + _approx_tokens(ln) > keep_tokens:
+            break
+        tail.append(ln); used += _approx_tokens(ln)
+    tail.reverse()
+    omitted = len(lines) - len(head) - len(tail)
+    return "\n".join(head + [f"[... {omitted} earlier lines omitted ...]"] + tail)
+
+
+@register("llm_summary")
+class LLMSummary(MemoryMethod):
+    """Abstractive prompt compression: an LLM rewrites each target part into at most `max_tokens`
+    (or `ratio` of its size), keeping facts that matter for later decisions. Uses the configured
+    LLM client (cached on disk, counted in the spend ledger). Re-summarises only when the part has
+    grown by `refresh_tokens` since the last summary (summary + new lines in between)."""
+
+    PROMPT = ("Compress the following {segment} of a board game into at most {n} tokens. Keep every "
+              "concrete fact a player may need later (who did what, values seen once, cards played, "
+              "commitments), drop repetition and filler. Output only the compressed text.\n\n{text}")
+
+    def __init__(self, targets=("history",), **kw):
+        super().__init__(targets, **kw)
+        from scbench.llm.client import client_from_dict
+        self.client = client_from_dict(kw.get("llm"))
+        self._cache = {}  # segment -> (source_len, summary)
+
+    def transform(self, text, segment):
+        n = int(self.kw["max_tokens"]) if self.kw.get("max_tokens") else int(_approx_tokens(text) * float(self.kw.get("ratio", 0.3)))
+        if _approx_tokens(text) <= n:
+            return text
+        src_len, summ = self._cache.get(segment, (0, ""))
+        refresh = int(self.kw.get("refresh_tokens", 300))
+        if summ and _approx_tokens(text[src_len:]) < refresh:
+            return summ + "\n" + text[src_len:]
+        r = self.client.complete([{"role": "user", "content": self.PROMPT.format(segment=segment, n=n, text=text)}],
+                                 tag="memory:llm_summary", max_tokens=max(64, n * 2))
+        summ = "[compressed earlier record]\n" + r.text.strip()
+        self._cache[segment] = (len(text), summ)
+        return summ
+
+
 def make_memory(spec) -> MemoryMethod:
     """spec: "identity" | {"name": "truncate", "ratio": 0.3, "targets": ["book"]}"""
     if spec is None:

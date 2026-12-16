@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scbench"
+version = "0.1.0"
+description = "Strategic-creativity benchmark: how LLM memory methods (prompt compression, KV-cache eviction) change creative play in newly invented hidden-information games"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "open-spiel>=2.0",
+    "numpy",
+    "scipy",
+    "PyYAML",
+]
+
+[project.optional-dependencies]
+# API models (Claude via the Anthropic SDK; OpenAI-compatible servers such as vLLM or Ollama)
+api = ["anthropic>=2.0", "openai>=1.0"]
+# Local open-weights models + KV-cache compression (NVIDIA kvpress). A GPU is recommended.
+# Note: kvpress pins fire<0.7, which fails on Python >= 3.13; use Python 3.10-3.12, or run
+# `pip install "fire>=0.7"` afterwards.
+hf = ["torch", "transformers", "accelerate", "kvpress"]
+dev = ["pytest"]
+
+[project.scripts]
+scbench = "scbench.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["scbench*", "membench*"]
+
+[tool.setuptools.package-data]
+"scbench.games" = ["rules/*.md"]
