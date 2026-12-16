@@ -19,7 +19,7 @@
 **For memory, yes. For creativity, no.** In the six v0.1 games measured, the history at the last move is only
 about 500–950 tokens (characters / 4; a real tokenizer may give up to twice that). Rules and book are longer
 than the history, so a compression method mostly compresses static text. The new long game, Glacier March,
-reaches 2,700 / 5,400 / 9,300 / 13,800 tokens of history at load levels 1–4 (SmolLM2 tokenizer). That is
+reaches about 2,700 / 5,400 / 9,300 / 13,800 tokens of history at load levels 1–4 (SmolLM2 tokenizer). That is
 still below our 16k target.
 
 ### Are we testing memory, or using it properly?
@@ -93,7 +93,22 @@ three Turning Point rules and only this one passed.) This directly measures whet
 one, keeps trusting a wrong book. A *weak* (vague but true) book is the next variant; not built.
 
 ### Do we need trained opponents?
-**Not yet.** @@SEARCH@@
+**Not yet.** The default opponent `gmcts:50` was too weak: a player that looks one move
+ahead (greedy) beat or tied it in four games. The causes were cheap to fix: the search took its first guess
+at each move from a single guess of the hidden cards, and trusted its move hints too little. With 8 guesses
+and sharper hints (`gmcts:50:w8:t0.08`), at the same 50 simulations:
+
+| 11 games, 40 games each | old | repaired |
+|---|---|---|
+| average score against greedy | 0.59 | **0.71** |
+| repaired against old | | **0.61** (95% interval about 0.56–0.65) |
+
+The setting was chosen on four of these games with other deals; the table uses fresh deals. It scores at least
+0.60 against greedy in 10 games; Meridian Ledger (0.53) is still a near tie. The old figure comes from a separate
+run. The ladder, the filters and the creativity reference still use the old search: re-running them is open.
+Trained networks would need an observation encoding per game and retraining for every rule change, so they
+only make sense after the game set is frozen. For *learning rate*, variety (opponents with a fixed, findable
+weakness) matters more than strength.
 
 ### Do we just need more games?
 **Not first.** The 11 games cover creativity. The gap is in long games: one exists. Add 3–4 long games from
@@ -102,7 +117,25 @@ designing new ones. Scaling to 40–60 stays deferred, as you decided.
 
 ## Glacier March, the first long game
 
-@@GLACIER@@
+Two players climb one hidden glacier over many rounds. What they learn about its ice stays useful for the whole
+game, and announced quakes move the ice, so old facts must be updated, not just stored. (Search players, 60
+simulations, 40 games per cell; 0.5 = no difference.)
+
+| load | history tokens | full memory vs none | full memory vs last 64 log entries | search vs greedy | 200 vs 10 simulations |
+|---|---|---|---|---|---|
+| 1 | 2,700 | 0.86 | 0.50 | 0.55 | 0.63 |
+| 2 | 5,400 | 0.98 | 0.60 | 0.70 | 0.48 |
+| 3 | 9,300 | 1.00 | 0.70 | 0.65 | not run |
+| 4 | 13,800 | not re-run | not re-run | not re-run | not run |
+
+- **Good:** memory decides the game, and old facts appear to matter more as the load rises (0.50, 0.60, 0.70; only
+  the last is clearly above 0.5).
+- **Weak:** thinking longer does not clearly help. It tests memory, not deep planning, and would not pass the
+  v0.1 skill filter as it stands.
+- **Weak:** the second player has a small advantage (the first player won 45%, 46% and 43% at loads 1–3; 45% of 440 games
+  together). Comparisons swap seats, so they stay fair.
+- The first runs used a wrong score scale that made the search lose to greedy (0.13 at load 2). They were
+  discarded and repeated, except load 4.
 
 Because a wrong move can be *proved* to be a memory failure from the player's own log (using an edge it has
 already seen to be hollow, or paying to learn something it already knows), the game gives a forgetting rate

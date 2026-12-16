@@ -12,6 +12,10 @@ Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md). Review pack
 [docs/review/2026-12-15/](docs/review/2026-12-15/). A second benchmark for memory of long game histories is in
 progress: [docs/membench/](docs/membench/).
 
+**v0.2 in progress:** what is missing, what was measured and the work order are in
+[docs/v0.2/PLAN.md](docs/v0.2/PLAN.md). New: misleading books, learning over repeated games, a long memory game,
+and creativity measured as beating the advice (`configs/v02_*.yaml`).
+
 ## Quick start
 
 Linux/macOS (OpenSpiel has no Windows wheels; on Windows use WSL or Docker). Python 3.10–3.12 recommended.

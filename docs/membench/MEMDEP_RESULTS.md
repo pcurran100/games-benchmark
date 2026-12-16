@@ -112,3 +112,10 @@ Cost: the sampler takes 21–46% of move time; no per-game fast path was needed 
   (2) The Monsoon aids control went the wrong way (0.25) and is unexplained. (3) Samples are small:
   only effects of about ±0.17 are visible at n = 30 (±0.12 at n = 60). (4) Only 100 simulations per
   move; memory may matter more for stronger search.
+
+## 5. Update, 16 December 2026
+
+Eleven more games (n = 40) and Glacier March were tested after this report: see the table in
+[docs/v0.2/PLAN.md](../v0.2/PLAN.md) and `results/v02/memdep_summary.jsonl`. Sampler control
+(`gmcts:100` vs `fmcts:100:kall`, n = 40): Firn Line 0.39, Ferryman's Assay 0.55, Tollwater Delta 0.63, Lanternwalk
+0.50. Full memory vs last 16 entries: Ferryman's Assay 0.85, Firn Line 0.83, Tollwater Delta 0.65, Lanternwalk 0.63.

@@ -19,8 +19,8 @@ experiment:
   processes: 1
   baseline_condition: full_history
   conditions:
-    - {label: search_full, agent: "xfmcts:60:kall"}
-    - {label: search_forgetful, agent: "xfmcts:60:k0"}
+    - {label: search_full, agent: "xfmcts:60:kall:w8:rel"}
+    - {label: search_forgetful, agent: "xfmcts:60:k0:w8:rel"}
     - {label: random, agent: random}
     - {label: full_history, agent: llm, llm: *model}
     - {label: memory_aids, agent: llm, llm: *model, memory_aids: true}
