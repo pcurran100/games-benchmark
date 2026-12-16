@@ -15,6 +15,11 @@ import pyspiel
 
 def load_game(name: str):
     import scbench.games  # noqa: F401  (registers games)
+    if name.split("(")[0] not in pyspiel.registered_names():
+        try:
+            import membench.games  # noqa: F401  (long memory games)
+        except ImportError:
+            pass
     return pyspiel.load_game(name)
 
 

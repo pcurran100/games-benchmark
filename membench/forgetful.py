@@ -374,6 +374,35 @@ class FMCTSAgent(GuidedISMCTSAgent):
         return dict(self.sampler.stats)
 
 
+class ExactSampler:
+    """Forgetful determinization by the game's own exact sampler (``resample_forgetful``). Full memory
+    (k = None) and any window k run the same code, so the comparison isolates forgetting. The generic
+    MCMC chain starts from a full-memory world and replays the whole game per proposal: in games with
+    hundreds of moves it would be slow and would not have time to forget."""
+
+    def __init__(self, k, rng):
+        self.k, self.rng = k, rng
+        self.stats = {"moves": 0, "proposals": 0, "accepted": 0, "fallback_moves": 0, "seconds": 0.0,
+                      "truth_used": 0}
+
+    def begin(self, state, player):
+        self.s, self.p = state, player
+        self.stats["moves"] += 1
+
+    def sample(self):
+        t0 = time.time()
+        w = self.s.resample_forgetful(self.p, self.rng, self.k)
+        w._mb_root = [len(w._obs[0]), len(w._obs[1])]
+        self.stats["seconds"] += time.time() - t0
+        return w
+
+
+class ExactFMCTSAgent(FMCTSAgent):
+    def __init__(self, game, sims, k, seed=0, name=None, **opts):
+        super().__init__(game, sims, k, seed=seed, name=name, **opts)
+        self.sampler = ExactSampler(k, random.Random(seed + 2))
+
+
 def parse_fmcts(spec: str):
     """'fmcts:<sims>:k<K|all>[:b<burn>][:n<thin>][:own<0|1>][:pol<0|1>][:d<depth>][:c<x>][:t<x>]'."""
     parts = spec.split(":")
