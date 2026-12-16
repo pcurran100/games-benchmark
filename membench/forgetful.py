@@ -343,7 +343,9 @@ class _ForgetfulBot(_GuidedISMCTSBot):
 class FMCTSAgent(GuidedISMCTSAgent):
     """``fmcts:<sims>:k<K>``: gmcts:<sims> with forgetful determinization (K int or 'all')."""
 
-    def __init__(self, game, sims, k, seed=0, c=1.5, depth=20, tau=0.25, name=None, sampler_kw=None):
+    def __init__(self, game, sims, k, seed=0, c=1.5, depth=20, tau=0.25, name=None, sampler_kw=None,
+                 root_worlds=1, relative=False):
+        self.relative = relative
         self.sims = sims
         self.name = name or f"fmcts:{sims}:k{'all' if k is None else k}"
         self.rng = random.Random(seed)
@@ -353,7 +355,7 @@ class FMCTSAgent(GuidedISMCTSAgent):
         self.bot = _ForgetfulBot(
             game, ev, c, sims, random_state=self.np_rng,
             final_policy_type=os_ismcts.ISMCTSFinalPolicyType.MAX_VISIT_COUNT,
-            child_selection_policy=os_ismcts.ChildSelectionPolicy.PUCT)
+            child_selection_policy=os_ismcts.ChildSelectionPolicy.PUCT, root_worlds=root_worlds)
         self.sampler = ForgetfulSampler(k, random.Random(seed + 2), **(sampler_kw or {}))
         self.bot.set_resampler(lambda st, pl: self.sampler.sample())
         self._last = None
@@ -426,6 +428,10 @@ def parse_fmcts(spec: str):
             opts["c"] = float(o[1:])
         elif o.startswith("t"):
             opts["tau"] = float(o[1:])
+        elif o.startswith("w"):
+            opts["root_worlds"] = int(o[1:])
+        elif o == "rel":
+            opts["relative"] = True
         else:
             raise ValueError(f"bad fmcts option {o!r} in {spec!r}")
     return sims, k, skw, opts

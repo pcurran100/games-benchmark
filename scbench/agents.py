@@ -269,10 +269,11 @@ class GuidedEvaluator(HeuristicRolloutEvaluator):
         self.depth = depth
         self.tau = tau
         self.mix = mix
+        self.base = 0.0      # score margin (Player 0) at the root; see GuidedISMCTSAgent(relative=True)
 
     def value(self, s):
         """Margin-aware value vector [v0, v1] of a (terminal or truncated) state."""
-        m = s.heuristic(0) / self.S
+        m = (s.heuristic(0) - self.base) / self.S
         m = -1.0 if m < -1 else (1.0 if m > 1 else m)
         if s.is_terminal():
             r = s.returns()[0]
@@ -298,9 +299,23 @@ class GuidedEvaluator(HeuristicRolloutEvaluator):
     def prior(self, state):
         if state.is_chance_node():
             return state.chance_outcomes()
-        legal = state.legal_actions()
+        return self.prior_over([state])
+
+    def prior_over(self, worlds):
+        """Prior from one-ply values averaged over several worlds with the same legal moves."""
+        legal = worlds[0].legal_actions()
         if len(legal) == 1:
             return [(legal[0], 1.0)]
+        per_world = [self._one_ply(w, legal) for w in worlds]
+        vals = [sum(v) / len(v) for v in zip(*per_world)]
+        t = max(self.tau, 1e-6)
+        mx = max(vals)
+        w = [math.exp((v - mx) / t) for v in vals]
+        z = sum(w)
+        u = 1.0 / len(legal)
+        return [(a, (1 - self.mix) * wi / z + self.mix * u) for a, wi in zip(legal, w)]
+
+    def _one_ply(self, state, legal):
         p = state.current_player()
         vals = []
         for a in legal:
@@ -309,22 +324,20 @@ class GuidedEvaluator(HeuristicRolloutEvaluator):
             while c.is_chance_node():
                 o, pr = zip(*c.chance_outcomes())
                 c.apply_action(self.rng.choices(o, pr)[0])
-            vals.append(self.value(c)[p] if c.is_terminal() else c.heuristic(p) / self.S)
-        t = max(self.tau, 1e-6)
-        mx = max(vals)
-        w = [math.exp((v - mx) / t) for v in vals]
-        z = sum(w)
-        u = 1.0 / len(legal)
-        return [(a, (1 - self.mix) * wi / z + self.mix * u) for a, wi in zip(legal, w)]
+            vals.append(self.value(c)[p] if c.is_terminal() else (c.heuristic(p) - (self.base if p == 0 else -self.base)) / self.S)
+        return vals
 
 
 class _GuidedISMCTSBot(_StatsISMCTSBot):
     """PUCT IS-MCTS: all children are created with their prior when a node is first
     expanded; unvisited children use a first-play value (parent mean - fpu)."""
 
-    def __init__(self, *a, fpu=0.1, **kw):
+    def __init__(self, *a, fpu=0.1, root_worlds=1, **kw):
         super().__init__(*a, **kw)
         self._fpu = fpu
+        # The root is expanded by the first simulation, so with root_worlds = 1 the priors of all root
+        # moves rest on ONE guess of the hidden information. More worlds remove that noise (v0.2).
+        self._root_worlds = root_worlds
 
     def _pick_child(self, node, legal_actions):
         tot = max(1, node.total_visits)
@@ -355,7 +368,12 @@ class _GuidedISMCTSBot(_StatsISMCTSBot):
         node = self.lookup_or_create_node(state)
         if node.total_visits == os_ismcts.UNEXPANDED_VISIT_COUNT:
             node.total_visits = 0
-            for action, prob in self._evaluator.prior(state):
+            if node is self._root_node and self._root_worlds > 1:
+                prior = self._evaluator.prior_over(
+                    [state] + [self.resample_from_infostate(state) for _ in range(self._root_worlds - 1)])
+            else:
+                prior = self._evaluator.prior(state)
+            for action, prob in prior:
                 node.prior_map[action] = prob
             for a in legal:
                 node.child_info[a] = os_ismcts.ChildInfo(0.0, 0.0, node.prior_map.get(a, 1.0 / len(legal)))
@@ -373,22 +391,33 @@ class _GuidedISMCTSBot(_StatsISMCTSBot):
 
 
 class GuidedISMCTSAgent(ISMCTSAgent):
-    def __init__(self, game, sims, seed=0, c=1.5, depth=20, tau=0.25, cheat=False, name=None):
+    def __init__(self, game, sims, seed=0, c=1.5, depth=20, tau=0.25, cheat=False, name=None,
+                 root_worlds=1, scale=None, relative=False):
+        """relative: value = change of the margin since the root, not the absolute margin. In long games
+        the accumulated lead otherwise saturates the [-1, 1] value range and hides the current move.
+        scale: overrides the game's margin scale (points)."""
+        self.relative = relative
         self.sims = sims
         self.name = name or f"gmcts:{sims}"
         self.rng = random.Random(seed)
         self.np_rng = np.random.RandomState(seed)
         gname = game.get_type().short_name
-        ev = GuidedEvaluator(random.Random(seed + 1), margin_scale(gname), depth=depth, tau=tau)
+        ev = GuidedEvaluator(random.Random(seed + 1), scale or margin_scale(gname), depth=depth, tau=tau)
         self.bot = _GuidedISMCTSBot(
             game, ev, c, sims, random_state=self.np_rng,
             final_policy_type=os_ismcts.ISMCTSFinalPolicyType.MAX_VISIT_COUNT,
-            child_selection_policy=os_ismcts.ChildSelectionPolicy.PUCT)
+            child_selection_policy=os_ismcts.ChildSelectionPolicy.PUCT, root_worlds=root_worlds)
         if cheat:
             self.bot.set_resampler(lambda st, pl: st.clone())
         else:
             self.bot.set_resampler(lambda st, pl: st.resample(pl, self.rng))
         self._last = None
+
+    def analyze(self, state):
+        if self.relative and len(state.legal_actions()) > 1:
+            ws = [self.bot.resample_from_infostate(state) for _ in range(8)]
+            self.bot._evaluator.base = sum(w.heuristic(0) for w in ws) / len(ws)
+        return super().analyze(state)
 
 
 def make_agent(spec: str, game, seed: int = 0, **kw) -> Agent:
@@ -415,6 +444,14 @@ def make_agent(spec: str, game, seed: int = 0, **kw) -> Agent:
                 opts["c"] = float(o[1:])
             elif o.startswith("t"):
                 opts["tau"] = float(o[1:])
+            elif o.startswith("w"):
+                opts["root_worlds"] = int(o[1:])
+            elif o.startswith("s"):
+                opts["scale"] = float(o[1:])
+            elif o == "rel":
+                opts["relative"] = True
+            else:
+                raise ValueError(f"unknown gmcts option {o!r} in {spec!r}")
         return GuidedISMCTSAgent(game, int(parts[1]), seed=seed, cheat=parts[0] == "gcheat", name=spec, **opts, **kw)
     if spec.startswith("llm"):
         from scbench.harness.llm_player import make_llm_agent

@@ -55,8 +55,9 @@ novelty: &novelty
                  ferrymans_assay: 6.9, homing_season: 32.3, waggle_toll: 17.2, hock_thaw: 5.8, saros_seals: 12.8, ink_interdict: 12.1,
                  meridian_ledger: 7.6, monsoon_ropewalk: 6.9, tollwater_delta: 9.7, firn_line: 9.7,
                  slag_ledger: 17.3, monsoon_forwards: 13.4, shelfmark: 10.2, brimful: 14.2, lanternwalk: 5.8,
-                 # membench long games (search signal; about one typical round swing, not the full-game spread)
-                 glacier_march_1: 7, glacier_march_2: 10, glacier_march_3: 12, glacier_march_4: 14}
+                 # membench long games: the size of a typical good/bad move sequence, not the full-game spread.
+                 # With 7-14 points the search priors were nearly flat and greedy beat gmcts:60 (16 Dec 2026).
+                 glacier_march_1: 3, glacier_march_2: 3, glacier_march_3: 3, glacier_march_4: 3}
 
 ladder:
   levels: [random, "gmcts:10", "gmcts:50", "gmcts:200", "gmcts:1000"]
