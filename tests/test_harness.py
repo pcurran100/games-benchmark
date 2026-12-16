@@ -122,3 +122,35 @@ def test_v01_set_is_frozen_and_complete():
     for g in v:
         assert os.path.exists(os.path.join(root, "books", g, "default.md")), g
         assert os.path.exists(os.path.join(root, "scbench", "games", "rules", f"{g}.md")), g
+
+
+def test_budget_policy_per_part_and_spread():
+    book = "\n".join(f"advice {i:03d} " + "b" * 36 for i in range(100))
+    hist = "\n".join(f"event {i:03d} " + "h" * 36 for i in range(100))
+    o = make_memory({"name": "budget", "ratio": 0.5, "targets": ["book", "history"], "policy": "recent",
+                     "policies": {"book": "spread"}}).apply({"book": book, "history": hist})
+    kept = [int(x.split()[1]) for x in o["book"].splitlines() if x.startswith("advice")]
+    assert 40 <= len(kept) <= 50 and min(kept) < 5 and max(kept) > 94
+    assert "event 099" in o["history"] and "event 000" not in o["history"]
+    with pytest.raises(ValueError):
+        make_memory({"name": "budget", "ratio": 0.5, "policy": "typo", "targets": ["book"]}).apply({"book": book})
+
+
+def test_judge_uses_each_conditions_book_variant(tmp_path, monkeypatch):
+    import scbench.harness.judge_book as J
+    (tmp_path / "config.json").write_text(json.dumps({"conditions": [
+        {"label": "a", "book": True, "book_variant": "bad"}, {"label": "b", "book": True}, {"label": "c"}]}))
+    mv = lambda c: {"game": "g", "condition": c, "opponent": "o", "seed": 0, "ply": 1, "legal": {"1": "x", "2": "y"},
+                    "status": "s", "action": 1, "action_str": "x"}
+    (tmp_path / "moves.jsonl").write_text("\n".join(json.dumps(mv(c)) for c in "abc"))
+    monkeypatch.setattr(J, "load_book", lambda g, v: f"BOOK-{v}")
+    seen = []
+
+    class C:
+        def complete(self, messages, **kw):
+            seen.append(messages[0]["content"])
+            return type("R", (), {"text": '{"book_moves": [1], "follows_book": "yes"}', "cost_usd": 0.0})
+    monkeypatch.setattr(J, "client_from_dict", lambda cfg: C())
+    recs = {json.loads(l)["key"].split("|")[1]: json.loads(l) for l in open(J.judge_moves(str(tmp_path), {}, threads=1))}
+    assert {k: r["book_variant"] for k, r in recs.items()} == {"a": "bad", "b": "default", "c": "default"}
+    assert "BOOK-bad" in seen[0] and "BOOK-default" in seen[1]

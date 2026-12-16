@@ -126,7 +126,11 @@ def report_card(exp_dir: str, baseline: str) -> str:
     head = (f"# Report card: `{exp.name}`\n\nBaseline condition: **{baseline}**. Δ score is paired over identical "
             "deals and seats (bootstrap 95% CI). Novelty v2 definitions: scbench/novelty.py. 'Chance' is the "
             "unconventional rate a random choice among sound moves would give.\n\n")
-    return head + "\n".join(rows) + "\n"
+    from scbench.creativity import summarise, table
+    tail = []
+    for adv in (["book"] if labels else []) + ["greedy"]:
+        tail += ["", table(summarise(nov, adv, labels), adv)]
+    return head + "\n".join(rows) + "\n" + ("\n".join(tail) + "\n" if nov else "")
 
 
 def _novelty_cfg(cfg):

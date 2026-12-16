@@ -122,6 +122,14 @@ class Budget(MemoryMethod):
       recent  keep the most recent lines (drop oldest first)          -- recency / sliding window
       sink    keep the first `sink_lines` lines + the most recent     -- StreamingLLM-like
       head    keep the earliest lines                                  -- naive truncation
+      spread  keep evenly spaced lines                                 -- for reference texts
+    `policies: {part: policy}` overrides the policy for single parts. Recency makes sense for the
+    history but not for a book: `recent` on a book always deletes its core principles and openings
+    and keeps the endgame section. Use e.g. policies: {rules: spread, book: spread}.
+
+    Comparing with KV presses: a press compresses EVERYTHING before the current decision (system
+    text, rules, book, history, notes). A text condition with the same keep ratio is only
+    comparable if targets = [rules, book, history, notes].
     Parts are cut in proportion to their size; a cut part gets a "[... N lines omitted ...]" marker.
     """
 
@@ -140,8 +148,14 @@ class Budget(MemoryMethod):
         policy = self.kw.get("policy", "recent")
         for t in tg:
             share = max(1, int(budget * _approx_tokens(out[t]) / total))
-            out[t] = _cut_lines(out[t], share, policy, int(self.kw.get("sink_lines", 3)))
+            pol = (self.kw.get("policies") or {}).get(t, policy)
+            out[t] = _cut_lines(out[t], share, pol, int(self.kw.get("sink_lines", 3)))
         return out
+
+
+def _line_tokens(line):
+    """Unrounded, newline included: rounding each line down let budgets keep ~10% too much."""
+    return (len(line) + 1) / 4
 
 
 def _cut_lines(text, keep_tokens, policy, sink_lines=3):
@@ -149,20 +163,32 @@ def _cut_lines(text, keep_tokens, policy, sink_lines=3):
     if _approx_tokens(text) <= keep_tokens:
         return text
     kept, used = [], 0
+    if policy not in ("recent", "sink", "head", "spread"):
+        raise ValueError(f"unknown budget policy {policy!r}")
+    if policy == "spread":
+        # largest number of evenly spaced lines that fits
+        idx = []
+        for k in range(len(lines), 0, -1):
+            idx = [int((i + 0.5) * len(lines) / k) for i in range(k)]
+            if sum(_line_tokens(lines[i]) for i in idx) <= keep_tokens:
+                break
+        else:
+            idx = []
+        return "\n".join([lines[i] for i in idx] + [f"[... {len(lines) - len(idx)} lines omitted throughout ...]"])
     if policy == "head":
         for ln in lines:
-            if used + _approx_tokens(ln) > keep_tokens:
+            if used + _line_tokens(ln) > keep_tokens:
                 break
-            kept.append(ln); used += _approx_tokens(ln)
+            kept.append(ln); used += _line_tokens(ln)
         omitted = len(lines) - len(kept)
         return "\n".join(kept + [f"[... {omitted} later lines omitted ...]"])
     head = lines[:sink_lines] if policy == "sink" else []
-    used = sum(_approx_tokens(ln) for ln in head)
+    used = sum(_line_tokens(ln) for ln in head)
     tail = []
     for ln in reversed(lines[len(head):]):
-        if used + _approx_tokens(ln) > keep_tokens:
+        if used + _line_tokens(ln) > keep_tokens:
             break
-        tail.append(ln); used += _approx_tokens(ln)
+        tail.append(ln); used += _line_tokens(ln)
     tail.reverse()
     omitted = len(lines) - len(head) - len(tail)
     return "\n".join(head + [f"[... {omitted} earlier lines omitted ...]"] + tail)

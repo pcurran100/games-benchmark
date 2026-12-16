@@ -61,20 +61,28 @@ def judge_moves(exp_dir: str, llm_cfg: dict, variant: str = "default", threads: 
         todo = todo[:limit]
     client = client_from_dict(llm_cfg)
     books = {}
+    # Judge each move against the book that condition actually read (book_variant), so weak or misleading
+    # books are scored correctly. Conditions without a book are judged against `variant`.
+    used = {}
+    if (exp / "config.json").exists():
+        for c in json.loads((exp / "config.json").read_text(encoding="utf-8")).get("conditions", []):
+            if c.get("book"):
+                used[c["label"]] = c.get("book_variant", "default")
 
     def one(m):
         g = m["game"]
-        if g not in books:
-            books[g] = load_book(g, variant)
+        v = used.get(m["condition"], variant)
+        if (g, v) not in books:
+            books[(g, v)] = load_book(g, v)
         prompt = JUDGE_PROMPT.format(
-            book=books[g], status=m["status"],
+            book=books[(g, v)], status=m["status"],
             moves="\n".join(f"[{a}] {s}" for a, s in m["legal"].items()),
             action=m["action"], action_str=m["action_str"])
         r = client.complete([{"role": "user", "content": prompt}], system=JUDGE_SYSTEM,
                             tag=f"judge:{g}", max_tokens=400)
         obj = extract_json(r.text) or {}
         bm = [int(x) for x in obj.get("book_moves", []) if str(x).lstrip("-").isdigit()]
-        return {"key": move_key(m), "book_moves": bm,
+        return {"key": move_key(m), "book_variant": v, "book_moves": bm,
                 "follows_book": obj.get("follows_book", "parse_error"),
                 "rule": obj.get("rule", ""), "cost_usd": r.cost_usd}
 
