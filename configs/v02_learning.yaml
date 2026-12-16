@@ -12,8 +12,9 @@ model: &model
 
 experiment:
   name: v02_learning
-  games: [turning_point, lamplight_ledger]
+  games: [turning_point, slag_ledger]    # knowing that the opponent is greedy gains +0.13 in both (CI above 0)
   opponents: [greedy]       # a fixed, learnable style; check results/exploit_headroom.jsonl before adding games
+                            # (Lamplight, Silt, Ferryman, Gaffer: nothing measurable to learn about greedy)
   match_length: 6
   n_games: 6                # matches per (condition, game)
   seed: 0

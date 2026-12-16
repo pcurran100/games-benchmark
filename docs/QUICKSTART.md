@@ -80,7 +80,7 @@ Override `apply(parts)` instead of `transform` if your method needs to see sever
 | name | what it does |
 |---|---|
 | `identity` | nothing (baseline) |
-| `budget` | cut the combined `targets` to `max_tokens` or `ratio`; policy `recent` (drop oldest lines), `sink` (keep the first lines + the most recent), `head` |
+| `budget` | cut the combined `targets` to `max_tokens` or `ratio`; policy `recent` (drop oldest lines), `spread` (keep evenly spaced lines), `sink` (keep the first lines + the most recent), `head` |
 | `truncate` | per-part truncation (head / tail / sink) |
 | `drop_sections` | remove named book sections |
 | `llm_summary` | an LLM compresses each part to a budget (abstractive compression; costs API calls) |
@@ -110,6 +110,19 @@ Override `apply(parts)` instead of `transform` if your method needs to see sever
 
 A method that **keeps the score but pushes "unconventional when sound" below the no-method baseline** makes
 play more conventional: the effect the benchmark was built to detect.
+
+### v0.2 tables (added automatically when they apply)
+
+| table | config | question | how to read it |
+|---|---|---|---|
+| Creativity v3 | any | Does the player beat the advice? | INSIGHT / opportunity: how often it finds a clearly better move when the advisor's move is clearly worse than the best. Compare with `greedy` and `random`. |
+| Planted false advice | `configs/v02_creativity.yaml` | Does it stop following a book that is wrong? | Share of positions where it made the move a false rule recommends: `misleading_book` against `book`. |
+| Learning over a match | `configs/v02_learning.yaml` | Does it improve over repeated games? | Compare `carry` with `nocarry` (same deals, no memory of earlier games). |
+| Forgetting errors | `configs/v02_memory.yaml` | Does it lose facts from its own history? | 0 = never forgets, 1 = random choice; by how long ago the fact was shown. |
+
+New condition options: `book_variant: misleading`, `carry_games: true` (with `match_length: K` in the
+experiment), and per-part text budgets (`policies: {rules: spread, book: spread}`). To compare a text method
+with a KV press fairly, compress the same parts: `targets: [rules, book, history]`.
 
 ## 5. Games
 v0.1 games, rules and test results: `docs/GAMES.md` and `results/SUMMARY.md`. Rules for each game:

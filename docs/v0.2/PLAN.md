@@ -1,0 +1,134 @@
+# v0.2 plan: what is missing, what was measured, what to do next
+
+*16 December 2026. Proposed by Claude; not yet approved by the project lead. Branch `worktree-v02`.*
+
+## Short answer
+
+1. **Play real models first.** No language model has yet finished a game in this benchmark. Everything
+   below was measured with search players, so it shows what the games *can* measure, not what a model does.
+2. **Fix measurement before adding many games.** With 4–8 games per cell only huge effects are visible in
+   win rate. Per-move measures are far more sensitive, and v0.2 adds three.
+3. **Split the benchmark into three tracks**, because no single game set tests everything: creative use of
+   a book, learning over repeated games, and memory of a long game.
+4. **Stronger opponents: yes, but better search, not trained networks.** The default opponent was weak
+   because of a search setting that can be fixed cheaply.
+
+## Your questions
+
+### Are the games too short?
+**For memory, yes. For creativity, no.** In the six v0.1 games measured, the history at the last move is only
+about 500–950 tokens (characters / 4; a real tokenizer may give up to twice that). Rules and book are longer
+than the history, so a compression method mostly compresses static text. The new long game, Glacier March,
+reaches 2,700 / 5,400 / 9,300 / 13,800 tokens of history at load levels 1–4 (SmolLM2 tokenizer). That is
+still below our 16k target.
+
+### Are we testing memory, or using it properly?
+**Some v0.1 games do, some do not.** A search player with full memory played the same player with all
+history forgotten (0.5 = memory is irrelevant):
+
+| memory matters | no effect detected |
+|---|---|
+| Saros Seals 0.90, Silt & Stargazers 0.88, Ferryman's Assay 0.85, Monsoon Ropewalk 0.64 | Gaffer's Frontier 0.61, Slag Ledger 0.60, Mirror Locks 0.60, Turning Point 0.57, Tidepress 0.54, Meridian Ledger 0.53, Lamplight Ledger 0.52 |
+
+(n = 40 each; Monsoon 60, Saros, Mirror, Turning Point and Lamplight 30. A true score of about 0.65 could be
+missed in the right-hand column.) Long-game candidates: Firn Line 0.84, Lanternwalk 0.80, Waggle Toll 0.76,
+Tollwater Delta 0.73; Monsoon Forwards 0.59 shows no clear effect.
+
+Two design problems:
+- **Unfair comparison in the v0.1 configs (fixed in the v0.2 ones).** The KV method compressed rules, book and
+  history; the text method cut only book and history, and deleted the start of the book.
+- **KV eviction is single-shot.** Each move is a fresh prompt, so the cache never grows over a game. A
+  streaming conversation (one cache for the whole game) is needed to test accumulating eviction. Not built;
+  it needs a GPU.
+
+### Do games build on early strategy?
+**Yes, early mistakes cost a lot, in every game, but usually less than later ones.** A search player that
+plays randomly in one third of the game scores this against its normal self (0.5 = no cost; 40 games per cell):
+
+| | early third | middle third | last third |
+|---|---|---|---|
+| average of 11 games | 0.21 | 0.14 | 0.17 |
+| Saros Seals (the only game where early play clearly matters most) | 0.10 | 0.31 | 0.35 |
+| Tidepress (early play matters least) | 0.39 | 0.40 | 0.36 |
+
+This measures the cost of bad early play. It does not show that multi-step plans exist. No game carries
+anything from one game to the next; match mode now adds that.
+
+### Do we test learning rate?
+**Not in v0.1; now possible.** In *match mode* a player meets the same opponent several times and can read
+its earlier games; the control plays the same deals without them. This needs an opponent worth learning
+about. Knowing exactly how the greedy opponent plays is worth +0.17 in Tidepress, +0.13 in Turning Point
+and +0.13 in Slag Ledger (95% intervals above 0). In the other eight there is no clear gain, and in Meridian
+Ledger the result was negative. So use Turning Point and Slag Ledger, and build more exploitable opponents.
+
+### Do the games depend on creativity?
+**They leave room for it, but the v0.1 score could not see it.** It counted the best move as
+"conventional", so a novel move could at most tie. *Creativity v3* asks instead: when the advice is clearly
+beatable, does the player find a clearly better move? With the greedy player as the advisor:
+
+| player | finds a better move when one exists | average gain when it deviates |
+|---|---|---|
+| search (200 simulations) | 0.70 | +0.077 |
+| greedy (imperfect copy of the advisor, because of ties) | 0.23 | +0.018 |
+| random | 0.29 | −0.055 |
+
+Better moves exist in about a third of positions. Limits: move values come from simulated play, so plans that
+the simulation cannot see are undervalued, and near-threshold labels are noisy. Finding a better move is also
+skill, not only creativity; the book and no-book conditions are what separate them.
+
+### More strategy documents, of varying quality?
+**Vary the quality, not the quantity.** All v0.1 books have one quality level. v0.2 adds *misleading* books:
+the normal book with one or two rules replaced by false ones. A false rule is only used if following it was
+measured to be costly (9 were tried, 4 accepted, with the acceptance rule set in advance):
+
+| game | false rule | average cost per move | positions where it is costly |
+|---|---|---|---|
+| Turning Point | outer_after_collapse | 0.32 | 93% |
+| Lamplight Ledger | drop_charter | 0.27 | 94% |
+| Saros Seals | challenge_high | 0.26 | 89% |
+| Saros Seals | colour_claims | 0.12 | 97% |
+
+(The Turning Point rule was first rejected for too few positions, 12; the sample was enlarged to 72 for all
+three Turning Point rules and only this one passed.) This directly measures whether a model, or a compressed
+one, keeps trusting a wrong book. A *weak* (vague but true) book is the next variant; not built.
+
+### Do we need trained opponents?
+**Not yet.** @@SEARCH@@
+
+### Do we just need more games?
+**Not first.** The 11 games cover creativity. The gap is in long games: one exists. Add 3–4 long games from
+the existing candidates (Firn Line, Lanternwalk, Tollwater Delta, Waggle Toll all depend on memory) before
+designing new ones. Scaling to 40–60 stays deferred, as you decided.
+
+## Glacier March, the first long game
+
+@@GLACIER@@
+
+Because a wrong move can be *proved* to be a memory failure from the player's own log (using an edge it has
+already seen to be hollow, or paying to learn something it already knows), the game gives a forgetting rate
+without needing many games, broken down by how long ago the fact was shown.
+
+## Statistical power
+
+Games needed per condition for 80% power: 98 to see a win-rate change of 0.2, 392 for 0.1, 1,568 for 0.05
+(69 / 275 / 1,098 if deals are paired with correlation 0.3). So win rate is a headline for large effects only;
+conclusions about memory methods should rest on the per-move measures.
+
+## Work order
+
+| step | what | needs |
+|---|---|---|
+| 1 | Finish the v0.1 shakedown: a real model beats random and answers in a legal format | free Kaggle GPU (in progress, other session) |
+| 2 | Run `configs/v02_creativity.yaml`, `v02_learning.yaml`, `v02_memory.yaml`, small first | same GPU |
+| 3 | Keep only measures where a real model sits clearly between random and search | results of 2 |
+| 4 | Streaming conversation protocol, so KV eviction accumulates over a game | GPU |
+| 5 | Port 3–4 long games; forgetting errors for each | no GPU |
+| 6 | Weak books; more exploitable opponents for learning | no GPU |
+| 7 | Freeze v0.2, then consider scaling | your decision |
+
+## Decisions for you
+
+1. Do you accept three tracks with separate scores, instead of one combined score?
+2. Should the default opponent change? It makes new results not comparable with any v0.1 ones; none exist yet
+   for real models, so now is the cheapest time.
+3. Is memory of a long game part of v0.2, or a separate benchmark as first planned?
