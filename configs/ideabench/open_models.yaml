@@ -3,7 +3,7 @@ model: &model {provider: hf, model: Qwen/Qwen2.5-7B-Instruct, device: auto, dtyp
                cache_dir: data/llm_cache, ledger: data/spend_ledger.jsonl}
 # The judge should be stronger than the subject. Judging can run later on another machine: copy
 # results/ideabench/<name>/ideas.jsonl there and run `python -m ideabench judge --config ...`.
-judge_llm: {provider: claude_cli, model: claude-sonnet-5-5, effort: low, isolated: true, max_tokens: 4000,
+judge_llm: &judge {provider: claude_cli, model: claude-haiku-5-5, effort: low, isolated: true, max_tokens: 4000,
             budget_usd: 200, cache_dir: data/llm_cache, ledger: data/spend_ledger.jsonl, workers: 6}
 experiment:
   name: open_models

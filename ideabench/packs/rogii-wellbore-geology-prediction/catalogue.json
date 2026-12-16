@@ -1,0 +1,2632 @@
+[
+ {
+  "component": "data",
+  "idea": "Generate segmentation ground truth from TVT gradients and use top-k segmentations.",
+  "id": "I001",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Soft input segment encoding for the segmentation model (SegFormer).",
+  "id": "I002",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Exploit shared typewells between train and test, using neighbouring wells' known TVT/GR as conditioning inputs.",
+  "id": "I003",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Handle missing GR explicitly (and mask GR spans specaug-style in the real missing-data format).",
+  "id": "I004",
+  "public": [
+   "D015"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Add random noise to test-well coordinates so location features generalize.",
+  "id": "I005",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Identify which horizontal wells share a typewell and deduplicate typewells (exact-content match, scraping images, lag alignment, consolidation of typewell files).",
+  "id": "I006",
+  "public": [
+   "D020",
+   "D048",
+   "D068",
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Simulate GR from TVT via typewell interpolation and substitute/augment the observed GR after the prediction start, adding noise to resemble real data.",
+  "id": "I007",
+  "public": [
+   "D022"
+  ],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "data",
+  "idea": "Cal-zone augmentation: extra samples from known calibration zones and online training on test wells' cal zones, with augmentation splits.",
+  "id": "I008",
+  "public": [
+   "D023",
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Impute missing surface depth from nearest geographic neighbours.",
+  "id": "I009",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use public artifact datasets and helper components as blend inputs.",
+  "id": "I010",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Fix or drop wells with truncated, missing, or anomalous formation/typewell data (e.g. ANCC thickness replacement).",
+  "id": "I011",
+  "public": [
+   "D030"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Map lateral TVT onto the linked typewell GR log and match horizontal GR to typewell GR to find the best-aligned TVT path.",
+  "id": "I012",
+  "public": [
+   "D035",
+   "D058",
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Visualize wells and predictions, and inspect/rebuild the official cross-section images and extract data from PNG charts.",
+  "id": "I013",
+  "public": [
+   "D036",
+   "D044",
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Despike log curves before feature construction.",
+  "id": "I014",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Measure the wireline-to-LWD GR response operator from paired data to map typewell GR to the target tool.",
+  "id": "I015",
+  "public": [
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Interpolate between nearby wells to create virtual samples from the 3D geological structure.",
+  "id": "I016",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Warp GR logs with linear elastic transform and add small random GR noise as augmentation.",
+  "id": "I017",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Randomly shorten the known zone during training to simulate varied evaluation lengths.",
+  "id": "I018",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Do not flip or rotate trajectories as image-style augmentation.",
+  "id": "I019",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Exploit a training-data leak for a better leaderboard score.",
+  "id": "I020",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Extract real test well locations from the presentation slide to inform predictions.",
+  "id": "I021",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Consolidate typewells into master TVT–GR systems and synthesize wells by composing typewell crops, mixed/re-skinned trajectory shapes, and residuals from a real residual bank.",
+  "id": "I022",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Trajectory/well geometric augmentations: MD flip, level flip, crops, level shifts, slope stretching, length extension by stitching.",
+  "id": "I023",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Recompute physics features (HMM, particle filter) inside the inference notebook on hidden test data.",
+  "id": "I024",
+  "public": [
+   "D025"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Render each well as a 2D image of MD by candidate TVT with GR residual and topography probability channels.",
+  "id": "I025",
+  "public": [
+   "D008"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Build fully synthetic horizontal wells from a latent geological GR column with a GP lateral-heterogeneity and correlated noise model.",
+  "id": "I026",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "data",
+  "idea": "Build GR reference curves from the public heel same-tool GR plus typewell, using the known-section true TVT as in-well GR-vs-depth reference.",
+  "id": "I027",
+  "public": [
+   "D054"
+  ],
+  "hidden": [
+   "W09",
+   "W11"
+  ],
+  "best_rank": 9,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Build a 12-channel input from resampled typewell and horizontal GR logs, history line and geometry.",
+  "id": "I028",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "data",
+  "idea": "Synthetic samples by shifting typewell depth or swapping in another well's typewell GR while keeping real geometry and ground truth.",
+  "id": "I029",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "features",
+  "idea": "Use last known TVT anchor from the well prefix as baseline and predict the residual/drift from it (flat baseline), with prefix context features.",
+  "id": "I030",
+  "public": [
+   "D001",
+   "D007",
+   "D011",
+   "D015",
+   "D017",
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Slope-continuation baseline features extrapolating TVT from prefix slopes.",
+  "id": "I031",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Gate GR/typewell alignment by reliability and anchor to last known TVT.",
+  "id": "I032",
+  "public": [
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Align horizontal-well GR against typewell GR (signal matching/correlation) to infer TVT, as features.",
+  "id": "I033",
+  "public": [
+   "D007",
+   "D015",
+   "D016",
+   "D017",
+   "D021",
+   "D044",
+   "D046",
+   "D061",
+   "D062",
+   "D072",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use the well's own pre-prediction-start lateral GR as a higher-resolution reference (self-reference) for matching, including choosing GR source by direction.",
+  "id": "I034",
+  "public": [
+   "D006",
+   "D015"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W06",
+   "W11"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "features",
+  "idea": "Multi-scale normalized cross-correlation of GR with half-widths 8/15/25 giving consensus TVT estimates.",
+  "id": "I035",
+  "public": [
+   "D009",
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Denoise/calibrate GR signals and typewell GR before matching (low-pass filter, calibration to the well's own GR).",
+  "id": "I036",
+  "public": [
+   "D016",
+   "D054"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "features",
+  "idea": "Richer GR signal features: envelope, energy, spectral centroid, DWT, rolling stats, lead/lag.",
+  "id": "I037",
+  "public": [
+   "D009",
+   "D011",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Formation consensus/uncertainty features across formation-based TVT formulas and estimators.",
+  "id": "I038",
+  "public": [
+   "D009",
+   "D017",
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Weighted least-squares per-well TVT-to-depth relation with recent-point upweighting.",
+  "id": "I039",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Trajectory geometry features: MD, XYZ, steps, tortuosity, azimuth/inclination, dip tangents, departure, TVD.",
+  "id": "I040",
+  "public": [
+   "D008",
+   "D011",
+   "D018",
+   "D024",
+   "D026",
+   "D037",
+   "D048",
+   "D069"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "features",
+  "idea": "Spatial neighbor wells/coordinates to estimate dip, TVT level, and consensus features (KNN, IDW, plane fits, clusters).",
+  "id": "I041",
+  "public": [
+   "D015",
+   "D017",
+   "D018",
+   "D026",
+   "D046",
+   "D051"
+  ],
+  "hidden": [
+   "W01",
+   "W06",
+   "W10",
+   "W14"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "features",
+  "idea": "Formation tops as anchors; derive TVT from constant offset identities (ANCC - Z, parallel layers, typewell intervals, surface conversions).",
+  "id": "I042",
+  "public": [
+   "D016",
+   "D019",
+   "D030",
+   "D035",
+   "D053"
+  ],
+  "hidden": [
+   "W10",
+   "W13"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "features",
+  "idea": "Pseudo-typewells from nearby wells' GR/TVT as alternative reference.",
+  "id": "I043",
+  "public": [
+   "D020"
+  ],
+  "hidden": [
+   "W03",
+   "W06"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "features",
+  "idea": "Particle filter over GR producing TVT estimate features, with many variants, smoothing and priors.",
+  "id": "I044",
+  "public": [
+   "D032",
+   "D050",
+   "D059",
+   "D060"
+  ],
+  "hidden": [
+   "W01",
+   "W06",
+   "W08",
+   "W14"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "features",
+  "idea": "Dynamic programming/DTW/beam search TVT paths and their features in LightGBM.",
+  "id": "I045",
+  "public": [
+   "D018",
+   "D031",
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Simulated h_GR and interaction/per-bin GR features between typewell and horizontal well.",
+  "id": "I046",
+  "public": [
+   "D051",
+   "D073"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "features",
+  "idea": "Image-based encodings of well as TVT x MD canvas with GR mismatch/heatmap channels for CNN/UNet.",
+  "id": "I047",
+  "public": [
+   "D008"
+  ],
+  "hidden": [
+   "W02",
+   "W05",
+   "W15"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "HMM/selector inputs: disagreement, reliability features and leakage-free priors.",
+  "id": "I048",
+  "public": [
+   "D036"
+  ],
+  "hidden": [
+   "W08",
+   "W14"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "features",
+  "idea": "Error decomposition into offset/line/quadratic per well to locate error.",
+  "id": "I049",
+  "public": [
+   "D046"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 14,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Predict formation slope per segment and integrate TVT change.",
+  "id": "I050",
+  "public": [
+   "D014"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Cluster typewells into master frames.",
+  "id": "I051",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Tabular LightGBM on raw inputs with simple feature engineering.",
+  "id": "I052",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Dataset statistics for normalization/adaptation.",
+  "id": "I053",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Multiple window templates for matching.",
+  "id": "I054",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Stratigraphic matching quality injected into GBDT (reported unsuccessful).",
+  "id": "I055",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Avoid Catch22/ClaSP well-level descriptors, which overfit.",
+  "id": "I056",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Do not rely on global TVT-vs-Z correlation.",
+  "id": "I057",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use provided visualizations to validate interpretation.",
+  "id": "I058",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Particle filter tracking TVT along the wellbore by matching GR to typewell (core PF estimator, including variants, momentum, numba, multi-config, stochastic seeds)",
+  "id": "I059",
+  "public": [
+   "D003",
+   "D009",
+   "D019",
+   "D025",
+   "D027",
+   "D043",
+   "D046",
+   "D050",
+   "D056"
+  ],
+  "hidden": [
+   "W03",
+   "W04"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Beam search / Viterbi path alignment of GR to reference curve",
+  "id": "I060",
+  "public": [
+   "D003",
+   "D017",
+   "D026"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "model",
+  "idea": "DTW-based alignment of lateral GR to typewell GR (including subsequence, stochastic, banded, stretch-fold)",
+  "id": "I061",
+  "public": [
+   "D003",
+   "D011",
+   "D014",
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Piecewise/segment-wise local matching with dip, hierarchical segment refinement",
+  "id": "I062",
+  "public": [
+   "D014",
+   "D016",
+   "D026",
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "HMM/state-space tracking of TVT with forward-backward or smoothing",
+  "id": "I063",
+  "public": [
+   "D044",
+   "D052",
+   "D054"
+  ],
+  "hidden": [
+   "W03",
+   "W07",
+   "W09"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Plane/spatial neighbor-based prediction of formation surface from offset wells",
+  "id": "I064",
+  "public": [
+   "D003",
+   "D043",
+   "D046",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Reparameterize target as formation drift/slope (SDF/ANCC plane, per-well drift) so only low-frequency trend is predicted",
+  "id": "I065",
+  "public": [
+   "D008",
+   "D012",
+   "D032",
+   "D036"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "model",
+  "idea": "Geological prior first, then residual model / fit GR constrained to prior",
+  "id": "I066",
+  "public": [
+   "D004",
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Predict residual over last-known TVT baseline",
+  "id": "I067",
+  "public": [
+   "D021"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Gradient-boosted tree tabular models as main predictor",
+  "id": "I068",
+  "public": [
+   "D007",
+   "D013",
+   "D014",
+   "D017",
+   "D025",
+   "D027",
+   "D031",
+   "D034",
+   "D037",
+   "D046",
+   "D047",
+   "D059",
+   "D065"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "Linear/Ridge baseline",
+  "id": "I069",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Sequence modeling of each well (TCN/1D CNN/sequence rather than row-wise)",
+  "id": "I070",
+  "public": [
+   "D015",
+   "D021",
+   "D034",
+   "D044",
+   "D045",
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Segmentation transformer to split well into dip intervals",
+  "id": "I071",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Steer-based discrete move classification / conditional move distribution",
+  "id": "I072",
+  "public": [
+   "D004"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Classification over typewell reference locations per MD (2D alignment heatmap, UNet column-wise softmax)",
+  "id": "I073",
+  "public": [
+   "D008",
+   "D014"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W04",
+   "W05",
+   "W08",
+   "W09",
+   "W10",
+   "W11",
+   "W12",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Keypoint/peak-valley structural matching of GR",
+  "id": "I074",
+  "public": [
+   "D004",
+   "D008",
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "AlphaFold-style / path-level query / generative candidate trajectory search",
+  "id": "I075",
+  "public": [
+   "D014",
+   "D022",
+   "D041",
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Scorer/ranker/selector over candidate trajectories (PF candidates, oracle path scorer, UNet scorer)",
+  "id": "I076",
+  "public": [
+   "D011",
+   "D022",
+   "D050",
+   "D058"
+  ],
+  "hidden": [
+   "W06",
+   "W08",
+   "W10"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "model",
+  "idea": "Neural correction of PF/method residuals",
+  "id": "I077",
+  "public": [
+   "D045",
+   "D050"
+  ],
+  "hidden": [
+   "W07",
+   "W09",
+   "W10",
+   "W13",
+   "W14"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "model",
+  "idea": "Vision-backbone image rendering with control-point offset heads and multimodal output",
+  "id": "I078",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W15"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Ensemble/fusion of multiple model families",
+  "id": "I079",
+  "public": [
+   "D012",
+   "D034"
+  ],
+  "hidden": [
+   "W10",
+   "W13",
+   "W14"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "model",
+  "idea": "Per-well adaptive models too slow, and per-well difficulty-specific approaches",
+  "id": "I080",
+  "public": [
+   "D004",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Interpolate typewell GR onto TVT for query series and pattern match GR to typewell",
+  "id": "I081",
+  "public": [
+   "D014",
+   "D030",
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Deep GR encoder features (PatchTST/TimesFM)",
+  "id": "I082",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Deterministic geometry-based drift tracking",
+  "id": "I083",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Profile choice balanced vs conservative",
+  "id": "I084",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "DWT-based drilling signal approach",
+  "id": "I085",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Target-free TVT geosteering",
+  "id": "I086",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Tuning optimizer/epochs of existing NN",
+  "id": "I087",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Pretrain on synthetic wells (generated with artificial layers/trajectories/GR matched to real statistics, possibly multi-stage), then fine-tune on real wells with few epochs to avoid overfitting.",
+  "id": "I088",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W05",
+   "W07",
+   "W08",
+   "W11",
+   "W12",
+   "W13"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Train jointly on mixed simulated and real data rather than sequential pretraining, including annealing the synthetic fraction late in training.",
+  "id": "I089",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Physically consistent synthetic data creation by borrowing a donor's geological-coordinate trajectory with the target's typewell and geometry.",
+  "id": "I090",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "training",
+  "idea": "GR/typewell signal augmentations: GR transform, gain, offset, drift, noise, gaps, jitter and PF channel corruption.",
+  "id": "I091",
+  "public": [
+   "D063"
+  ],
+  "hidden": [
+   "W01",
+   "W12"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Geometric augmentations: flips, resizing, stretching, masking, cropping, window jitter, reversal, mixup, warps, PS position shifts.",
+  "id": "I092",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W04",
+   "W05",
+   "W09",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Z-shift augmentation generating new TVT paths via block bootstrap with fixed TVT+Z and regenerated GR, plus fault jumps.",
+  "id": "I093",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Auxiliary losses on the predicted probability map: expected TVT path Huber loss and GR penalty, or painting the GR trajectory along the true path.",
+  "id": "I094",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W05"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Train the CNN directly on TVT MSE and compute loss only on evaluation-zone rows so the objective matches the metric.",
+  "id": "I095",
+  "public": [
+   "D021",
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Hedge between plausible depth interpretations to limit large misses under RMSE.",
+  "id": "I096",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "training",
+  "idea": "Train the autoregressive/short-horizon sequence model on chunks matching the inference rollout distribution, using short horizons.",
+  "id": "I097",
+  "public": [
+   "D008"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "Build realistic hard negatives for the path scorer.",
+  "id": "I098",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Test-time online fine-tuning of the pretrained model on hidden test wellbore features.",
+  "id": "I099",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Optuna-tune Particle Filter parameters and feed single or multiple tuned PF outputs into tabular models; seeded PF for stability.",
+  "id": "I100",
+  "public": [
+   "D025"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Selective overlap-gated IRLS fitting.",
+  "id": "I101",
+  "public": [
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Regularized gradient boosting with low learning rate, many estimators and subsampling.",
+  "id": "I102",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Neural network optimization and regularization: weight decay, gradient clipping, per-fold standardization, dropout.",
+  "id": "I103",
+  "public": [
+   "D021",
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use synchronized fold assignments so gates are trained on out-of-fold base predictions; plain 5-fold CV for tabular models.",
+  "id": "I104",
+  "public": [
+   "D034"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Scale up the current best pipeline with longer training.",
+  "id": "I105",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use an AI coding agent for automated experiments with human direction.",
+  "id": "I106",
+  "public": [
+   "D055"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 17,
+  "also_public": true
+ },
+ {
+  "component": "validation",
+  "idea": "Well-grouped K-fold cross-validation (GroupKFold by well ID) so no rows from one well appear in both train and validation folds.",
+  "id": "I107",
+  "public": [
+   "D007",
+   "D011",
+   "D015",
+   "D021",
+   "D023",
+   "D047"
+  ],
+  "hidden": [
+   "W11",
+   "W15"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "validation",
+  "idea": "Simulate test-time partial visibility on training wells by cutting at a fraction or keeping only the visible prefix, hiding the evaluation zone, and scoring against the true TVT.",
+  "id": "I108",
+  "public": [
+   "D001",
+   "D015",
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Select final models on pooled out-of-fold CV over all training wells (via the shippable inference path) rather than the small, noisy public LB.",
+  "id": "I109",
+  "public": [
+   "D029",
+   "D038",
+   "D043"
+  ],
+  "hidden": [
+   "W06",
+   "W07",
+   "W12"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "validation",
+  "idea": "Use the CV-vs-LB gap and their correlation as a diagnostic: large gaps, or OOF gains that do not carry to the LB, signal overfitting, leakage or domain shift.",
+  "id": "I110",
+  "public": [
+   "D033",
+   "D036",
+   "D051",
+   "D052",
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Test whether LB differences and gaps are consistent with sampling noise, using simulated 50-well draws, null tests, repeated resubmission and paired comparisons.",
+  "id": "I111",
+  "public": [
+   "D029",
+   "D032",
+   "D043"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "validation",
+  "idea": "Average CV over multiple fold seeds or reorderings and use many checkpoints to get a stable score.",
+  "id": "I112",
+  "public": [
+   "D038"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "validation",
+  "idea": "Measure run-to-run seed variance and only accept gains that exceed that noise band.",
+  "id": "I113",
+  "public": [
+   "D036",
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Nested, fold-local fitting of OOF-derived parameters and combiners (strict per-fold validation, two-stage OOF) to avoid leakage.",
+  "id": "I114",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W09",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "validation",
+  "idea": "Promote a change only if a well-level bootstrap shows a real gain (minimum CV gain and a high probability that the gain is positive).",
+  "id": "I115",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "validation",
+  "idea": "Spatially or cluster-grouped validation holdouts (clusters, stratified groups, stronger spatial and cohort holdouts) to reflect test geography.",
+  "id": "I116",
+  "public": [
+   "D033",
+   "D037"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "validation",
+  "idea": "Leave-one-field-out validation with a shuffle-null control to test whether a feature carries signal on unseen fields.",
+  "id": "I117",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Build folds that mix hard and easy wells so CV reflects the heavy-tailed test error.",
+  "id": "I118",
+  "public": [
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate beyond overall OOF RMSE: per-difficulty-level results, hardest or worst wells, fold consistency and worst-case error.",
+  "id": "I119",
+  "public": [
+   "D022",
+   "D064"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "validation",
+  "idea": "Analyze per-well residuals and signed bias to find systematic offsets and wells that carry most of the error, using bias reduction for model selection.",
+  "id": "I120",
+  "public": [
+   "D039",
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compute per-well oracle ceilings, with shuffled controls, to bound recoverable error and separate reducible from irreducible geology.",
+  "id": "I121",
+  "public": [
+   "D032",
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Decompose error with an oracle ladder into datum, slope and shape components.",
+  "id": "I122",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Oracle evaluation over generated candidate paths or windows to measure candidate-set quality and guide selection and bank building.",
+  "id": "I123",
+  "public": [
+   "D058"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "validation",
+  "idea": "Measure the particle filter's generator coverage and scorer rank correlation before choosing what to improve.",
+  "id": "I124",
+  "public": [
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compare against simple flat, persistence or anchor-hold baselines (CV about 16) to judge whether a model is genuinely good.",
+  "id": "I125",
+  "public": [
+   "D038",
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Test whether the matching objective can identify the truth, using matched perturbation tests and decoy-zone likelihood comparisons.",
+  "id": "I126",
+  "public": [
+   "D039"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "validation",
+  "idea": "Run shuffle tests, no-op checks and leave-spatial-out audits on every claimed CV gain.",
+  "id": "I127",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Pipeline sanity checks: overfit on train for an upper bound, check generalization with and without augmentation, and keep the CV-LB gap small.",
+  "id": "I128",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Check the visual quality of the GR correlation by overlaying the lateral curve on the type well curve.",
+  "id": "I129",
+  "public": [
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Probe hidden typewells against training typewells for offset copies so labels can be transferred.",
+  "id": "I130",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Validate calibrated submissions against the sample id list before writing the final file, using a self-verifying dual pipeline.",
+  "id": "I131",
+  "public": [
+   "D019",
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Audit rerun reproducibility of the GPU component via output hashes before final selection.",
+  "id": "I132",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compute CV with the exact competition metric (per-point pooled RMSE over the post-PS portion).",
+  "id": "I133",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate on a random subset of about 50 training wells to save time.",
+  "id": "I134",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Track per-sample error improvement over iterations and compare models trained with and without simulated GR.",
+  "id": "I135",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Check whether post-PS TVT lag-1 differences look synthetic (Laplacian).",
+  "id": "I136",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compare flat-anchor predictions against GR-match predictions and check consistency on the visible prefix.",
+  "id": "I137",
+  "public": [
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Analyze train-tail TVT movement statistics to set the search range and guard width.",
+  "id": "I138",
+  "public": [
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Preserve per-well global TVT statistics as hard constraints.",
+  "id": "I139",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use pooled OOF RMSE as the local metric, targeting below about 8 ft.",
+  "id": "I140",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Focus on synthetic data fidelity to make CV more trustworthy, since the public LB was noisy.",
+  "id": "I141",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fixed-weight blend of a heuristic/physics or profile prediction with a model prediction (two-component late blend at a set weight).",
+  "id": "I142",
+  "public": [
+   "D001",
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Combine multiple beam-search/DP path configurations (different widths, smoothness, penalties, stiff vs loose) into an ensemble.",
+  "id": "I143",
+  "public": [
+   "D003",
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average fold models' predictions on test (fold-model averaging, including seeds and overlapping predictions) instead of a single full-data model.",
+  "id": "I144",
+  "public": [
+   "D007",
+   "D021",
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Stacked ensemble of GBDT models (LightGBM, XGBoost, CatBoost) with a meta-model/stacker.",
+  "id": "I145",
+  "public": [
+   "D009",
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Disagreement-aware blending that retreats toward the safer/more stable prediction when estimates disagree.",
+  "id": "I146",
+  "public": [
+   "D011"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "ensembling",
+  "idea": "Deterministic dual-track hedge blend of learned and trajectory tracks.",
+  "id": "I147",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fit non-negative/constrained blend weights on out-of-fold predictions (NNLS, ridge, sum-to-one ridge, fold-out fitting), including position-dependent weights.",
+  "id": "I148",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W04",
+   "W08",
+   "W09",
+   "W12",
+   "W13"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fixed-weight blend of physical/particle-filter prediction with artifact stack prediction (80/20), plus diagnostic 70/30 variant.",
+  "id": "I149",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Dual-pipeline blend of two prediction engines with convex re-weighting.",
+  "id": "I150",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Select ensemble members for low error correlation/diversity rather than accuracy, bringing in new signal sources, including choosing diverse final submissions.",
+  "id": "I151",
+  "public": [
+   "D027",
+   "D029"
+  ],
+  "hidden": [
+   "W06",
+   "W12",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble tabular with sequential/non-tabular models or different backbones.",
+  "id": "I152",
+  "public": [
+   "D034"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "ensembling",
+  "idea": "Generic blending/ensembling of multiple models noted as unfinished improvement.",
+  "id": "I153",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Diversify ensemble via different training objectives (L1 loss).",
+  "id": "I154",
+  "public": [
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Sequential softmax gate selecting among candidate predictors per position, with fold-averaged checkpoints.",
+  "id": "I155",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "ensembling",
+  "idea": "Equal-weight ensembling of many seeds/config variants of a locked recipe.",
+  "id": "I156",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average two pretrained-then-finetuned refiners.",
+  "id": "I157",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend stratified-CV model with group-CV model at about 30% group weight.",
+  "id": "I158",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "ensembling",
+  "idea": "Posterior-level fusion by multiplying distributions over TVT.",
+  "id": "I159",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "ensembling",
+  "idea": "Gated blend of a second U-Net using agreement-based per-row alpha.",
+  "id": "I160",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average several independently trained UNets with slightly different settings or seeds.",
+  "id": "I161",
+  "public": [],
+  "hidden": [
+   "W11",
+   "W13"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "ensembling",
+  "idea": "Hard per-well gate choosing between U-Net base and gradient-boosted base.",
+  "id": "I162",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Guarded overlap/contact override of predictions with train-derived or gold values for matched wells (exact-match overlap and contact rows), applied after checks and calibration.",
+  "id": "I163",
+  "public": [
+   "D001",
+   "D005",
+   "D013",
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Visible-prefix calibration that adjusts predictions using the known portion of each well.",
+  "id": "I164",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Model-package correction (small gated) applied on top of the model predictions.",
+  "id": "I165",
+  "public": [
+   "D001",
+   "D005",
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Bimodal datum hedging: predict the midpoint/posterior mean between two candidate datum solutions to minimize RMSE.",
+  "id": "I166",
+  "public": [
+   "D001",
+   "D016",
+   "D036",
+   "D039",
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Self-verified anchor selection for visible-prefix output (diagnostic ablation that underperformed).",
+  "id": "I167",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Fill missing predictions with mean-based fallback values for the submission.",
+  "id": "I168",
+  "public": [
+   "D003",
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Robust low-degree polynomial trajectory denoising/projection, blended back into predictions.",
+  "id": "I169",
+  "public": [
+   "D005",
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Smooth the predicted trajectory/structural predictions into a gentle curve (generic smoothing, including stratigraphic-space and regularized priors).",
+  "id": "I170",
+  "public": [
+   "D005",
+   "D039",
+   "D062"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Exact-match recovery: blend predictions with train TVT for test wells whose ID matches a train well.",
+  "id": "I171",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Add predicted residual to last-known-TVT baseline to form final prediction.",
+  "id": "I172",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Probability-weighted ensemble of MDN multi-path outputs.",
+  "id": "I173",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Shrinkage of predicted TVT delta with exponential depth ramp, followed by per-well Savitzky-Golay smoothing.",
+  "id": "I174",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Per-well Savitzky-Golay smoothing of blended predictions.",
+  "id": "I175",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Conservative correction/movement limited to what agreeing signals support; cap movement and use candidate disagreement to downweight.",
+  "id": "I176",
+  "public": [
+   "D011",
+   "D032",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Global constant shift correction to all predictions.",
+  "id": "I177",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Single-well constant shift probe.",
+  "id": "I178",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Manual-style projection of gamma ray onto TVT scale from training data.",
+  "id": "I179",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Particle-filter calibration with per-well reports and conservative/balanced/aggressive profiles.",
+  "id": "I180",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Bidirectional GR projection scoring with kriged geo-plane prior anchoring on Z.",
+  "id": "I181",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Recency-weighted WLS spatial per-well offset calibration.",
+  "id": "I182",
+  "public": [
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Physics-informed beam search over formation layer planes and removing SG smoothing.",
+  "id": "I183",
+  "public": [
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Select best interpretation by similarity K-value across segment size, dip range and algorithm.",
+  "id": "I184",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Resolve bimodal GR matches by constraining with dominant dip and surface offset.",
+  "id": "I185",
+  "public": [
+   "D030"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Analyse worst-well failure modes and target corrections.",
+  "id": "I186",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Fallback to constant/simple prior for isolated or flat wells where transfer or path matching fails.",
+  "id": "I187",
+  "public": [
+   "D046",
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Physics constraints on TVT slope/transitions to guide particle propagation.",
+  "id": "I188",
+  "public": [
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use spline geometric prediction as prior for CNN/tabular model.",
+  "id": "I189",
+  "public": [
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Hill climbing search reproduction.",
+  "id": "I190",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use last-known TVT as strong anchor for hidden tail.",
+  "id": "I191",
+  "public": [
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Start from strong smooth constrained anchor solution with only small variants.",
+  "id": "I192",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use horizontal well TVT around PS point as reference with typewell as vertical reference.",
+  "id": "I193",
+  "public": [
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Replace XY-neighbor predictions with GR+z_diff for outlier-neighborhood wells.",
+  "id": "I194",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Correct type well per group using median residual profile from sibling wells' GR.",
+  "id": "I195",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Gated hedging/shrinkage toward HMM prior, neighbour and fuse-leg predictions using refiner disagreement.",
+  "id": "I196",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Smooth final predictions along well via interpolated blend weights to avoid jumps.",
+  "id": "I197",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Per-well linear dip/trend or tail-residual correction for accumulated dip error.",
+  "id": "I198",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Entropy-weighted test-time augmentation.",
+  "id": "I199",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Spread calibration by binned across-member std with OOF-fit multiplicative correction.",
+  "id": "I200",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Heel-anchored gain scaling of predicted correction.",
+  "id": "I201",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Anchor chain to plane fitted through neighbour wells' formation tops (dropped, failed to transfer).",
+  "id": "I202",
+  "public": [
+   "D046"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Pull uncertain wells toward anchor via disagreement/entropy detector (worsened results).",
+  "id": "I203",
+  "public": [
+   "D061"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Weighted blend of three estimates with length-dependent lambda penalty.",
+  "id": "I204",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "inference",
+  "idea": "Particle-filter ensemble over the typewell GR signature (many seeds, likelihood-weighted, optionally with beam-search correlation/selector) to generate target-free TVT trajectory heuristics.",
+  "id": "I205",
+  "public": [
+   "D005",
+   "D013",
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Numba-JIT beam search over TVT paths under multiple beam-width/penalty configurations to produce candidate TVT estimates.",
+  "id": "I206",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Particle filter using the self-reference from the known section instead of the typewell, falling back to the typewell outside the known depth range.",
+  "id": "I207",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "inference",
+  "idea": "Port the particle filter to GPU for ~200x speedup, enabling more parameter trials and candidates.",
+  "id": "I208",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Sliding-window inference in fixed-horizon passes anchored on the last predicted TVT, with GR heatmap built from true GR to allow self-correction.",
+  "id": "I209",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use the known prefix (TVT_input present) as a gold-prefix anchor and validation before writing the submission.",
+  "id": "I210",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Ensemble many models/checkpoints at inference (multiple checkpoints from different iterations, hundreds of models) to use the inference budget and hedge against shakeup.",
+  "id": "I211",
+  "public": [
+   "D008",
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Save and reload trained artifacts (OOF predictions, best iterations, models) to refit or apply the ensemble to test without retraining, with the blend computed in-notebook on the hidden test set.",
+  "id": "I212",
+  "public": [
+   "D023",
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Exact dynamic-programming expectation decoding over predicted move distributions rather than selecting a sampled path.",
+  "id": "I213",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Coherent whole-well decoding by selecting from a bank of analytic cubic-spline trajectories scored by field likelihood and taking the posterior mean.",
+  "id": "I214",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "inference",
+  "idea": "Test-time augmentation (MD phase TTA8, grid variants) with averaged predictions.",
+  "id": "I215",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Single-flip decoding instead of flip TTA to meet runtime limits at a small accuracy cost.",
+  "id": "I216",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "inference",
+  "idea": "Canvas size handling: standard 256-row canvas with re-inference of flagged large-excursion wells on a larger 384-row canvas, and horizontal compression of long wells to fit 512 columns.",
+  "id": "I217",
+  "public": [],
+  "hidden": [
+   "W05",
+   "W15"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "inference",
+  "idea": "Runtime optimizations: numba-JIT banded forward-backward HMM kernel, fp16 autocast with NaN guards and chunked decoding, and overlapping CPU worker warm-up with GPU decoding.",
+  "id": "I218",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "other",
+  "idea": "Decompose the error into a recoverable part (per-well offset and piecewise dip from typewell matching) and an irreducible part (bimodal datum on minority wells), and focus modeling on the recoverable part, modelling dip separately from the level/offset.",
+  "id": "I219",
+  "public": [
+   "D016",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use known labelled TVT values to supplement or correct the Typewell reference so it matches the observed trajectory better.",
+  "id": "I220",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use sliding distance correlation between well logs and the type curve/reference as an alignment feature.",
+  "id": "I221",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Install a missing library offline on Kaggle by uploading its wheel as a Dataset and pip installing from it.",
+  "id": "I222",
+  "public": [
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Install dependencies via Kaggle's Add-ons > Install Dependencies option as a simpler alternative to wheel upload.",
+  "id": "I223",
+  "public": [
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Replace point-wise matching score with random Fourier features comparing GR window shapes, as DP cost or model features.",
+  "id": "I224",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Add a public leaderboard entry from a strong manual result as a benchmark to push an automated agent out of a local optimum.",
+  "id": "I225",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Hand-crafted manual GR signal matching of regions, judged unreliable and hard to justify.",
+  "id": "I226",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Guarded geosteering: default to the physical prior and deviate only with strong evidence to avoid confidently wrong matches.",
+  "id": "I227",
+  "public": [
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Explore DP or particle filtering inference without GPU deep learning models to find the theoretical ceiling, and verify reproducibility with CPU-inference versions and PF substitutions matching training.",
+  "id": "I228",
+  "public": [
+   "D065"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "other",
+  "idea": "Prioritise reference-GR quality and diversity (sibling-lateral references, distance-weighted sibling HMMs, separate reference families, Local-DTW HMM) for private generalization.",
+  "id": "I229",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "other",
+  "idea": "Avoid methods that borrow information from neighboring training wells, since they inflate CV but fail on isolated test wells.",
+  "id": "I230",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ }
+]

@@ -1,0 +1,2940 @@
+[
+ {
+  "component": "data",
+  "idea": "Build a combined Category:Misconception target string (missing misconception filled with 'NA') and label-encode it into ~65 classes.",
+  "id": "I001",
+  "public": [
+   "D001",
+   "D003",
+   "D005",
+   "D015",
+   "D019",
+   "D021",
+   "D029",
+   "D033",
+   "D039",
+   "D047",
+   "D049",
+   "D067",
+   "D077",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Encode each of the 65 targets as a single special Unicode character so the LLM generates one symbol as its class.",
+  "id": "I002",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Fix the mislabeled rows of question 31778 (6/9 swap) by overriding labels with the correct answer / majority-vote or switching answers.",
+  "id": "I003",
+  "public": [
+   "D002",
+   "D024",
+   "D070"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "data",
+  "idea": "Derive the correct answer per question from the most frequent MC_Answer among True-category training rows and use it as IsCorrect lookup for train/test.",
+  "id": "I004",
+  "public": [
+   "D017",
+   "D024",
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Merge duplicate/near-duplicate misconception labels differing only in case or naming.",
+  "id": "I005",
+  "public": [
+   "D006",
+   "D038",
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Clean labels by removing label errors/disagreements, or auto-fixing True/False inconsistencies, then train on cleaned data.",
+  "id": "I006",
+  "public": [
+   "D012",
+   "D070"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "data",
+  "idea": "Relabel mislabeled rows to the explanation-consistent label rather than discarding them.",
+  "id": "I007",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Manually verify and correct the least-populated misconception targets and train on that subset to test whether label errors are systematic.",
+  "id": "I008",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Treat duplicate inputs with conflicting labels as noisy targets (detect them).",
+  "id": "I009",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Drop duplicate training rows (for clean CV folds/leakage avoidance).",
+  "id": "I010",
+  "public": [
+   "D072"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Drop conflicting duplicates, then pseudo-label them with an ensemble and add them back.",
+  "id": "I011",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "data",
+  "idea": "Remove singleton classes before stratified splitting and remap labels to contiguous range.",
+  "id": "I012",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Stratify folds on a QuestionIdTarget composite, checking small groups; supplement missing combos with back-translated synthetic rows.",
+  "id": "I013",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Predict only misconception/understanding classes, with correctness (True/False) known per question and added in post-processing, shrinking label space (37 classes).",
+  "id": "I014",
+  "public": [
+   "D031"
+  ],
+  "hidden": [
+   "W04",
+   "W05",
+   "W06",
+   "W07",
+   "W12"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "data",
+  "idea": "Add explicit Correct and Neither categories/half-labels so the model separates them from misconceptions.",
+  "id": "I015",
+  "public": [
+   "D012"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Restrict each question's candidate labels/prompt to its observed 4-6 classes and add answer choices to the prompt.",
+  "id": "I016",
+  "public": [],
+  "hidden": [
+   "W07",
+   "W08",
+   "W12"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "data",
+  "idea": "Add LLM-written explanations of each candidate misconception into prompts.",
+  "id": "I017",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "data",
+  "idea": "Build input text as a combined Question/Answer/Explanation string or multiple template variants.",
+  "id": "I018",
+  "public": [
+   "D035",
+   "D045"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Light text cleaning: lowercase/strip punctuation, remove LaTeX.",
+  "id": "I019",
+  "public": [
+   "D053",
+   "D079"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "data",
+  "idea": "Skip heavy text cleaning for DeBERTa.",
+  "id": "I020",
+  "public": [
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use soft labels from out-of-fold or multi-LLM predictions, including on synthetic data.",
+  "id": "I021",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Use an LLM to annotate the training set and train on those labels.",
+  "id": "I022",
+  "public": [
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Generate synthetic student explanations with LLMs for rare/missing categories, general or targeted to confusing/low-OOF groups, with reference examples.",
+  "id": "I023",
+  "public": [
+   "D050"
+  ],
+  "hidden": [
+   "W02",
+   "W04",
+   "W06",
+   "W07",
+   "W08",
+   "W11",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Rule-based augmentation (punctuation, number words, typos) of training text.",
+  "id": "I024",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "data",
+  "idea": "Augment by rewriting incorrect-answer misconception samples to be correct and relabeling as True_Misconception.",
+  "id": "I025",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "data",
+  "idea": "Use external datasets / extra data in training.",
+  "id": "I026",
+  "public": [
+   "D015",
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Train on a subsample, or all data without validation split.",
+  "id": "I027",
+  "public": [
+   "D053"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "data",
+  "idea": "Probe the public leaderboard to learn about test questions and row counts.",
+  "id": "I028",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Iterate on preprocessing, prompts and augmentation experiments to reach single-model LB 0.948.",
+  "id": "I029",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Cluster explanations per question semantically to check label agreement among near-duplicates.",
+  "id": "I030",
+  "public": [
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Treat arithmetic slips as Neither versus wrong-concept responses as Misconception (labeling rubric).",
+  "id": "I031",
+  "public": [
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Build candidate label pool from most frequent misconceptions via value_counts.",
+  "id": "I032",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Derive an is_correct flag by taking the most frequent MC_Answer per QuestionId among True-category training rows as the correct answer, and match rows (train/test) against it; used as a feature or included in the prompt.",
+  "id": "I033",
+  "public": [
+   "D001",
+   "D002",
+   "D003",
+   "D005",
+   "D007",
+   "D013",
+   "D015",
+   "D017",
+   "D019",
+   "D023",
+   "D027",
+   "D029",
+   "D033",
+   "D039",
+   "D043",
+   "D047",
+   "D061",
+   "D067",
+   "D077"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "features",
+  "idea": "Build an LLM input text prompt combining question, MC answer, correctness flag (Yes/No), and student explanation in a templated string (possibly with truncation or extra info like lengths/task instruction/label).",
+  "id": "I034",
+  "public": [
+   "D007",
+   "D013",
+   "D015",
+   "D017",
+   "D019",
+   "D027",
+   "D029",
+   "D033",
+   "D067",
+   "D077"
+  ],
+  "hidden": [
+   "W06",
+   "W09"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "features",
+  "idea": "Order each question's answer choices by popularity (most selected first) or rank MC_Answer by frequency within a question as a popularity feature.",
+  "id": "I035",
+  "public": [
+   "D005",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Limit tokenized input length to 256 tokens.",
+  "id": "I036",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Generic change to the text input format (concatenation of question, answer, explanation) to improve performance.",
+  "id": "I037",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Handcrafted math-structure features: counts of fractions, numbers, operators, start-with-number, '=' presence, etc., extracted from question/answer/explanation text.",
+  "id": "I038",
+  "public": [
+   "D007",
+   "D021",
+   "D041",
+   "D043",
+   "D045",
+   "D055",
+   "D069",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Length features of explanation, answer, and question and their ratios (and interactions).",
+  "id": "I039",
+  "public": [
+   "D021",
+   "D045",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Regex normalization of math text: convert fractions a/b and \\frac{a}{b} to FRAC_a_b tokens, strip punctuation, lowercase.",
+  "id": "I040",
+  "public": [
+   "D021",
+   "D041",
+   "D043",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Lemmatize text with WordNet (optionally with per-column token counts and unique-token ratios).",
+  "id": "I041",
+  "public": [
+   "D021",
+   "D043",
+   "D045",
+   "D069",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Build a combined cleaned text field concatenating question, MC answer, and explanation (with labeled prefixes), cleaned and lemmatized, as the base sentence for TF-IDF or models.",
+  "id": "I042",
+  "public": [
+   "D025",
+   "D041",
+   "D051",
+   "D055",
+   "D059",
+   "D065",
+   "D069",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Character n-gram TF-IDF features (optionally stacked with word-level TF-IDF) on explanation and combined text, fitted on train+test.",
+  "id": "I043",
+  "public": [
+   "D025",
+   "D059",
+   "D065",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Word n-gram TF-IDF on combined text or explanation with stop-word removal and min_df/max_df settings.",
+  "id": "I044",
+  "public": [
+   "D037",
+   "D057",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Add a binary feature for anomalous question 31778.",
+  "id": "I045",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Remove stopwords from explanation text.",
+  "id": "I046",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Concatenate TF-IDF vectors with BERT sentence embeddings for gradient boosting.",
+  "id": "I047",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use perplexity of the prompt under Gemma-3-1B-it as a feature.",
+  "id": "I048",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Per-question explanation length statistics (mean, min, max) as features.",
+  "id": "I049",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Per-word inference scores from fold-specific training statistics, summed per explanation.",
+  "id": "I050",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Build joint Category:Misconception target labels and separate integer-encoded targets.",
+  "id": "I051",
+  "public": [
+   "D059",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use MC_Answer as input alongside explanation since the same explanation can have different labels depending on the choice.",
+  "id": "I052",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Score all candidate labels in one pass by appending them as suffix tokens to shared question/explanation text.",
+  "id": "I053",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use reasoning-based analysis: compare sibling responses, reconstruct implicit calculations, and model explanation rather than correctness.",
+  "id": "I054",
+  "public": [
+   "D060",
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use larger Qwen3 embeddings (4B/8B) as input features instead of 0.6B.",
+  "id": "I055",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Enrich rows with structured parsing via NER or LLM-generated pseudocode of question and answer.",
+  "id": "I056",
+  "public": [
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Include all four MC options (recovered from distinct train pairs) and candidate answers in the prompt, showing the selected option.",
+  "id": "I057",
+  "public": [
+   "D011",
+   "D098"
+  ],
+  "hidden": [
+   "W03",
+   "W14"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "features",
+  "idea": "Add per-question candidate misconceptions (frequency ordered) to the prompt, optionally restricting labels to those occurring per question.",
+  "id": "I058",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W15"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune Gemma-2-9B-it with LoRA as a sequence classifier over the 65 Category:Misconception classes, with a larger model preferred over a small encoder.",
+  "id": "I059",
+  "public": [
+   "D001",
+   "D003",
+   "D004",
+   "D006",
+   "D017",
+   "D033",
+   "D052",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune Gemma-2 (2B, or 9B in one item) as a sequence classifier with QLoRA 4-bit and LoRA adapters, including restricted-layer attention-only LoRA.",
+  "id": "I060",
+  "public": [
+   "D031",
+   "D097",
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune DeepSeekMath-7B with LoRA as a 65-label sequence classifier. Its pretrained checkpoint is used as the scorer, and the approach is not tied to the specific checkpoint.",
+  "id": "I061",
+  "public": [
+   "D009",
+   "D010",
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use several diverse LLM backbones (Qwen3, DeepSeek-Math, Gemma, Qwen2.5, and others) as separate fine-tuned classifiers, chosen by validation and leaderboard results and combined for ensemble diversity.",
+  "id": "I062",
+  "public": [
+   "D001",
+   "D010",
+   "D017"
+  ],
+  "hidden": [
+   "W05",
+   "W14"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune DeBERTa-v3 (xsmall, base, or large) as a sequence classifier over the combined label, as the standard encoder baseline.",
+  "id": "I063",
+  "public": [
+   "D002",
+   "D007",
+   "D008",
+   "D014",
+   "D019",
+   "D042",
+   "D044",
+   "D071",
+   "D079",
+   "D081",
+   "D084",
+   "D086",
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use ModernBERT or Ettin encoders (including long-context, Flash Attention variants) as lighter classifier backbones.",
+  "id": "I064",
+  "public": [
+   "D004",
+   "D008",
+   "D061",
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune Hunyuan-7B-Instruct as a sequence classifier over the concatenated Category:Misconception label.",
+  "id": "I065",
+  "public": [
+   "D015",
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune Qwen3-4B with a very high-rank LoRA and merge it back, with Llama-3.1-8B LoRA classifiers as an alternative backbone that scored lower.",
+  "id": "I066",
+  "public": [
+   "D023",
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train XGBoost or other gradient-boosted trees on TF-IDF, engineered, or BERT-embedding features for the multiclass target.",
+  "id": "I067",
+  "public": [
+   "D021",
+   "D041",
+   "D043",
+   "D044",
+   "D057",
+   "D069",
+   "D073",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Decompose the target into separate Category and Misconception classifiers (logistic regression, LightGBM, and others) and combine their outputs afterwards.",
+  "id": "I068",
+  "public": [
+   "D025",
+   "D037",
+   "D051",
+   "D053",
+   "D055",
+   "D059",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Frame the task as a single multiclass problem over the joint Category:Misconception label (missing values filled as NA, label-encoded), rather than predicting the two parts separately.",
+  "id": "I069",
+  "public": [
+   "D013",
+   "D030",
+   "D041",
+   "D045",
+   "D050",
+   "D061",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train the model on a target built by concatenating ExplanationAssessment and Misconception.",
+  "id": "I070",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use a causal LM that generates a single special label token per class, and read the class scores from those token logits. This is also what enables fast vLLM inference.",
+  "id": "I071",
+  "public": [
+   "D029"
+  ],
+  "hidden": [
+   "W03",
+   "W08",
+   "W09",
+   "W14"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Fully fine-tune Qwen3-8B (all weights, not LoRA) using SFTTrainer.",
+  "id": "I072",
+  "public": [
+   "D027",
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use large quantized Qwen2.5 models (32B or 72B, GPTQ or int8) as single predictors, served with vLLM or KV caching.",
+  "id": "I073",
+  "public": [
+   "D005",
+   "D056",
+   "D087"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Use Qwen2.5-7B as a single model.",
+  "id": "I074",
+  "public": [
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Choose model size by scaling behavior: gains from 8B to 14B to 32B, a plateau beyond 32B, 70B/72B too slow, and Qwen2.5 preferred over Qwen3. Larger models are viable within the time limit.",
+  "id": "I075",
+  "public": [
+   "D034"
+  ],
+  "hidden": [
+   "W09",
+   "W12"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune Qwen3 or Qwen2.5 14B (and other 8B to 14B sizes) with LoRA/QLoRA as sequence classifiers on a structured prompt, using classification heads over all classes.",
+  "id": "I076",
+  "public": [
+   "D077"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W06",
+   "W11",
+   "W12",
+   "W13",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune Qwen3-Reranker-8B, Qwen3-Embedding-8B, and Qwen2.5-32B as QLoRA sequence classifiers and ensemble them.",
+  "id": "I077",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W06",
+   "W10"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Knowledge distillation from larger teacher models (72B or 32B) into smaller students, including soft-label distillation and general compression.",
+  "id": "I078",
+  "public": [
+   "D034"
+  ],
+  "hidden": [
+   "W04",
+   "W09",
+   "W11"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Reformulate as multiple choice: present candidate labels as lettered or numbered options, have the LLM pick one, and map the choice back to class probabilities, optionally with a combined soft-label loss.",
+  "id": "I079",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W12",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Frame the task as scoring candidate label suffixes after a shared prompt, using prefix-shared FlexAttention masks to score all candidates in one forward pass.",
+  "id": "I080",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Use a pointwise or pairwise reranker over (explanation, candidate label) pairs, which did not beat the base results.",
+  "id": "I081",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W09"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Add multi-task or multi-head outputs (Category, True/False, and Misconception heads) alongside the main classification head.",
+  "id": "I082",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W14"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Use a 37-class setup with correctness removed, with explanations generated by DeepSeek, to add diversity next to the 65-class models.",
+  "id": "I083",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W05"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Retrieve similar tagged explanations with a fine-tuned embedding model and insert them into the prompt as in-context examples.",
+  "id": "I084",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Use a two-stage pipeline in which an LLM identifies the errors in an explanation and a secondary classifier then categorizes them.",
+  "id": "I085",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune Phi-4 and Phi-4-reasoning models plus 32B Qwen with LoRA and a chat-template prompt, and drop unstable Gemma-2, DeepSeek-math and Qwen2.5 models.",
+  "id": "I086",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "model",
+  "idea": "Design the prompt and input format: a system prompt, question, answer choices, correctness flag, and explanation, rendered with a chat template and truncated to a fixed length.",
+  "id": "I087",
+  "public": [
+   "D047",
+   "D077"
+  ],
+  "hidden": [
+   "W08",
+   "W14"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "Reorder the label indices into True and False blocks, and add an identity-initialized label-mixing linear layer before the classification head.",
+  "id": "I088",
+  "public": [
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use Qwen2.5-Math (1.5B or 7B) in 4-bit quantization with LoRA so it fits on small GPUs.",
+  "id": "I089",
+  "public": [
+   "D039",
+   "D047",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Handle quantization and precision issues: decouple weight and compute precision for T4, and re-quantize the base model to address NaN loss.",
+  "id": "I090",
+  "public": [
+   "D068",
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Run pretrained LLMs in inference-only mode to add extra top-3 predictions.",
+  "id": "I091",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train a separate model for each question ID.",
+  "id": "I092",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Prefer a single robust, well-tuned model over ensembles, compressing it to fit Kaggle limits.",
+  "id": "I093",
+  "public": [
+   "D012",
+   "D052",
+   "D081",
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Build customized pipelines around smaller models so a well-tuned small model can beat larger ones, using a lean 7B-13B base model.",
+  "id": "I094",
+  "public": [
+   "D006",
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Apply LoRA adapters to a base model to gain extra performance.",
+  "id": "I095",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Combine sequence-classification scores from two architectures, Qwen3 and GLM4.",
+  "id": "I096",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Include the question text in the input so the model can tell apart identical-meaning labels used for different question IDs.",
+  "id": "I097",
+  "public": [
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Size the output space to all 74 possible labels, since unseen pairs may appear in the test set.",
+  "id": "I098",
+  "public": [
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use supervised contrastive learning to train small sentence-embedding models.",
+  "id": "I099",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune BERT-Tiny as a lightweight text classifier.",
+  "id": "I100",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Prompt the LLM to output three ranked categories in one response.",
+  "id": "I101",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train only on the Misconception category, excluding True/False samples, which did not outperform the standard approach.",
+  "id": "I102",
+  "public": [
+   "D031"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Choose Qwen2.5 and Qwen3 family models (7B/8B/14B, including AWQ-quantized 14B variants) as the base architectures, since they performed best in the author's experiments.",
+  "id": "I103",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Parameter-efficient fine-tuning of LLMs with LoRA/QLoRA adapters (4/8-bit or bf16 base), with various rank/alpha/lr settings, to fit large models on limited GPUs.",
+  "id": "I104",
+  "public": [
+   "D003",
+   "D004",
+   "D006",
+   "D010",
+   "D015",
+   "D097"
+  ],
+  "hidden": [
+   "W02",
+   "W06",
+   "W08",
+   "W09",
+   "W13"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Use plain 16-bit LoRA instead of QLoRA to avoid quantization loss (found unstable).",
+  "id": "I105",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Full-parameter fine-tuning of the model, optionally with CPU-offloaded optimizer states.",
+  "id": "I106",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W07"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Full fine-tuning for models up to 14B and LoRA/QLoRA for larger models, with gradient checkpointing.",
+  "id": "I107",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "training",
+  "idea": "Load and train the model in half precision (fp16/bf16).",
+  "id": "I108",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use bf16 for checkpoints/training for numerical range, converting to fp16 for inference.",
+  "id": "I109",
+  "public": [
+   "D083",
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use small per-device batch with gradient accumulation to get larger effective batch sizes within memory limits.",
+  "id": "I110",
+  "public": [
+   "D004",
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Dynamic padding (DataCollatorWithPadding / short max length) for efficiency.",
+  "id": "I111",
+  "public": [
+   "D003"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Truncate/pad inputs to fixed max length of 256 tokens.",
+  "id": "I112",
+  "public": [
+   "D007",
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Fixed epoch counts per model size with MAX_LEN 256.",
+  "id": "I113",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Enable torch.compile to speed up training.",
+  "id": "I114",
+  "public": [
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Retrain the final model on the full training data (including validation) after validating on a split.",
+  "id": "I115",
+  "public": [
+   "D003",
+   "D029"
+  ],
+  "hidden": [
+   "W04",
+   "W11"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Adjust epochs/learning schedule when training on full data to limit overfitting.",
+  "id": "I116",
+  "public": [
+   "D008",
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Low learning rate (2e-5) fine-tuning for 2 epochs with fp16 or cosine schedule.",
+  "id": "I117",
+  "public": [
+   "D029",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "High learning rate (2e-4/4e-4) LoRA training with warmup and cosine or 8-bit AdamW.",
+  "id": "I118",
+  "public": [
+   "D009",
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Joint grid search of learning rate and batch size with cosine schedule.",
+  "id": "I119",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Learning rate 1e-4 cosine with different epochs per model size.",
+  "id": "I120",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Full-set training with gradient clipping 1.0, weight decay 0.01.",
+  "id": "I121",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Very short SFT run with 50 max steps, linear schedule, paged 8-bit AdamW.",
+  "id": "I122",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use 8-bit optimizers to save memory.",
+  "id": "I123",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use PyTorch AdamW optimizer.",
+  "id": "I124",
+  "public": [
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "High weight decay of 0.5 in LoRA fine-tuning.",
+  "id": "I125",
+  "public": [
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Select best checkpoint by validation map@3 (custom MAP@3 metric).",
+  "id": "I126",
+  "public": [
+   "D033",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Save only the best checkpoint to reduce disk use.",
+  "id": "I127",
+  "public": [
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Direct logit-based classification using existing vocabulary tokens as label targets with CE loss, with careful checkpoint choice.",
+  "id": "I128",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Stabilize QLoRA against NaN losses via lower lr, clipping, bf16/fp32.",
+  "id": "I129",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Shard the 7B model with SPMD model parallelism on TPU.",
+  "id": "I130",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use multiple GPUs (T4 x2) within limited time budget.",
+  "id": "I131",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train on a single GPU with batch 64 rather than two GPUs with batch 32.",
+  "id": "I132",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train offline in a separate notebook and upload weights for inference-only notebook.",
+  "id": "I133",
+  "public": [
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Speed up experiments via data subsets, smaller models, higher lr, PEFT, bf16.",
+  "id": "I134",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Focus on lightweight models with training strategies and loss choices such as supervised contrastive loss.",
+  "id": "I135",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "K-fold cross-validation training with averaging of fold models' predictions.",
+  "id": "I136",
+  "public": [
+   "D051",
+   "D052",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Bagging many seed-varied models to smooth annotator-noise labels.",
+  "id": "I137",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 22
+ },
+ {
+  "component": "training",
+  "idea": "Leave conflicting duplicate examples unchanged.",
+  "id": "I138",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train separate models on two versions of the data for conflicting labelings.",
+  "id": "I139",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Class weighting to counter label imbalance (balanced class_weight, per-class loss weights after warmup).",
+  "id": "I140",
+  "public": [
+   "D037"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Loss only on assistant response tokens.",
+  "id": "I141",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Prompt/chat template formatting for training examples, with different templates per model.",
+  "id": "I142",
+  "public": [
+   "D039"
+  ],
+  "hidden": [
+   "W02",
+   "W05"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Standard Trainer classification setup with num labels = unique labels.",
+  "id": "I143",
+  "public": [
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Predict Category only first, deferring Misconception.",
+  "id": "I144",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Single full-label-set classifier baseline.",
+  "id": "I145",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "Remove True_/False_ prefix from labels.",
+  "id": "I146",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "Mask loss to labels occurring for each question ID.",
+  "id": "I147",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "Label-sharing schemes across questions for Neither labels.",
+  "id": "I148",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "Soft labels from grouping similar misconception labels.",
+  "id": "I149",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "Knowledge distillation from larger teacher models (soft labels, KL, temperature, LLM labelers) into student models.",
+  "id": "I150",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W04",
+   "W07",
+   "W11"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Auxiliary SFT loss on LLM-generated justifications.",
+  "id": "I151",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "R-Drop regularized dropout.",
+  "id": "I152",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Adversarial weight perturbation (AWP).",
+  "id": "I153",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W15"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Exponential moving average of weights.",
+  "id": "I154",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W11"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Label smoothing for noisy labels.",
+  "id": "I155",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Mix focal loss with label-smoothed cross-entropy.",
+  "id": "I156",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Try alternative losses per fold in mixed-loss ensemble.",
+  "id": "I157",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "Shuffle candidate option order in listwise training.",
+  "id": "I158",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "validation",
+  "idea": "Use the MAP@3 metric (1, 1/2, 1/3 credit for true label at rank 1/2/3) to score candidates, matching the competition metric.",
+  "id": "I159",
+  "public": [
+   "D025",
+   "D045",
+   "D051",
+   "D059",
+   "D063",
+   "D073",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Stratified K-fold CV (5 or 10 folds) producing out-of-fold predictions scored with MAP@3 (and possibly accuracy/F1/log loss) to evaluate models.",
+  "id": "I160",
+  "public": [
+   "D012",
+   "D021",
+   "D025",
+   "D037",
+   "D041",
+   "D043",
+   "D044",
+   "D048",
+   "D051",
+   "D057",
+   "D059",
+   "D069",
+   "D073"
+  ],
+  "hidden": [
+   "W02",
+   "W10",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "validation",
+  "idea": "Single hold-out split (e.g., 10% or 20% or 80-20) of training data as local validation to measure quality before submitting or retraining on full data.",
+  "id": "I161",
+  "public": [
+   "D007",
+   "D009",
+   "D010",
+   "D014",
+   "D096"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "validation",
+  "idea": "Group near-duplicate explanations (normalized text) into the same fold to avoid leakage and optimistic CV, using grouped/stratified-group K-fold.",
+  "id": "I162",
+  "public": [
+   "D072",
+   "D075"
+  ],
+  "hidden": [
+   "W05",
+   "W10",
+   "W11"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "validation",
+  "idea": "Trust CV over public leaderboard when selecting models, since CV correlates with LB (or LB is unreliable/private).",
+  "id": "I163",
+  "public": [
+   "D008",
+   "D042",
+   "D072"
+  ],
+  "hidden": [
+   "W05",
+   "W12"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "validation",
+  "idea": "Use the single test question's training rows as a proxy validation set to estimate leaderboard score and compare candidate sequences.",
+  "id": "I164",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate during training each epoch/steps with a custom MAP@3 compute_metrics and keep the best checkpoint.",
+  "id": "I165",
+  "public": [
+   "D061",
+   "D071",
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Advanced fold construction: iterative stratification with Jensen–Shannon divergence minimization and swap refinement.",
+  "id": "I166",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Stratify folds on multiple targets (QuestionId, Category, Misconception).",
+  "id": "I167",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "validation",
+  "idea": "Use CV to test whether adding the is_correct feature improves the best notebook.",
+  "id": "I168",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Question whether the evaluation assumes a fixed categorical set of 36 misconception labels.",
+  "id": "I169",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Round CV MAP@3 scores and keep rows differing by at least 0.001 to shortlist distinct high-scoring submissions.",
+  "id": "I170",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Call trainer.evaluate() before training to diagnose whether NaNs come from data or metric code.",
+  "id": "I171",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Simulate the hidden test set by sampling ~16k train rows with test columns and running the full inference pipeline to find issues and estimate runtime.",
+  "id": "I172",
+  "public": [
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Debug fold construction when KFold causes MAP@3 stuck below 0.54 with single-class collapse.",
+  "id": "I173",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Diagnose CV vs LB gaps by checking inference feature encoding against training for preprocessing mismatch.",
+  "id": "I174",
+  "public": [
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use a 3-seed ensemble and validation loss rather than single-run MAP@3 to judge configurations under label noise.",
+  "id": "I175",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "validation",
+  "idea": "Pick a validation fold with slightly below-average CV score, avoiding extreme folds.",
+  "id": "I176",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weighted combination of top-k labels from several LLMs using a score of 0.6 weighted probability sum + 0.3 agreement/vote fraction + 0.1 max confidence.",
+  "id": "I177",
+  "public": [
+   "D001",
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Generic suggestion to ensemble multiple models to improve over a single model (not yet tried), including stacking.",
+  "id": "I178",
+  "public": [
+   "D012",
+   "D042",
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble models of different sizes (DeBERTa sizes, small LLMs, Qwen 14B/32B/72B) with label alignment.",
+  "id": "I179",
+  "public": [
+   "D014",
+   "D034"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weighted power average of class probabilities from heterogeneous models, taking top 3.",
+  "id": "I180",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Train with k-fold CV (or full data) and average fold models' test predictions/probabilities before taking top 3.",
+  "id": "I181",
+  "public": [
+   "D019",
+   "D037",
+   "D041",
+   "D043",
+   "D044",
+   "D045",
+   "D055",
+   "D073",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble models trained on alternative labelings so disputed classes both appear in top 3.",
+  "id": "I182",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Rank-based weighted voting over the models' top-3 lists.",
+  "id": "I183",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average predictions across candidates/runs/checkpoints with np.average, optionally weighted.",
+  "id": "I184",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Load multiple separately trained models at inference time, skipping training in the inference notebook.",
+  "id": "I185",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend of logistic regression models / voting model via cuML, or LR plus LightGBM probabilities.",
+  "id": "I186",
+  "public": [
+   "D055",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weighted blending of model probabilities with weights found from CV/leaderboard (weights tuned, noting CV-optimal weights not best on LB).",
+  "id": "I187",
+  "public": [
+   "D056",
+   "D067"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "ensembling",
+  "idea": "Combine with public notebook models (Qwen2.5-32B GPTQ with public notebook, public DeepSeekMath/Qwen3 notebooks) for gains and diversity, plus adding more models despite OOM.",
+  "id": "I188",
+  "public": [
+   "D087"
+  ],
+  "hidden": [
+   "W05",
+   "W06"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble a BERT classifier with a generative fine-tuned LLM via voting or hybrid ranking.",
+  "id": "I189",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble multiple seeds of the same model (bagging) rather than folds.",
+  "id": "I190",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W06",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble different architectures/backbones (Qwen3-32B with GLM-Z1, Qwen3-Reranker with Qwen3-32B) with averaging.",
+  "id": "I191",
+  "public": [
+   "D067"
+  ],
+  "hidden": [
+   "W01",
+   "W04"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "ensembling",
+  "idea": "Equal-weight averaging of multiple model variants (37-class and 65-class, distillation variants).",
+  "id": "I192",
+  "public": [
+   "D079"
+  ],
+  "hidden": [
+   "W02",
+   "W11"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "ensembling",
+  "idea": "Simple weighted average with minimal weight tuning to avoid overfitting public LB, favoring diverse architectures and near-equal weights.",
+  "id": "I193",
+  "public": [],
+  "hidden": [
+   "W05",
+   "W12",
+   "W13"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "ensembling",
+  "idea": "Admit a model only if it improves ensemble LB, keeping weak but contributing models (augmented data).",
+  "id": "I194",
+  "public": [],
+  "hidden": [
+   "W05",
+   "W06"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble pipelines with different base models and prompt types.",
+  "id": "I195",
+  "public": [
+   "D033"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7,
+  "also_public": true
+ },
+ {
+  "component": "ensembling",
+  "idea": "Dynamic per-question ensemble weights (no CV gain).",
+  "id": "I196",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "ensembling",
+  "idea": "Large ensemble of 10 experimental settings x 5 folds across Qwen models with/without synthetic data.",
+  "id": "I197",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average logits across folds and models (simple mean or weighted by backbone size) instead of probabilities.",
+  "id": "I198",
+  "public": [
+   "D079"
+  ],
+  "hidden": [
+   "W09",
+   "W10"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "ensembling",
+  "idea": "Merging LoRA adapters from folds into one model (worse than individual fold models).",
+  "id": "I199",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "ensembling",
+  "idea": "Combine classification and listwise models by L1 normalization/softmax, weighted average, in a hybrid six-model ensemble.",
+  "id": "I200",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "ensembling",
+  "idea": "Pyramid cascade ensemble where larger models run only on uncertain samples with tier weights.",
+  "id": "I201",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "ensembling",
+  "idea": "Naive blending of fold/model outputs performed poorly, requiring careful blend design.",
+  "id": "I202",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Convert model probabilities/logits (softmax, ensembled or fold-averaged) into the top-3 ranked Category:Misconception labels per row, joined by spaces, for MAP@3 submission.",
+  "id": "I203",
+  "public": [
+   "D001",
+   "D003",
+   "D005",
+   "D009",
+   "D013",
+   "D015",
+   "D017",
+   "D019",
+   "D021",
+   "D023",
+   "D027",
+   "D035",
+   "D041",
+   "D043",
+   "D049",
+   "D053",
+   "D057",
+   "D067",
+   "D069",
+   "D071",
+   "D073",
+   "D075",
+   "D079"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Build top-3 candidates by combining top-k Category predictions with the top Misconception prediction(s) by rank, setting Misconception to NA when the category is not a misconception category.",
+  "id": "I204",
+  "public": [
+   "D025",
+   "D037",
+   "D051",
+   "D055",
+   "D059",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Zero out the NA misconception column probability before ranking so the misconception prediction never defaults to NA (optionally assigning the top misconception to all candidates).",
+  "id": "I205",
+  "public": [
+   "D025",
+   "D037",
+   "D051",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Restrict predictions to label sets observed or valid in training (per-question label sets, observed combos, or valid combos), removing impossible or out-of-set labels.",
+  "id": "I206",
+  "public": [
+   "D030",
+   "D062"
+  ],
+  "hidden": [
+   "W05",
+   "W13"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Normalize label variants and fix annotation errors in the data (capitalization duplicates like Wrong_Fraction, MC_Answer errors), mapping casing back for output.",
+  "id": "I207",
+  "public": [
+   "D038",
+   "D062"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Hardcode correct answers per known question so predictions start with True/False according to answer correctness.",
+  "id": "I208",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Generalize misconception labels that are too question-specific rather than treating every observed label as a valid class.",
+  "id": "I209",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply rule: predict Misconception 'Incomplete' when the answer is equivalent but not in simplest form.",
+  "id": "I210",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Predict a single constant three-label string for every row, chosen by train MAP@3.",
+  "id": "I211",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Heuristic or secondary-model tweaks to swap/reorder Correct/Neither (True_/False_) predictions in the top positions, which gave mixed or negative results.",
+  "id": "I212",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Merge LoRA adapters, pad 72B intermediate_size for vLLM tensor parallelism, and quantize to GPTQ 4-bit.",
+  "id": "I213",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "inference",
+  "idea": "Run inference in fp16 rather than bf16 on Kaggle T4/P100 GPUs because bf16 is emulated and much slower (optionally with padding tweaks).",
+  "id": "I214",
+  "public": [
+   "D003",
+   "D046",
+   "D083",
+   "D092"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "Separate training from an inference-only notebook: train elsewhere, save the model (as a dataset) and load it in the offline submission notebook for test prediction.",
+  "id": "I215",
+  "public": [
+   "D008",
+   "D019",
+   "D036",
+   "D046",
+   "D049",
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Install dependencies offline by pre-downloading wheels into a Kaggle dataset and pip installing from local files with internet off.",
+  "id": "I216",
+  "public": [
+   "D090",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Estimate full submission runtime by timing about 1k samples and multiplying by 16 for the ~16k hidden test rows.",
+  "id": "I217",
+  "public": [
+   "D046",
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Test the pipeline on the small 3-row test.csv and load test/sample_submission from the competition input path, since the hidden test is substituted at scoring time.",
+  "id": "I218",
+  "public": [
+   "D080",
+   "D096"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Constrain generation to one token with a logits processor masking all but allowed label tokens, using greedy decoding and logprobs to get top-3 ranked labels (vLLM).",
+  "id": "I219",
+  "public": [
+   "D005",
+   "D027",
+   "D047"
+  ],
+  "hidden": [
+   "W02",
+   "W09"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Convert classifier logits to softmax probabilities, rank all classes and output the top-3 Category:Misconception labels space-separated for MAP@3 submission.",
+  "id": "I220",
+  "public": [
+   "D007",
+   "D017",
+   "D037",
+   "D061",
+   "D063",
+   "D077"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "inference",
+  "idea": "Ensemble per-model probabilities, saving per-model probability files and combining them, with ranking by combined score.",
+  "id": "I221",
+  "public": [
+   "D001",
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run models in parallel across two T4 GPUs (splitting the test set into halves or one model per GPU) to use full GPU utilization.",
+  "id": "I222",
+  "public": [
+   "D035"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "inference",
+  "idea": "Format input as natural-language text with question, answer, correctness status and student explanation; choose prompt format per model.",
+  "id": "I223",
+  "public": [
+   "D004",
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use dynamic padding / fixed-length tokenization and pad-token setup for batched inference.",
+  "id": "I224",
+  "public": [
+   "D004",
+   "D013",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Zero-shot or baseline inference with Gemma instruction models before fine-tuning.",
+  "id": "I225",
+  "public": [
+   "D006",
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Merge LoRA into base model and save standalone model for inference.",
+  "id": "I226",
+  "public": [
+   "D090"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Quantize models (4-bit LoRA unmerged, GPTQ/AWQ, INT8 SmoothQuant) so inference fits Kaggle limits and runs faster.",
+  "id": "I227",
+  "public": [
+   "D034",
+   "D095"
+  ],
+  "hidden": [
+   "W01",
+   "W10",
+   "W11",
+   "W12"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Layer-wise streaming/offloading to run models too large for GPU memory on T4.",
+  "id": "I228",
+  "public": [
+   "D035"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Pack multiple sequences into one forward pass with a custom block attention mask.",
+  "id": "I229",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Prefix caching to share question-context computation; but avoid it on T4 vLLM where it slows inference.",
+  "id": "I230",
+  "public": [
+   "D092"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Use vLLM for fast inference of large LLM ensembles within the time limit.",
+  "id": "I231",
+  "public": [
+   "D092"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Multi-stage inference: rerun only low-confidence samples with larger models.",
+  "id": "I232",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "Exploit test set overlap with train by hardcoding answers and per-question statistics from train.csv.",
+  "id": "I233",
+  "public": [
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Sample multiple LLM generations and use category frequency counts as a class distribution.",
+  "id": "I234",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Extract per-category probabilities from token-level probabilities where the category name begins.",
+  "id": "I235",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Load models in bfloat16 with device_map auto, clearing GPU memory between models.",
+  "id": "I236",
+  "public": [
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Store checkpoints in /kaggle/working instead of /tmp and ensemble best models within time and storage budget.",
+  "id": "I237",
+  "public": [
+   "D035"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Ensure test-time feature encoding matches training (is_correct missing values as 'No').",
+  "id": "I238",
+  "public": [
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Infer hidden test set properties (size, question composition) by using submission runtime or crafted constant-label leaderboard probes.",
+  "id": "I239",
+  "public": [
+   "D002",
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Apply identical feature engineering and correctness-lookup merge to test rows as to training rows.",
+  "id": "I240",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use rented cloud GPUs (e.g., RunPod) with the largest models for final runs, experimenting on cheaper hardware.",
+  "id": "I241",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Save LoRA checkpoints periodically (every 10% of steps, keep last 5) to choose an intermediate checkpoint for inference.",
+  "id": "I242",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Combine separately trained Category and Misconception predictions into a single 'Category:Misconception' label for submission.",
+  "id": "I243",
+  "public": [
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Normalize text: fractions to FRAC_a_b tokens, strip punctuation, lowercase, WordNet lemmatization.",
+  "id": "I244",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Exhaustively score all 3-label combinations from a candidate label pool by MAP@3 on training data to find the best fixed prediction set.",
+  "id": "I245",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Diversify the final ensemble by training multiple different backbones on different data subsets (full, single fold, external data).",
+  "id": "I246",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "other",
+  "idea": "Prompt design: base instruction asking to classify the explanation as Correct/Misconception/Neither and identify the misconception as a Yes/No diagnosis.",
+  "id": "I247",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "other",
+  "idea": "Prompt with few-shot examples per target (1-3 sampled in training, 6 at inference).",
+  "id": "I248",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "other",
+  "idea": "Pseudo-label duplicate samples with a four-model ensemble and add them to training for later models.",
+  "id": "I249",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "other",
+  "idea": "Score explanations with an LLM-based 5-point rubric and use the score to re-create cross-validation folds.",
+  "id": "I250",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "other",
+  "idea": "Expand input with all answer options or longer clarified question text (raised CV, lowered LB, dropped).",
+  "id": "I251",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 15
+ }
+]

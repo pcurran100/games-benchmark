@@ -1,0 +1,3189 @@
+[
+ {
+  "component": "data",
+  "idea": "Pivot long-format training labels into a wide per-image table (one row per image, target columns, auxiliary metadata), deriving target names from sample_id and averaging per image; use provided/stratified splits.",
+  "id": "I001",
+  "public": [
+   "D001",
+   "D009",
+   "D035",
+   "D045",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Fill missing values in wide pivot with 0.0 (biased toward underestimating).",
+  "id": "I002",
+  "public": [
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Parse Sampling_Date with the correct explicit format and errors='coerce' to avoid NaT.",
+  "id": "I003",
+  "public": [
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use Height_Ave_cm / host metadata as helper signal for dead matter.",
+  "id": "I004",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Predict tabular metadata and other targets as auxiliary training targets from the image.",
+  "id": "I005",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Long-format per-target prediction where one model handles all components by target_name.",
+  "id": "I006",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Remove suspicious/mislabeled training samples (including specific WA 2015-08-21 samples and clover-conflicting ones), or relabel them.",
+  "id": "I007",
+  "public": [
+   "D012",
+   "D063",
+   "D095"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "data",
+  "idea": "Correct Species column for erroneous clover labels while keeping measurements.",
+  "id": "I008",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Reduce species categories from 15 to 8 by merging similar ones.",
+  "id": "I009",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 28
+ },
+ {
+  "component": "data",
+  "idea": "Do not filter images by Species label when predicting Dry_Green_g.",
+  "id": "I010",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Derive Dry_Dead_g (and clover) from other predicted/measured targets via additive relationships rather than predicting directly.",
+  "id": "I011",
+  "public": [
+   "D061"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 28
+ },
+ {
+  "component": "data",
+  "idea": "Log(x+1) transform of targets with normalization, inverted after prediction.",
+  "id": "I012",
+  "public": [
+   "D043"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 28
+ },
+ {
+  "component": "data",
+  "idea": "Remove artifacts like laser dots, orange date stamps, shadows via HSV masking and inpainting.",
+  "id": "I013",
+  "public": [
+   "D040",
+   "D067"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "data",
+  "idea": "Augment with synthetic artifacts (red-dot flash, date stamp) to match training data.",
+  "id": "I014",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "data",
+  "idea": "Split each wide image into left and right halves processed as separate inputs (optionally with halved labels), at various resolutions.",
+  "id": "I015",
+  "public": [
+   "D015",
+   "D075"
+  ],
+  "hidden": [
+   "W04",
+   "W05"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "data",
+  "idea": "Independent flips/rotations/color jitter on left and right patches, with normalization.",
+  "id": "I016",
+  "public": [
+   "D015",
+   "D033",
+   "D035",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Standard train-time augmentation pipelines (flips, rotate90, color jitter, random resized crop, gamma/shadow, normalization).",
+  "id": "I017",
+  "public": [
+   "D047",
+   "D077",
+   "D089"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W07"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Mixing augmentations such as CutMix, FMix, FDA, MixUp.",
+  "id": "I018",
+  "public": [
+   "D008"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "data",
+  "idea": "Segment permutation: cut into vertical segments, shuffle, and swap halves.",
+  "id": "I019",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "data",
+  "idea": "Pre-computed or feature-space augmentation.",
+  "id": "I020",
+  "public": [
+   "D022",
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Augmented tiling with random start, 6 tiles plus masking tiles, with target scaling 0.75; tiling at inference and two resolutions.",
+  "id": "I021",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W11"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "ImageNet normalization for pretrained backbones and deterministic test transforms.",
+  "id": "I022",
+  "public": [
+   "D031",
+   "D047",
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use high input resolution (training at 1024, 768x384, 768 etc.), upsampling images.",
+  "id": "I023",
+  "public": [
+   "D048",
+   "D055",
+   "D078"
+  ],
+  "hidden": [
+   "W08",
+   "W12"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "data",
+  "idea": "Preprocess by concatenating views or square-cropping preserving aspect ratio and resizing.",
+  "id": "I024",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Crop to the quadrat interior.",
+  "id": "I025",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Label crops of images to create extra training samples whose labels sum to original.",
+  "id": "I026",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Pseudo-label large unlabelled image pool and select subset, filtering low biomass.",
+  "id": "I027",
+  "public": [
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Pseudo-label synthetic Qwen-edited images and train on original plus synthetic.",
+  "id": "I028",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Pseudo-labelling/fine-tuning on test data and searching for better external data.",
+  "id": "I029",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Add bare-soil images with zero clover/dead/green targets.",
+  "id": "I030",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Use external pasture/grass datasets (IGC, DGC, GPL3) to supplement training.",
+  "id": "I031",
+  "public": [
+   "D039",
+   "D050",
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Prioritise diverse CSIRO images over controlled external datasets.",
+  "id": "I032",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use satellite-derived datasets/models (Sentinel-2, Landsat).",
+  "id": "I033",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Infer capture device from the image signal for source grouping.",
+  "id": "I034",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Deduplicate test rows by image path.",
+  "id": "I035",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Prioritise data cleaning/engineering over architecture changes.",
+  "id": "I036",
+  "public": [
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Treat images as QC artifact; tabular signals may matter more.",
+  "id": "I037",
+  "public": [
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Address train/test distribution shift.",
+  "id": "I038",
+  "public": [
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use paper's data-collection description (NDVI, height) to guide preprocessing.",
+  "id": "I039",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "features",
+  "idea": "Extract frozen SigLIP so400m embeddings (optionally on overlapping patches) as image features for downstream regressors without fine-tuning.",
+  "id": "I040",
+  "public": [
+   "D001",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use derived ratio features between biomass components (e.g., Dead/Total, Dead/GDM) and constraint-check features as predictors.",
+  "id": "I041",
+  "public": [
+   "D004",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Predict state from images with a separate classifier and use it for Dead biomass handling.",
+  "id": "I042",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Build multi-channel input stacking RGB, grayscale and estimated depth maps.",
+  "id": "I043",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Extract frozen DINOv2-Giant embeddings (pooled or dense patch-level) as fixed features for downstream regression.",
+  "id": "I044",
+  "public": [
+   "D009",
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use pooled representations from several different pretrained backbones as alternative feature sources for separate models.",
+  "id": "I045",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Predict pasture height from the image and use it as an auxiliary signal to choose between Dead predictions.",
+  "id": "I046",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Do not use test-unavailable metadata directly; predict it from images (separate models) and feed predictions forward or use it as an auxiliary task, combined with image features.",
+  "id": "I047",
+  "public": [
+   "D014",
+   "D098"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Predict only Total, GDM and Green and derive Dead and Clover by subtraction, exploiting linear dependencies among targets.",
+  "id": "I048",
+  "public": [
+   "D015",
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Compute per-image sharpness (Laplacian variance) and noise (blur residual) quality scores.",
+  "id": "I049",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use precomputed pretrained embeddings as sole input so models train on CPU only.",
+  "id": "I050",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Split each image into left and right halves processed as two streams/patches (optionally resized to higher resolution) through a shared backbone, with features concatenated or fused.",
+  "id": "I051",
+  "public": [
+   "D025",
+   "D029",
+   "D033",
+   "D041",
+   "D066",
+   "D067"
+  ],
+  "hidden": [
+   "W01",
+   "W13"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "features",
+  "idea": "Use Species composition (dominant species, clover presence) as a predictive feature.",
+  "id": "I052",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Add external weather data (rainfall, temperature) per location and year.",
+  "id": "I053",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Standardize concatenated embeddings and reduce with PCA fit on train, applied to test; with robust scaling and up to 355 components per view.",
+  "id": "I054",
+  "public": [
+   "D041"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "features",
+  "idea": "One-hot encode target_name and combine with PCA image features.",
+  "id": "I055",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use Sampling_Date and State as a group identifier for validation grouping.",
+  "id": "I056",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Add metadata inputs (date/temporal, height/NDVI, state/species, or all) alongside the image, with ablation gains reported.",
+  "id": "I057",
+  "public": [
+   "D046",
+   "D053",
+   "D054",
+   "D056",
+   "D061",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Derive temporal features (season, year, month) from Sampling_Date.",
+  "id": "I058",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Perspective correction via affine warp of trapezoidal regions into rectangles.",
+  "id": "I059",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Extract DINOv2 features combining CLS, average-pooled and max-pooled patch tokens (higher resolution, TTA).",
+  "id": "I060",
+  "public": [
+   "D049",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Compute patch similarity graph using DINOv2 embeddings.",
+  "id": "I061",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Preprocess by concatenating or square-cropping preserving aspect ratio, then resizing.",
+  "id": "I062",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Compute RGB-based vegetation indices as an NDVI substitute (reported to hurt).",
+  "id": "I063",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Fine-tune the last layers of a pretrained ConvNeXtXLarge feature extractor.",
+  "id": "I064",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Match input resolution to backbone patch size and use high resolution for better scores.",
+  "id": "I065",
+  "public": [
+   "D078"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "features",
+  "idea": "Generate vegetation/clover/dead segmentation masks, used to suppress background or as extra channels, including with depth for hidden dead material.",
+  "id": "I066",
+  "public": [
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Choice of feature scaler and preprocessing as a leaderboard shakeup source.",
+  "id": "I067",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Extract CLS token embedding from DINOv2-base as a 768-d image vector.",
+  "id": "I068",
+  "public": [
+   "D096"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use DINOv3 ViT-Large/Huge as the high-resolution dense-feature backbone.",
+  "id": "I069",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W12"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "features",
+  "idea": "Add the full image as a third stream for global context.",
+  "id": "I070",
+  "public": [
+   "D067"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Test-time adaptation via Significant Subspace Alignment with a learnable linear adapter.",
+  "id": "I071",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "features",
+  "idea": "Use frozen DINOv3 ViT-7B as fixed feature extractor with lightweight regressors, multi-scale multi-layer taps and mean/max/min/GeM pooling.",
+  "id": "I072",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "features",
+  "idea": "Compute SigLIP similarity scores against agricultural text concepts as model features.",
+  "id": "I073",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "model",
+  "idea": "Two-stream ConvNeXt-Tiny (shared timm backbone) encodes left and right image halves, concatenates the features, and feeds three heads for Total, GDM and Green. Some variants run at 768px.",
+  "id": "I074",
+  "public": [
+   "D002",
+   "D015",
+   "D029",
+   "D033",
+   "D035",
+   "D057",
+   "D069",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Predict only Dry_Total, GDM and Dry_Green (3 heads, weighted loss, dropout) and derive Dead and Clover by subtraction, because the targets are linearly dependent.",
+  "id": "I075",
+  "public": [
+   "D010",
+   "D024",
+   "D025",
+   "D035",
+   "D069"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 28
+ },
+ {
+  "component": "model",
+  "idea": "Predict the independent components (Green, Dead, Clover) and derive GDM and Total by summation. This includes the argument for favouring low-variance base targets and exploiting the target relationships.",
+  "id": "I076",
+  "public": [
+   "D004",
+   "D007",
+   "D019",
+   "D039",
+   "D060",
+   "D063",
+   "D073",
+   "D075"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W06",
+   "W08"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Predict Clover, GDM and Total and derive Green and Dead.",
+  "id": "I077",
+  "public": [
+   "D043"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "Derive Dead as Total minus GDM, using a total-first or 4-head (Green, Clover, GDM, Total) layout.",
+  "id": "I078",
+  "public": [
+   "D010",
+   "D054"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "model",
+  "idea": "Predict Dead as a sigmoid-bounded ratio of Total or GDM, with a state-specific bias for WA samples.",
+  "id": "I079",
+  "public": [
+   "D004"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "model",
+  "idea": "Predict all five targets directly with 5 heads or a joint multi-output network, with no derivation. Includes CNN/EfficientNet/single-stream models predicting five outputs.",
+  "id": "I080",
+  "public": [
+   "D010",
+   "D019",
+   "D021",
+   "D031",
+   "D051",
+   "D060",
+   "D065"
+  ],
+  "hidden": [
+   "W01",
+   "W06"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Compare head configurations (3, 4 or 5 heads) and find that 5 heads perform worst.",
+  "id": "I081",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "model",
+  "idea": "Auxiliary height as input to Dead prediction (noisy), and MIM pretraining as a possible Dead improvement.",
+  "id": "I082",
+  "public": [
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Two-stage pipeline: an image model predicts metadata, and the biomass model uses the predicted metadata, including via species-classifier probabilities. Reported to perform poorly.",
+  "id": "I083",
+  "public": [
+   "D067",
+   "D072",
+   "D098"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "FiLM modulation of biomass embeddings by predicted metadata (height, NDVI, species), which improved the public LB.",
+  "id": "I084",
+  "public": [
+   "D067"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 28
+ },
+ {
+  "component": "model",
+  "idea": "Auxiliary heads or losses (height, NDVI, species, metadata, count-bin classification) trained alongside the main regression, with little or no benefit.",
+  "id": "I085",
+  "public": [
+   "D053",
+   "D072"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W04",
+   "W07",
+   "W09"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Fuse tabular metadata (NDVI, height) as an input branch to the head, zero-filled when absent at test time.",
+  "id": "I086",
+  "public": [
+   "D025",
+   "D040",
+   "D041",
+   "D051",
+   "D061",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use DINOv3 ViT-Huge+ as the main backbone (scaling the backbone beats raising resolution), at 512 to 768px.",
+  "id": "I087",
+  "public": [
+   "D005",
+   "D027",
+   "D066"
+  ],
+  "hidden": [
+   "W03",
+   "W07",
+   "W11"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Use DINOv3 (base, large or distilled, at high resolution) as the backbone or feature extractor, or compare it against DINOv2.",
+  "id": "I088",
+  "public": [
+   "D001",
+   "D016",
+   "D050",
+   "D078"
+  ],
+  "hidden": [
+   "W01",
+   "W04",
+   "W06",
+   "W09"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Fuse DINOv3 Huge features with SigLIP so400m features by concatenation, or ensemble with precomputed SigLIP predictions.",
+  "id": "I089",
+  "public": [
+   "D027"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "Split each image into left and right halves, pass them through a shared DINO or EVA backbone, and concatenate or fuse the features.",
+  "id": "I090",
+  "public": [
+   "D008",
+   "D023",
+   "D037",
+   "D073"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W08",
+   "W12"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Fuse patch tokens with LocalMamba gated depthwise-conv blocks instead of attention.",
+  "id": "I091",
+  "public": [
+   "D003",
+   "D061"
+  ],
+  "hidden": [
+   "W03",
+   "W08",
+   "W12"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Tile-based architectures (4x4 and 2x2 grids, octa-tile, tile-token transformer, per-tile heads).",
+  "id": "I092",
+  "public": [
+   "D008",
+   "D013",
+   "D053",
+   "D067"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "model",
+  "idea": "Hybrid DINOv2/DINOv3 ViT backbones with custom heads (MobileViT, pyramid mixer, FiLM tiled), including DINOv2 ViT-L at 518px and patch-size-matched resolution.",
+  "id": "I093",
+  "public": [
+   "D013",
+   "D053",
+   "D061",
+   "D071",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Density-style regression: per-patch biomass predicted from dense tokens (shared MLP, 1x1 conv, or DPT head) with Softplus or ReLU, then summed or averaged over patches.",
+  "id": "I094",
+  "public": [
+   "D011"
+  ],
+  "hidden": [
+   "W02",
+   "W05"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Convolutional spatial pooling of the feature map before MLPs.",
+  "id": "I095",
+  "public": [
+   "D061"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 28,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "FiLM layer from mean-pooled context feature as the most effective component.",
+  "id": "I096",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "model",
+  "idea": "Text-conditioned FiLM using BERT embeddings as a teacher model.",
+  "id": "I097",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Mixture-of-experts, gating and contrastive heads (some with mean and variance outputs) that did not help.",
+  "id": "I098",
+  "public": [
+   "D022"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Gradient boosting or CatBoost regressors on SigLIP embeddings, averaged.",
+  "id": "I099",
+  "public": [
+   "D024",
+   "D045",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Frozen-embedding linear or sparse regression baselines (ridge, Lasso, PLS, PCR, PCA+SVR) and per-target model-space search.",
+  "id": "I100",
+  "public": [
+   "D009",
+   "D036",
+   "D057",
+   "D077",
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Two-level Ridge stacking over multiple views, with raw and log1p blends. Also Level-1 LGBM, XGB and Ridge base models, and LightGBM stacking.",
+  "id": "I101",
+  "public": [
+   "D049"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "model",
+  "idea": "Simple NN heads on frozen features, ensembled by CV, or deeper MLP heads or separate small MLP heads per target group.",
+  "id": "I102",
+  "public": [
+   "D008",
+   "D023",
+   "D095"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "EfficientNet-B2 ImageNet-pretrained regressor with a high learning rate.",
+  "id": "I103",
+  "public": [
+   "D007",
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use a stronger EfficientNet-family backbone instead of ResNet18.",
+  "id": "I104",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune a large ViT backbone with a linear head (ViT-L, DINOv2 ViT-L), which gave mixed or low LB results.",
+  "id": "I105",
+  "public": [
+   "D014",
+   "D047",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "EVA02 base 448 backbone.",
+  "id": "I106",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune the last layers of ConvNeXtXLarge with a DNN head.",
+  "id": "I107",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Decoding-based regression with digit tokens and an autoregressive decoder (RegressLM).",
+  "id": "I108",
+  "public": [
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Benchmark several backbones briefly, then choose one for K-Fold training. Also compare deep learning against traditional and tabular models.",
+  "id": "I109",
+  "public": [
+   "D043",
+   "D044",
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use rectangular, aspect-preserving inputs and a fixed grid resolution.",
+  "id": "I110",
+  "public": [
+   "D023",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Freeze most backbone layers and train only a small fraction of the parameters.",
+  "id": "I111",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Multi-task segmentation and biomass model.",
+  "id": "I112",
+  "public": [
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Classifier to detect defective samples and gate fixes.",
+  "id": "I113",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Focus on generalization instead of post-processing.",
+  "id": "I114",
+  "public": [
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Pretrain the backbone on domain-specific imagery.",
+  "id": "I115",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use higher input resolution for CNNs.",
+  "id": "I116",
+  "public": [
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train separate models per target group, each stopped at its best epoch.",
+  "id": "I117",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Keep the implementation simple (reported LB 0.74+).",
+  "id": "I118",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Monitor train/validation loss gap and curves to detect overfitting and apply regularisation or limit it.",
+  "id": "I119",
+  "public": [
+   "D002",
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Auxiliary multi-task learning with metadata/state/other variables as extra targets (tabular data used only in training).",
+  "id": "I120",
+  "public": [
+   "D004",
+   "D014",
+   "D040",
+   "D056",
+   "D060",
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Weighted loss with competition target weights (Total 0.5, GDM 0.2, others 0.1) using MSE/generic weighting.",
+  "id": "I121",
+  "public": [
+   "D005",
+   "D008",
+   "D035",
+   "D039",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "EMA of model weights with layer-wise LRs, warmup and gradient accumulation.",
+  "id": "I122",
+  "public": [
+   "D005"
+  ],
+  "hidden": [
+   "W08",
+   "W13"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "Training-only multimodal regularization losses (InfoNCE, distillation, FiLM consistency) for an image-only student.",
+  "id": "I123",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Staged loss: only primary heads early, then scheduled consistency loss on derived targets.",
+  "id": "I124",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Sharpness-aware minimization optimizer.",
+  "id": "I125",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Loss only on image-level labels, patch predictions supervised via average.",
+  "id": "I126",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Upweight or oversample suspicious defective samples.",
+  "id": "I127",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Auxiliary prediction head with loss weight 0.4.",
+  "id": "I128",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Tune regularization to generalize to unseen locations.",
+  "id": "I129",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Weighted SmoothL1/Huber loss with competition weights (0.5 Total, 0.2 GDM, 0.1 Green etc.).",
+  "id": "I130",
+  "public": [
+   "D015",
+   "D033"
+  ],
+  "hidden": [
+   "W01",
+   "W08",
+   "W09",
+   "W11",
+   "W12"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Two-stage freeze-then-unfreeze fine-tuning (heads first, then whole backbone, typically lower LR).",
+  "id": "I131",
+  "public": [
+   "D015",
+   "D033",
+   "D035",
+   "D069",
+   "D078",
+   "D094"
+  ],
+  "hidden": [
+   "W01",
+   "W05",
+   "W07",
+   "W11"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Weighted MSE loss with near-equal per-target weights over independent targets, 5-fold CV.",
+  "id": "I132",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "SmoothL1/Huber loss as regression objective instead of MSE.",
+  "id": "I133",
+  "public": [
+   "D021",
+   "D061"
+  ],
+  "hidden": [
+   "W02",
+   "W05",
+   "W07"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Mixed precision training with short schedule at lr 1e-4.",
+  "id": "I134",
+  "public": [
+   "D021",
+   "D031",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Strong geometric and photometric image augmentation suite.",
+  "id": "I135",
+  "public": [
+   "D029",
+   "D051",
+   "D063",
+   "D075"
+  ],
+  "hidden": [
+   "W01",
+   "W05",
+   "W06",
+   "W08"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Log1p target transform for training.",
+  "id": "I136",
+  "public": [
+   "D029",
+   "D049",
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Derive number of training steps from CV/validation and retrain on full data.",
+  "id": "I137",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Change training strategy (loss, optimizer, schedule, regularisation) rather than data/CV.",
+  "id": "I138",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune whole model with uniform LR/weight decay and minimal steps.",
+  "id": "I139",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Heavy augmentation/regularisation performed worse than minimal.",
+  "id": "I140",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Cross-entropy over discretised target values instead of regression loss.",
+  "id": "I141",
+  "public": [
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "K-fold training with plateau LR scheduler, early stopping, checkpointing and logging.",
+  "id": "I142",
+  "public": [
+   "D043",
+   "D047",
+   "D053",
+   "D069",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "5-fold CV and ensemble/average fold models for test prediction.",
+  "id": "I143",
+  "public": [
+   "D045",
+   "D049",
+   "D066",
+   "D073",
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Plain MSE loss for regression.",
+  "id": "I144",
+  "public": [
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Predict only 3 targets and derive the other 2.",
+  "id": "I145",
+  "public": [
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Set random seeds for reproducibility.",
+  "id": "I146",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Self-supervised pretraining on test images.",
+  "id": "I147",
+  "public": [
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Pseudo-labeling of test/unlabeled images and retraining on them.",
+  "id": "I148",
+  "public": [
+   "D064",
+   "D092"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Train on all data, including final retrain after CV or LB-based validation.",
+  "id": "I149",
+  "public": [
+   "D068",
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Standardize targets with StandardScaler.",
+  "id": "I150",
+  "public": [
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Stratify splits by discretized labels and remove wrong-labelled samples.",
+  "id": "I151",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Avoid fine-tuning very large backbones on small data.",
+  "id": "I152",
+  "public": [
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Epsilon-insensitive L1 loss with target-scaled tolerance.",
+  "id": "I153",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Keep dropout / use dropout and weight decay regularisation.",
+  "id": "I154",
+  "public": [
+   "D037"
+  ],
+  "hidden": [
+   "W01",
+   "W11"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Schedule-Free AdamW with layer-wise LRs.",
+  "id": "I155",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Low backbone LR (discriminative LRs) to preserve pretrained weights.",
+  "id": "I156",
+  "public": [
+   "D034"
+  ],
+  "hidden": [
+   "W03",
+   "W12"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Augmentation views only in early epochs, with random view selection.",
+  "id": "I157",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W13"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Physics/consistency losses enforcing biomass component relations.",
+  "id": "I158",
+  "public": [
+   "D010"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Limit epochs to about 25 to avoid overfitting.",
+  "id": "I159",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Monitor early epochs and stop unstable NaN runs.",
+  "id": "I160",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "R² loss with AdamW and 80% backbone frozen.",
+  "id": "I161",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Train at higher 640px resolution for better private generalization.",
+  "id": "I162",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Reduced loss weight for augmented-tiling samples.",
+  "id": "I163",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "training",
+  "idea": "Uniform per-target loss weights.",
+  "id": "I164",
+  "public": [
+   "D019"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 20,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Combined biomass, auxiliary height/NDVI and species BCE loss.",
+  "id": "I165",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 28
+ },
+ {
+  "component": "training",
+  "idea": "Use EMA of weights alone.",
+  "id": "I166",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "validation",
+  "idea": "Use the competition's globally weighted R² (weights 0.1/0.1/0.1/0.2/0.5) over all image-target rows as the CV/validation metric instead of averaging per-target R².",
+  "id": "I167",
+  "public": [
+   "D002",
+   "D005",
+   "D014",
+   "D028",
+   "D031",
+   "D035",
+   "D045",
+   "D049",
+   "D075",
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Select best checkpoint/epoch per fold using the competition weighted R² (rather than validation loss).",
+  "id": "I168",
+  "public": [
+   "D021",
+   "D029",
+   "D051",
+   "D068",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "GroupKFold grouped by Sampling_Date so validation dates are unseen in training, preventing same-day leakage.",
+  "id": "I169",
+  "public": [
+   "D002",
+   "D007",
+   "D015",
+   "D033",
+   "D060"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "validation",
+  "idea": "Group by State plus Sampling_Date (combined groups, possibly merged or subdivided, with balanced fold assignment) to prevent location/date leakage.",
+  "id": "I170",
+  "public": [
+   "D014",
+   "D024",
+   "D060",
+   "D066"
+  ],
+  "hidden": [
+   "W06",
+   "W09",
+   "W13"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "validation",
+  "idea": "StratifiedGroupKFold grouping by date and stratifying by state or other labels to mimic unseen-date test split.",
+  "id": "I171",
+  "public": [
+   "D036",
+   "D068",
+   "D095"
+  ],
+  "hidden": [
+   "W01",
+   "W05",
+   "W08",
+   "W12"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "validation",
+  "idea": "Stratify folds by State using StratifiedKFold.",
+  "id": "I172",
+  "public": [
+   "D002",
+   "D060"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "validation",
+  "idea": "Stratify folds by target values (Dry_Total_g bins, composite keys, discretized labels) or target-sorted splitting so folds cover the target range.",
+  "id": "I173",
+  "public": [
+   "D063"
+  ],
+  "hidden": [
+   "W07",
+   "W13"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "validation",
+  "idea": "Use embedding-cluster-based grouped folds with easy/hard validation subsets.",
+  "id": "I174",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "validation",
+  "idea": "Use random shuffled KFold (seeded) to produce out-of-fold predictions or ensembles.",
+  "id": "I175",
+  "public": [
+   "D009",
+   "D019",
+   "D057",
+   "D082"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "validation",
+  "idea": "Use simple random holdout split (about 20%) for model selection.",
+  "id": "I176",
+  "public": [
+   "D047",
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate CV variability across seeds, splits and folds to gauge instability and correlation with leaderboard; prefer robust CV strategy.",
+  "id": "I177",
+  "public": [
+   "D002",
+   "D014",
+   "D022",
+   "D044",
+   "D052",
+   "D092",
+   "D095"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "validation",
+  "idea": "Search random seeds for fold split to get balanced folds (sample counts or distributions).",
+  "id": "I178",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Check for leakage in fold construction and feature engineering that inflates local CV.",
+  "id": "I179",
+  "public": [
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Split by year or temporal groups because test may come from different years.",
+  "id": "I180",
+  "public": [
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use a custom split algorithm mimicking train-test distribution imbalance.",
+  "id": "I181",
+  "public": [
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use crop-level augmented dataset as held-out set to detect overfitting.",
+  "id": "I182",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average test predictions across the cross-validation fold models (mean over K folds) to form the final ensemble instead of a single fold.",
+  "id": "I183",
+  "public": [
+   "D003",
+   "D007",
+   "D024",
+   "D025",
+   "D027",
+   "D029",
+   "D031",
+   "D043",
+   "D053",
+   "D055",
+   "D069",
+   "D071",
+   "D073",
+   "D077"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average five fold models of DINOv3 pipeline, then blend the resulting submission with a SigLIP-based submission with fixed weights.",
+  "id": "I184",
+  "public": [
+   "D005",
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fixed-weight blend of SigLIP and DINO model predictions merged on sample_id.",
+  "id": "I185",
+  "public": [
+   "D001",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Test-time augmentation with multiple augmented passes to smooth predictions.",
+  "id": "I186",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fixed-weight blend of heterogeneous model-family submissions (DINOv2, ConvNeXt, SigLIP, EVA) with EVA weighted largest.",
+  "id": "I187",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Align per-model prediction files on sample_id and take a fixed-weight linear average, skipping if a file is missing.",
+  "id": "I188",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Per-target average of a 5x5 grid of regressors, clipping negatives to zero before averaging.",
+  "id": "I189",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend v4, MVP and EVA02 model families with weights 0.6/0.35/0.05, averaging checkpoints within each family (five per-fold v4 best_wr2, ten MVP in two groups).",
+  "id": "I190",
+  "public": [
+   "D013",
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Check whether Dry_Clover_g*0.8 scaling still helps after ensembling.",
+  "id": "I191",
+  "public": [
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weighted average of five submission models with fixed weights 0.19,0.27,0.22,0.22,0.10.",
+  "id": "I192",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Stacking: train a meta-model (LightGBM or Ridge, or a stacker) on out-of-fold predictions of base models.",
+  "id": "I193",
+  "public": [
+   "D019",
+   "D049",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Train multiple models on different shuffled 5-fold splits and save each fold's weights for the ensemble.",
+  "id": "I194",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Use multiple backbones (dinov2 reg4, dinov3 reg4, dinov3) across checkpoints, and ensemble several DINOv3-based models.",
+  "id": "I195",
+  "public": [
+   "D023",
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Run dual ensembles across folds and fuse their predictions.",
+  "id": "I196",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Use a single fold checkpoint for inference rather than averaging folds.",
+  "id": "I197",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Submit two final entries: one robust CV-backed and one higher-risk.",
+  "id": "I198",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weighted average of three models with weights chosen by grid search on out-of-fold predictions.",
+  "id": "I199",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Diverse ensemble of backbones and losses combined with calibration curve and TTA.",
+  "id": "I200",
+  "public": [
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Take the median of fold-model predictions per target.",
+  "id": "I201",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Limit ensemble size so test-time pseudo-label training fits in the 9-hour limit.",
+  "id": "I202",
+  "public": [
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weight each fold's predictions by its validation score.",
+  "id": "I203",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend two model collections (A and B) with 5 folds each using weights 0.93/0.07.",
+  "id": "I204",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend DINO-Large and DINO-Base pseudo-label models with weights 0.4 and 0.6.",
+  "id": "I205",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble across ViT-Large/Huge backbones, heads and tiling configs, tuned for public vs private score.",
+  "id": "I206",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "ensembling",
+  "idea": "Large hedge ensembles of many models/architectures/CV strategies (19 models; 12 top models and 26 decent models; ~6 varied models; DINOv3 L/H+ multi-resolution with 2 seeds).",
+  "id": "I207",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W04",
+   "W05",
+   "W11"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average top-3 best-loss and top-3 best-CV checkpoints per fold with SWA.",
+  "id": "I208",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend 0.2 Stage 1 ensemble with 0.8 TTT predictions.",
+  "id": "I209",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weighted average of three distinct pipelines (SSA adapter 0.5, species-aware 0.3, DINOv3+SigLIP fusion 0.2).",
+  "id": "I210",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble three architecture variants across four folds with fold-specific weights.",
+  "id": "I211",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average predictions of three models trained with different auxiliary output configurations.",
+  "id": "I212",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average predictions from stacks built with 2-, 3-, and 5-fold configurations, or ensemble 3-fold and 5-fold models.",
+  "id": "I213",
+  "public": [],
+  "hidden": [
+   "W10",
+   "W13"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "ensembling",
+  "idea": "A single model with combined techniques (FiLM, tile heads, augmented tiling, two-stage training) beat large ensembles.",
+  "id": "I214",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Derive GDM_g = Green + Clover and Dry_Total_g = GDM + Dead arithmetically from predicted components so targets are internally consistent.",
+  "id": "I215",
+  "public": [
+   "D001",
+   "D003",
+   "D005",
+   "D007",
+   "D019",
+   "D023",
+   "D057",
+   "D071",
+   "D077"
+  ],
+  "hidden": [
+   "W10",
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Reconstruct Clover and Dead by subtraction from predicted Total/GDM/Green heads (Clover = GDM − Green, Dead = Total − GDM), clipping negatives to zero.",
+  "id": "I216",
+  "public": [
+   "D002",
+   "D010",
+   "D029",
+   "D033",
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply a mass-balance / linear constraint projection or consistency adjustment to the predictions so components sum to totals.",
+  "id": "I217",
+  "public": [
+   "D001",
+   "D049",
+   "D059",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "PCA bottleneck: project predicted targets through a low-dimensional PCA transform and inverse transform to enforce target dependence, then clip at zero.",
+  "id": "I218",
+  "public": [
+   "D024",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Clip predictions to be non-negative (including replacing NaN/inf with 0).",
+  "id": "I219",
+  "public": [
+   "D011",
+   "D027",
+   "D041",
+   "D043",
+   "D047",
+   "D061",
+   "D065",
+   "D073"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Clip predictions to an upper/lower physical range (per-target max or fixed range).",
+  "id": "I220",
+  "public": [
+   "D001",
+   "D023",
+   "D031",
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Scale Dry_Clover_g predictions by a fixed 0.8 factor.",
+  "id": "I221",
+  "public": [
+   "D003",
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Adjust Dry_Dead_g by thresholds (×1.1 above 20, ×0.9 below 10) and Clover ×0.8 scaling rules.",
+  "id": "I222",
+  "public": [
+   "D003"
+  ],
+  "hidden": [
+   "W01",
+   "W08"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Set Dry_Clover to 0 / keep it fixed as a hack boosting public LB.",
+  "id": "I223",
+  "public": [
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Hard-code Dry_Dead_g to 0 for Western Australia samples using predicted state.",
+  "id": "I224",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Blend directly predicted Dead with derived Dead using a learned scalar weight, with Total and GDM heads trained on own targets.",
+  "id": "I225",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Gate between derived Dead and predicted Dead based on predicted height.",
+  "id": "I226",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Replace predictions with training mean when a classifier flags a sample as defective.",
+  "id": "I227",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply 0.905 smoothing and minimum thresholds (Clover 1.25, Dead 1.0) to predictions.",
+  "id": "I228",
+  "public": [
+   "D013",
+   "D037",
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use the weighted-sum competition R² formula for local evaluation.",
+  "id": "I229",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply fixed scaling after fold selection, suspected of overfitting LB.",
+  "id": "I230",
+  "public": [
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Convert long-format submission by melting wide predictions and merging on image path and target name; average per image with groupby.",
+  "id": "I231",
+  "public": [
+   "D027",
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Predict per-target constant medians as a baseline.",
+  "id": "I232",
+  "public": [
+   "D028",
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Shift the mean of predictions or apply global scaling factor to correct systematic bias.",
+  "id": "I233",
+  "public": [
+   "D034",
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Fit per-label linear/quadratic calibration of predictions to targets on held-out data.",
+  "id": "I234",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Test-time augmentation at inference.",
+  "id": "I235",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Solve patch labeling as a constrained quadratic problem with graph Laplacian so patch labels sum to image labels.",
+  "id": "I236",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Map predictions through an exponential relation to green-pixel ratio.",
+  "id": "I237",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Filter low-confidence predictions aggressively.",
+  "id": "I238",
+  "public": [
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Scale quadrat-level predictions to larger areas via segmentation or mosaics.",
+  "id": "I239",
+  "public": [
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Adopt post-processing only if validation improves beyond second decimal.",
+  "id": "I240",
+  "public": [
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply test-data-based post-processing.",
+  "id": "I241",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Tune post-processing by blind trial and error on the public LB.",
+  "id": "I242",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply post-processing rules derived from training data analysis.",
+  "id": "I243",
+  "public": [
+   "D088"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Adjust pseudo-labels before TTT: Clover ×0.8 and zero components below 0.2.",
+  "id": "I244",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Per-target stretching of clover and dead predictions away from the mean to counter regression to the mean.",
+  "id": "I245",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Small adjustments to Dry_Dead_g based on its predicted range.",
+  "id": "I246",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Do not round submission predictions.",
+  "id": "I247",
+  "public": [
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Test-time augmentation is disabled or left optional and off, because it did not help or reduced the leaderboard score.",
+  "id": "I248",
+  "public": [
+   "D003",
+   "D016"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "Test-time augmentation using horizontal flip only, averaging the predictions (including as part of a stream ensemble).",
+  "id": "I249",
+  "public": [
+   "D067"
+  ],
+  "hidden": [
+   "W06",
+   "W09"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "inference",
+  "idea": "Test-time augmentation averaging over horizontal, vertical and/or both-flip views of each image.",
+  "id": "I250",
+  "public": [
+   "D025",
+   "D027",
+   "D029",
+   "D057",
+   "D089"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "inference",
+  "idea": "Test-time augmentation with flips plus rotations (90/180/270 degrees) and/or blur views, averaged.",
+  "id": "I251",
+  "public": [
+   "D011",
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Generic test-time augmentation with multiple augmented views per image (including mixed-precision inference and fold-ensemble use), with predictions averaged.",
+  "id": "I252",
+  "public": [
+   "D007",
+   "D013",
+   "D015",
+   "D023",
+   "D031",
+   "D053",
+   "D055",
+   "D063",
+   "D065",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Apply the same augmentation separately to the left and right halves of each test image before prediction.",
+  "id": "I253",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Apply flips or rotations to the whole image rather than to each half separately, so the boundary stays consistent (a possible cause of the TTA score drop).",
+  "id": "I254",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Speed up inference with FP16 and parallel multi-GPU execution (including running model streams on separate GPUs) to fit the time limit.",
+  "id": "I255",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W05",
+   "W06"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Run embedding extraction under fp16 autocast on CUDA.",
+  "id": "I256",
+  "public": [
+   "D096"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Parallelise embedding extraction across GPUs using DataParallel and batched DataLoaders.",
+  "id": "I257",
+  "public": [
+   "D096"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Load saved per-fold checkpoints from earlier training and combine their predictions at inference instead of retraining.",
+  "id": "I258",
+  "public": [
+   "D005",
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run the fold models one at a time at 512px, passing left/right halves as tuple input, to conserve GPU memory.",
+  "id": "I259",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Predict test targets by averaging the five fold-specific Lasso regressors per target.",
+  "id": "I260",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run the EVA02 regression model at 448px input resolution.",
+  "id": "I261",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Resize inputs to 448x448 and normalise with ImageNet mean and standard deviation.",
+  "id": "I262",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Fill in target values that are unavailable at test time by predicting them with a separate model or by substituting the median or mean.",
+  "id": "I263",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Predict all five biomass components and melt the predictions to long format (sample_id, target) to match the submission.",
+  "id": "I264",
+  "public": [
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Apply tiled inference by splitting each image into a 2x2 grid of tiles and running the model on each tile.",
+  "id": "I265",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Change the notebook to read test.csv instead of sample_submission.csv, which is missing from the private test folder, so the submission is valid.",
+  "id": "I266",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Loop over every image in the test directory and emit a prediction row per image so the notebook generalises to the larger hidden test set.",
+  "id": "I267",
+  "public": [
+   "D096"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Iterative pseudo-labelling: train DINO-Large models on train plus test pseudo-labels from a strong ensemble (with SWA), fine-tune on train only, then repeat to train DINO-Base models.",
+  "id": "I268",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Train a separate species classifier and use its predicted probabilities at inference, since test metadata may be unavailable or unreliable.",
+  "id": "I269",
+  "public": [
+   "D098"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 8,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Predict the five targets in a specified order (Dry_Total, GDM, then components) and reconcile them into a consistent final target ordering/relationship shared across models.",
+  "id": "I270",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Build an image-only biomass model that does not depend on metadata missing from the test set and costly for farmers to collect.",
+  "id": "I271",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use ground-level quadrat image predictions as calibration for large-scale biomass estimation from satellite/aerial NDVI and visible imagery.",
+  "id": "I272",
+  "public": [
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Hedge the final two submission slots: one intentionally biased toward the target post-processing and one without it, to guard against a leaderboard shake-up.",
+  "id": "I273",
+  "public": [
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Fork public notebooks and apply the same blind post-processing to them to overfit the public leaderboard.",
+  "id": "I274",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use distillation or multitask/auxiliary learning to exploit training-only metadata as a usable signal despite its absence in test.",
+  "id": "I275",
+  "public": [
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Standardize the target variables before training.",
+  "id": "I276",
+  "public": [
+   "D043"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 10,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Apply global augmentations to the full image and local per-patch augmentations (D4, sharpen/emboss) using a custom tiled compose class.",
+  "id": "I277",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 28
+ }
+]

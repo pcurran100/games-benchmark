@@ -1,0 +1,2745 @@
+[
+ {
+  "component": "data",
+  "idea": "Apply dihedral geometric augmentations (rotations, flips, transpose) jointly to inputs and outputs of task pairs for training/TTT/inference, with inversion on outputs where needed.",
+  "id": "I001",
+  "public": [
+   "D001",
+   "D019",
+   "D037",
+   "D055",
+   "D057",
+   "D063",
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Apply random color permutation augmentation to task grids, inverting the permutation on predicted outputs.",
+  "id": "I002",
+  "public": [
+   "D045",
+   "D063",
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Split multi-test tasks into single-test queries and merge predictions for submission.",
+  "id": "I003",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use NVARC synthetic puzzle dataset / further train NVARC model on more synthetic puzzles.",
+  "id": "I004",
+  "public": [
+   "D010",
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Annotate training tasks with an LLM to produce a library of logical primitives per task.",
+  "id": "I005",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Train/fine-tune on the ARC-AGI training (and evaluation) tasks formatted as prompt-plus-answer text, including ARC-AGI-1 eval overlap.",
+  "id": "I006",
+  "public": [
+   "D019",
+   "D028",
+   "D031",
+   "D048",
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Continue training on a carefully filtered new synthetic dataset, selecting hard/medium rules and mixing with existing data to limit forgetting.",
+  "id": "I007",
+  "public": [
+   "D040",
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use NVIDIA Nemotron-SFT-ARC-AGI dataset to SFT a model that solves tasks by writing code.",
+  "id": "I008",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use updated arc-gen generators covering all ARC-AGI-2 tasks to produce synthetic data.",
+  "id": "I009",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Play ARC tasks manually to build intuition for primitives and heuristics.",
+  "id": "I010",
+  "public": [
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Serialize tasks as text with labelled train pairs and test input so the LLM completes the output grid.",
+  "id": "I011",
+  "public": [
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Check training data for annotation errors and report them via GitHub issues.",
+  "id": "I012",
+  "public": [
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Beware that augmenting data replicates errors in train pairs across all copies.",
+  "id": "I013",
+  "public": [
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use released dataset of programmatic laws/solutions as fine-tuning data.",
+  "id": "I014",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Analyze and group ARC transformation rules into general classes for priors/solvers.",
+  "id": "I015",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Generate synthetic ARC puzzles with coding agents or open-source LLMs writing executable puzzle generators (incl. new rules, no proprietary distillation).",
+  "id": "I016",
+  "public": [
+   "D078",
+   "D080",
+   "D081"
+  ],
+  "hidden": [
+   "W06",
+   "W11"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "data",
+  "idea": "Make harder synthetic variants from existing tasks by transforming only the input while keeping output fixed (padding, color split, trimming, swapping parts, upscaling).",
+  "id": "I017",
+  "public": [
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Calibrate pruning and distill from agent trajectories, with RL on public eval plus synthetic tasks.",
+  "id": "I018",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Mine old public-domain books for rule ideas, converting scanned pages to ARC specs via Gemini.",
+  "id": "I019",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "data",
+  "idea": "Select demonstrations covering rule branches and refine with counterexamples from a challenger.",
+  "id": "I020",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "data",
+  "idea": "Curate corpus by deduplication, order/color invariance checks and coverage balancing.",
+  "id": "I021",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "data",
+  "idea": "Filter teacher trajectories to keep correct, clean, reasonably short complete histories.",
+  "id": "I022",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "features",
+  "idea": "Present grids to the LLM as plain text digit rows (no separators or compact encodings) with explicit dimensions or row/column indices, formatted into a prompt, to avoid miscounting.",
+  "id": "I023",
+  "public": [
+   "D009",
+   "D045",
+   "D082"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "features",
+  "idea": "Encode grids as space-separated digits with newlines per row inside a chat-template prompt with a system message to improve output formatting.",
+  "id": "I024",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Show grids to the model as images (PNG/vision input) in addition to or instead of text.",
+  "id": "I025",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W08",
+   "W09"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "features",
+  "idea": "Provide a preloaded helper library (objects, symmetries, diffs, regions, etc.) with an API sheet to the agent for grid analysis.",
+  "id": "I026",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "features",
+  "idea": "Run a CPU pre-analysis of the task (sizes, colors, connected components, shape correspondences) and feed the results to the model as cues.",
+  "id": "I027",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "features",
+  "idea": "Object-level primitives: background-color inference, connected component extraction, bounding box cropping, color counting, used as building blocks for solvers.",
+  "id": "I028",
+  "public": [
+   "D007",
+   "D013",
+   "D053",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Global geometric transform candidate solvers (rotations, flips, transpose, scaling) detected from train pairs and applied to test input.",
+  "id": "I029",
+  "public": [
+   "D047",
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Learn color mapping/recoloring rules from train pairs and apply them to the test input.",
+  "id": "I030",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Object-centering heuristic: move non-zero cells so their centroid is at the grid center as an extra candidate.",
+  "id": "I031",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Task-descriptor features: categorize transformations into groups and count primitives, and flag output size change.",
+  "id": "I032",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Construct flexible representations by reinterpreting the grid in multiple ways (objects, symmetry, grouping) so the pattern becomes simple.",
+  "id": "I033",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Rule search over a small fixed library of whole-grid geometric transforms (identity, rotations, flips, transpose), picking one that matches all training pairs.",
+  "id": "I034",
+  "public": [
+   "D003",
+   "D013",
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Brute-force/beam search over compositions of DSL primitives (geometric transforms, crop, etc.), validated against all train pairs.",
+  "id": "I035",
+  "public": [
+   "D007",
+   "D039",
+   "D043",
+   "D047",
+   "D049",
+   "D053",
+   "D059",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Hand-written library of candidate transformation solvers/detectors (color map, tiling, scaling, gravity, etc.); select those that exactly reproduce all training pairs and apply to test input.",
+  "id": "I036",
+  "public": [
+   "D047",
+   "D053",
+   "D059",
+   "D061",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "ML fallback predicting output cells from local neighborhood patterns (decision trees/classifier).",
+  "id": "I037",
+  "public": [
+   "D039",
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tuned small Qwen LLM (NVARC-style, LoRA/SFT) treating grids as text to output grids directly.",
+  "id": "I038",
+  "public": [
+   "D001",
+   "D019",
+   "D021",
+   "D037",
+   "D044",
+   "D048",
+   "D051",
+   "D081",
+   "D087"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "model",
+  "idea": "CompressARC: per-task test-time training of a small network from scratch with MDL objective.",
+  "id": "I039",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Per-task test-time-trained small neural models (NCA, residual CNN) fit on demonstration pairs.",
+  "id": "I040",
+  "public": [
+   "D039",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Small/recursive architectures trained for direct grid prediction (small transformer, TOPAS, ToPaS_DSPL).",
+  "id": "I041",
+  "public": [
+   "D044",
+   "D052",
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Block mosaic tensor induction learning block-level mappings.",
+  "id": "I042",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Speculative image generation model producing output grid.",
+  "id": "I043",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use larger/newer models now allowed by the 4xL4 96GB hardware, running a big model directly without fine-tuning (e.g., Qwen3.8 27B FP8, GPT-OSS-20b, reasoning LLM).",
+  "id": "I044",
+  "public": [
+   "D009",
+   "D018",
+   "D029",
+   "D035",
+   "D045",
+   "D048",
+   "D065",
+   "D073",
+   "D086",
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use Qwen3.8 Flash-Next (unmodified, quantized/accelerated) as a fast solver alternative.",
+  "id": "I045",
+  "public": [
+   "D017",
+   "D020",
+   "D030",
+   "D046",
+   "D065",
+   "D073"
+  ],
+  "hidden": [
+   "W02",
+   "W13",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "LLM writes Python transform(grid) programs verified against demonstration pairs in a sandbox, as a coding agent (program synthesis).",
+  "id": "I046",
+  "public": [
+   "D049",
+   "D057",
+   "D082"
+  ],
+  "hidden": [
+   "W01",
+   "W05",
+   "W08",
+   "W09",
+   "W11"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Baseline simple solver as reference; small models with smart search under budget.",
+  "id": "I047",
+  "public": [
+   "D057",
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Package weights as Kaggle Model or dataset for reliable loading of externally trained weights.",
+  "id": "I048",
+  "public": [
+   "D022",
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "ARC-AGI-3 interactive agents using arc-agi SDK with LLM agent templates.",
+  "id": "I049",
+  "public": [
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Qwen-based LLM submission generalizing better (smaller public-to-leaderboard drop).",
+  "id": "I050",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train a ~14B model with SFT on code-writing/tool-use traces to fit compute limits.",
+  "id": "I051",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Search over multiple input representations and choose the easiest for solving.",
+  "id": "I052",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Model task 17829a00 as gravity/boundary attraction process.",
+  "id": "I053",
+  "public": [
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Choose Nex-N2-mini as base 35B MoE model.",
+  "id": "I054",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Insert identity-initialized duplicate blocks and train only them with originals frozen.",
+  "id": "I055",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Quantize MoE to W4A16 (INT4 experts, AutoRound/compressed-tensors), with FP8 dense layers, embedding tables in FP8/host memory, to fit 4xL4.",
+  "id": "I056",
+  "public": [
+   "D070"
+  ],
+  "hidden": [
+   "W03",
+   "W07",
+   "W15"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Prune MoE routed experts (REAP-style, router mass/saliency on ARC traces, possibly protecting tool tokens) to fit 4xL4.",
+  "id": "I057",
+  "public": [
+   "D086"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W04",
+   "W05",
+   "W07",
+   "W08",
+   "W09",
+   "W12",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Low-bit mixed-precision quantization (INT3/2-bit, GPTQ mixed 4/3-bit) of experts and tables.",
+  "id": "I058",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W04",
+   "W05",
+   "W06",
+   "W10",
+   "W12"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Use a public finetuned Qwen3.8-Flash-Next checkpoint by overriding selected tensors on the W4A16 base.",
+  "id": "I059",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Lower-precision state/cache and weight compression (NVFP4, int8 GDN state, FP4 KV, Marlin scales).",
+  "id": "I060",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 14,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Test-time training: at inference, fine-tune the model (typically a per-task LoRA via PEFT) on each task's demonstration pairs before predicting the test output, optionally with geometric/color augmentation.",
+  "id": "I061",
+  "public": [
+   "D021",
+   "D027",
+   "D037",
+   "D055",
+   "D057",
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Early-stop per-task test-time fine-tuning once the task's loss converges or the training examples are reproduced.",
+  "id": "I062",
+  "public": [
+   "D037",
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Test-time training of a small CNN from scratch on each task's own train pairs.",
+  "id": "I063",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Continue fine-tuning the released NVARC Qwen3-4B (grids15_sft139) checkpoint, and the TRM, with LoRA or full weights, instead of redoing pretraining.",
+  "id": "I064",
+  "public": [
+   "D040",
+   "D048",
+   "D080",
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Conservative fine-tuning hyperparameters: LR 5e-5, effective batch 16 (batch 2 with grad accumulation 8), short sequence length, and one epoch.",
+  "id": "I065",
+  "public": [
+   "D019",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune a smaller model (e.g. 4B) with LoRA/QLoRA, with all attention and MLP projections as targets, as a cheaper alternative to a large model.",
+  "id": "I066",
+  "public": [
+   "D019",
+   "D065",
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Mask the loss to the assistant output-grid tokens only.",
+  "id": "I067",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Retrain the NVARC pipeline on available hardware.",
+  "id": "I068",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train on TPU notebooks and use the weights in the GPU submission notebook.",
+  "id": "I069",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train or fine-tune offline on cloud platforms outside the Kaggle runtime.",
+  "id": "I070",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train the recursive model on a long schedule until convergence.",
+  "id": "I071",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Pretrain the base model on ARC training challenges and solutions before evaluation.",
+  "id": "I072",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "D4 dihedral augmentation of demonstration pairs for training and test-time symmetry augmentation.",
+  "id": "I073",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune the model to shorten reasoning and token usage (SFT on concise traces, relying on the Python REPL, penalizing overthinking).",
+  "id": "I074",
+  "public": [
+   "D030",
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "RL with shaped rewards, including a wrong-answer penalty and a length penalty or shortest-answer credit, to cut tokens while preserving correctness.",
+  "id": "I075",
+  "public": [
+   "D086"
+  ],
+  "hidden": [
+   "W01",
+   "W04",
+   "W11"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "RL or SFT+GRPO training on ARC tasks and coding-agent-written RL environments, with mixed or no gains.",
+  "id": "I076",
+  "public": [
+   "D078"
+  ],
+  "hidden": [
+   "W02",
+   "W07"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Train a strong SFT+RL teacher on ARC2 and distill its multi-turn Python-notebook trajectories into a smaller student.",
+  "id": "I077",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "training",
+  "idea": "Full-scale SFT with NeMo RL/Megatron, sequence packing and a constant-then-decay LR, preferred over RL.",
+  "id": "I078",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Recover a compressed (quantized/pruned) model's accuracy with distillation or on-policy RL that trains only scales and selected parameters.",
+  "id": "I079",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W04",
+   "W12"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune the MTP draft head on the team's own traces/rollouts to raise accepted length and speed up speculative decoding.",
+  "id": "I080",
+  "public": [
+   "D086"
+  ],
+  "hidden": [
+   "W04",
+   "W14"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Merge a dense RL-trained LoRA delta into the weights and remove overfit heuristic rules.",
+  "id": "I081",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "training",
+  "idea": "Iterative repair loop that feeds sandbox errors or mismatches back to the model, with a limited retry budget.",
+  "id": "I082",
+  "public": [
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Accept a candidate program/transform/rule only if it reproduces all training demonstration outputs exactly, then apply it to the test input (verification against train pairs as filter).",
+  "id": "I083",
+  "public": [
+   "D003",
+   "D009",
+   "D035",
+   "D041",
+   "D043",
+   "D047",
+   "D049",
+   "D053",
+   "D060",
+   "D082"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "validation",
+  "idea": "Score or rank candidate programs by fit on training pairs using a graded metric (pixel/shape or solver ranking) rather than strict pass/fail.",
+  "id": "I084",
+  "public": [
+   "D059",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Prefer the simplest program among those consistent with training examples (MDL regularization).",
+  "id": "I085",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Filter accepted rules by independent reimplementation from a different LLM family and comparison.",
+  "id": "I086",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Score locally on the public evaluation (and training) set using released solutions with the 2-attempt exact-match metric, to benchmark solvers/pipelines before submission.",
+  "id": "I087",
+  "public": [
+   "D001",
+   "D005",
+   "D013",
+   "D017",
+   "D021",
+   "D022",
+   "D025",
+   "D029",
+   "D031",
+   "D045",
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use the harder ARC-AGI-2 evaluation split as the honest proxy rather than ARC-AGI-1 or training-split data, which are inflated by leakage.",
+  "id": "I088",
+  "public": [
+   "D028",
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Run small-subset smoke tests to debug that the pipeline works end to end.",
+  "id": "I089",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Simulate Kaggle hardware and time limits locally (4xL4, throttled, scaled time, proxy GPUs, rented machine) to validate runtime behavior and calibrate against the leaderboard.",
+  "id": "I090",
+  "public": [
+   "D008",
+   "D018",
+   "D022",
+   "D030"
+  ],
+  "hidden": [
+   "W10",
+   "W13"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "validation",
+  "idea": "Detect server-related slowdowns by running multiple save&run versions of the same notebook and comparing decode speeds.",
+  "id": "I091",
+  "public": [
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Regress local/offline throughput against public leaderboard score, and trust local evals plus throughput estimates over noisy public LB.",
+  "id": "I092",
+  "public": [
+   "D062"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "validation",
+  "idea": "Use repeated runs, multiple seeds and paired comparisons to judge changes given noisy single-run scores; emulate 12h run on reduced sets.",
+  "id": "I093",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W07",
+   "W12"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "validation",
+  "idea": "Controlled A/B comparison of old vs new inference harness with same checkpoint to isolate causes of score drop; use session feedback and trace analysis to guide harness changes.",
+  "id": "I094",
+  "public": [
+   "D056"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "validation",
+  "idea": "Tune parameters via combined random sweeps simulating full 12h runs, analyzed with OLS/LASSO.",
+  "id": "I095",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate agent-loop compression at equal token budgets by replaying sessions and free-running behavior, not teacher-forced or direct-answer metrics.",
+  "id": "I096",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W12"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "validation",
+  "idea": "Build and filter synthetic validation/training puzzles and held-out generated rules, using blind solvers, reviewers and small models, to measure transfer.",
+  "id": "I097",
+  "public": [
+   "D080"
+  ],
+  "hidden": [
+   "W06",
+   "W08"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "validation",
+  "idea": "Compare pruned vs unpruned model variants using top-20 KL proxy plus held-out accuracy.",
+  "id": "I098",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "validation",
+  "idea": "Assign each task an estimated complexity score to benchmark difficulty and prioritize easy tasks.",
+  "id": "I099",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Host-side re-running of previously scored top submissions to compare with old scores for noise or systematic differences.",
+  "id": "I100",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Choose final two submissions for portfolio diversity, validating speedups by completion counts and numerical checks on real 4xL4.",
+  "id": "I101",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "ensembling",
+  "idea": "Aggregate candidate grids across augmentations/decoded candidates and pick top 2 using a scoring/selection algorithm (e.g., run_selection_algo, score_ensemble_plus vs. baseline).",
+  "id": "I102",
+  "public": [
+   "D001",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Select two distinct candidate programs as attempts, prioritizing those exactly matching all training pairs, then filling with highest-scored non-exact candidates (portfolio of LLM plus neuro-symbolic candidates combining scores).",
+  "id": "I103",
+  "public": [
+   "D007",
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Sample multiple independent runs per task concurrently and use the samples directly as the two attempts.",
+  "id": "I104",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Verification round where the solver re-checks its reasoning; initial answer is attempt_1 and post-verification answer is attempt_2.",
+  "id": "I105",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble NVARC-based solver with Qwen3.8-27B, exploiting complementary strengths (NVARC on simple/fast, Qwen on harder).",
+  "id": "I106",
+  "public": [
+   "D030",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Use TRM's output as a cross-reference to pick Qwen/NVARC candidates or add TRM-solved puzzles; failed because TRM is too weak.",
+  "id": "I107",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble heterogeneous approaches (DSL search, LLM-generated programs, heuristics) to improve coverage across diverse tasks.",
+  "id": "I108",
+  "public": [
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Majority/frequency voting over multiple sampled passes or sessions' candidate grids (with confidence/agreement tie-breaking) to choose the top two attempts.",
+  "id": "I109",
+  "public": [
+   "D051"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W04",
+   "W09"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "ensembling",
+  "idea": "Run two independent solver agents in separate workspaces, followed by an execution-capable refiner agent that inspects, edits, and writes final grids.",
+  "id": "I110",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "ensembling",
+  "idea": "Run two independent single-submit sessions per task and pool accepted answers as the two attempts, beating the 2-submit mode.",
+  "id": "I111",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend a smaller Qwen3.8-Flash-Next reasoning agent to re-solve the main model's least-confident outputs.",
+  "id": "I112",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Invert each augmentation (permutation, rotation, transpose) on decoded candidates to compare them in the original frame.",
+  "id": "I113",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Fallback to returning the test input unchanged (identity) when no solver/rule/chain fits or candidates fail.",
+  "id": "I114",
+  "public": [
+   "D003",
+   "D007",
+   "D041",
+   "D043",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use a constant [[0]] grid as a placeholder/fallback prediction when no valid candidate exists.",
+  "id": "I115",
+  "public": [
+   "D003",
+   "D037",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Filter out trivial predictions (all-zero grids) before counting them as valid attempts in scoring/visualization.",
+  "id": "I116",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Write a fallback submission first and validate/repair the final file grid by grid, replacing malformed predictions.",
+  "id": "I117",
+  "public": [
+   "D009",
+   "D027",
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Produce two exact-match candidate answers per test input to exploit the two-attempt scoring.",
+  "id": "I118",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Validate decoded/parsed candidate grids (rectangular, size 1-30, values 0-9) and discard invalid ones.",
+  "id": "I119",
+  "public": [
+   "D021",
+   "D045",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Fallback initial attempts: test input plus constant training output if all outputs identical.",
+  "id": "I120",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Rank candidates via TTA self-scoring, normalized likelihood, and structural consistency checks.",
+  "id": "I121",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Fill missing/failed tasks with generic fallback grids so each task has the required two attempts in the submission.",
+  "id": "I122",
+  "public": [
+   "D029",
+   "D045",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use a fixed 3x3 grid with a centre 1 as a placeholder when no model output exists.",
+  "id": "I123",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Put highest-confidence program in attempt_1 and a diverse different hypothesis in attempt_2, enforcing non-redundancy.",
+  "id": "I124",
+  "public": [
+   "D039",
+   "D059"
+  ],
+  "hidden": [
+   "W07",
+   "W12",
+   "W15"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Improve the selection/scorer over the beam pool to pick the top 2, and tune NLL threshold strategies.",
+  "id": "I125",
+  "public": [
+   "D044",
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Fallback to returning a training output as the guess rather than the test input.",
+  "id": "I126",
+  "public": [
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Infer output grid size from training pairs (same size, constant scale ratio, constant size).",
+  "id": "I127",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Submit the same prediction for both attempt_1 and attempt_2.",
+  "id": "I128",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "When only one solver produces a result, make attempt 2 a 90-degree rotation of it.",
+  "id": "I129",
+  "public": [
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Accept a program only if it reproduces all training outputs, returns valid test grids, and satisfies invariants.",
+  "id": "I130",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W08"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Merge rule where a demo-verified Flash answer overrides the 27B answer only under agreement conditions, otherwise replacing only attempt 2.",
+  "id": "I131",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Save answers incrementally so partial work counts if time runs out.",
+  "id": "I132",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "inference",
+  "idea": "Run several worker processes or tasks in parallel (one task per GPU or worker) pulling from a shared queue.",
+  "id": "I133",
+  "public": [
+   "D001",
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Enforce a global wall-clock deadline with reserve time and dynamic per-task budgets. Unfinished tasks stop in time, a valid fallback answer or blank grid is always written, and the submission file is rewritten as work completes.",
+  "id": "I134",
+  "public": [
+   "D021",
+   "D027",
+   "D029",
+   "D038",
+   "D052",
+   "D055"
+  ],
+  "hidden": [
+   "W09",
+   "W10"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "inference",
+  "idea": "Budget for slow infrastructure (slow mounts and image pulls, CPU contention, low tokens/s) when computing the time budget, since it can eat solving time.",
+  "id": "I135",
+  "public": [
+   "D024",
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use the whole 12-hour runtime for inference only, with the pre-trained model, scheduling tasks to use nearly all of the time.",
+  "id": "I136",
+  "public": [
+   "D022",
+   "D048",
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Program-synthesis agent: the LLM works in a persistent Python REPL or sandbox, writes a transform(grid) program, tests it on the training pairs and submits it, rather than predicting grids directly.",
+  "id": "I137",
+  "public": [
+   "D009",
+   "D030",
+   "D035",
+   "D040",
+   "D073",
+   "D086"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W04",
+   "W07",
+   "W10",
+   "W12",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Verification tools in the harness (check/test_program with diffs, run_programs, helpers), with the rule that the final answer must come from a function passing all training pairs.",
+  "id": "I138",
+  "public": [
+   "D082"
+  ],
+  "hidden": [
+   "W02",
+   "W05",
+   "W10"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Generic LLM agent that inspects the examples, hypothesizes the rule and applies it, iteratively per task and interactively.",
+  "id": "I139",
+  "public": [
+   "D012",
+   "D065",
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Prompt the model to induce one rule by looking at the demonstrations, using code only for verification, with a per-task representation.",
+  "id": "I140",
+  "public": [
+   "D068"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "inference",
+  "idea": "Refinement loops that iteratively improve candidate solutions using feedback.",
+  "id": "I141",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Scheduler launches refinement for a task as soon as its solver work is ready.",
+  "id": "I142",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Give the solver only training pairs and test inputs, with no test outputs.",
+  "id": "I143",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Handle multi-test tasks by predicting each test input separately with its own prompt.",
+  "id": "I144",
+  "public": [
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Give the model both text grids and image renderings of each grid.",
+  "id": "I145",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W06",
+   "W14"
+  ],
+  "best_rank": 6,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Cap reasoning/output tokens per request or per attempt (with a rescue reserve and a medium-effort policy) so more attempts fit in the budget.",
+  "id": "I146",
+  "public": [
+   "D009",
+   "D017"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "inference",
+  "idea": "Allocate a per-task token budget within the total 12-hour token budget, with a shared pool, hard-task extensions and conditional stages.",
+  "id": "I147",
+  "public": [
+   "D020",
+   "D073"
+  ],
+  "hidden": [
+   "W01",
+   "W04",
+   "W07",
+   "W12",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Choose sampling temperature and top-p/top-k settings, keeping temperature high for creativity.",
+  "id": "I148",
+  "public": [
+   "D051"
+  ],
+  "hidden": [
+   "W05",
+   "W12"
+  ],
+  "best_rank": 5,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Curb long reasoning traces with logit bias, token penalties or prompt injection for terse reasoning.",
+  "id": "I149",
+  "public": [
+   "D017",
+   "D086"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Run at xhigh reasoning effort with a roughly 65-70k token generation cap per pass.",
+  "id": "I150",
+  "public": [
+   "D030",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Raise reasoning effort and max tokens for synthesis runs.",
+  "id": "I151",
+  "public": [
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use frontier reasoning models at high effort settings.",
+  "id": "I152",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Force a final answer when thinking is truncated or the budget runs out: a second pass, a forced commit after about 49k tokens, or forced-submission rounds.",
+  "id": "I153",
+  "public": [
+   "D070",
+   "D073"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "inference",
+  "idea": "Cap per-turn thinking length and debugging chain length, since longer chains overfit or are unhelpful.",
+  "id": "I154",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W07",
+   "W15"
+  ],
+  "best_rank": 7,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Produce two different attempts per test output (different solvers, programs or hypotheses) instead of duplicating one prediction.",
+  "id": "I155",
+  "public": [
+   "D013",
+   "D031",
+   "D041",
+   "D049",
+   "D061"
+  ],
+  "hidden": [
+   "W10",
+   "W14"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "inference",
+  "idea": "Attempt scheduling: first attempts for all tasks before second attempts, with priority by deficits such as no program, late acceptance or disagreement.",
+  "id": "I156",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W08",
+   "W11",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Use independent second full runs as attempt 2, with enough depth for hard tasks.",
+  "id": "I157",
+  "public": [],
+  "hidden": [
+   "W07",
+   "W09"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "inference",
+  "idea": "Retry within the same conversation or carry over earlier work, which helps little.",
+  "id": "I158",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "inference",
+  "idea": "Review or audit turn after the first accepted answer, asking for an alternative rule or revising the answer.",
+  "id": "I159",
+  "public": [
+   "D035"
+  ],
+  "hidden": [
+   "W02",
+   "W05",
+   "W08"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Use confidence or acceptance timing as a signal of hard or suspect tasks.",
+  "id": "I160",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W07"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Make multiple attempts per task to exploit run-to-run variance.",
+  "id": "I161",
+  "public": [
+   "D030"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "inference",
+  "idea": "Test-time augmentation: run on dihedral or colour-transformed views, invert the transform and majority-vote the outputs.",
+  "id": "I162",
+  "public": [
+   "D001",
+   "D055"
+  ],
+  "hidden": [
+   "W06",
+   "W15"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Sample multiple candidate outputs per test input and pick two.",
+  "id": "I163",
+  "public": [
+   "D021",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Beam or DFS search over token continuations.",
+  "id": "I164",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Tune reasoning budget and parallel sample count per task.",
+  "id": "I165",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Per-puzzle test-time training or fine-tuning (LoRA) followed by search and scoring.",
+  "id": "I166",
+  "public": [
+   "D052",
+   "D080",
+   "D087"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Split test-time fine-tuning across GPUs, with a frozen bottom half and trainer GPUs for the top half.",
+  "id": "I167",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Make the pipeline deterministic so CV and score changes can be attributed to experiments.",
+  "id": "I168",
+  "public": [
+   "D044",
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Context compaction by summary or handoff notes when context grows large.",
+  "id": "I169",
+  "public": [
+   "D035"
+  ],
+  "hidden": [
+   "W02",
+   "W05"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Short-term memory window: cut the middle of the attention KV cache while preserving recurrent state.",
+  "id": "I170",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "inference",
+  "idea": "Program search: enumerate candidate transformations or chains and keep those reproducing the training pairs.",
+  "id": "I171",
+  "public": [
+   "D007",
+   "D043",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Cascade or hierarchical fallback across solvers, ending with copying the input.",
+  "id": "I172",
+  "public": [
+   "D039",
+   "D059",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Precomputed or task-specific solution lookup (canonical retrieval, a shipped verified function library, per-task solver mapping).",
+  "id": "I173",
+  "public": [
+   "D027",
+   "D071",
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Trivial baseline predictions: copy the input, or use the first training output.",
+  "id": "I174",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Reuse a verified program for sibling test inputs in the same task.",
+  "id": "I175",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "inference",
+  "idea": "Hand-written rule hypothesis for one puzzle.",
+  "id": "I176",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Infer the output shape or size and constrain decoding or the prompt accordingly.",
+  "id": "I177",
+  "public": [
+   "D027",
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Few-shot prompting with exemplar tasks.",
+  "id": "I178",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Per-task compression-based learning at inference.",
+  "id": "I179",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Lab-notebook tool for observations that persist across context resets.",
+  "id": "I180",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Serve the model with vLLM, including tensor parallelism across 4 L4 GPUs.",
+  "id": "I181",
+  "public": [
+   "D022",
+   "D029",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run offline on 4 L4 GPUs with a flag for fallback-only runs.",
+  "id": "I182",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Reconfigure the NVARC inference code for 2xT4 or 4xL4.",
+  "id": "I183",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Speculative decoding with MTP, EAGLE or DFlash drafters, including vocabulary restriction.",
+  "id": "I184",
+  "public": [
+   "D073"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W05",
+   "W11",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Prefill shared prompt prefixes into parked templates that attempts fork.",
+  "id": "I185",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "inference",
+  "idea": "Quantize the KV cache to 4 bits to raise token capacity.",
+  "id": "I186",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W09",
+   "W10",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "FP8 weights and KV cache, with serving config tuning and CUDA graphs.",
+  "id": "I187",
+  "public": [
+   "D009",
+   "D029",
+   "D073"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "inference",
+  "idea": "Memory tuning for GPU, Mamba state and head allocations.",
+  "id": "I188",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "inference",
+  "idea": "Manage hybrid GDN/Mamba recurrent state (bf16, CPU offload, trimming).",
+  "id": "I189",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W03",
+   "W15"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Offload sparse-attention or KV cache to host memory with a hot GPU set.",
+  "id": "I190",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W08",
+   "W09",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "Session-resident serving: keep conversation state server-side and swap it out during tool calls.",
+  "id": "I191",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W03",
+   "W08",
+   "W13"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Prefix caching and reasoning passthrough across turns, with HiCache.",
+  "id": "I192",
+  "public": [],
+  "hidden": [
+   "W05",
+   "W11",
+   "W12"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "inference",
+  "idea": "Replace NCCL all-reduce with host-memory or INT8 all-reduce on PCIe-only GPUs, with GPU ordering to avoid shared PCIe switches.",
+  "id": "I193",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W04",
+   "W05",
+   "W08",
+   "W11",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "Sparse logits and sampling: exchange only top-k candidates per GPU.",
+  "id": "I194",
+  "public": [],
+  "hidden": [
+   "W10",
+   "W13"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "inference",
+  "idea": "TP plus EP with decode context parallelism and custom MoE kernels.",
+  "id": "I195",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W09",
+   "W10",
+   "W14"
+  ],
+  "best_rank": 9,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "TP2xPP2 layout to halve expert-weight reads.",
+  "id": "I196",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "inference",
+  "idea": "Custom kernels such as lm_head, GDN verify and metadata reuse.",
+  "id": "I197",
+  "public": [
+   "D086"
+  ],
+  "hidden": [
+   "W03",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "Maximize concurrent sessions and tune concurrency against throughput.",
+  "id": "I198",
+  "public": [
+   "D017",
+   "D020"
+  ],
+  "hidden": [
+   "W10",
+   "W12",
+   "W13"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "inference",
+  "idea": "Optimize throughput to generate as many candidates as possible within the limit.",
+  "id": "I199",
+  "public": [
+   "D030",
+   "D065",
+   "D081"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "inference",
+  "idea": "Admission control under KV pressure, and a precomputed compile cache.",
+  "id": "I200",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W11",
+   "W14"
+  ],
+  "best_rank": 12,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Hierarchical concurrency fallback if the engine fails to start.",
+  "id": "I201",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "Prune the model combined with quantization to free memory.",
+  "id": "I202",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Pruned-expert NVFP4 Flash serving with offload.",
+  "id": "I203",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Modified SGLang with attention DP and expert parallelism for 128 sessions.",
+  "id": "I204",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "INT4 KV cache with host KV tier for long-lane serving.",
+  "id": "I205",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "inference",
+  "idea": "Assign conversations to an owner GPU within a pair, splitting attention KV.",
+  "id": "I206",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Mitigate model loading: copy weights locally and use Kaggle Model resources.",
+  "id": "I207",
+  "public": [
+   "D008",
+   "D022",
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Check the attention backend and send a smoke test after server startup.",
+  "id": "I208",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Avoid a long delay between engine start and first game play.",
+  "id": "I209",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Detect competition rerun mode and route to the hidden test file.",
+  "id": "I210",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Set a global socket timeout for network calls.",
+  "id": "I211",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Free GPU memory with empty_cache.",
+  "id": "I212",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Robust device selection with CPU fallback.",
+  "id": "I213",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Cap the number of task files per run.",
+  "id": "I214",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Solve the largest puzzles first for load balancing.",
+  "id": "I215",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Make agent changes that scored higher offline while keeping the serving pipeline.",
+  "id": "I216",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Limit tool output length and keep thinking in history.",
+  "id": "I217",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "other",
+  "idea": "Reuse last year's NVARC winning solution (1ytic/NVARC ARC-AGI1 folder) as the baseline submission pipeline for the new competition.",
+  "id": "I218",
+  "public": [
+   "D010",
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Tune the non-deterministic baseline by making small code modifications and using leaderboard feedback to compare variants.",
+  "id": "I219",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Patch the external darkagicompressarc library's hardcoded 2025 data paths and wrap open() so the 2025 pipeline runs on 2026 data.",
+  "id": "I220",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Keep the Kaggle notebook Docker environment aligned with the model/dataset upload time (upgrade to latest when uploading new models) to avoid environment-mismatch score differences.",
+  "id": "I221",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Verify that the file path of re-uploaded model weights dataset versions still matches what the notebook loads, to avoid silent inference failure and 0 score.",
+  "id": "I222",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Attach datasets while the Kaggle VM is stopped and then restart, and treat the in-browser quota timer as an estimate, to avoid burning GPU quota on dataset loading.",
+  "id": "I223",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Rely on Kaggle's automatic final-submission selection (best public LB) rather than manual selection, so late pending submissions may be picked.",
+  "id": "I224",
+  "public": [
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Checkpoint/resume long runs: save per-task outputs or checkpoints so interrupted runs resume and results are aggregated without redoing finished tasks.",
+  "id": "I225",
+  "public": [
+   "D029",
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Track a global time budget with a hard deadline (12h minus reserve) so the solver stops in time and still writes the submission.",
+  "id": "I226",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Annotate tasks with a Primary_Category label by dominant logic type and release the dataset for building solvers.",
+  "id": "I227",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Categorize ARC-AGI-2 tasks into transformation families by visually inspecting many train pairs side by side to guide solver design.",
+  "id": "I228",
+  "public": [
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Provide human-expert concept hints (gravity, mirroring, keys, counting, etc.) in the system prompt.",
+  "id": "I229",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "other",
+  "idea": "Solve a specific task with a gravity rule: brown box falls to the bottom unless a blue pixel in its column stops it at the first gray area.",
+  "id": "I230",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Grid helper utilities like expand_grid for size-changing transformations in solvers.",
+  "id": "I231",
+  "public": [
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Implement solver core in C++ with pybind11 extension for faster search than pure Python.",
+  "id": "I232",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Build the compiled extension and toolchain/dependencies (gcc-16, cmake, boost, dlib, eigen, pybind11) in Ubuntu 22.04 Docker and package as an offline Kaggle dataset.",
+  "id": "I233",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Team up and merge LLM-agent approaches after the ARC3 milestone.",
+  "id": "I234",
+  "public": [
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Fix harness mismatches with model habits (e.g., the `import ak` re-prepending bug exposed by RL) so the agent's code path works.",
+  "id": "I235",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "other",
+  "idea": "Use Claude Code with a Colab MCP to automatically write and benchmark kernel-level vLLM inference optimizations.",
+  "id": "I236",
+  "public": [
+   "D086"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 11,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "AOT pre-transform per-GPU weights to eliminate loading and warm-up time on Kaggle.",
+  "id": "I237",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 14
+ }
+]

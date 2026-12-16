@@ -1,5 +1,7 @@
 # Maintainers: idea catalogues (python -m ideabench catalogue --config configs/ideabench/build.yaml)
-workers: 6
-extract_llm: &cli {provider: claude_cli, model: claude-sonnet-5-5, effort: low, isolated: true, max_tokens: 4000,
-                   budget_usd: 200, cache_dir: data/llm_cache, ledger: data/spend_ledger.jsonl}
-merge_llm: {<<: *cli}
+# v0.1 note: arc-agi-2, biohub, birdclef and cmi were extracted with claude-sonnet-5-5, the other ten with
+# claude-haiku-5-5 (near-identical ideas in a side-by-side check, about 1/20 of the cost).
+workers: 8
+merge_llm: &cli {provider: claude_cli, model: claude-sonnet-5-5, effort: low, isolated: true, max_tokens: 4000,
+                 budget_usd: 200, cache_dir: data/llm_cache, ledger: data/spend_ledger.jsonl}
+extract_llm: {<<: *cli, model: claude-haiku-5-5}

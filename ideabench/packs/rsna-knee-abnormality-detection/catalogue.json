@@ -1,0 +1,2488 @@
+[
+ {
+  "component": "data",
+  "idea": "Derive the twelve training labels from the radiology reports with a rule-based extractor or an LLM (commercial, local open-weight, or small Qwen) producing hard or structured labels, including the NaN masking of unreadable reports and cross-checking of multiple label sets.",
+  "id": "I001",
+  "public": [
+   "D001",
+   "D008",
+   "D010",
+   "D015",
+   "D021",
+   "D022",
+   "D024",
+   "D026",
+   "D028",
+   "D029",
+   "D030",
+   "D039",
+   "D045",
+   "D054",
+   "D062",
+   "D068",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Convert reports into soft, graded probability labels with LLMs, using multiple reads, ordinal grades, hedging maps and consensus averaging, so uncertainty is preserved and silent or unknown cells are handled as neutral or masked.",
+  "id": "I002",
+  "public": [
+   "D009",
+   "D010",
+   "D024",
+   "D034",
+   "D035",
+   "D051",
+   "D077"
+  ],
+  "hidden": [
+   "W02",
+   "W05",
+   "W06",
+   "W09",
+   "W10",
+   "W11",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Use report text during training as weak supervision or an auxiliary input or target, since reports are absent at inference.",
+  "id": "I003",
+  "public": [
+   "D003",
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Treat report-derived labels as noisy by keeping them out of or down-weighting them in validation, and prefer gold expert labels over them where they conflict, including overwriting the Gold58 studies.",
+  "id": "I004",
+  "public": [
+   "D016",
+   "D045",
+   "D072"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "data",
+  "idea": "Calibrate report-derived labels against the expert-labelled gold studies, using out-of-fold fitting and auxiliary report findings.",
+  "id": "I005",
+  "public": [],
+  "hidden": [
+   "W05",
+   "W13"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "data",
+  "idea": "Apply hand-written wording rules or caps to adjust report-derived labels, and do not rely on report narrative wording for the challenge definitions.",
+  "id": "I006",
+  "public": [
+   "D061"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "data",
+  "idea": "Infer Synovitis labels for silent reports from Effusion or OA priors, term searches across languages, and per-site or per-hospital corrections.",
+  "id": "I007",
+  "public": [
+   "D067"
+  ],
+  "hidden": [
+   "W06",
+   "W07",
+   "W11",
+   "W13"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "data",
+  "idea": "Denoise LLM labels by enumerating minimal label changes and training on the most probable clean label set.",
+  "id": "I008",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Select only informative MRI series and map them to fixed plane and fluid-sensitivity slots by series description rules, with fallbacks and masking of missing slots.",
+  "id": "I009",
+  "public": [
+   "D003",
+   "D023",
+   "D071"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "data",
+  "idea": "Order slices physically by DICOM geometry (position projected onto the slice normal) rather than InstanceNumber, and use real slices.",
+  "id": "I010",
+  "public": [
+   "D034",
+   "D037",
+   "D045",
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Cheaper but worse slice-ordering shortcuts: sort by InstanceNumber, or read every Nth slice and interpolate.",
+  "id": "I011",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Select and sample slices (central span, triplets, many slices, shifted sub-series) and cache them at a chosen resolution, with fixed-mm physical cropping and a precomputed memmap cache.",
+  "id": "I012",
+  "public": [
+   "D011",
+   "D014",
+   "D015",
+   "D019",
+   "D023",
+   "D032",
+   "D037",
+   "D053",
+   "D076"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "data",
+  "idea": "Mirror or remap knees by inferred laterality so that medial and lateral are consistent, using DICOM tags, coordinates, or consensus, with a side classifier and no flip augmentation.",
+  "id": "I013",
+  "public": [
+   "D015",
+   "D023",
+   "D057"
+  ],
+  "hidden": [
+   "W13",
+   "W15"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "data",
+  "idea": "Handle bilateral studies by splitting them into knee-level samples with their own labels or by union reporting.",
+  "id": "I014",
+  "public": [
+   "D006",
+   "D057"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "data",
+  "idea": "Place the series into standardized anatomical views or crops using an anatomy segmentation model, together with a fast DICOM reader.",
+  "id": "I015",
+  "public": [
+   "D021",
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use external OAI knee MRI as extra supervision by mapping MOAKS or expert readings to the competition labels, with masked unavailable cells, in a ten-teacher blend.",
+  "id": "I016",
+  "public": [
+   "D004",
+   "D014"
+  ],
+  "hidden": [
+   "W03",
+   "W06",
+   "W09",
+   "W10",
+   "W11"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "data",
+  "idea": "Pseudo-label external OAI or fastMRI knees with the author's own models for pretraining or extra training data, using a teacher ensemble.",
+  "id": "I017",
+  "public": [],
+  "hidden": [
+   "W11",
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "data",
+  "idea": "Use external public datasets with localization annotations, or public labels in place of the provided ones.",
+  "id": "I018",
+  "public": [
+   "D016",
+   "D068",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use auxiliary segmentation masks as training-only map targets.",
+  "id": "I019",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "data",
+  "idea": "Have a multimodal LLM or VLM read the MRI slices, with or without the report, to produce image-informed soft labels, including rendered slice packets, tiles, mosaics and multiple prompts.",
+  "id": "I020",
+  "public": [
+   "D016",
+   "D068"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W04",
+   "W05",
+   "W07",
+   "W09",
+   "W10",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Refine labels with out-of-fold or teacher model predictions, adjudicating disagreements by blending, replacement or rule discovery.",
+  "id": "I021",
+  "public": [
+   "D062",
+   "D068"
+  ],
+  "hidden": [
+   "W04",
+   "W06",
+   "W11",
+   "W12"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "data",
+  "idea": "Blend or rank-combine multiple label sources per finding, including reader-versus-image-model blending, quantile mapping and prevalence preservation.",
+  "id": "I022",
+  "public": [
+   "D024"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W07"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Visually inspect the images and manually review scans before training.",
+  "id": "I023",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Apply data augmentation to reduce overfitting.",
+  "id": "I024",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use the metadata's pre-assigned folds and train on the annotated studies, loading all series per study.",
+  "id": "I025",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Initialise the ConvNeXt-S from a bundle with no external auxiliary data for the final submissions.",
+  "id": "I026",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Select and organize MRI series into canonical slots using scanner metadata (plane, fluid-sensitivity, fat-suppression) rather than using all series or arbitrary ordering.",
+  "id": "I027",
+  "public": [
+   "D001",
+   "D019",
+   "D027",
+   "D031"
+  ],
+  "hidden": [
+   "W09",
+   "W11",
+   "W13"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "features",
+  "idea": "Aggregate evidence across multiple planes/slices/series to form a study-level prediction.",
+  "id": "I028",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use 2.5D/3D multi-slice inputs for subtle targets to provide broader spatial context.",
+  "id": "I029",
+  "public": [
+   "D003",
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Build 2.5D inputs from three adjacent slices as RGB channels, ordered by physical DICOM geometry, sampled across the stack (anchors, linspace, many windows).",
+  "id": "I030",
+  "public": [
+   "D008",
+   "D019",
+   "D025",
+   "D033",
+   "D037"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W04",
+   "W06",
+   "W09",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "features",
+  "idea": "Localize the knee with a learned model (landmark/segmentation/keypoint/anatomy models) to place crops or pose-normalise views.",
+  "id": "I031",
+  "public": [
+   "D004"
+  ],
+  "hidden": [
+   "W06",
+   "W09",
+   "W12"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "features",
+  "idea": "Place crops heuristically from image intensity profiles without segmentation.",
+  "id": "I032",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "features",
+  "idea": "Crop around the knee ROI box (ACL, menisci, OA) for a focused high-res view, and box-pool features per finding.",
+  "id": "I033",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "features",
+  "idea": "Resample to a fixed physical field of view/pixel spacing (higher resolution so tokens cover smaller mm), with canonical orientation and DICOM intensity corrections.",
+  "id": "I034",
+  "public": [
+   "D019",
+   "D027"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "features",
+  "idea": "Per-series intensity windowing to preserve bright findings.",
+  "id": "I035",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Mirror knees to a canonical side using laterality from headers/classifier, supplying side as input.",
+  "id": "I036",
+  "public": [
+   "D057"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "features",
+  "idea": "Feed single-channel slices replicated across RGB to RadImageNet backbone instead of adjacent-slice triplets.",
+  "id": "I037",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Match normalisation constants to the pretrained checkpoint.",
+  "id": "I038",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use cheap 2.5D close-up pictures cut around the knee in multiple views.",
+  "id": "I039",
+  "public": [
+   "D037"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Use effusion prediction as proxy input for synovitis.",
+  "id": "I040",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Derive strict labels from report text (explicit affirmation only) and map synonyms to competition label definitions.",
+  "id": "I041",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Combine report-derived features with image features, restricted to those available at inference, and treat report text as noisy auxiliary input.",
+  "id": "I042",
+  "public": [
+   "D026",
+   "D038",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use DICOM header/scanner metadata and patient attributes as study-level features.",
+  "id": "I043",
+  "public": [
+   "D039",
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Multilingual report processing: language detection, keyword lexicons, language-specific negation windows, and a keyword baseline.",
+  "id": "I044",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Combine global average pooling with finding- and condition-dependent spatial attention pooling.",
+  "id": "I045",
+  "public": [
+   "D005"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Multimodal model using both MRI series and radiology report text",
+  "id": "I046",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Ensemble of Raptor CoAtNet, Compact R6 and ConvNeXt 2.5D MIL",
+  "id": "I047",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "2.5D ConvNeXt reader with frozen fastMRI+ detection heads blended at small weights",
+  "id": "I048",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "2.5D ConvNeXt (or EfficientNetV2) multiple-instance-learning model with attention pooling over MRI slices",
+  "id": "I049",
+  "public": [
+   "D004",
+   "D007"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Gated spatial head on CoAtNet RMLP-2 triplets blending local evidence with a global-average residual",
+  "id": "I050",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Per-finding attention-MIL pooling over slice windows (CoAtNet/ConvNeXt), with separate attention per finding, optionally with an auxiliary head",
+  "id": "I051",
+  "public": [
+   "D005",
+   "D009",
+   "D014",
+   "D053"
+  ],
+  "hidden": [
+   "W04",
+   "W10",
+   "W14"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Frame as 12-way independent multi-label classification",
+  "id": "I052",
+  "public": [
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use public nartaa CoAtNet/Raptor recipe, SWA checkpoints and tri-specialist stack as ensemble members",
+  "id": "I053",
+  "public": [
+   "D007",
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune DINOv2 ViT-S (partly unfrozen) on 2.5D slice groups",
+  "id": "I054",
+  "public": [
+   "D008",
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Single ConvNeXt-T/CoAtNet model (e.g. CoAtNet-2 at 384, one training run) instead of a ViT or k-fold ensemble",
+  "id": "I055",
+  "public": [
+   "D008",
+   "D032",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Choose backbone size by VRAM and unfreeze more layers",
+  "id": "I056",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Stack three neighbouring slices as RGB channels for a 2D backbone",
+  "id": "I057",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Treat many slices as input channels (16 or 24 depth channels) so the first conv learns depth weighting",
+  "id": "I058",
+  "public": [
+   "D015",
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune or linearly probe MedGemma multimodal backbone",
+  "id": "I059",
+  "public": [
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Load DINOv2-small full checkpoints directly with checkpoint-manifest preprocessing, plus DINOv3-small folds",
+  "id": "I060",
+  "public": [
+   "D013",
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Frozen DINOv2 ViT-S/14 feature extractor with downstream classifier",
+  "id": "I061",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "convnext_small fp16 inference component S6F0 with fold-0 checkpoint and OOF calibration",
+  "id": "I062",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "CoAtNet fallback for studies the ConvNeXt pipeline cannot read",
+  "id": "I063",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Generic CNN with attention over slices",
+  "id": "I064",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Vision LLM scores findings from an annotated mosaic JPEG of the MRI",
+  "id": "I065",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Feed 3D MRI volume to a medical multimodal LLM accepting NIfTI",
+  "id": "I066",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Agentic LLM harness that iteratively picks which slices to inspect",
+  "id": "I067",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "MaxViT-based MaViT encoder in multi-view multi-slice knee model",
+  "id": "I068",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Load pretrained KneeModel checkpoint non-strictly",
+  "id": "I069",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Initialize from publicly released pretrained checkpoints/weights and fine-tune or extend them",
+  "id": "I070",
+  "public": [
+   "D026",
+   "D030",
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "2.5D ConvNeXt-Small with 3D slot spatial attention and transformer encoder",
+  "id": "I071",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune self-supervised DINOv3 ViT-S/16 as an ensemble family",
+  "id": "I072",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Cross-series attention with per-finding learned queries over series tokens, hierarchical DINOv2-S/14",
+  "id": "I073",
+  "public": [
+   "D029",
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Concatenate query output with mean/max of series CLS embeddings using key-padding mask",
+  "id": "I074",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "RadImageNet-pretrained ResNet-50 encoder/heads as ensemble member or in place of ImageNet encoders",
+  "id": "I075",
+  "public": [
+   "D013",
+   "D029",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Reduce image size to 256 px for speed",
+  "id": "I076",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Test heavier backbones (EfficientNet-B4, ConvNeXt) instead of ResNet-34",
+  "id": "I077",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "CoAtNet rmlp_2 384 member trained with BCE on 336 cache",
+  "id": "I078",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "2.5D image model trained on mixed soft/hard targets, image-only inference",
+  "id": "I079",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Ridge regression on metadata against pseudo-labels as diversity model",
+  "id": "I080",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "HistGradientBoosting on study metadata features",
+  "id": "I081",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Compare DINOv2 base versus small: base converges faster but same final score; small is more efficient",
+  "id": "I082",
+  "public": [
+   "D037",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "DINOv2-Small with slot attention as alternative to ResNet34",
+  "id": "I083",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Single 5-fold model with lightweight preprocessing for short runtime",
+  "id": "I084",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Retrain Heliosli's S6 pipeline on custom labels",
+  "id": "I085",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Bundle locally downloaded DINOv3 weights as Kaggle dataset",
+  "id": "I086",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Prefer DINOv2 over DINOv3 with limited data",
+  "id": "I087",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "EfficientNet (B0/ResNet-50) classifiers, 5-fold, TTA, baselines at various resolutions",
+  "id": "I088",
+  "public": [
+   "D068",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Multilingual sentence embeddings without translation",
+  "id": "I089",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Combine report-only and report-plus-MRI LLM predictions",
+  "id": "I090",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "In-box attention pooling with zero-initialized scoring",
+  "id": "I091",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Model each series as one sample with 2D encoder, average per study",
+  "id": "I092",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Second cartilage-grade head and ordinal coupling of OA logits using OAI MOAKS grades",
+  "id": "I093",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W03"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Aggregate window features to 12 logits with class-specific pooling across various backbones",
+  "id": "I094",
+  "public": [
+   "D017"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Depth context attention over windows within a series",
+  "id": "I095",
+  "public": [
+   "D009"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Crop specialists on higher-res or MedSAM-anchored local crops plus a global model; OA compartment experts",
+  "id": "I096",
+  "public": [
+   "D053"
+  ],
+  "hidden": [
+   "W04",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "2.5D CNN with hierarchical window/series/sequence weighted aggregation and class-specific attention",
+  "id": "I097",
+  "public": [
+   "D014"
+  ],
+  "hidden": [
+   "W05",
+   "W09",
+   "W10"
+  ],
+  "best_rank": 5,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Pretrain backbone on OAI MOAKS/WORMS readings",
+  "id": "I098",
+  "public": [
+   "D014"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Region-specialist models added to ensemble (e.g. lateral meniscus, ACL/MCL/menisci DINOv2)",
+  "id": "I099",
+  "public": [
+   "D034"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "model",
+  "idea": "Per-tile backbone with transformer across tiles and gated attention pooling",
+  "id": "I100",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "model",
+  "idea": "Label-query decoders over 2.5D tokens with position tags, combined with MIL heads",
+  "id": "I101",
+  "public": [
+   "D029"
+  ],
+  "hidden": [
+   "W07",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 7,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Add 13 fixed zoomed regions as extra series with mirrored right knees",
+  "id": "I102",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "model",
+  "idea": "CoAtNet-2 and CAFormer-S36 on 3-channel windows at 384 with GRU/context-attention necks",
+  "id": "I103",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "CoAtNet-224 attention-MIL over series with soft grade targets",
+  "id": "I104",
+  "public": [
+   "D014"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 13,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "TensorRT FP16 encoders with CPU attention-MIL head across two GPUs",
+  "id": "I105",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "model",
+  "idea": "Nine attention-MIL channels routed by learned knee-frame geometry",
+  "id": "I106",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "Learn bone and soft-tissue maps internally so masks needed only in training",
+  "id": "I107",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "Three-compartment OA detector and soft-tissue-routed read",
+  "id": "I108",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "Side head with coordinate priors and per-knee centres",
+  "id": "I109",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "ConvNeXt-S 22k window encoder with 110 mm zoomed field of view",
+  "id": "I110",
+  "public": [
+   "D053"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 16,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Frozen MedSAM to anchor crops",
+  "id": "I111",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "model",
+  "idea": "Inflate 2D CNNs to 3D I3D-style over 32 slices",
+  "id": "I112",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "model",
+  "idea": "Series-level pipeline with bidirectional GRU per label and U-Net-cut specialists",
+  "id": "I113",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "training",
+  "idea": "Upweight rare findings / balance classes so rare labels get more training attention.",
+  "id": "I114",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train multiple configuration arms in parallel, each producing separate test predictions, to choose the final submission among them.",
+  "id": "I115",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Auxiliary detection/lesion-localization training using bounding boxes (fastMRI+ boxes, lesion coverage head) and report-embedding head.",
+  "id": "I116",
+  "public": [
+   "D004"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Derive training labels from radiology reports with an LLM (weak labels), train image model on them and evaluate/select using gold set or CV.",
+  "id": "I117",
+  "public": [
+   "D004",
+   "D016",
+   "D024",
+   "D047",
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Blend report/LLM labels with out-of-fold or model predictions (pseudo-label/teacher fusion) to form soft training targets, single round.",
+  "id": "I118",
+  "public": [
+   "D008"
+  ],
+  "hidden": [
+   "W02",
+   "W05",
+   "W07",
+   "W08",
+   "W09",
+   "W12",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Iterative multi-round self-training / label distillation across generations, including using in-sample predictions.",
+  "id": "I119",
+  "public": [
+   "D069"
+  ],
+  "hidden": [
+   "W06",
+   "W10",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Labelling criteria rules for specific findings (lateral meniscus criteria, PF OA unclear rule, provided label as target, image-review rubric as ground truth).",
+  "id": "I120",
+  "public": [
+   "D006",
+   "D020",
+   "D061"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Random sampling of k windows per study per step as training-time view augmentation/bagging.",
+  "id": "I121",
+  "public": [
+   "D009"
+  ],
+  "hidden": [
+   "W04",
+   "W14"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Mixed precision / bfloat16 autocast and memory-saving training (gradient checkpointing, AMP, caching).",
+  "id": "I122",
+  "public": [
+   "D009",
+   "D033",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Replace or deprioritize Synovitis target because its labels are weak.",
+  "id": "I123",
+  "public": [
+   "D010",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Specific hyperparameter recipe: resolution, windows, batch, accumulation, differential LRs, schedule.",
+  "id": "I124",
+  "public": [
+   "D014",
+   "D035",
+   "D053",
+   "D068"
+  ],
+  "hidden": [
+   "W03",
+   "W05",
+   "W07",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "JEV/soft label adjustment and calibration of soft labels (temperature, prior fill, isotonic).",
+  "id": "I125",
+  "public": [
+   "D014",
+   "D053"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Soft-target BCE with masking, positive weights, and weighting schemes on soft labels.",
+  "id": "I126",
+  "public": [
+   "D015",
+   "D035"
+  ],
+  "hidden": [
+   "W03",
+   "W04",
+   "W06",
+   "W07",
+   "W12",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "5-fold training with out-of-fold predictions for blending.",
+  "id": "I127",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train stronger multiple backbones with better label fusion and cross-fitted validation.",
+  "id": "I128",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune on the small gold-standard set (including WiSE-FT merging, oversampling gold, final training with expert-labelled subset).",
+  "id": "I129",
+  "public": [
+   "D027",
+   "D035"
+  ],
+  "hidden": [
+   "W02",
+   "W07",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Pretrain on external knee MRI corpora before fine-tuning on competition data.",
+  "id": "I130",
+  "public": [
+   "D030"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Stochastic weight averaging / checkpoint averaging.",
+  "id": "I131",
+  "public": [
+   "D032"
+  ],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "training",
+  "idea": "Spatial/intensity data augmentation of MRI volumes and series (flips, rotation, gamma, noise, dropout, study-level).",
+  "id": "I132",
+  "public": [
+   "D033"
+  ],
+  "hidden": [
+   "W01",
+   "W04",
+   "W08",
+   "W12",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Semi-supervised pretraining on unannotated studies with LLM soft targets.",
+  "id": "I133",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Dual-model variants with ranking loss added to BCE.",
+  "id": "I134",
+  "public": [
+   "D034"
+  ],
+  "hidden": [
+   "W08",
+   "W14"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Pretrain encoder to match report text embeddings, then fine-tune head.",
+  "id": "I135",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Cheap ablations at small scale/low resolution, then heavy final run.",
+  "id": "I136",
+  "public": [
+   "D073"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Train on soft probabilities rather than hard labels to keep uncertainty.",
+  "id": "I137",
+  "public": [
+   "D051",
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Proxy AUC checkpoint selection grouped by scanner.",
+  "id": "I138",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Dual-view MaxViT with GRUs and label attention architecture.",
+  "id": "I139",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "Use pretrained ImageNet/DINO weights for encoders; frozen backbone variant.",
+  "id": "I140",
+  "public": [
+   "D059"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Muon-style optimizer variant for conv kernels.",
+  "id": "I141",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "training",
+  "idea": "SoftAUC loss tuning on clean labels.",
+  "id": "I142",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "training",
+  "idea": "L2-SP regularisation anchored to starting checkpoint.",
+  "id": "I143",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "validation",
+  "idea": "Use the 58 expert-labelled gold studies, held out from training, as a small local validation set to select epochs/checkpoints and evaluate model AUC (macro over 12 targets), accepting that it is noisy.",
+  "id": "I144",
+  "public": [
+   "D008",
+   "D009",
+   "D015",
+   "D025",
+   "D047",
+   "D072",
+   "D077"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate label quality per finding against the 58 gold studies (AUC of generated labels), including comparing label/reader variants and choosing reader combinations, to identify reliable label columns.",
+  "id": "I145",
+  "public": [
+   "D010"
+  ],
+  "hidden": [
+   "W07",
+   "W09",
+   "W11"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "validation",
+  "idea": "Use five-fold out-of-fold predictions against LLM/report-derived labels over the full training set as the main local validation signal, since it correlates better with the public LB than the gold set.",
+  "id": "I146",
+  "public": [
+   "D008",
+   "D022",
+   "D034",
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use scanner/site-grouped cross-validation (GroupKFold by scanner fingerprint or site clusters) so the same scanner/site is not in both train and validation, to measure transfer to unseen scanners.",
+  "id": "I147",
+  "public": [
+   "D039",
+   "D065",
+   "D066",
+   "D072"
+  ],
+  "hidden": [
+   "W05",
+   "W13"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "validation",
+  "idea": "Use random stratified k-fold across all sites, relying on OOF score if public/private splits are stratified by site.",
+  "id": "I148",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Probe for site/scanner shortcuts by clustering on scanner fingerprint and comparing random-fold AUC against site-grouped AUC.",
+  "id": "I149",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Hold out a set of OAI knees or an external out-of-distribution knee MRI as evaluation-only data to check real abnormality learning versus competition-specific bias.",
+  "id": "I150",
+  "public": [
+   "D004",
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Binarise graded targets at midpoint to compute held-out AUC for choosing epoch and configuration.",
+  "id": "I151",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Validate on a single fold (fold 0) with a single seed as a quick noisy proxy, checkpointing on macro-AUC improvement.",
+  "id": "I152",
+  "public": [
+   "D033",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compare experiments against a local control with a paired noise floor estimated across folds before accepting changes; also check per-label AUC to see where gains come from.",
+  "id": "I153",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Estimate leaderboard noise and use paired submissions (single change) and rank movement within tied scores, or large LB sample, to judge whether small changes matter.",
+  "id": "I154",
+  "public": [
+   "D047",
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use single-column probe submissions to estimate per-finding AUC on the leaderboard.",
+  "id": "I155",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "validation",
+  "idea": "Compare local OOF scores to leaderboard scores to calibrate expectations, noting local underestimates LB.",
+  "id": "I156",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Do not fit decision thresholds on the 58 gold studies because their prevalence is biased.",
+  "id": "I157",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Gate final submission via audits: ablation submissions per reweighting compared to a control, nested OOF improvement required before promoting a blend, and parity check of pipeline outputs.",
+  "id": "I158",
+  "public": [
+   "D007",
+   "D017",
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Validate tuned weights/choices with proper held-out validation and independent analysis rather than forking a notebook unchanged.",
+  "id": "I159",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Rank-mean ensembling: convert each model's per-target predictions to percentile ranks and average them (equal weights) to combine differently scaled outputs, including k-fold/member averaging within a family.",
+  "id": "I160",
+  "public": [
+   "D001",
+   "D005",
+   "D013",
+   "D017",
+   "D023",
+   "D029",
+   "D034"
+  ],
+  "hidden": [
+   "W04",
+   "W07"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "ensembling",
+  "idea": "Rank blend of own predictions with public-notebook model stack (public ensemble fusion), re-ranked, with an owned weight.",
+  "id": "I161",
+  "public": [
+   "D003",
+   "D015",
+   "D022",
+   "D069",
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Per-target/per-finding blend weights between two model families (e.g., CoAtNet vs ConvNeXt/transformer) after rank normalization, with label-specific weights.",
+  "id": "I162",
+  "public": [
+   "D003",
+   "D005",
+   "D007",
+   "D013",
+   "D017",
+   "D022",
+   "D070"
+  ],
+  "hidden": [
+   "W02",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weight averaging of selected epochs (SWA-style) into a single checkpoint.",
+  "id": "I163",
+  "public": [
+   "D009",
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fixed-weight blend of a main model with another model via rank blending (e.g., 0.7/0.3, 0.6/0.4, 0.9/0.1) to add family diversity.",
+  "id": "I164",
+  "public": [
+   "D011",
+   "D014",
+   "D017",
+   "D021",
+   "D032",
+   "D044",
+   "D053"
+  ],
+  "hidden": [
+   "W13",
+   "W15"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fixed family-weight blend of R6 and Raptor arms with same weights for all classes and fallback routing.",
+  "id": "I165",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Raptor hybrid: mixing CoAtNet probability mean with residual rank mean and re-ranking.",
+  "id": "I166",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Averaging predicted probabilities/logits across fold models or ensemble members (probability-space averaging), including group-aware and multi-branch fixed-weight blends.",
+  "id": "I167",
+  "public": [
+   "D022",
+   "D027",
+   "D059"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W05",
+   "W06",
+   "W08",
+   "W09",
+   "W10"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble LLM-generated labels from multiple sources, or blend text-derived labels with OOF image predictions, for training/label refinement.",
+  "id": "I168",
+  "public": [
+   "D024"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend image model with metadata Ridge predictions.",
+  "id": "I169",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensembling expected to deliver gains after single-model plateau.",
+  "id": "I170",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Avoid ensembling; use a single fast model for runtime budget.",
+  "id": "I171",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Include a RadImageNet-pretrained model specifically to improve Synovitis.",
+  "id": "I172",
+  "public": [
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Compare per-study errors against existing ensemble to find complementary models.",
+  "id": "I173",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fall back to ensemble's own rank for studies the secondary model does not reach.",
+  "id": "I174",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Convert model/ensemble scores to rank-based percentiles (rank averaging) before blending and for final submission confidences, since the metric depends only on ordering.",
+  "id": "I175",
+  "public": [
+   "D005",
+   "D022",
+   "D023",
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Submit raw per-label sigmoid probabilities as final confidences with no calibration or post-processing.",
+  "id": "I176",
+  "public": [
+   "D025",
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply no calibration or thresholding; keep model per-label ranking with a single fixed blend weight across all labels rather than per-label tuned weights.",
+  "id": "I177",
+  "public": [
+   "D001",
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Blend a RadImageNet correction into the DINOv2+DINOv3 parent at uniform weight for most findings, leaving Baker's and Fracture unchanged.",
+  "id": "I178",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply a frozen linear calibration table to transformer and Rad outputs, adding it as a rank vote on selected findings.",
+  "id": "I179",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Override selected columns (e.g. Lateral OA, medial/lateral OA) with weighted blends of specialist thin-slice cartilage models and backbone-ensemble predictions.",
+  "id": "I180",
+  "public": [
+   "D003"
+  ],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Average predictions from the best three epochs of the same run as a checkpoint ensemble.",
+  "id": "I181",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use label reliability per finding (gold AUC, not-addressed rate) to decide which targets to trust or weight.",
+  "id": "I182",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use Effusion–Synovitis co-occurrence to adjust Synovitis predictions.",
+  "id": "I183",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Test-time flip/mirror augmentation: average predictions from the original and a left-right mirrored (flipped) view.",
+  "id": "I184",
+  "public": [
+   "D011",
+   "D013",
+   "D014",
+   "D035"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "inference",
+  "idea": "Evenly spaced deterministic window sampling at evaluation to cover the full slice stack, using a fixed number of windows per study.",
+  "id": "I185",
+  "public": [
+   "D009"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "inference",
+  "idea": "Use all available slice windows per study (every slice) with fp16 chunked encoding and averaging across fold models.",
+  "id": "I186",
+  "public": [
+   "D027"
+  ],
+  "hidden": [
+   "W07",
+   "W14"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "inference",
+  "idea": "Diagnosis-specific max/top-k pooling over window predictions for focal findings.",
+  "id": "I187",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Fallback substitution for studies where a component or model fails (neutral, median, default, or alternate model predictions).",
+  "id": "I188",
+  "public": [
+   "D021",
+   "D025",
+   "D053"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Sequential fold-model inference with GPU memory freeing and rank-averaging of fold outputs.",
+  "id": "I189",
+  "public": [
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Mixed/half-precision inference with efficient data transfer (uint8, pinned memory, non-blocking, persistent workers).",
+  "id": "I190",
+  "public": [
+   "D051"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "Reduce windows scored per study to cut runtime at small AUC cost.",
+  "id": "I191",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Speed up DICOM reading and parsing: single threaded read, direct header parsing, np.frombuffer pixel read, strided percentiles, optimized slice ordering.",
+  "id": "I192",
+  "public": [
+   "D048",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Multi-GPU parallelism: one model copy/process per GPU on study shards, with shared preprocessing and time budgets.",
+  "id": "I193",
+  "public": [
+   "D051"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "inference",
+  "idea": "Run inference under a strict time budget with supervised process group.",
+  "id": "I194",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Attention sharpening at inference via temperature multiplier, averaged over several values.",
+  "id": "I195",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Per-ensemble-member independent random tile draws for diversity.",
+  "id": "I196",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Submit via Save & Run All on GPU so hidden test rerun runs on GPU without timing out.",
+  "id": "I197",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Output ranked continuous probabilities rather than hard labels since AUC measures ranking.",
+  "id": "I198",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Build the public inference notebook around an upstream pretrained checkpoint's input weights, respecting its upstream terms.",
+  "id": "I199",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Optimize inference pipeline speed to allow more candidate models within the runtime limit.",
+  "id": "I200",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "other",
+  "idea": "Use frontier LLM agents in non-interactive sessions to generate per-finding probability labels (evidence-then-probability) for unlabeled training studies.",
+  "id": "I201",
+  "public": [
+   "D010"
+  ],
+  "hidden": [
+   "W01",
+   "W08"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Turn knee MRI interpretation guidelines into a graded question-and-answer rubric or a trained reading guide that steers the LLM labeler's reasoning/prompt.",
+  "id": "I202",
+  "public": [
+   "D016"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "other",
+  "idea": "Tune the labeling protocol on the small gold-labeled set, judging by log loss, confident errors and AUC, and adopt the best.",
+  "id": "I203",
+  "public": [
+   "D024"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Build report-based soft labels by averaging multiple LLM and probabilistic report-classification sources.",
+  "id": "I204",
+  "public": [
+   "D014"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Blend image-based and report-based labels per finding with weights chosen by peak Gold AUC.",
+  "id": "I205",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "other",
+  "idea": "Have agents produce box annotations (3D ROI boxes per series/finding or 2D lesion boxes) used to train detectors or as auxiliary targets.",
+  "id": "I206",
+  "public": [
+   "D004"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Add external knee MRI datasets as extra supervision.",
+  "id": "I207",
+  "public": [
+   "D014"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Add anatomy-guided higher-resolution crops around bones located by a segmentation model as extra input series.",
+  "id": "I208",
+  "public": [
+   "D053"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Standardize series preprocessing: 32 evenly spaced central slices, central crop, percentile intensity normalization.",
+  "id": "I209",
+  "public": [
+   "D032"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Choose the final two submissions carefully because public leaderboard may not hold on private split.",
+  "id": "I210",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ }
+]

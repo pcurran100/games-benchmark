@@ -39,6 +39,9 @@ def parse_json(text: str, want=list):
 _RATE = re.compile(r"rate.?limit|usage limit|limit reached|hit your|overloaded|429|529", re.I)
 
 
+_last_note = [0.0]
+
+
 def ask_json(client, prompt, want=list, system="", tag="", max_tokens=None, tries=3, wait=900, max_waits=40):
     """Returns (value or None, response). Waits out rate limits instead of failing."""
     r, waits, i = None, 0, 0
@@ -51,7 +54,9 @@ def ask_json(client, prompt, want=list, system="", tag="", max_tokens=None, trie
         except Exception as e:
             if _RATE.search(str(e)) and waits < max_waits:
                 waits += 1
-                print(f"rate limited, waiting {wait}s: {str(e)[:120]}", file=sys.stderr, flush=True)
+                if time.time() - _last_note[0] > wait / 2:
+                    _last_note[0] = time.time()
+                    print(f"{time.strftime('%H:%M')} rate limited, retrying every {wait}s: {str(e)[:120]}", file=sys.stderr, flush=True)
                 time.sleep(wait)
                 continue
             raise

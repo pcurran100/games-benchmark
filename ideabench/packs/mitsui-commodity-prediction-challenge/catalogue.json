@@ -1,0 +1,2753 @@
+[
+ {
+  "component": "data",
+  "idea": "Sort training features and labels chronologically by date_id before CV/training to avoid forward peeking.",
+  "id": "I001",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Reconstruct real calendar dates for anonymous date_ids (via calendar rules, price matching with Yahoo data, or reverse engineering) so external series can be aligned.",
+  "id": "I002",
+  "public": [
+   "D006",
+   "D017",
+   "D042",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Drop rows where both LME and JPX are closed, plus the special 2022-09-19 row not in the official data.",
+  "id": "I003",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Downcast numeric dtypes to reduce DataFrame memory.",
+  "id": "I004",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Clean test/inference inputs: add missing columns as NaN, replace infs, fill NaN with zero, coerce object/string columns to numeric.",
+  "id": "I005",
+  "public": [
+   "D009",
+   "D037",
+   "D051",
+   "D057",
+   "D071",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Fill missing feature values with a -1 sentinel (optionally replacing infs first and then zero-filling).",
+  "id": "I006",
+  "public": [
+   "D019",
+   "D043",
+   "D067"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "data",
+  "idea": "Build targets as differences of lagged log returns of two assets per target_pairs, with horizon offset t+lag+1 relative to t+1; recompute from raw prices and verify against train_labels.",
+  "id": "I007",
+  "public": [
+   "D011",
+   "D031",
+   "D063",
+   "D081",
+   "D095",
+   "D097"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "data",
+  "idea": "Enrich with alternative or additional external data sources (options skew/GEX, alt data, generic external data).",
+  "id": "I008",
+  "public": [
+   "D004",
+   "D020",
+   "D033",
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Download external FX and stock/ETF data from Yahoo Finance (yfinance/quantmod) to extend training data.",
+  "id": "I009",
+  "public": [
+   "D017",
+   "D042",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Collect external LME/JPX commodity price history after the cutoff from web sources (LME API, JPX sites, gold/platinum futures, scraped rolling contracts), or reuse a shared notebook providing it.",
+  "id": "I010",
+  "public": [
+   "D042",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Maintain an updated private/extended dataset: extend with recent data, store daily served inputs and append, update lagged labels during forecasting.",
+  "id": "I011",
+  "public": [
+   "D034",
+   "D046",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Stack targets into a long-format table with target_id as a feature so one model learns all targets; drop invalid target rows.",
+  "id": "I012",
+  "public": [
+   "D021"
+  ],
+  "hidden": [
+   "W08",
+   "W10"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "data",
+  "idea": "Fill missing training labels with 0 as baseline, and treat 0 as missing at evaluation.",
+  "id": "I013",
+  "public": [
+   "D027",
+   "D053",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Handle heavy label missingness and use rank computation masks rather than imputing targets.",
+  "id": "I014",
+  "public": [
+   "D053",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Create lagged-label features from target_pairs lags (shifted labels, lagged_test_labels inputs), aligned to avoid look-ahead; reconstruct label_lags history.",
+  "id": "I015",
+  "public": [
+   "D023",
+   "D059",
+   "D064",
+   "D082",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Hold out the last 90 training rows as a validation split.",
+  "id": "I016",
+  "public": [
+   "D035",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Impute missing values by interpolation instead of dropping rows.",
+  "id": "I017",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Impute missing values with model-based methods (Lasso linear, tree-based nonlinear).",
+  "id": "I018",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Impute missing values within each market separately.",
+  "id": "I019",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Convert date_id into a pandas timestamp 'ds' using a base date offset.",
+  "id": "I020",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Supply future-event prior knowledge and magic advice rules to an agent via web search.",
+  "id": "I021",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Submit a fixed model trained once as baseline versus online-learning variant.",
+  "id": "I022",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Define eras for invariant splitting.",
+  "id": "I023",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Inner-merge features and labels on date_id, drop date/target columns, replace infs with NaN to form the training matrix.",
+  "id": "I024",
+  "public": [
+   "D051",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use SimpleImputer in a pipeline so imputation is fit only on training data; also mean/median imputation and log transforms.",
+  "id": "I025",
+  "public": [
+   "D055"
+  ],
+  "hidden": [
+   "W01",
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "data",
+  "idea": "Scale features (StandardScaler or robust scaling) with imputation for model inputs.",
+  "id": "I026",
+  "public": [
+   "D055"
+  ],
+  "hidden": [
+   "W03",
+   "W04"
+  ],
+  "best_rank": 6,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Inspect periods of strong target movement to understand regimes.",
+  "id": "I027",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Build historical context from API-served data from the start of the public set for lookback; concatenate test rows with training history, sort and compute features continuously.",
+  "id": "I028",
+  "public": [
+   "D064",
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Align test columns to training columns, dtypes, and drop is_scored before concatenation.",
+  "id": "I029",
+  "public": [
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Restrict training history to a recent window of date_ids.",
+  "id": "I030",
+  "public": [
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Check column existence before building features since assets may be missing in test data.",
+  "id": "I031",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Transform data into 50-day rolling windows for temporal dependencies.",
+  "id": "I032",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "features",
+  "idea": "Use the delayed target label lags (label_lags_1 to 4, t-1 to t-4) supplied with test data as lagged-target input features.",
+  "id": "I033",
+  "public": [
+   "D002",
+   "D023",
+   "D045",
+   "D059",
+   "D072",
+   "D087",
+   "D094",
+   "D099"
+  ],
+  "hidden": [
+   "W04",
+   "W05"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "features",
+  "idea": "Restrict features to columns shared by train and test, dropping is_scored/date_id and aligning test columns to the training feature list.",
+  "id": "I034",
+  "public": [
+   "D005",
+   "D047",
+   "D051",
+   "D055",
+   "D071",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use calendar/date-derived features from date_id or reconstructed dates.",
+  "id": "I035",
+  "public": [
+   "D006",
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Add a target index/id feature so a single model can handle all targets.",
+  "id": "I036",
+  "public": [
+   "D007",
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Coerce object-typed US_Stock_GOLD columns (and categoricals) to numeric with NaN on errors.",
+  "id": "I037",
+  "public": [
+   "D007",
+   "D027",
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Compute targets/returns from the price series themselves using the same lagged return construction for train and test.",
+  "id": "I038",
+  "public": [
+   "D011",
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Reshape heterogeneous market data into a unified long-format table or split by market and field to organize feature groups.",
+  "id": "I039",
+  "public": [
+   "D013",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use feature importance (LightGBM, XGBoost, permutation) to select or prune features.",
+  "id": "I040",
+  "public": [
+   "D021",
+   "D038",
+   "D055"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "features",
+  "idea": "Missingness indicator feature and careful imputation with feature selection.",
+  "id": "I041",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Select which targets to model/analyze based on missing fraction or historical target statistics.",
+  "id": "I042",
+  "public": [
+   "D025",
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use other market data (indices, forex, cross-market) as inputs for commodity predictions.",
+  "id": "I043",
+  "public": [
+   "D026"
+  ],
+  "hidden": [
+   "W02",
+   "W03"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "features",
+  "idea": "Impute missing values (fill -1/0, ffill, median) and clean inf/NaN in features.",
+  "id": "I044",
+  "public": [
+   "D027",
+   "D079",
+   "D091",
+   "D099"
+  ],
+  "hidden": [
+   "W05",
+   "W09"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "features",
+  "idea": "Standardize features with a StandardScaler fit on training data and applied to test.",
+  "id": "I045",
+  "public": [
+   "D027",
+   "D055",
+   "D073"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "features",
+  "idea": "Build lag features of the matched pair's price series from target_pairs, plus rolling means.",
+  "id": "I046",
+  "public": [
+   "D031",
+   "D034"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W07"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "features",
+  "idea": "Rolling statistics, moving averages and volatility over historical windows (generic lag/rolling features).",
+  "id": "I047",
+  "public": [
+   "D032",
+   "D033",
+   "D038",
+   "D039",
+   "D057",
+   "D064",
+   "D074",
+   "D075"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "features",
+  "idea": "Rank features by variance or correlation with targets to guide selection; prefer stable correlation.",
+  "id": "I048",
+  "public": [
+   "D033",
+   "D051"
+  ],
+  "hidden": [
+   "W09",
+   "W10"
+  ],
+  "best_rank": 25
+ },
+ {
+  "component": "features",
+  "idea": "Lagged log-return features per target using pair lag, with pair targets as spread of the two assets' log returns.",
+  "id": "I049",
+  "public": [
+   "D035",
+   "D045",
+   "D063",
+   "D076"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "features",
+  "idea": "Technical indicators (RSI, MACD, Bollinger, moving average, regime) as inputs.",
+  "id": "I050",
+  "public": [
+   "D039"
+  ],
+  "hidden": [
+   "W04",
+   "W07",
+   "W09"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "features",
+  "idea": "Cross-market/cross-asset correlation features and FX-commodity interactions.",
+  "id": "I051",
+  "public": [
+   "D039"
+  ],
+  "hidden": [
+   "W04",
+   "W07",
+   "W08"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "features",
+  "idea": "Policy-rate features (Fed, BOJ) with MAs, filtered by correlation p-value.",
+  "id": "I052",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Engineer many extra features via a function usable on single-row input at inference, plus generic add_features.",
+  "id": "I053",
+  "public": [
+   "D037",
+   "D043",
+   "D069",
+   "D073",
+   "D080",
+   "D086",
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Target-specific engineered features: price ratio for pairs and 10-period rolling mean for singles.",
+  "id": "I054",
+  "public": [
+   "D047",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Debug features by ablation.",
+  "id": "I055",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Maintain an expanding history window across predict() calls to compute rolling features.",
+  "id": "I056",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Per-target feature selection producing a feature list per target (e.g. 100 from ~1000 candidates).",
+  "id": "I057",
+  "public": [
+   "D086",
+   "D099"
+  ],
+  "hidden": [
+   "W07",
+   "W08"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "features",
+  "idea": "Use price spreads between assets as a feature or primary signal.",
+  "id": "I058",
+  "public": [
+   "D097"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "features",
+  "idea": "Keep a simple, selective small feature set.",
+  "id": "I059",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W04"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "features",
+  "idea": "Cross-sectional aggregate statistics per time step and market-level aggregates.",
+  "id": "I060",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 25
+ },
+ {
+  "component": "features",
+  "idea": "Interaction and ratio features between signals.",
+  "id": "I061",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 25
+ },
+ {
+  "component": "features",
+  "idea": "Rank of each target's mean past return as a feature.",
+  "id": "I062",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "features",
+  "idea": "Rank of each target's past return std as a feature.",
+  "id": "I063",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "features",
+  "idea": "Cluster targets via UMAP and K-Means, using cluster IDs as categorical feature.",
+  "id": "I064",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "features",
+  "idea": "Flags for whether mode of past return ranks falls in top/bottom 12.",
+  "id": "I065",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "features",
+  "idea": "Manually assigned target category labels as features.",
+  "id": "I066",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "model",
+  "idea": "Train a separate LightGBM regressor per target column, stored per target (dict or .pkl files), whatever the objective.",
+  "id": "I067",
+  "public": [
+   "D007",
+   "D047",
+   "D059",
+   "D071",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train one independent model per target, stored in a dictionary and selected per target at inference time.",
+  "id": "I068",
+  "public": [
+   "D031",
+   "D037",
+   "D051",
+   "D057",
+   "D079",
+   "D099"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Train one model across all targets on long-format data, with target ID as a feature (LightGBM).",
+  "id": "I069",
+  "public": [
+   "D009",
+   "D070"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "model",
+  "idea": "Predict all 424 targets jointly in one multi-output prediction per date.",
+  "id": "I070",
+  "public": [
+   "D013",
+   "D039",
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use a feed-forward MLP, with batchnorm, that predicts all 424 targets from a single row. Chosen as a simple, robust predictor.",
+  "id": "I071",
+  "public": [
+   "D019",
+   "D024",
+   "D028",
+   "D041",
+   "D067",
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Warm-start the network from a saved checkpoint.",
+  "id": "I072",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fit a second-stage residual-correction model (XGBoost or per-target LightGBM) on the first-stage prediction errors and add it to the base output.",
+  "id": "I073",
+  "public": [
+   "D041",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Stage-1 ensemble of Extra Trees and a Time Neural Network (depthwise separable 1D conv with time attention), averaged.",
+  "id": "I074",
+  "public": [
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fit a per-target Prophet model on the most recent 365 days, with weekly seasonality only, skipping targets with too few observations and limiting compute to some targets.",
+  "id": "I075",
+  "public": [
+   "D015",
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Blend the last known value with the Prophet forecast at a fixed weight.",
+  "id": "I076",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train several Prophet configurations (conservative to aggressive) per target.",
+  "id": "I077",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Apply an anomaly detector to flag outliers in the target series.",
+  "id": "I078",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use shallow-tree gradient boosting (LightGBM, XGBoost, CatBoost) with low learning rate to limit complexity on noisy targets.",
+  "id": "I079",
+  "public": [
+   "D009",
+   "D021"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Use deeper regularized boosted ensembles (XGBoost, LightGBM, CatBoost) with 2000 estimators and subsampling.",
+  "id": "I080",
+  "public": [
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use LightGBM with specific settings, a baseline LGBM, or LGBM replacing Ridge, with importance-guided feature selection.",
+  "id": "I081",
+  "public": [
+   "D031",
+   "D034",
+   "D045",
+   "D073",
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use XGBoost as a tabular model, tuned with Optuna or fixed settings, including a simplified single-model version.",
+  "id": "I082",
+  "public": [
+   "D055"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "model",
+  "idea": "Use boosted and tree models generally as starting or base learners.",
+  "id": "I083",
+  "public": [
+   "D037"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Use a multi-output Random Forest predicting all 424 targets from one shared set of trees.",
+  "id": "I084",
+  "public": [
+   "D027",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Start with simple baselines: Linear Regression and Random Forest.",
+  "id": "I085",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Prefer simple linear or ridge models because of small samples and low signal-to-noise ratio.",
+  "id": "I086",
+  "public": [
+   "D022",
+   "D024",
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fit independent per-target or per-pair Ridge regressions on simple lag features.",
+  "id": "I087",
+  "public": [
+   "D035"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "Per-target Ridge on rate features predicting the horizon-ahead level, as a trend anchor.",
+  "id": "I088",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Explored and rejected non-linear boosted trees and time-series models since they did not beat the Ridge baseline.",
+  "id": "I089",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "Use lightweight, naive or mean-history models that avoid fitting noise.",
+  "id": "I090",
+  "public": [
+   "D085"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "Submit a random normal generator as a template model.",
+  "id": "I091",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use autoregressive models on lagged values.",
+  "id": "I092",
+  "public": [
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use sequential LSTM/RNN models over a history window.",
+  "id": "I093",
+  "public": [
+   "D032",
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train a separate LSTM per target on selected features.",
+  "id": "I094",
+  "public": [
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use two independent models: a 4-day window RNN and a single-day MLP.",
+  "id": "I095",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "model",
+  "idea": "Forecast the features first with a recursive LSTM, then derive targets.",
+  "id": "I096",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "model",
+  "idea": "Use Transformer-style sequence models (seq2seq, LaneTransformer, feature-tokenizer encoder).",
+  "id": "I097",
+  "public": [
+   "D095"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "Use specialized deep architectures: attention DNN, residual DNN, autoencoder multi-task.",
+  "id": "I098",
+  "public": [
+   "D075"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 15,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Train deep neural networks with multiple outputs, tuned with Optuna (TensorFlow DNN).",
+  "id": "I099",
+  "public": [
+   "D080"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "model",
+  "idea": "Combine or blend different model families (XGBoost, DNN, RF, CatBoost, Ridge, PCA) in ensembles.",
+  "id": "I100",
+  "public": [
+   "D069",
+   "D070",
+   "D091"
+  ],
+  "hidden": [
+   "W08",
+   "W09"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "model",
+  "idea": "Use era-aware or invariant splitting in trees to keep only splits that are consistent across periods.",
+  "id": "I101",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Group targets by market and train each group separately on restricted features, or train per target using only related assets.",
+  "id": "I102",
+  "public": [
+   "D070"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 25
+ },
+ {
+  "component": "model",
+  "idea": "Train separate models on continuous and gapped date information.",
+  "id": "I103",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Compare stateful and stateless architectures.",
+  "id": "I104",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use a regression model on a later period to generate confidence estimates as an extra feature.",
+  "id": "I105",
+  "public": [
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use LLMs on 10-Q and 10-K text to make trading decisions.",
+  "id": "I106",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Build models that predict monthly timeframes.",
+  "id": "I107",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use a trained model as a tool for an agent, possibly several for different scenarios.",
+  "id": "I108",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Model cross-asset dependencies by using other assets as predictors, which overfitted.",
+  "id": "I109",
+  "public": [
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Frame the task as 424 targets: 1-4 day returns for 106 instruments.",
+  "id": "I110",
+  "public": [
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Build targets from binary assets, which dropped in the first update.",
+  "id": "I111",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Exploit the metric by deliberately predicting the inverse ordering of ranks so the std of Spearman correlations is near zero.",
+  "id": "I112",
+  "public": [
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Rely on built-in LayerNorm instead of separate preprocessing.",
+  "id": "I113",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "model",
+  "idea": "Learn pair interactions implicitly by training on the joint history of all features.",
+  "id": "I114",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Per-target training that drops rows with missing (NaN) labels so each target's model fits only on observed labels.",
+  "id": "I115",
+  "public": [
+   "D005",
+   "D007",
+   "D023",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Masked losses that ignore NaN labels in the loss computation (MSE and ranking) so rows with partial targets can still be used.",
+  "id": "I116",
+  "public": [
+   "D019"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Fold-wise preprocessing and per-target fold training that avoids leakage from validation/test data or across time.",
+  "id": "I117",
+  "public": [
+   "D005",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Low learning rate with large boosting round budget and early stopping at best validation iteration (100 rounds patience).",
+  "id": "I118",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Early stopping on the validation fold with a short patience for boosting models (10 rounds), keeping the best model.",
+  "id": "I119",
+  "public": [
+   "D021",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Early stopping with 50 rounds patience on evaluation metric to select iteration count.",
+  "id": "I120",
+  "public": [
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Generic early stopping to reduce overfitting.",
+  "id": "I121",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Frame target as realized return lag+1 steps ahead for the forward-return prediction.",
+  "id": "I122",
+  "public": [
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Remove or null targets whose underlying assets are delisted during training.",
+  "id": "I123",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Composite loss combining MSE with a listwise/softmax cross-entropy rank loss across targets per date.",
+  "id": "I124",
+  "public": [
+   "D019"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "Hybrid loss of MSE plus (1 - Spearman correlation) to directly optimize the rank metric.",
+  "id": "I125",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "Use rank-based/listwise loss for the MLP so training matches the Spearman-based evaluation.",
+  "id": "I126",
+  "public": [
+   "D028",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Single long-format multi-output model stacking all targets with a target_id column rather than 424 separate models.",
+  "id": "I127",
+  "public": [
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Custom loss, optimizer and scheduler for the MLP, including the Rank Adaptive Optimizer with correlation-driven LR scaling.",
+  "id": "I128",
+  "public": [
+   "D024",
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Handle distribution shift and extreme values via loss, optimizer and model design rather than feature engineering.",
+  "id": "I129",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Persist trained models to disk (joblib) or save outputs for inference notebook use.",
+  "id": "I130",
+  "public": [
+   "D035",
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use public test period and later data as additional training data for retraining.",
+  "id": "I131",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Balance leakage versus training set size for the t+5 target when choosing recent data.",
+  "id": "I132",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Test data augmentation on training samples.",
+  "id": "I133",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Fit a feature scaler on training data and reuse it at inference.",
+  "id": "I134",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Tune LightGBM hyperparameters with Optuna including gbdt vs dart.",
+  "id": "I135",
+  "public": [
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Retrain on all feature-study data is discarded; retrain on train split only for better generalisation.",
+  "id": "I136",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train all per-target models once at startup on train features merged with labels by date_id.",
+  "id": "I137",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train separate models for each of the 424 targets, slow and hard for regime change detection.",
+  "id": "I138",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Refit each target's models on the full training set after cross-validation for final test inference.",
+  "id": "I139",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Generate and keep top trajectories during training, with only online adjustment at inference.",
+  "id": "I140",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Estimate min and max gaps between last known date and forecast dates, preparing models per gap length.",
+  "id": "I141",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train a transformer/TNN with AdamW and SmoothL1Loss on lookback windows of scaled features.",
+  "id": "I142",
+  "public": [
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use out-of-sample stage-1 predictions so stage-2 LightGBM learns non-overfit residuals.",
+  "id": "I143",
+  "public": [
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use genetic algorithms to optimize the neural network pipeline.",
+  "id": "I144",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train to minimize Spearman deviation across periods ignoring rank mean, exploiting std-normalized metric.",
+  "id": "I145",
+  "public": [
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train on full history including last 90 dates without holding out recent data.",
+  "id": "I146",
+  "public": [
+   "D097"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Favor variance suppression and stable regime behaviour over extreme predictions.",
+  "id": "I147",
+  "public": [
+   "D084"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Train both models end-to-end with learning rate decay.",
+  "id": "I148",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "Train MLP with MSE and Adam lr 1e-3 for up to 25 epochs.",
+  "id": "I149",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Jointly optimize hyperparameters of both model types and ensemble weight.",
+  "id": "I150",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "AdamW with mini-batches, bfloat16 AMP with gradient scaling, and gradient clipping.",
+  "id": "I151",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Cosine learning-rate schedule with linear warmup.",
+  "id": "I152",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Train on all log-return history up to date_id 1917 without the data update.",
+  "id": "I153",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Online retraining during inference, buffering new labeled samples and training a new ensemble fold every 7 days.",
+  "id": "I154",
+  "public": [
+   "D028"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 15,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Neural network training with early stopping, ReduceLROnPlateau, gradient clipping and batch norm.",
+  "id": "I155",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "DNN trained with Adam, MSE and ReduceLROnPlateau on quantile-transformed data.",
+  "id": "I156",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "training",
+  "idea": "EMA of model weights with fixed learning rate and no scheduler.",
+  "id": "I157",
+  "public": [
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Probe the public leaderboard with a dummy submission to check whether public test dates overlap training label dates.",
+  "id": "I158",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Build a null distribution of scores from many random submissions and require models to beat the luck interval/random baseline before claiming signal.",
+  "id": "I159",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Dummy constant (training-mean) baseline scored over overlapping 90-day windows to gauge achievable score without learning.",
+  "id": "I160",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Chronological TimeSeriesSplit-style cross-validation (expanding window, temporal order respected) for model assessment, including per-fold training.",
+  "id": "I161",
+  "public": [
+   "D005",
+   "D007",
+   "D037",
+   "D039",
+   "D085",
+   "D097"
+  ],
+  "hidden": [
+   "W04",
+   "W09"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "validation",
+  "idea": "Chronological KFold without shuffling (3 or 5 splits) for time-aware CV and out-of-fold predictions/ensembling.",
+  "id": "I162",
+  "public": [
+   "D009",
+   "D021",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Contiguous 90-day block time-series CV folds taken from the end of the training data, with the last fold equal to the public LB period.",
+  "id": "I163",
+  "public": [
+   "D045",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Combinatorial purged group K-fold CV with purging and embargo to prevent leakage between adjacent periods.",
+  "id": "I164",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "validation",
+  "idea": "Hold out the last ~90 days of train data as a clean validation set mirroring the forecasting/leaderboard phase, scored with the competition metric.",
+  "id": "I165",
+  "public": [
+   "D005",
+   "D024",
+   "D036",
+   "D053",
+   "D059",
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Hold out the last 90 days of train.csv from training since they duplicate the public test labels; build CV on earlier data.",
+  "id": "I166",
+  "public": [
+   "D050",
+   "D084"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "validation",
+  "idea": "Compute a leaky Public-90 score and compare with the clean hold-out to detect public LB inflation.",
+  "id": "I167",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Split chronologically at row 1827 (train on 0-1826, validate on later rows).",
+  "id": "I168",
+  "public": [
+   "D019",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Chronological percentage split (85/15, 80/20, last 30%) for validation, optionally with early stopping.",
+  "id": "I169",
+  "public": [
+   "D047"
+  ],
+  "hidden": [
+   "W03",
+   "W05",
+   "W08",
+   "W10"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "validation",
+  "idea": "Hold out a larger recent window (~200 days) or latest training update as an unseen backtest/holdout.",
+  "id": "I170",
+  "public": [
+   "D058",
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Rolling backtest retraining periodically and evaluating on the following 90 days; also walk-forward validation.",
+  "id": "I171",
+  "public": [
+   "D039"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 14,
+  "also_public": true
+ },
+ {
+  "component": "validation",
+  "idea": "Rely on local CV rather than the public leaderboard for model selection, since the public LB is leaky/static.",
+  "id": "I172",
+  "public": [
+   "D010",
+   "D036",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Build local validation reproducing the public LB score exactly, then average over many other validation windows.",
+  "id": "I173",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate with distributions over repeated random or bootstrap splits rather than a single score.",
+  "id": "I174",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use live market data from competition start as a real-time validation set.",
+  "id": "I175",
+  "public": [
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Metric: per-day Spearman rank correlation across targets, mean divided by std (Sharpe-like), skipping null targets.",
+  "id": "I176",
+  "public": [
+   "D013",
+   "D043",
+   "D053",
+   "D056",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Enforce NaN-prediction invalidation so NaN cannot inflate the score.",
+  "id": "I177",
+  "public": [
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Sharpe of predictions' per-target returns with zero-variance handled as 0.",
+  "id": "I178",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Holdout with random 20% split evaluated by RMSE and R2.",
+  "id": "I179",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Check lag features for alpha in exploratory analysis, noting luck-dependence of the small eval period.",
+  "id": "I180",
+  "public": [
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Decouple feature study from training using a single all-data model and per-sample loss changes on feature removal.",
+  "id": "I181",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use a third untouched hold-out set to guard against human bias from having seen all data.",
+  "id": "I182",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Track CV stability across expanding window to find reliably predictive features.",
+  "id": "I183",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Analyze target distributions and correlations to guide model choice and validation.",
+  "id": "I184",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate with portfolio metrics and trading costs not captured by the competition metric.",
+  "id": "I185",
+  "public": [
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Plot cumulative per-date correlation curves, favouring steady straight rising lines.",
+  "id": "I186",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "ensembling",
+  "idea": "Simple/uniform averaging of predictions from multiple diverse models (boosters, RNN+MLP, LGBM/CatBoost/Ridge, fold models, OOF stacks) to produce a robust, smoothed final prediction.",
+  "id": "I187",
+  "public": [
+   "D009",
+   "D023",
+   "D037",
+   "D039",
+   "D069"
+  ],
+  "hidden": [
+   "W01",
+   "W02",
+   "W09"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fixed hand-set weighted blend of model predictions (e.g., 1:1:3 weights, DNN/RF/XGB/CatBoost percentages, tuned XGB/TF weight, small Prophet weight, Ridge hybrid blend).",
+  "id": "I188",
+  "public": [
+   "D010",
+   "D013",
+   "D015"
+  ],
+  "hidden": [
+   "W04",
+   "W06",
+   "W08"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "ensembling",
+  "idea": "Performance-based or learned ensemble weighting (rank-based scores, fold weights balancing performance and recency, learned blending weights in stacked ensembles).",
+  "id": "I189",
+  "public": [
+   "D075"
+  ],
+  "hidden": [
+   "W01",
+   "W07"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "ensembling",
+  "idea": "Save out-of-fold predictions per method/fold model so they can be combined, weighted or evaluated later.",
+  "id": "I190",
+  "public": [
+   "D021",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average predictions over multiple random seeds or configuration variations (Prophet variations, ensemble members) to make base models more robust.",
+  "id": "I191",
+  "public": [
+   "D029",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weight averaging of model states across training epochs to improve generalization and stability.",
+  "id": "I192",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Hybrid selection per target between single-target and multi-target models based on validation performance.",
+  "id": "I193",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "For targets with no trained model, output NaN in that target's column so the 424-column layout is preserved.",
+  "id": "I194",
+  "public": [
+   "D007",
+   "D079",
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "For targets with no model, no features, or a prediction error, output zeros (0.0) and fill any missing targets with zeros/null filler so all 424 columns are always returned in order.",
+  "id": "I195",
+  "public": [
+   "D018",
+   "D029",
+   "D031",
+   "D043",
+   "D065",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Replace NaN target labels with 0 before training/validation (and fill missing features/labels with constants) so losses and scores compute without missing values.",
+  "id": "I196",
+  "public": [
+   "D009",
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Replace NaN and infinite model outputs with 0.0 via nan_to_num before returning predictions to keep the submission from breaking.",
+  "id": "I197",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Smooth predictions with per-target Prophet forecasts, applying only where a Prophet model exists, with fallback to last known value or 0 when the model or label is missing.",
+  "id": "I198",
+  "public": [
+   "D015",
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Convert daily predictions into cross-sectional ranks/normalization since the metric depends only on ordering.",
+  "id": "I199",
+  "public": [
+   "D053",
+   "D059"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 25
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use the modified Sharpe-style metric (mean daily Spearman correlation divided by its std) for scoring/model selection.",
+  "id": "I200",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Select the best epoch per fold by validation score and keep that model state.",
+  "id": "I201",
+  "public": [
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Avoid near-constant, low-variance predictions by adding small Gaussian noise to de-tie rows, because the Sharpe-like metric explodes when std is near zero.",
+  "id": "I202",
+  "public": [
+   "D075",
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Blend model output with the mean of recent label lags (ground truth from past batches) to correct for regime drift; persistence baseline is the alpha=0 case.",
+  "id": "I203",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply temporal/smoothing filters (1D convolution kernel or EMA) to predictions to dampen outliers and stabilize rank order.",
+  "id": "I204",
+  "public": [
+   "D015"
+  ],
+  "hidden": [
+   "W08",
+   "W09"
+  ],
+  "best_rank": 16,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Clip extreme prediction values for stability.",
+  "id": "I205",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 25
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Nudge MLP+XGB predictions daily toward a Ridge anchor with gain (anchor-prediction)/H for smooth convergence.",
+  "id": "I206",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Steer the anchor path with what-if policy-rate scenarios to shift the forecast.",
+  "id": "I207",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Predict summary statistics of the price path (max/min) as prior knowledge or regularisation rather than daily point estimates.",
+  "id": "I208",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Account for transaction fees and leverage when converting signals to returns; consider trying crypto.",
+  "id": "I209",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Derive required targets (log returns and spreads) mathematically from forecast underlying prices rather than predicting noisy returns directly.",
+  "id": "I210",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Compute target rank features using only the first 70% of training labels to avoid leaking validation information.",
+  "id": "I211",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "inference",
+  "idea": "Process the test stream one date_id batch at a time via the inference server, passing test features and label_lags_1-4 to predict and returning a single-row 424-target prediction DataFrame per batch.",
+  "id": "I212",
+  "public": [
+   "D001",
+   "D002",
+   "D023",
+   "D027",
+   "D037",
+   "D061",
+   "D069",
+   "D073",
+   "D087",
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Respect timing constraints: load heavy models at first predict call or once beforehand, no retraining within the per-batch limit, and keep predict under one minute.",
+  "id": "I213",
+  "public": [
+   "D001",
+   "D002",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Parallelize per-target prediction and feature engineering to meet the per-date time limit.",
+  "id": "I214",
+  "public": [
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Look up ground-truth train_labels for dates that exist and output them directly instead of predicting; for unseen dates fall back to zeros.",
+  "id": "I215",
+  "public": [
+   "D003",
+   "D025",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Align test features to each model's training feature list by reindexing, filling missing columns with 0 and dropping extras, and never return NaN; default to 0 for targets without a model.",
+  "id": "I216",
+  "public": [
+   "D005",
+   "D031",
+   "D035",
+   "D047",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Load saved pre-trained models and preprocessing objects (imputer, scaler, per-target models) at inference instead of retraining, controlled by a TRAIN/load flag.",
+  "id": "I217",
+  "public": [
+   "D007",
+   "D041",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Map forecasting-phase date_ids to real calendar dates using LME and JPX trading calendars to handle exchange holidays.",
+  "id": "I218",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Maintain persistent global history (test rows, lag DataFrames, training data) across predict calls, appending only new rows, so rolling features can use all past data.",
+  "id": "I219",
+  "public": [
+   "D013",
+   "D032",
+   "D045",
+   "D061",
+   "D062",
+   "D064",
+   "D072",
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Limit preprocessing and feature creation to a recent rolling window rather than full history.",
+  "id": "I220",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run the neural network in eval mode without gradients, filling NaN with -1 and dropping date_id and is_scored columns.",
+  "id": "I221",
+  "public": [
+   "D019",
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Treat the forecasting agent as a person in a room reasoning over live input and advice, cross-checking trends rather than just running a model.",
+  "id": "I222",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Online learning: retrain a new model every 5th streamed date_id.",
+  "id": "I223",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Fit per-target forecasts on the last 90 training days (or train on train minus last 90 days) to produce the final test prediction.",
+  "id": "I224",
+  "public": [
+   "D029",
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use the is_scored flag to skip model prediction on unscored rows, returning placeholders/zeros while still feeding them into history.",
+  "id": "I225",
+  "public": [
+   "D032",
+   "D034",
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Remove test rows already in the training set before API inference to avoid extra prediction time.",
+  "id": "I226",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Plan handling for the public-to-private period boundary where warm-up or unscored days may appear.",
+  "id": "I227",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use LightGBM best_iteration_ for prediction rather than the final round.",
+  "id": "I228",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Fall back to 424 zeros on model loading or prediction failure, and truncate or pad output to exactly 424 columns.",
+  "id": "I229",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Recursive inference that rolls the input window forward with its own predictions for a multi-day forecast.",
+  "id": "I230",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Ensure predictions are for the current day, not shifted into the past, avoiding a shift bug.",
+  "id": "I231",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "inference",
+  "idea": "Blend label lags 1-4 (with decreasing weights, or scaled lags 2-4 at 0.1) into predictions or features as anchors against distribution shift.",
+  "id": "I232",
+  "public": [],
+  "hidden": [
+   "W08",
+   "W09"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "inference",
+  "idea": "Add a small momentum term from recent lag-1 values to the final prediction as a weighted sum with model output.",
+  "id": "I233",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 25
+ },
+ {
+  "component": "other",
+  "idea": "Submit constant placeholder predictions per target column as a trivial end-to-end baseline.",
+  "id": "I234",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Probe the public leaderboard with specially constructed submissions to determine whether the public test set is the last 90 days of the training data.",
+  "id": "I235",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use an automated ML agent (AIDE or MLE-STAR) to attempt the competition, with the problem reformulated into a precise plan and custom evaluation tools.",
+  "id": "I236",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Explore pairwise correlations among top features and among target columns to understand dependencies.",
+  "id": "I237",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Build a trading strategy on top of predicted price-difference signals and evaluate it by Sharpe ratio, rather than relying only on a standard regression model.",
+  "id": "I238",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Reduce memory usage by downcasting numeric columns to the smallest fitting integer or float type.",
+  "id": "I239",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Guard the Sharpe-of-rank-correlation metric against tiny standard deviation of daily correlations, which can blow up the score.",
+  "id": "I240",
+  "public": [
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Drop date_id and is_scored from the input features so only price-derived features are used.",
+  "id": "I241",
+  "public": [
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Generate targets from target_pairs.csv as lagged log returns of a single column or differences of two columns' lagged log returns.",
+  "id": "I242",
+  "public": [
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Impute missing data by forward-filling and then zero-filling remaining NaNs.",
+  "id": "I243",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "other",
+  "idea": "Clip features at the 0.001/0.999 quantiles and normalize with a QuantileTransformer before training the neural network.",
+  "id": "I244",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 16
+ }
+]

@@ -1,0 +1,2701 @@
+[
+ {
+  "component": "data",
+  "idea": "Train on focal train_audio together with labeled train_soundscapes using multi-label targets (primary and secondary labels), including because some species (insect sonotypes, amphibians) only appear in soundscapes.",
+  "id": "I001",
+  "public": [
+   "D004",
+   "D005",
+   "D008",
+   "D009",
+   "D011",
+   "D023",
+   "D029",
+   "D032",
+   "D041",
+   "D045",
+   "D048",
+   "D055",
+   "D063",
+   "D070",
+   "D074",
+   "D075"
+  ],
+  "hidden": [
+   "W01",
+   "W04",
+   "W05",
+   "W10",
+   "W11"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Pseudo-label unlabeled soundscapes (noisy-student/teacher-student, soft labels with confidence thresholds) and use them as additional training data.",
+  "id": "I002",
+  "public": [
+   "D002",
+   "D012",
+   "D014",
+   "D045",
+   "D066",
+   "D081"
+  ],
+  "hidden": [
+   "W03",
+   "W06",
+   "W08",
+   "W10",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "data",
+  "idea": "Select/filter which pseudo-labels to trust before training to avoid contamination.",
+  "id": "I003",
+  "public": [
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Distill Perch/embedding teacher on any audio (focal, soundscape, unlabeled), using embeddings as targets.",
+  "id": "I004",
+  "public": [
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Cache precomputed waveforms/embeddings or convert audio formats to speed up data loading and training.",
+  "id": "I005",
+  "public": [
+   "D006",
+   "D009",
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Remove exact duplicate rows in labels CSV and duplicate audio files (hash) to avoid double-weighting and fold leakage.",
+  "id": "I006",
+  "public": [
+   "D020",
+   "D042",
+   "D075"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "data",
+  "idea": "Resolve conflicting, noisy or missing-window labels in soundscape annotations (conflicting classes, unlabeled windows as unknown, expert-only labels).",
+  "id": "I007",
+  "public": [
+   "D020",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Repair corrupted/truncated training clips by re-downloading originals from source URLs and standardizing format.",
+  "id": "I008",
+  "public": [
+   "D042"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "data",
+  "idea": "Add external Xeno-Canto/iNat recordings (capped per species, quality/license filtered) as extra focal training data, including shared crawls and bulk copies like BirdSet.",
+  "id": "I009",
+  "public": [
+   "D040",
+   "D052",
+   "D071",
+   "D073",
+   "D077"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "data",
+  "idea": "Use earlier BirdCLEF datasets as extra labeled data for pretraining.",
+  "id": "I010",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Fix taxonomy synonym mismatches to fetch extra xeno-canto recordings for rare species (e.g., spotted-tailed nightjar).",
+  "id": "I011",
+  "public": [
+   "D052"
+  ],
+  "hidden": [
+   "W07",
+   "W12"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "data",
+  "idea": "Domain classifier to select external soundscape datasets resembling Kaggle soundscapes, filtered to contain no target birds, for use as background noise, or to weight focal clips.",
+  "id": "I012",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Mix background noise (unlabeled soundscapes, noise-only audio, external noise) into focal clips as augmentation, with acoustic simulation.",
+  "id": "I013",
+  "public": [
+   "D055",
+   "D080",
+   "D081"
+  ],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "data",
+  "idea": "Mine clean negatives/no-call soundscape windows and add as training data.",
+  "id": "I014",
+  "public": [
+   "D061"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "data",
+  "idea": "Filter or clean focal recordings by quality, region, or non-calling segments, and manually relabel secondary labels.",
+  "id": "I015",
+  "public": [
+   "D029",
+   "D054"
+  ],
+  "hidden": [
+   "W07",
+   "W12"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "data",
+  "idea": "Use time-frequency bounding-box annotations for finer supervision.",
+  "id": "I016",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use 10s windows with 5s sub-segments rather than single 5s windows.",
+  "id": "I017",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "data",
+  "idea": "Link focal clips to soundscapes by site and hour.",
+  "id": "I018",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Inspect recordings visually and aurally with a spectrogram desktop tool for QA.",
+  "id": "I019",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Exploit an undisclosed dataset-specific secret ingredient.",
+  "id": "I020",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use frozen Perch v2 as a feature extractor on 5-second windows of 60s soundscapes (12 per file), taking embeddings and logits as the base features for downstream models/heads.",
+  "id": "I021",
+  "public": [
+   "D001",
+   "D002",
+   "D008",
+   "D013",
+   "D015",
+   "D025",
+   "D027",
+   "D030",
+   "D039",
+   "D041",
+   "D051",
+   "D068",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Map competition species to Perch output logits by joining taxonomy scientific names to Perch labels, with dummy/zero columns for unmatched species.",
+  "id": "I022",
+  "public": [
+   "D007",
+   "D017",
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Build genus-level proxy logits for species missing from Perch vocabulary using max logits of same-genus Perch species.",
+  "id": "I023",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Perch embeddings on a finer temporal grid (15 windows per file) for the proto branch.",
+  "id": "I024",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Site/hour ecological priors built from labelled soundscapes (site, hour, site-hour buckets with smoothing/shrinkage) used as prior features or Bayesian fusion with Perch scores.",
+  "id": "I025",
+  "public": [
+   "D013",
+   "D015",
+   "D033",
+   "D066"
+  ],
+  "hidden": [
+   "W08",
+   "W14"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "features",
+  "idea": "Per-class probe features built from embeddings, raw, prior and base scores across windows to train probe classifiers.",
+  "id": "I026",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use site and hour metadata parsed from filenames (and lat/lon) as context features or grouping variables.",
+  "id": "I027",
+  "public": [
+   "D023",
+   "D024",
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Convert audio to log-mel spectrograms with ~256 mel bins (resized to 256x256, normalized) for a CNN.",
+  "id": "I028",
+  "public": [
+   "D009",
+   "D011",
+   "D019",
+   "D021"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "features",
+  "idea": "Convert 5s audio to log-mel spectrograms with 128 mels (n_fft 2048, hop 512) for CNN/SED inputs.",
+  "id": "I029",
+  "public": [
+   "D029",
+   "D045"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "features",
+  "idea": "Use 224-bin mel spectrograms with slaney norm/htk scale fed as 3 channels to a backbone.",
+  "id": "I030",
+  "public": [
+   "D031",
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Tune mel spectrogram parameters (hop length, n_mels, power, fmin, resize) to improve non-pretrained CNN performance, including high-resolution 480 mels.",
+  "id": "I031",
+  "public": [
+   "D053"
+  ],
+  "hidden": [
+   "W02",
+   "W04",
+   "W07",
+   "W11"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "features",
+  "idea": "Mel settings giving one framewise prediction per second for 20-second clips, with longer input windows.",
+  "id": "I032",
+  "public": [
+   "D074"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "features",
+  "idea": "Slice raw waveform at native sampling rate into fixed 5-second windows.",
+  "id": "I033",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use Perch embeddings to compute cosine similarity between external datasets and soundscape pool to select external data.",
+  "id": "I034",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Decompose predictions into event and texture components.",
+  "id": "I035",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use a Timm-based feature extractor instead of Perch in the stacking pipeline.",
+  "id": "I036",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "ProtoSSM: a prototype-based state-space sequence head over the 12 five-second windows of each file, using Perch embeddings, logits and site/hour metadata (with cross-attention, margin loss and distillation in some variants).",
+  "id": "I037",
+  "public": [
+   "D001",
+   "D003",
+   "D013",
+   "D025",
+   "D027",
+   "D033",
+   "D039",
+   "D041",
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Perch-based pipeline that chains Perch embeddings, ProtoSSM, MLP probes and a ResidualSSM correction, with a two-pass SSM and blending.",
+  "id": "I038",
+  "public": [
+   "D022",
+   "D023",
+   "D041",
+   "D066",
+   "D077"
+  ],
+  "hidden": [
+   "W07",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "model",
+  "idea": "Prototype classification head: class prototypes initialized from mean positive embeddings, scored by cosine similarity and fused with Perch logits through a learnable per-class alpha.",
+  "id": "I039",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "ResidualSSM second-pass model that learns a correction to the first-pass predictions, added with a small weight.",
+  "id": "I040",
+  "public": [
+   "D013",
+   "D025",
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Per-class or MLP/logistic-regression probes on PCA-reduced Perch embeddings, optionally with sequence context features or calibration.",
+  "id": "I041",
+  "public": [
+   "D003",
+   "D015",
+   "D027",
+   "D033",
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use pretrained Perch v2 zero-shot as a standalone predictor or baseline, taking its logits directly on 5s windows.",
+  "id": "I042",
+  "public": [
+   "D007",
+   "D014",
+   "D017",
+   "D023",
+   "D068",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use the ONNX export of Perch v2 with onnxruntime for fast inference and feature extraction.",
+  "id": "I043",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Split the Perch ONNX graph into wave-to-spectrogram and spectrogram-to-latent parts so spectrogram masking augmentation can be applied.",
+  "id": "I044",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune the Perch v2 CNN backbone, converted to trainable PyTorch, as the encoder with an SED head.",
+  "id": "I045",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "model",
+  "idea": "Distill Perch (or BirdNET) embeddings or predictions into a CNN/SED student, which is then used at inference without the teacher.",
+  "id": "I046",
+  "public": [
+   "D006",
+   "D023",
+   "D062",
+   "D073",
+   "D076",
+   "D079"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Log-sum-exp (LSE) pooling classifier head over time-wise logits, used on HGNetV2-B0 backbones.",
+  "id": "I047",
+  "public": [
+   "D004",
+   "D009",
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "HGNetV2-B0 CNN image classifier on log-mel spectrograms.",
+  "id": "I048",
+  "public": [
+   "D004",
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "AttnSED head with combined clip-level and time-pooled frame-level BCE loss.",
+  "id": "I049",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "EfficientNet-B0 backbone with an attention SED head (GeM frequency pooling) trained on mel spectrograms.",
+  "id": "I050",
+  "public": [
+   "D005",
+   "D012",
+   "D031",
+   "D035",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "EfficientNetV2-B0 backbone as the spectrogram classifier or SED model.",
+  "id": "I051",
+  "public": [
+   "D011",
+   "D012",
+   "D021",
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Plain CNN (EfficientNet/ResNet family) classifiers on mel spectrograms trained directly on the competition data, without Perch.",
+  "id": "I052",
+  "public": [
+   "D014",
+   "D029",
+   "D061",
+   "D066",
+   "D078"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "model",
+  "idea": "Initialize backbones from BirdCLEF 2025 or Xeno-Canto-pretrained checkpoints, with the original mel settings, then fine-tune on 2026 data.",
+  "id": "I053",
+  "public": [
+   "D073"
+  ],
+  "hidden": [
+   "W02",
+   "W04",
+   "W05",
+   "W09",
+   "W13"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Try alternative or larger backbones (RegNet, NFNet, SwinV2, Mambaout, EfficientNetV2-B3, NS-JFT weights) with SED heads.",
+  "id": "I054",
+  "public": [
+   "D006",
+   "D012",
+   "D073"
+  ],
+  "hidden": [
+   "W06",
+   "W07",
+   "W08"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "model",
+  "idea": "Neural second-stage stackers (bi-GRU/LSTM) over SED logits, embeddings, priors and site/hour metadata within the 60s context.",
+  "id": "I055",
+  "public": [
+   "D013"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Tree-based (LightGBM/XGBoost) residual stacker with class_id as a feature and neighbouring-window logits.",
+  "id": "I056",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "Insecta/amphibia specialist model trained on extra XC data with long windows.",
+  "id": "I057",
+  "public": [
+   "D077"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Diverse ensemble of SED and MLP-head CNNs plus specialists and the native Perch head.",
+  "id": "I058",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Frame the task as sound event detection (SED) with frame-level outputs, a single SED model as the core approach, including the 5-fold SED from the 2025 1st-place architecture.",
+  "id": "I059",
+  "public": [
+   "D002",
+   "D055",
+   "D061",
+   "D071",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Run a SED model exported to ONNX on CPU over the 12 windows of each file.",
+  "id": "I060",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "20 s context EfficientNetV2-B3 SED student with four 5s output windows.",
+  "id": "I061",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "SED head with a projection, RoPE and transformer layers, and a dual attention/max-pooled output.",
+  "id": "I062",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "model",
+  "idea": "Diversity SED branch with a BirdNET-v3-style attention neck and MC-dropout head.",
+  "id": "I063",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "Attention-pooling SED head on EfficientNetV2-S using 10s segments at 5s hop, with EMA and MixUp.",
+  "id": "I064",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "model",
+  "idea": "Class-interaction residual MLP on clip logits that learns species co-occurrence.",
+  "id": "I065",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "model",
+  "idea": "Second CNN pipeline on 256x256 mel inputs exported to OpenVINO.",
+  "id": "I066",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Predict soundscape site and time as auxiliary source supervision to handle domain shift.",
+  "id": "I067",
+  "public": [
+   "D030"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Multi-label probability prediction over all 234 classes with independent per-species outputs.",
+  "id": "I068",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Single Timm-backbone model trained directly on audio instead of Perch.",
+  "id": "I069",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Distill Perch v2 1536-d embeddings into a student backbone via a projection head with MSE/cosine embedding loss (feature-space distillation, head discarded at inference), including online variants and using embeddings rather than logits.",
+  "id": "I070",
+  "public": [
+   "D005",
+   "D006",
+   "D008",
+   "D014",
+   "D076",
+   "D078",
+   "D079"
+  ],
+  "hidden": [
+   "W03",
+   "W04",
+   "W05",
+   "W08"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Stop-gradient separation: train the classification head on detached backbone features so classification and distillation losses don't conflict (with noise-regularizer variant).",
+  "id": "I071",
+  "public": [
+   "D005",
+   "D006",
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Distillation without detaching the backbone, with distillation delayed until epoch 6-8, from Perch v2 and AudioProtoPNet teachers.",
+  "id": "I072",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Two-phase training: distill backbone from Perch then disable distillation and fine-tune end-to-end; re-distill per model for seed diversity.",
+  "id": "I073",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Distill from intermediate EfficientNet-B3 layers of Perch.",
+  "id": "I074",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Logit/soft-label distillation from Perch probabilities, including mapped-only distillation into ProtoSSM.",
+  "id": "I075",
+  "public": [
+   "D076"
+  ],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "training",
+  "idea": "Distill a larger teacher/ensemble into a smaller student for runtime limits, including CNN ensemble distillation.",
+  "id": "I076",
+  "public": [
+   "D049",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Build an embedding database from unlabeled soundscapes and distill from it.",
+  "id": "I077",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Avoid Perch distillation to keep CNN diversity for ensembling.",
+  "id": "I078",
+  "public": [
+   "D078"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "ProtoSSM training recipe with mixup, focal loss, label smoothing, capped class weights, distillation, SWA, early stopping on 15% validation split.",
+  "id": "I079",
+  "public": [
+   "D001",
+   "D023",
+   "D025",
+   "D037",
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Standard AdamW cosine schedule with warmup, ~20 epochs, AMP, plus MixUp (alpha 1.0, p 0.8) with BCE.",
+  "id": "I080",
+  "public": [
+   "D004",
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Model EMA used for evaluation/inference, with checkpoint averaging/SWA instead of best epoch.",
+  "id": "I081",
+  "public": [
+   "D009",
+   "D055"
+  ],
+  "hidden": [
+   "W02",
+   "W06",
+   "W09"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "BCE on both clip-level and frame-max logits (CE variant on clipwise and framewise-max).",
+  "id": "I082",
+  "public": [
+   "D005",
+   "D012"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "Waveform-level mixup of focal clips with multi-hot label mixing (variants: max-lambda, nocturnal-aware, sumix, forced soundscape mix).",
+  "id": "I083",
+  "public": [
+   "D005"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W04",
+   "W05",
+   "W06",
+   "W07",
+   "W08",
+   "W09",
+   "W10",
+   "W14"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Focal-soundscape mixup to bridge domain gap between clean focal clips and noisy soundscapes; using external soundscapes as background in mixing.",
+  "id": "I084",
+  "public": [
+   "D005",
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Generic mixup/cutmix mixing augmentation configs and mixup baselines.",
+  "id": "I085",
+  "public": [
+   "D021",
+   "D022",
+   "D061",
+   "D070"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "training",
+  "idea": "Mixup consistency regularization (MixMax) with consistency between mixed and individual predictions.",
+  "id": "I086",
+  "public": [
+   "D049"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "training",
+  "idea": "Frequency filtering augmentation (RandomFiltering/EQ curve).",
+  "id": "I087",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W05"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Class-wise asymmetric loss per taxonomic class for noisy labels.",
+  "id": "I088",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "training",
+  "idea": "Class-imbalance loss weighting (weighted BCE / focal loss) for rare classes.",
+  "id": "I089",
+  "public": [
+   "D045"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "training",
+  "idea": "Caution: focal loss often not effective; validate before adopting.",
+  "id": "I090",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Focal BCE with source balancing and hard-negative weighting.",
+  "id": "I091",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W15"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Soft AUC / ranking losses to directly optimize the metric.",
+  "id": "I092",
+  "public": [
+   "D061"
+  ],
+  "hidden": [
+   "W02",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Softmax cross-entropy instead of BCE (unnormalized multi-hot targets, sigmoid at inference, negative-logit penalty).",
+  "id": "I093",
+  "public": [
+   "D055",
+   "D080"
+  ],
+  "hidden": [
+   "W08",
+   "W11"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Label smoothing around 0.02.",
+  "id": "I094",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Class-aware sampling and upsampling of rare species, with tuned batch shares.",
+  "id": "I095",
+  "public": [
+   "D029",
+   "D045"
+  ],
+  "hidden": [
+   "W03",
+   "W07",
+   "W09"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Reduce loss weight of insect sonotype classes for focal recordings; sharpen sonotype pseudo-labels only; specialist teachers.",
+  "id": "I096",
+  "public": [],
+  "hidden": [
+   "W12",
+   "W14"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "training",
+  "idea": "Pseudo-label unlabeled soundscapes and train on them (single-round, soft labels, teacher ensembles, on-the-fly/online).",
+  "id": "I097",
+  "public": [
+   "D030",
+   "D061",
+   "D064",
+   "D071",
+   "D080",
+   "D081"
+  ],
+  "hidden": [
+   "W02",
+   "W04",
+   "W05",
+   "W07",
+   "W12",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Iterative multi-round pseudo-labeling / Noisy Student self-training with sharpening and restarts.",
+  "id": "I098",
+  "public": [
+   "D064",
+   "D073",
+   "D081"
+  ],
+  "hidden": [
+   "W01",
+   "W02",
+   "W05",
+   "W06",
+   "W09"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Treat soundscape labels as noisy/coarse; use labeled windows as complete annotations for negatives.",
+  "id": "I099",
+  "public": [
+   "D059",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Pretrain backbone on previous BirdCLEF years/Xeno-canto/large bird sets before fine-tuning.",
+  "id": "I100",
+  "public": [
+   "D061",
+   "D073"
+  ],
+  "hidden": [
+   "W12",
+   "W15"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "training",
+  "idea": "Self-supervised pretraining on unlabeled soundscapes via next-window latent prediction.",
+  "id": "I101",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train only a custom head on frozen Perch embeddings/features.",
+  "id": "I102",
+  "public": [
+   "D014",
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune baseline/pretrained checkpoint further for higher LB; fine-tune on Kaggle audio plus compare with Perch features.",
+  "id": "I103",
+  "public": [
+   "D030",
+   "D031",
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Domain adaptation and accounting for domain shift in taxonomy between focal and soundscape data.",
+  "id": "I104",
+  "public": [
+   "D029",
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Training window length choices: 5s windows vs 20s baseline.",
+  "id": "I105",
+  "public": [
+   "D018",
+   "D064"
+  ],
+  "hidden": [
+   "W10",
+   "W13"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Avoid too many epochs to prevent overconfidence.",
+  "id": "I106",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Baseline epoch/LR configs.",
+  "id": "I107",
+  "public": [
+   "D021",
+   "D029"
+  ],
+  "hidden": [
+   "W07",
+   "W13"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Grid search probe hyperparameters on OOF then freeze.",
+  "id": "I108",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train-only mode on all data with per-epoch checkpoints.",
+  "id": "I109",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "AI agent iterates on loss function.",
+  "id": "I110",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Add nocall class.",
+  "id": "I111",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "validation",
+  "idea": "Use out-of-fold predictions (from CV on labeled data) to optimize per-class decision thresholds for final output.",
+  "id": "I112",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Build a local validation loop that correlates with the public leaderboard, used to judge each experiment (CV-LB consistency as the key challenge).",
+  "id": "I113",
+  "public": [
+   "D002",
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Multilabel stratified group K-fold (4 folds) with file ids as groups to avoid leakage between segments of the same file, producing OOF predictions and averaging fold models at inference.",
+  "id": "I114",
+  "public": [
+   "D004",
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Split data into folds for training and use fold models to diversify the ensemble.",
+  "id": "I115",
+  "public": [
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate on only a small subset of train_soundscapes files to estimate the score when the full set is too slow.",
+  "id": "I116",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Hold out entire sites from training plus file-wise K-fold on other sites, ensuring species coverage in each fold; noisy but indicative.",
+  "id": "I117",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Site-grouped folds for out-of-fold meta-features from cached embeddings to tune probes/stackers without cross-site leakage.",
+  "id": "I118",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Deduplicate the soundscape labels (each segment duplicated twice) before validating so metrics and folds are not distorted or leaked.",
+  "id": "I119",
+  "public": [
+   "D020",
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "5-fold StratifiedKFold by primary_label over training filenames with best epoch chosen by validation loss.",
+  "id": "I120",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Group by site and date/time (near-duplicate soundscapes, duplicate recordings via audio hash) when building folds to avoid leakage.",
+  "id": "I121",
+  "public": [
+   "D024",
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Run OOF cross-validation (5 folds train mode, 3 folds submit mode) on labeled soundscapes to evaluate and fit blend/stacking components and tune blending.",
+  "id": "I122",
+  "public": [
+   "D025",
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Add a multi-layer code review and verification pipeline before agent submission via Kaggle CLI.",
+  "id": "I123",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use the expert-labeled train_soundscapes as local validation because they match the test distribution and setting.",
+  "id": "I124",
+  "public": [
+   "D029",
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use site-aware (group-by-site) splits for labeled soundscapes, since random splits leak site info and inflate AUC; includes holding out site S22 and soundscape-only site-stratified file-level splits.",
+  "id": "I125",
+  "public": [
+   "D032",
+   "D064"
+  ],
+  "hidden": [
+   "W01",
+   "W06"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "validation",
+  "idea": "Make the split for ghost-species rows file-granular while ensuring tail species appear on both train and validation sides.",
+  "id": "I126",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Run OOF evaluation of the Proto branch in train mode only.",
+  "id": "I127",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Avoid tuning to the public LB subset since it may overfit; rely on robust validation and don't over-tune to noisy labels.",
+  "id": "I128",
+  "public": [
+   "D051",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Validate on out-of-fold labeled soundscapes, optionally adding OOF focal train_audio to cover more species.",
+  "id": "I129",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Generate per-fold out-of-fold pseudo labels to avoid teacher-student leakage, redone when folds change.",
+  "id": "I130",
+  "public": [
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Prefer validation on held-out focal clips (clip-based CV) over soundscape holdout, since soundscape windows share sites/hours with training and are optimistic.",
+  "id": "I131",
+  "public": [
+   "D070",
+   "D074"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "validation",
+  "idea": "Use a single holdout split and pick the best checkpoint rather than ensembling folds.",
+  "id": "I132",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "K-fold CV on train_soundscapes with AUC gave high local scores (>0.9) but poor LB (~0.7), showing CV-LB mismatch.",
+  "id": "I133",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate ghost-species handling on an unseen local hold-out by checking per-species mean predicted probability for ghost classes.",
+  "id": "I134",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Ablate soundscape background mixing alone versus with pseudo labels to see if pseudo-labeling is worth the cost.",
+  "id": "I135",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Rely on public LB as main signal and choose ensemble members by individual LB, SNR, lift, with Spearman correlation for diversity.",
+  "id": "I136",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "validation",
+  "idea": "Mixed validation: 3-fold mean macro AUC on held-out train_audio first 5s clips and labeled soundscapes, with LB feedback and diversity.",
+  "id": "I137",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "validation",
+  "idea": "4-fold CV with focal data stratified by label and soundscapes GroupKFold by filename, validating on soundscapes with macro-AUC and multiple seeds due to noise.",
+  "id": "I138",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "validation",
+  "idea": "Soundscape-aware folds mixing shared and exclusive soundscapes, used only as sanity check alongside per-taxon metrics, LB, runtime and diversity.",
+  "id": "I139",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "ensembling",
+  "idea": "Two-pass stacking: blend ProtoSSM pass-1 with MLP probe into first-pass scores, then a ResidualSSM trained on residuals refines them.",
+  "id": "I140",
+  "public": [
+   "D001",
+   "D003",
+   "D025",
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "K-fold model ensembling: average fold models' predictions (ONNX/OpenVINO exports, checkpoints, sigmoid probs) at inference, including fold-handling details.",
+  "id": "I141",
+  "public": [
+   "D005",
+   "D017",
+   "D019",
+   "D030",
+   "D070",
+   "D073",
+   "D079"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "ensembling",
+  "idea": "Avoid fold probability-blending when it hurts; use a single well-chosen model.",
+  "id": "I142",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble multiple distilled CNN/SED models (several of same family/B0-size, different folds, seeds, or runs) for inference.",
+  "id": "I143",
+  "public": [
+   "D006",
+   "D012",
+   "D078"
+  ],
+  "hidden": [
+   "W07",
+   "W09",
+   "W11",
+   "W12"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "ensembling",
+  "idea": "Rank-average blend of ProtoSSM (Perch) with distilled SED, with fixed weights (e.g. 60/40), optionally alternative power weighting.",
+  "id": "I144",
+  "public": [
+   "D013",
+   "D023",
+   "D037",
+   "D041",
+   "D062"
+  ],
+  "hidden": [
+   "W05",
+   "W06",
+   "W13"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "ensembling",
+  "idea": "Three-way rank blend adding BirdNET to ProtoSSM and SED, with fallback to two-way blend.",
+  "id": "I145",
+  "public": [
+   "D013",
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Logit-space blend of base scores with probe predictions then sigmoid.",
+  "id": "I146",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weighted blending of two public notebook/checkpoint outputs (probability or logit space, selectable).",
+  "id": "I147",
+  "public": [
+   "D017",
+   "D031",
+   "D035",
+   "D063",
+   "D066",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fuse multiple model families with per-taxon/per-group blend weights.",
+  "id": "I148",
+  "public": [
+   "D027"
+  ],
+  "hidden": [
+   "W01",
+   "W04",
+   "W14"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "ensembling",
+  "idea": "Diversity-aware ensemble selection: choose members with different architectures, features, backbones and recipes (not Perch feature space), including greedy selection by correlation.",
+  "id": "I149",
+  "public": [
+   "D049",
+   "D051",
+   "D061",
+   "D062",
+   "D075",
+   "D076",
+   "D078",
+   "D079"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W06",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "ensembling",
+  "idea": "Apply different post-processing at different ensemble positions rather than uniformly.",
+  "id": "I150",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "ensembling",
+  "idea": "Specialist ghost-species model injected only as targeted rescue, not global blend.",
+  "id": "I151",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Use strong ensemble or group-wise teacher mix to generate pseudo-labels for unlabeled soundscapes.",
+  "id": "I152",
+  "public": [
+   "D081"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "ensembling",
+  "idea": "Separate stacker branches by label type (residual vs direct GRU/LSTM/GBM stackers).",
+  "id": "I153",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "ensembling",
+  "idea": "Histogram-match each branch's per-class prediction distribution to main SED before averaging.",
+  "id": "I154",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "ensembling",
+  "idea": "Three-branch class-wise percentile-rank ensemble of Perch+ProtoSSM and two multi-seed SED branches.",
+  "id": "I155",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Per-taxon temperature scaling of logits (different temperatures for texture vs event/Aves taxa), before sigmoid.",
+  "id": "I156",
+  "public": [
+   "D001",
+   "D003",
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "File-level confidence scaling using top-k window scores of each file to scale window probabilities.",
+  "id": "I157",
+  "public": [
+   "D027"
+  ],
+  "hidden": [
+   "W03",
+   "W05"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Rank-aware scaling: multiply each class's predictions by the per-file max probability (power) for that class.",
+  "id": "I158",
+  "public": [
+   "D033"
+  ],
+  "hidden": [
+   "W03",
+   "W09",
+   "W12"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Adaptive delta smoothing across neighbouring windows with confidence-dependent alpha.",
+  "id": "I159",
+  "public": [
+   "D033"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Chained file-level scaling (confidence, rank-aware) followed by adaptive delta smoothing across windows.",
+  "id": "I160",
+  "public": [
+   "D001",
+   "D003",
+   "D033"
+  ],
+  "hidden": [
+   "W10",
+   "W14"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Taxon-specific temporal smoothing: different smoothing for texture taxa (Amphibia/Insecta) vs event taxa.",
+  "id": "I161",
+  "public": [
+   "D027",
+   "D039"
+  ],
+  "hidden": [
+   "W01",
+   "W09"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Generic temporal smoothing of predictions across adjacent windows with fixed kernel (Gaussian/weights), uniform across classes.",
+  "id": "I162",
+  "public": [
+   "D006",
+   "D015",
+   "D030",
+   "D041",
+   "D070",
+   "D079"
+  ],
+  "hidden": [
+   "W04",
+   "W05",
+   "W06",
+   "W08"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Spike-rescue gating preserving isolated high-confidence windows from smoothing; blend gate series.",
+  "id": "I163",
+  "public": [
+   "D013",
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Sonotype mirroring: set all members of related sonotype groups to the group max score.",
+  "id": "I164",
+  "public": [
+   "D033"
+  ],
+  "hidden": [
+   "W02",
+   "W04",
+   "W08"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use correlations among co-occurring species labels to adjust related class probabilities.",
+  "id": "I165",
+  "public": [
+   "D030"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Per-class or rare-class thresholding of final probabilities.",
+  "id": "I166",
+  "public": [
+   "D003",
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Heavy/extensive postprocessing tuned on leaderboard (generic, unspecified or overfit-prone).",
+  "id": "I167",
+  "public": [
+   "D002",
+   "D058",
+   "D062",
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Genus/class taxonomy smoothing blending predictions of related species.",
+  "id": "I168",
+  "public": [
+   "D003"
+  ],
+  "hidden": [
+   "W01",
+   "W04",
+   "W15"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Site/hour/site×hour priors from labeled soundscapes fused with predictions.",
+  "id": "I169",
+  "public": [
+   "D070"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W10",
+   "W12"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Time-of-day / hourly activity prior reweighting predictions (including LLM-derived and day/night correction).",
+  "id": "I170",
+  "public": [
+   "D030"
+  ],
+  "hidden": [
+   "W04",
+   "W10"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Amphibia monthly prior from soundscape statistics.",
+  "id": "I171",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Avoid the site/hour prior blend because it became net-negative.",
+  "id": "I172",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Zero/constant fill for species lacking labels or model coverage.",
+  "id": "I173",
+  "public": [
+   "D007",
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Match submission columns to the full sample submission species list.",
+  "id": "I174",
+  "public": [
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Sanitize and clip final probabilities (NaN/inf, [0,1], float32).",
+  "id": "I175",
+  "public": [
+   "D031",
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Convert logits to probabilities via sigmoid before averaging, optional rank normalization.",
+  "id": "I176",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Convert each model's probabilities to per-class percentile ranks before weighted blending.",
+  "id": "I177",
+  "public": [
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Temporal-shift / sliding-window TTA aggregating predictions (max over neighbors).",
+  "id": "I178",
+  "public": [
+   "D022"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Temperature-scaled sigmoid for final probabilities (T=1.10).",
+  "id": "I179",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Targeted probability lift for the lagging ghost species 517063.",
+  "id": "I180",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Boost each chunk toward per-file max probability for the class.",
+  "id": "I181",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "No extra postprocessing on CNN/SED outputs.",
+  "id": "I182",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "inference",
+  "idea": "Apply shifted-window (2.5s) TTA, averaging standard and shifted-window predictions for 5s models.",
+  "id": "I183",
+  "public": [
+   "D004",
+   "D019"
+  ],
+  "hidden": [
+   "W03",
+   "W05",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "Generic test-time augmentation applied to model predictions at inference.",
+  "id": "I184",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Batch the temporal-shift TTA into a single model call instead of looping.",
+  "id": "I185",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "ProtoSSM TTA using circular shifts of the window sequence, averaged.",
+  "id": "I186",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Delta TTA for SED models: blend framewise predictions with max-pooled windows shifted by 2 frames.",
+  "id": "I187",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "TTA was beneficial but dropped to spend the inference budget on more ensemble models.",
+  "id": "I188",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Convert PyTorch/Timm/SED models to OpenVINO (optionally via ONNX, with async/multi-worker inference) for faster CPU inference.",
+  "id": "I189",
+  "public": [
+   "D004",
+   "D017",
+   "D019",
+   "D026",
+   "D031",
+   "D068"
+  ],
+  "hidden": [
+   "W04",
+   "W08",
+   "W10",
+   "W14"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "inference",
+  "idea": "Export the whole ensemble as a single OpenVINO graph taking raw waveform, sharing log-mel computation across sub-models.",
+  "id": "I190",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Run Perch via ONNX Runtime on CPU instead of TensorFlow for speed.",
+  "id": "I191",
+  "public": [
+   "D022",
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Convert Perch to TFLite to speed up inference.",
+  "id": "I192",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use torch.jit.trace for faster inference with identical outputs, preferable to OpenVINO when speed allows.",
+  "id": "I193",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "OpenVINO outputs differ slightly from Torch and may lower score; weigh speed against accuracy.",
+  "id": "I194",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use multiple DataLoader/parallel workers for audio loading during inference.",
+  "id": "I195",
+  "public": [
+   "D011",
+   "D026",
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run per-file inference in a 4-worker ThreadPoolExecutor with a wall-clock time budget, giving constant -1000 scores to remaining files.",
+  "id": "I196",
+  "public": [
+   "D007",
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Precompute/cache Perch embeddings and outputs in a separate notebook or on disk and reuse them at submission time.",
+  "id": "I197",
+  "public": [
+   "D014",
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Move ProtoSSM/ResidualSSM training to a separate notebook and load pretrained weights at inference.",
+  "id": "I198",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Reduce epochs, patience, and folds in submit mode and track wall-clock time with batched CPU Perch inference.",
+  "id": "I199",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Vectorize per-class feature building with batched tensor operations instead of per-class loops.",
+  "id": "I200",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Split each 60s test soundscape into twelve 5s windows with row_ids by end time, predicting per window (Perch or models).",
+  "id": "I201",
+  "public": [
+   "D007",
+   "D011",
+   "D019",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use raw Perch logits directly as submission scores without sigmoid or calibration.",
+  "id": "I202",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Blend clip probability and frame-max probability 0.5/0.5, running exported ONNX models without PyTorch.",
+  "id": "I203",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run the model on 10s clips/windows and derive 5s row predictions (sliding 10s window with padding, or max over frame-wise predictions, or longer SED windows).",
+  "id": "I204",
+  "public": [
+   "D078"
+  ],
+  "hidden": [
+   "W13",
+   "W15"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "inference",
+  "idea": "Downsample 15-point Proto temporal predictions to the 12 official 5s rows before blending.",
+  "id": "I205",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Output scores for all 234 taxonomy classes per chunk for a valid submission.",
+  "id": "I206",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Output prior-based predictions for ghost species not covered by the clip-trained checkpoint.",
+  "id": "I207",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Plan inference runtime for roughly 600 one-minute test soundscapes (~7200 rows) without hard-coding, and optimize efficiency for the CPU evaluation environment.",
+  "id": "I208",
+  "public": [
+   "D024",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run the submission on CPU only within the 90-minute limit because GPU submissions get only 1 minute.",
+  "id": "I209",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Choose T4x2 GPU instead of P100 because the PyTorch build lacks sm_60 support.",
+  "id": "I210",
+  "public": [
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Install older PyTorch with sm_60 kernels to use the P100.",
+  "id": "I211",
+  "public": [
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Fall back to CPU inference when the assigned GPU is unsupported.",
+  "id": "I212",
+  "public": [
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run inference on the real test_soundscapes directory, not train_soundscapes.",
+  "id": "I213",
+  "public": [
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run a shared notebook's model on unlabeled soundscapes to generate pseudo-labels for training.",
+  "id": "I214",
+  "public": [
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Model soup: average checkpoints from several epochs at inference.",
+  "id": "I215",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "other",
+  "idea": "Run an autonomous agent loop (e.g., Claude Code cron, autoresearch/AutoML style) that scrapes online ideas, implements and trains them, uses leaderboard or local validation feedback to decide next experiments, and auto-submits the best.",
+  "id": "I216",
+  "public": [
+   "D002",
+   "D010",
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use LLM coding assistants to write the full solution code, seeding them with past BirdCLEF winning solutions to generate a new pipeline.",
+  "id": "I217",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Operate a shared idea server where participants submit idea.md files and a single agent runs them continuously, with costs shared among submitters.",
+  "id": "I218",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Combine human-generated ideas with agent-written implementation, with a human project manager reviewing code for bugs and maintaining the overall view.",
+  "id": "I219",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Seed a multi-agent Codex loop with a strong public baseline notebook (~0.88 LB) so agents learn from it before iterating.",
+  "id": "I220",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Guide agent development with an iterated memory.md of development rules, reused across competitions.",
+  "id": "I221",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Prompt the AI to justify choices, compare alternatives and identify failure modes to avoid default-path solutions.",
+  "id": "I222",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Hand-code simple ideas and verify on public LB, since simple human ideas outperformed complex AI-generated networks.",
+  "id": "I223",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Export trained models to a serialized format (TorchScript, SavedModel, ONNX) and share via Kaggle Model Hub or Hugging Face so they can be used offline in Raven Intelligence.",
+  "id": "I224",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Start from the official sample submission notebook and preserve its row/column structure and submission process.",
+  "id": "I225",
+  "public": [
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "At startup, check GPU compute capability against torch.cuda.get_arch_list() and run a tiny CUDA op to detect incompatible GPUs before the full pipeline.",
+  "id": "I226",
+  "public": [
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "placeholder",
+  "id": "I227",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ }
+]

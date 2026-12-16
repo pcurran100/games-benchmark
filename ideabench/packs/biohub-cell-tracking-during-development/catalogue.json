@@ -1,0 +1,2903 @@
+[
+ {
+  "component": "data",
+  "idea": "Read raw zarr chunks directly and decompress with blosc2 to reshape into per-timepoint (Z,Y,X) volumes for fast processing without a zarr library.",
+  "id": "I001",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use external Cell Tracking Challenge datasets (2D+time and 3D+time) for pretraining or supplementing training.",
+  "id": "I002",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Train division model/detector on large physically-simulated synthetic 3D nuclei datasets with full lineage and divisions (e.g., a synthetic generator), including pretraining on it.",
+  "id": "I003",
+  "public": [
+   "D004",
+   "D033"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "data",
+  "idea": "Generate synthetic volumes at native resolution and apply the exact evaluator downsampling stride so noise matches test-time inputs.",
+  "id": "I004",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Simulate realistic microscope physics (super-gaussian ellipsoid nuclei, scattered light, anisotropic PSF, Poisson/read noise) with geometry and motion calibrated on real detections and lineage edges; follow published synthesis methods and match DaXi characteristics, including PSF simulation and stylization.",
+  "id": "I005",
+  "public": [
+   "D004",
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Detect frozen/duplicated consecutive frames via byte-identical chunk comparison or exact array equality/zero subtraction, and flag them for separate handling (including copy handling and fold grouping to avoid leakage).",
+  "id": "I006",
+  "public": [
+   "D010",
+   "D032"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "data",
+  "idea": "Group clips sharing identical freeze schedules as crops of the same master volume and stitch FOVs into a larger embryo reconstruction.",
+  "id": "I007",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use FOCUS-3D instance segmentation to generate dense pseudo-labels on training volumes and build link-transformer training pairs via affine/elastic augmentation of two-frame samples.",
+  "id": "I008",
+  "public": [
+   "D012"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "data",
+  "idea": "Generate dense pseudo-label tracks with open-source detectors and trackers (Cellpose, ultrack, byotrack, heuristics), since few links are labelled; render synthetic balls as segmentation input and use synthetic motion and zebrafish lineage datasets.",
+  "id": "I009",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Exploit that test movie IDs appear in train with sparse annotations.",
+  "id": "I010",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Improve cell detection/localisation and input segmentation quality to produce better dense linker training samples and better tracking results.",
+  "id": "I011",
+  "public": [
+   "D024",
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Hand-label additional own data (cells, tracks, divisions) as extra training data or reference measurements, including masks/stamps at GT nodes for detector finetuning.",
+  "id": "I012",
+  "public": [
+   "D034",
+   "D042"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Use external public datasets (Zebrahub, Royer lab ultrack data) as extra training data, with domain adaptation, local robustness tests, and cropping to competition volume size.",
+  "id": "I013",
+  "public": [
+   "D036",
+   "D042",
+   "D049",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Fixed 8-frame-per-movie sample causes overfitting; resample frames each epoch.",
+  "id": "I014",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Expand sparse annotations into dense annotations by adding unlabelled cells nearest to annotated tracks.",
+  "id": "I015",
+  "public": [
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Self-training: pseudo-label movies and external crops with a first-round detector ensemble, filter via tracker and retrain; or create Silver labels from a Gold-only teacher.",
+  "id": "I016",
+  "public": [
+   "D012"
+  ],
+  "hidden": [
+   "W01",
+   "W13"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Human-verified division pseudo-labels added as extra two-frame parent/daughter training samples.",
+  "id": "I017",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "data",
+  "idea": "Synthetic 12-frame videos with known centers, links and divisions rendered using statistics from FOCUS-3D estimates, giving dense supervision and reducing overfitting.",
+  "id": "I018",
+  "public": [
+   "D004"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 11,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Rule-based multi-scale Difference-of-Gaussians blob detection (band-pass, local-maximum NMS, scale-space max) as the cell detector, robust to background gradients without a trained model.",
+  "id": "I019",
+  "public": [
+   "D008",
+   "D009",
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Tune DoG scales to cell size for blob detection.",
+  "id": "I020",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Treat connected components of a thresholded mask as cells and use their mean coordinate as centroid.",
+  "id": "I021",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Refine detected centers on original-resolution image via background-subtracted intensity-weighted centroid.",
+  "id": "I022",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Downsample XY by 4 (block mean/pool) to a near-isotropic grid before detection, with distances in physical µm, optionally with smoothing/normalisation.",
+  "id": "I023",
+  "public": [
+   "D015",
+   "D017",
+   "D023",
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Downsample in-plane by 2x before detection/model (less aggressive than 4x), with smoothing.",
+  "id": "I024",
+  "public": [
+   "D013"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "features",
+  "idea": "Robust intensity normalisation and processing in physical anisotropic 3D space.",
+  "id": "I025",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "White top-hat background subtraction preprocessing matched to model training.",
+  "id": "I026",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Improve preprocessing and modify architecture when retraining the UNet/transformer detector.",
+  "id": "I027",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Motion estimation via optical flow / Kalman tracking or learned dense flow networks to support linking and motion-compensate positions.",
+  "id": "I028",
+  "public": [
+   "D018"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "features",
+  "idea": "Grid of query points tracked over time to give group motion context for edge assignment.",
+  "id": "I029",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Learned cell descriptors/embeddings as node features for linking (contrastive appearance, multi-scale deformable sampling with in-graph motion refinement).",
+  "id": "I030",
+  "public": [
+   "D012"
+  ],
+  "hidden": [
+   "W06",
+   "W09"
+  ],
+  "best_rank": 6,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Handle stage jumps and duplicate frames: register shifted frames, detect duplicates by hash, Δt-aware velocities; avoid overfitting heuristics to freeze patterns.",
+  "id": "I031",
+  "public": [
+   "D010"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "features",
+  "idea": "Candidate graph construction and coverage analysis to bound division performance, with pair/fork features for division classification.",
+  "id": "I032",
+  "public": [
+   "D053"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "features",
+  "idea": "Edge Top-K candidate selection with feature TTA for association (scored lower than baseline).",
+  "id": "I033",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Cluster movies by image statistics with K-means to apply corrections only in conditions where they helped.",
+  "id": "I034",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Use existing graph/ILP-based tracking toolkits (ultrack, trackastra, motile) as a starting point, including an Ultrack-like pipeline that mimics how GT was produced.",
+  "id": "I035",
+  "public": [
+   "D002",
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Public baseline stack: temporal UNet3D detector + transformer edge scorer + ILP linking (unet_transformer), including tuned/seeded/swapped-detector variants.",
+  "id": "I036",
+  "public": [
+   "D003",
+   "D011",
+   "D016",
+   "D021",
+   "D037",
+   "D048"
+  ],
+  "hidden": [
+   "W05",
+   "W11",
+   "W12",
+   "W13"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "model",
+  "idea": "Use synthetic data only for edge linkage/division components, not node detection.",
+  "id": "I037",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "3D U-Net center-heatmap detector with peak extraction as cell detections (learned detector).",
+  "id": "I038",
+  "public": [
+   "D005",
+   "D023",
+   "D027",
+   "D030",
+   "D046",
+   "D058",
+   "D068"
+  ],
+  "hidden": [
+   "W13",
+   "W14"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "model",
+  "idea": "Rule-based DoG blob detection of cell centroids (with centroid refinement), followed by Hungarian linking.",
+  "id": "I039",
+  "public": [
+   "D008",
+   "D013",
+   "D017",
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Combine heuristic priors with learned model; plain U-Net on few embryos doesn't generalize.",
+  "id": "I040",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Physical-space distance-gated frame-to-frame linking (8 µm gate, anisotropic scaling) with Hungarian assignment, including two-pass gating and baseline 1:1 linkers.",
+  "id": "I041",
+  "public": [
+   "D009",
+   "D013",
+   "D017",
+   "D059",
+   "D069",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train detector on dense/extra centroid sources with ranker/density heads to control node count and recall.",
+  "id": "I042",
+  "public": [
+   "D012",
+   "D015",
+   "D024",
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Learn linking from sparse GT: transformer linker over centroid coordinates followed by ILP.",
+  "id": "I043",
+  "public": [
+   "D002",
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Learned edge/link-probability model (edge transformer, GBM re-scorers, learned edge weights) scoring candidate links.",
+  "id": "I044",
+  "public": [
+   "D024",
+   "D043",
+   "D056"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W04",
+   "W05",
+   "W06",
+   "W09",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Predict temporal affinity/flow/motion field to guide linking, including motion heads and learned displacement.",
+  "id": "I045",
+  "public": [
+   "D018",
+   "D019",
+   "D074"
+  ],
+  "hidden": [
+   "W06",
+   "W07"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "model",
+  "idea": "Score division candidates jointly as parent–daughter triplets/pairs with geometric features or learned classifiers.",
+  "id": "I046",
+  "public": [
+   "D019",
+   "D044",
+   "D048",
+   "D059"
+  ],
+  "hidden": [
+   "W03",
+   "W04",
+   "W07",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Visualize model forward pass to aid custom architecture design.",
+  "id": "I047",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use custom division and/or edge-linking algorithms rather than public ones to avoid leaderboard overfit.",
+  "id": "I048",
+  "public": [
+   "D022",
+   "D047",
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Paint centroids as ball masks and feed to Trackastra or HOCT pretrained trackers.",
+  "id": "I049",
+  "public": [
+   "D025",
+   "D031",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Improve node detection/selection stage first since linking errors stem from missing nodes.",
+  "id": "I050",
+  "public": [
+   "D030",
+   "D040",
+   "D046",
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Large elongated cells need center representation covering annotation variation.",
+  "id": "I051",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train detection/tracking from scratch; good division but weak edge scores.",
+  "id": "I052",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Sub-voxel center refinement via offset/regression heads or GBM correction.",
+  "id": "I053",
+  "public": [
+   "D038"
+  ],
+  "hidden": [
+   "W08",
+   "W15"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "model",
+  "idea": "Linkers allowing two successors / joint lineage optimization with divisions inside assignment instead of 1:1 Hungarian.",
+  "id": "I054",
+  "public": [
+   "D044",
+   "D047",
+   "D059",
+   "D071"
+  ],
+  "hidden": [
+   "W03",
+   "W05",
+   "W06"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "CoTracker-style point tracking (2D on projection) or a 3D sparse analogue.",
+  "id": "I055",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Cell instance segmentation detector (open-source, flow-based) giving per-cell features.",
+  "id": "I056",
+  "public": [
+   "D049",
+   "D051"
+  ],
+  "hidden": [
+   "W01",
+   "W04",
+   "W12"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Calibration/uncertainty analysis of predicted motion and relations.",
+  "id": "I057",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Decompose lineage problem into separate components each with own model.",
+  "id": "I058",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Soon Net: CNN+transformer on crops predicting division state to supply visual features to linker.",
+  "id": "I059",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Learned identity/appearance embeddings to separate neighbors and aid linking.",
+  "id": "I060",
+  "public": [
+   "D024"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Ensemble of heatmap detectors (2.5D and 3D) and pretrained-encoder 2.5D detectors.",
+  "id": "I061",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W09"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Multi-frame residual/temporal 3D U-Net detectors with motion/offset outputs and architecture tweaks.",
+  "id": "I062",
+  "public": [
+   "D048"
+  ],
+  "hidden": [
+   "W02",
+   "W06",
+   "W09",
+   "W10"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Divflow-style or mitosis-specialist division detection via parent-space convergence.",
+  "id": "I063",
+  "public": [],
+  "hidden": [
+   "W11",
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "model",
+  "idea": "Two linking pipelines (ILP and GNN) with rigid-motion-corrected gates and gap closers.",
+  "id": "I064",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "Division CNN on small 3D cubes with pretraining on synthetic/other-dataset divisions and time-direction teacher.",
+  "id": "I065",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "training",
+  "idea": "Mixed-precision (FP16/BF16) training to cut epoch time and allow larger batches.",
+  "id": "I066",
+  "public": [
+   "D002",
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Pretrain on synthetic data (and/or other public datasets), then fine-tune on real annotated data.",
+  "id": "I067",
+  "public": [
+   "D004",
+   "D048"
+  ],
+  "hidden": [
+   "W05",
+   "W09"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "Re-weight the division loss to the real division rate for calibrated priors.",
+  "id": "I068",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Relabel synthetic data centroids with a model closer to the Kaggle annotation style.",
+  "id": "I069",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train for more epochs.",
+  "id": "I070",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train end-to-end detector plus linker on dense FOCUS-3D annotation with augmentation, without Kaggle annotation.",
+  "id": "I071",
+  "public": [
+   "D012",
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Listwise ranking loss for linking with target derived from the metric score.",
+  "id": "I072",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Sparse-annotation training: mask or downweight unannotated regions in the detection loss (positive-unlabelled style, three-state targets, verified background) so real unannotated cells are not suppressed.",
+  "id": "I073",
+  "public": [
+   "D023",
+   "D058"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W04",
+   "W06",
+   "W07",
+   "W10",
+   "W13"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune pretrained Trackastra from the ctc checkpoint on the training movies using GT-seeded masks and lineage.",
+  "id": "I074",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Avoid over-tuning to the public leaderboard or public test visuals; favor robust gains.",
+  "id": "I075",
+  "public": [
+   "D033",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "GAN-style generator-discriminator loop for realistic synthetic volumes.",
+  "id": "I076",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Replicate ground-truth noise and annotation quirks in synthetic data so the model matches labels.",
+  "id": "I077",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train own models for validation (subset CV) and a separate final all-data model, avoiding leaky public checkpoints; retrain public pipelines yourself.",
+  "id": "I078",
+  "public": [
+   "D041",
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Pseudo-labelling / teacher-student self-training with tracks as pseudo-labels over multiple rounds, accounting for their biases.",
+  "id": "I079",
+  "public": [
+   "D042"
+  ],
+  "hidden": [
+   "W06",
+   "W09",
+   "W13"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Early stopping / short training with weight averaging because recall peaks early and over-detection follows.",
+  "id": "I080",
+  "public": [
+   "D058"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Data augmentation to reduce overfitting (generic spatial and intensity augmentations, avoiding 3D rotation/scaling).",
+  "id": "I081",
+  "public": [
+   "D058"
+  ],
+  "hidden": [
+   "W03",
+   "W07"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune the association/edge head of a public pretrained checkpoint (transformer part only) on new candidates with separate movies for selection.",
+  "id": "I082",
+  "public": [
+   "D063"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "training",
+  "idea": "Train the detector to target only about the estimated cell count, with a count prior limiting over-prediction.",
+  "id": "I083",
+  "public": [
+   "D067"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Train public detectors on all 199 videos (in-sample validation).",
+  "id": "I084",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Reject checkpoints that worsen held-out motion likelihood despite improved point metrics.",
+  "id": "I085",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Treat unknown versus negative relations distinctly in edge/linking supervision, labeling all metric-judgeable edges and not unannotated ones as negatives.",
+  "id": "I086",
+  "public": [
+   "D074"
+  ],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "training",
+  "idea": "Linker with separate pair, fork (division), and child-picks-parent heads and losses so rare divisions are not drowned out.",
+  "id": "I087",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Linker training with oversampled divisions and time-step augmentation (t,t+2 pairs), including multi-interval inputs with interval channel.",
+  "id": "I088",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W07"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "MAE pretraining of the detector on masked volumes.",
+  "id": "I089",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Synthetic faint-cell augmentation by pasting dimmed real tracks into other regions.",
+  "id": "I090",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Linker training with realistic inputs: distractor nodes as wrong parents, jittered or detector-based positions.",
+  "id": "I091",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Motion loss: Smooth L1 on displacement near centers with known correspondence.",
+  "id": "I092",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Gaussian heatmap targets with tuned sigma and truncation.",
+  "id": "I093",
+  "public": [
+   "D048"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Train own detectors from scratch with a 100-epoch cosine schedule and standard augmentations.",
+  "id": "I094",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "Train division classifier with rebalanced positives and crops centered on detector detections.",
+  "id": "I095",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Multi-stage training: detector pretraining, joint detection/motion/division training, then real-only fine-tuning.",
+  "id": "I096",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "training",
+  "idea": "Balance divflow loss by voxel mass rather than cell count to avoid collapse.",
+  "id": "I097",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Select detector checkpoints on held-out crops using recall-based metrics.",
+  "id": "I098",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "validation",
+  "idea": "Run the official/organiser scorer locally (royerlab repo, geff conversion, CSV round trip) on train ground truth to compute edge and division scores without spending submissions.",
+  "id": "I099",
+  "public": [
+   "D002",
+   "D006",
+   "D014",
+   "D016",
+   "D029",
+   "D039",
+   "D053",
+   "D066",
+   "D069",
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Re-run local CV with the patched metric version since pre-patch scores are not comparable, and replay the metric exactly to decompose the deficit into components.",
+  "id": "I100",
+  "public": [
+   "D071"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "validation",
+  "idea": "Decompose the local score into component diagnostics (node count/recall/matching distance, edge misses vs FPs, division Jaccard, track breaks, wrong links) to find what changes or worsens.",
+  "id": "I101",
+  "public": [
+   "D004",
+   "D007",
+   "D012",
+   "D024",
+   "D039",
+   "D052",
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Diagnose errors by type (detection vs linking vs fragmentation vs division), per movie, to decide where to invest effort, including detection-ceiling oracle linkers.",
+  "id": "I102",
+  "public": [
+   "D037",
+   "D044",
+   "D052"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "validation",
+  "idea": "Hold detector or linker fixed while comparing the other, so gains are not confounded.",
+  "id": "I103",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Visually inspect predicted tracks in 3D viewers (napari) and frame-to-frame matches to find errors such as ID swaps, including human-in-the-loop review.",
+  "id": "I104",
+  "public": [
+   "D006",
+   "D020",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use embryo-grouped / leave-one-embryo-out cross-validation (train on one embryo, validate on the other) to mimic unseen test embryos instead of random splits.",
+  "id": "I105",
+  "public": [
+   "D010",
+   "D026",
+   "D041",
+   "D056",
+   "D063"
+  ],
+  "hidden": [
+   "W09",
+   "W10",
+   "W14"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "validation",
+  "idea": "Avoid validating on training videos with public checkpoints or in-sample detectors since memorization biases results; use out-of-fold models trained with eval videos held out.",
+  "id": "I106",
+  "public": [
+   "D041",
+   "D063",
+   "D072"
+  ],
+  "hidden": [
+   "W04",
+   "W11"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "validation",
+  "idea": "Use movie-level or video-level K-fold CV with out-of-fold predictions across both embryos (stratified/balanced) rather than edge-level random CV, accepting changes only on OOF CV.",
+  "id": "I107",
+  "public": [
+   "D025",
+   "D030"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W05",
+   "W12",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "validation",
+  "idea": "Fixed hold-out splits (calibration/validation, fixed40) with frozen rules, no retuning, paired statistics and bootstrapping to estimate public/private shift.",
+  "id": "I108",
+  "public": [
+   "D048"
+  ],
+  "hidden": [
+   "W06",
+   "W08",
+   "W10",
+   "W13"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "validation",
+  "idea": "Report metrics per movie and per embryo group, and check whether gains are spread across videos rather than outliers, given large movie-to-movie variability.",
+  "id": "I109",
+  "public": [
+   "D015",
+   "D017",
+   "D019",
+   "D041",
+   "D046",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Do not rely on the public leaderboard or small differences (noisy division Jaccard); trust local CV and compare CV vs LB to detect divergence and offsets.",
+  "id": "I110",
+  "public": [
+   "D008",
+   "D026",
+   "D033",
+   "D049",
+   "D055",
+   "D056",
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use paired submissions or edge-only/fork-free ablations to isolate edge vs division contributions on the LB.",
+  "id": "I111",
+  "public": [
+   "D053",
+   "D064",
+   "D066",
+   "D073"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "validation",
+  "idea": "Beware that the local proxy barely penalizes over-detection; monitor predicted node count and node-count penalty, since LB tracks node count changes.",
+  "id": "I112",
+  "public": [
+   "D039",
+   "D046",
+   "D051",
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Ground truth is sparse and noisy: audit false positives and GT quality, and don't select models solely on noisy labels.",
+  "id": "I113",
+  "public": [
+   "D040",
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate ideas using small synthetic graphs and the host's evaluation code to isolate single properties.",
+  "id": "I114",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Probe distribution shift between train, public and hidden test via submission-channel encoding or coordinate-format checks.",
+  "id": "I115",
+  "public": [
+   "D038",
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Statistically analyse local error patterns (e.g. gap lengths) to decide which repairs will recur in the hidden test.",
+  "id": "I116",
+  "public": [
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use external datasets or published annotations (Ultrack embryo, zebrafish linajea, DaXi lineages) as extra validation.",
+  "id": "I117",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Select checkpoints by early stopping on the competition metric or proxy scorer, held-out edges, and baselines rather than train loss.",
+  "id": "I118",
+  "public": [
+   "D058",
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Diagnose missed divisions via rule checks and crowding, and use tighter distance tolerance for divisions.",
+  "id": "I119",
+  "public": [
+   "D047",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Select post-processing settings on held-out data with retention guards and topology validation.",
+  "id": "I120",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fuse forward and backward (bidirectional) association/edge probabilities with a harmonic mean, as edge-level test-time augmentation that makes links more conservative.",
+  "id": "I121",
+  "public": [
+   "D003",
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average detector outputs (logits, probabilities or heatmaps) from a few separately trained models (seeds, architectures, preprocessing variants) before peak detection.",
+  "id": "I122",
+  "public": [
+   "D005",
+   "D037",
+   "D048"
+  ],
+  "hidden": [
+   "W13",
+   "W14"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "ensembling",
+  "idea": "Use a fold ensemble of detector and linker with flip/rotation TTA, averaging heatmaps and edge outputs, optionally adding back original-view peaks.",
+  "id": "I123",
+  "public": [
+   "D021"
+  ],
+  "hidden": [
+   "W01",
+   "W02",
+   "W05"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble of six networks from two architectures: centre maps are averaged into one shared cell set, and each model's own link scorer and re-scorer produces link distributions that are averaged.",
+  "id": "I124",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "ensembling",
+  "idea": "Dual temporal linker models (primary and secondary seed) with a minimum candidate retention, falling back to a single seed if the secondary weights are missing.",
+  "id": "I125",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Confidence-adaptive or conditional ensembling: bring in the second model or view only where the primary is uncertain or the models disagree.",
+  "id": "I126",
+  "public": [
+   "D037",
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend own detectors or linkers with the public pipeline's outputs (for example 1:1) to exploit complementary signals.",
+  "id": "I127",
+  "public": [
+   "D070"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "ensembling",
+  "idea": "Combine a public notebook's edge-linking algorithm with a separately developed division detection algorithm.",
+  "id": "I128",
+  "public": [
+   "D030"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend at the level of nodes, edges and divisions with a matching strategy (such as Hungarian one-to-one consensus with a quorum) to align and average predictions across models.",
+  "id": "I129",
+  "public": [
+   "D070"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble several open-source or public trackers and graphs (ILP graphs, .geff tracks), then prune them, keeping links where they agree.",
+  "id": "I130",
+  "public": [
+   "D018",
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Use a second independent detector only as a veto or check on tracks or nodes, never adding its own detections and never replacing the primary model.",
+  "id": "I131",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W12"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "ensembling",
+  "idea": "Use auxiliary detector banks that produce their own tracks, supplying missing paths, link agreement and division evidence to the primary graph.",
+  "id": "I132",
+  "public": [
+   "D018"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "ensembling",
+  "idea": "Graft two pipelines' graphs together rather than averaging them, with a per-video circuit breaker that falls back to the stronger graph.",
+  "id": "I133",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "ensembling",
+  "idea": "Choose the final two submissions from different post-processing families as a hedge against leaderboard shake-up.",
+  "id": "I134",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "ensembling",
+  "idea": "Stack expert division heads with TabPFN on many features, using outer-fold-excluded context, and blend the result with the base probability.",
+  "id": "I135",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Metric exploit (now patched): append a far-away hub node, with fake division fork chains, connected to the roots of the largest track components, to inflate division Jaccard.",
+  "id": "I136",
+  "public": [
+   "D005",
+   "D014",
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Drop real division forks and rely on synthetic far-away forks for the division score (a scoring artifact).",
+  "id": "I137",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Under the patched metric, divisions count only if they are real, spatially accurate forks matched within 7 µm.",
+  "id": "I138",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Discard or filter links whose physical distance is too long.",
+  "id": "I139",
+  "public": [
+   "D001",
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Nearest-neighbour frame-to-frame linking in physical units with a maximum link distance.",
+  "id": "I140",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Hungarian assignment linking between consecutive frames, gated in µm (including two-pass and learned-edge bonus variants).",
+  "id": "I141",
+  "public": [
+   "D005",
+   "D008",
+   "D023",
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Motion-based relinking of tracks with tight and relaxed gates, replacing raw edges, and feeding edge probabilities into the relink cost.",
+  "id": "I142",
+  "public": [
+   "D021",
+   "D027",
+   "D046",
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Disable the motion-extrapolation relink because it introduces wrong links.",
+  "id": "I143",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Global ILP, or other global graph optimisation, for linking and division with tuned costs and constraints.",
+  "id": "I144",
+  "public": [
+   "D003",
+   "D011",
+   "D018",
+   "D019",
+   "D021",
+   "D043",
+   "D052",
+   "D074"
+  ],
+  "hidden": [
+   "W05",
+   "W06",
+   "W07",
+   "W08"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Per-frame capacitated bipartite min-cost matching instead of an ILP, allowing a second child with a penalty.",
+  "id": "I145",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Greedy decode of linker scores with one option per parent and one parent per child.",
+  "id": "I146",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Learned link scorers using distance, motion, detection evidence and track context.",
+  "id": "I147",
+  "public": [
+   "D012"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Turn off or suppress division creation (or keep it conservative) in the linker.",
+  "id": "I148",
+  "public": [
+   "D001",
+   "D017",
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Heuristic rule-based division addition using distance thresholds, separate from the linking model.",
+  "id": "I149",
+  "public": [
+   "D007",
+   "D008",
+   "D039",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Tune the ILP so divisions emerge from the edge model's links, raising division Jaccard.",
+  "id": "I150",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Safe, geometry-validated division recovery with sister distance, symmetry gates and fraction caps.",
+  "id": "I151",
+  "public": [
+   "D003",
+   "D021",
+   "D027"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "postprocessing",
+  "idea": "DeepCenter veto to reject spurious divisions and gap closures.",
+  "id": "I152",
+  "public": [
+   "D003",
+   "D021",
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Learned classifier or verifier models to confirm candidate divisions.",
+  "id": "I153",
+  "public": [
+   "D044"
+  ],
+  "hidden": [
+   "W02",
+   "W04",
+   "W09",
+   "W12"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Recover missed daughters or append missed divisions with a mother-node model or a second-daughter proposer.",
+  "id": "I154",
+  "public": [
+   "D048"
+  ],
+  "hidden": [
+   "W08",
+   "W09",
+   "W12"
+  ],
+  "best_rank": 9,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Sister-valley intensity rules to promote or demote forks.",
+  "id": "I155",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Greedy gain-based division adoption.",
+  "id": "I156",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Reconnect orphan daughters and revert low-quality divisions to ordinary edges.",
+  "id": "I157",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Division refractory rule forbidding re-division within a short window on the same lineage.",
+  "id": "I158",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Division shipping rules: never lose true divisions and add new ones only with sufficient expected value.",
+  "id": "I159",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Improve division ranking and measure parent/daughter availability and recall.",
+  "id": "I160",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Improve spatial localisation accuracy of division nodes.",
+  "id": "I161",
+  "public": [
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Gap closing across missing frames (including interpolated nodes and ILP joins).",
+  "id": "I162",
+  "public": [
+   "D008",
+   "D009",
+   "D013",
+   "D019",
+   "D024",
+   "D027",
+   "D043",
+   "D045",
+   "D049"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W05"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Velocity-projected, EMA motion-aware gap closing.",
+  "id": "I163",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Refine interpolated gap nodes with affine motion-field propagation.",
+  "id": "I164",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Only emit edges between strictly consecutive frames, with no gap-closing links.",
+  "id": "I165",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Remove short tracks or components to cut false positives.",
+  "id": "I166",
+  "public": [
+   "D027",
+   "D064"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Never delete nodes or tracks, since track deletion hurt the private score.",
+  "id": "I167",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 18
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Two-pass staging that drops short components before final linking.",
+  "id": "I168",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Track-continuity repair that moves short tails onto long parentless tracks.",
+  "id": "I169",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Composite cleanup/repair post-processing chains combining several steps.",
+  "id": "I170",
+  "public": [
+   "D003",
+   "D005",
+   "D044"
+  ],
+  "hidden": [
+   "W07",
+   "W09",
+   "W11"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Prune isolated nodes with no links.",
+  "id": "I171",
+  "public": [
+   "D009",
+   "D015",
+   "D017",
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Exploit the signed node-count penalty by predicting fewer nodes, or control the node count carefully.",
+  "id": "I172",
+  "public": [
+   "D039",
+   "D064",
+   "D067"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Per-sample count calibration or candidate-count targets that cap detections.",
+  "id": "I173",
+  "public": [
+   "D015"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Peak extraction and NMS in physical space from heatmaps.",
+  "id": "I174",
+  "public": [
+   "D005",
+   "D013",
+   "D023",
+   "D025",
+   "D027"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Merge multi-model detections with deduplication.",
+  "id": "I175",
+  "public": [
+   "D071"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Improve detector calibration and precision to prune junk candidates, including a minimum-size filter.",
+  "id": "I176",
+  "public": [
+   "D052",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Line-fit smoothing of node coordinates along tracks.",
+  "id": "I177",
+  "public": [
+   "D027"
+  ],
+  "hidden": [
+   "W01",
+   "W05",
+   "W12",
+   "W13"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Drift or motion-compensated smoothing of tracks.",
+  "id": "I178",
+  "public": [
+   "D027"
+  ],
+  "hidden": [
+   "W04",
+   "W14"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Write integer rounded coordinates instead of floats.",
+  "id": "I179",
+  "public": [
+   "D038"
+  ],
+  "hidden": [
+   "W08",
+   "W11"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Refine node centres (sub-voxel, learned recentring, affine field, pseudo-label refinement, offsets), rejecting harmful moves.",
+  "id": "I180",
+  "public": [
+   "D009",
+   "D072"
+  ],
+  "hidden": [
+   "W03",
+   "W04",
+   "W08",
+   "W11"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply a constant coordinate shift to match the GT residual.",
+  "id": "I181",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply a one-plane z lift to match the annotation convention.",
+  "id": "I182",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Handle duplicated or frozen frames specially.",
+  "id": "I183",
+  "public": [
+   "D010",
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use Ultrack for linking from segmentation labels, followed by TrackEdit correction.",
+  "id": "I184",
+  "public": [
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use dense open-source tracker outputs with ILP linking.",
+  "id": "I185",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Learned candidate selection with a count estimator and link support.",
+  "id": "I186",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Track-support gate that removes unconfirmed segments in sparse movies.",
+  "id": "I187",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Faint-track recovery from unused detections with a contrast check.",
+  "id": "I188",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Border cleanup of tracks at image edges.",
+  "id": "I189",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "postprocessing",
+  "idea": "ENS6 candidate edge acceptance via a bidirectional softmax.",
+  "id": "I190",
+  "public": [
+   "D021"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 9,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Add missing tracks from a second detector via a geometry GBT, appended without altering the existing graph.",
+  "id": "I191",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Learned graph edits (merge, bridge, cut) via GBMs labelled by metric effect.",
+  "id": "I192",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Graph consolidation stage and final repair block with a learned identity-link model.",
+  "id": "I193",
+  "public": [
+   "D046"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Graph repair with image and motion checks.",
+  "id": "I194",
+  "public": [
+   "D021"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Enforce association consistency using multiple views.",
+  "id": "I195",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Prioritise link accuracy, since an edge counts only when both endpoints match GT.",
+  "id": "I196",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Keep the public pipeline's corrective post-processing stages.",
+  "id": "I197",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Universal plug-in refinement of public notebook outputs.",
+  "id": "I198",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Post-processing tweaks that were flat or non-transferable on the LB, including Optuna tuning and parameter plateaus.",
+  "id": "I199",
+  "public": [
+   "D037",
+   "D055"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Tune post-processing locally, since it transfers to the LB, and keep division creation on.",
+  "id": "I200",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Remove predicted nodes the metric would ignore.",
+  "id": "I201",
+  "public": [
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Calibrate model confidences before blending.",
+  "id": "I202",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Upload and test custom post-processing in the visualizer.",
+  "id": "I203",
+  "public": [
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Augment the final submission with extra rows.",
+  "id": "I204",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Restrict node timepoints to each dataset's real frame count.",
+  "id": "I205",
+  "public": [
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Include nodes and edges for all test datasets with an id column in the submission.",
+  "id": "I206",
+  "public": [
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Classical training-free cell detection: Gaussian/uniform smoothing, downsampling, then percentile or relative-intensity thresholding and local maxima.",
+  "id": "I207",
+  "public": [
+   "D001",
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Frame-to-frame Hungarian/nearest-neighbour linking on physical-unit distances, with gated passes and attention to ambiguous cases.",
+  "id": "I208",
+  "public": [
+   "D001",
+   "D015",
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Build link candidates from motion-projected positions rather than plain nearest neighbour.",
+  "id": "I209",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "inference",
+  "idea": "Use GPU acceleration libraries (cupy/cucim) for 3D processing.",
+  "id": "I210",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Probe the GPU and fall back to CPU when it is incompatible, handling the available timepoints.",
+  "id": "I211",
+  "public": [
+   "D005",
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Choose CPU vs GPU depending on cell count.",
+  "id": "I212",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Set a very high detection threshold to limit false-positive nodes with a poorly calibrated detector.",
+  "id": "I213",
+  "public": [
+   "D003",
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Favour recall by lowering detection thresholds, since over-detection is only mildly penalized.",
+  "id": "I214",
+  "public": [
+   "D023",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Be cautious with recall-oriented loosening, because the dense-label LB penalizes false positives.",
+  "id": "I215",
+  "public": [
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Extract detection centers as local heatmap maxima via NMS with a tuned radius and threshold (and sub-voxel refinement).",
+  "id": "I216",
+  "public": [
+   "D023"
+  ],
+  "hidden": [
+   "W03",
+   "W07",
+   "W13"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Spatial flip/rotation test-time augmentation on detection outputs, averaging views.",
+  "id": "I217",
+  "public": [
+   "D016"
+  ],
+  "hidden": [
+   "W05",
+   "W06",
+   "W07",
+   "W08",
+   "W11"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "inference",
+  "idea": "Apply TTA to the association/edge/link models and repair gate.",
+  "id": "I218",
+  "public": [
+   "D021",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Decode FlowSeg on flipped views independently and merge sinks by consensus.",
+  "id": "I219",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "inference",
+  "idea": "Keep per-volume inference within budget via downsampling and dynamic time budgets so the hidden test set finishes within the 12h limit.",
+  "id": "I220",
+  "public": [
+   "D062",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Process a contiguous block of frames from t=0 so edges between t and t+1 are preserved.",
+  "id": "I221",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Discover test datasets dynamically by globbing at runtime.",
+  "id": "I222",
+  "public": [
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Batch inputs through the UNet to fit GPU memory.",
+  "id": "I223",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Engineering speed-ups: TensorRT, mixed precision, multi-GPU, feature reuse across windows.",
+  "id": "I224",
+  "public": [
+   "D002"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Global ILP linking combining detection, link probabilities and learned division costs, with calibrated edge/appearance costs and candidate gates.",
+  "id": "I225",
+  "public": [
+   "D011"
+  ],
+  "hidden": [
+   "W04",
+   "W10"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Tune ILP costs, thresholds and candidate settings against the competition metric on calibration data.",
+  "id": "I226",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "inference",
+  "idea": "Keep division prediction off by default unless validation shows a gain.",
+  "id": "I227",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Detect frozen frames in the hidden test videos and adapt tracking accordingly.",
+  "id": "I228",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Test-time adaptation: estimate motion, augment and fine-tune online.",
+  "id": "I229",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Further improvements after plateau: watershed instance masks and Trackastra ILP mode.",
+  "id": "I230",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Route each movie to a specific fold checkpoint by a fixed rule.",
+  "id": "I231",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Per-movie density router setting detection threshold and NMS radius.",
+  "id": "I232",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "inference",
+  "idea": "Strict binned seed convergence decoding with probability-ranked NMS.",
+  "id": "I233",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "inference",
+  "idea": "Adaptive down-scaling of volumes based on nearest-neighbour spacing, then rerun detection.",
+  "id": "I234",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "inference",
+  "idea": "Keep x138 repair components and raise its time limit so repair steps aren't skipped.",
+  "id": "I235",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "other",
+  "idea": "Use the tracksdata graph library with ILP solver dependencies and geff output format to represent and evaluate tracking graphs.",
+  "id": "I236",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Keep node count and graph density fixed relative to the anchor configuration, changing only coordinate quality, since recall-heavy changes hurt the score.",
+  "id": "I237",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Tune the config (thresholds, scales, link/gap distances) of an existing public rule-based baseline to raise the LB.",
+  "id": "I238",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Proposed next steps: per-embryo count calibration, multi-frame gap closing with a LAP second pass, LoG blob-scale detection, and a learned 3D U-Net nuclei detector.",
+  "id": "I239",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Have the LLM agent build an interactive 3D visualization dashboard of predictions over time so a human can review cells, links and divisions and suggest fixes.",
+  "id": "I240",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Ask the agent to produce explanatory materials (explanations, code walkthroughs, tutorials with mock evaluation tests) so the human understands and can give targeted suggestions.",
+  "id": "I241",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Address domain shift between own annotations and Kaggle annotations (Ultrack-based, sometimes corners) by letting node positions shift during linking or modelling the annotation location, possibly using Ultrack's pretrained UNet detectors.",
+  "id": "I242",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Diagnose missed edges by splitting them into missing endpoint nodes (detection errors) versus incorrect associations (linking errors), then focus on the dominant one.",
+  "id": "I243",
+  "public": [
+   "D030"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Adjust the metric to tolerate short re-entry events near image boundaries so continuous tracks are not penalized when ground truth splits them.",
+  "id": "I244",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Improve all pipeline stages jointly (detection, linking, post-processing) rather than single-knob changes, which consistently lost on the public stack.",
+  "id": "I245",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Allocate effort between edge Jaccard and division Jaccard based on your own split profile, since the same LB score can hide different profiles.",
+  "id": "I246",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Avoid anchoring on and tuning the public-code sequential baseline pipeline to the public LB, since it risks overfitting and failing on the private set.",
+  "id": "I247",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Weigh optimisation effort by the metric weighting: division Jaccard has only 0.1 weight, so edge accuracy dominates.",
+  "id": "I248",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Alternative strategy: focus on getting division tracks right and pay less attention to matching the node count.",
+  "id": "I249",
+  "public": [
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Placeholder item with no technical content.",
+  "id": "I250",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ }
+]

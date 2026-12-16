@@ -1,0 +1,2211 @@
+[
+ {
+  "component": "data",
+  "idea": "Build a per-target coordinate dictionary from train (and validation) labels by grouping residues by target ID, sorting by residue index, and extracting x/y/z (C1') coordinates, with placeholder values converted to NaN, to serve as the template coordinate library.",
+  "id": "I001",
+  "public": [
+   "D003",
+   "D005",
+   "D015",
+   "D039",
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Filter template candidates by temporal cutoff/release date so only structures released before the query are used, preventing leakage.",
+  "id": "I002",
+  "public": [
+   "D003",
+   "D017",
+   "D021",
+   "D046",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Filter template candidates by length difference from the query before/during alignment.",
+  "id": "I003",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Pool train and validation sequences/labels together as the template bank (and/or training data) for template-based modeling.",
+  "id": "I004",
+  "public": [
+   "D015",
+   "D027",
+   "D029",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Obtain templates from Theo's shared post and feed them into the template-based pipeline.",
+  "id": "I005",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use MMseqs2 to search test sequences against a PDB nucleic acid sequence database (PDB_RNA) to find templates.",
+  "id": "I006",
+  "public": [
+   "D017",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Build template coordinates by parsing mmCIF files for hits, extracting C1' coordinates for aligned residues via the poly_seq_scheme mapping, with modified residues mapped to X.",
+  "id": "I007",
+  "public": [
+   "D017",
+   "D039",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Template-based modeling by pairwise sequence alignment of query against train/validation sequences, retaining top-N hits with identity/score/length filters and transferring coordinates from matched templates.",
+  "id": "I008",
+  "public": [
+   "D033"
+  ],
+  "hidden": [
+   "W05",
+   "W07",
+   "W09",
+   "W12"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "data",
+  "idea": "Keep up to a maximum number of templates per target and store missing coordinates as NULL/NaN.",
+  "id": "I009",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Lower the template identity cutoff to 45% for more partial-homology templates (reverted to 50%).",
+  "id": "I010",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Apply skewness/signed-sqrt scaling and outlier capping to coordinate targets for stable training.",
+  "id": "I011",
+  "public": [
+   "D023",
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use external/additional data: OpenFold3 RNA distillation structures.",
+  "id": "I012",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Update the local structure database with the latest PDB release and use external datasets to expand templates and training data.",
+  "id": "I013",
+  "public": [
+   "D024",
+   "D036",
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use Ribonanza chemical mapping (2A3/DMS) profiles as auxiliary structure-sensitive data, including the full set beyond QUICK_START.",
+  "id": "I014",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use GraphQL to pull metadata for RNA-containing PDB entries to build an extended RNA structure dataset.",
+  "id": "I015",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use only a subset (first 100k rows) of the data files for speed.",
+  "id": "I016",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Build train/validation splits via MMseqs2 30% identity clustering using the oldest temporal cutoff per cluster, with quality filtering and redundancy removal.",
+  "id": "I017",
+  "public": [
+   "D036",
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Map modified nucleotides to canonical A/U/G/C before alignment so more templates match.",
+  "id": "I018",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Handle multi-chain assemblies as one concatenated sequence ordered by stoichiometry, parsing all_sequences FASTA to map chains, and predicting only the listed molecules.",
+  "id": "I019",
+  "public": [
+   "D040",
+   "D042",
+   "D047",
+   "D049",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Analyze sequence length distributions and remove length outliers using the IQR rule.",
+  "id": "I020",
+  "public": [
+   "D041",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use MSA files of related sequences to capture covariation and conservation.",
+  "id": "I021",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use experimental PDB_RNA CIF structures as structural reference data.",
+  "id": "I022",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Remove redundancy in training sequences by selecting one entry per sequence/cluster using resolution and MMseqs2 cluster columns (90% identity).",
+  "id": "I023",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Filter training structures by quality and length: NaN ratio, min/max length, max_len 384, RNA-only monomers up to 1000 nt.",
+  "id": "I024",
+  "public": [
+   "D055"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Use only the first conformer's x_1,y_1,z_1 coordinates as ground truth for training targets.",
+  "id": "I025",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Diversify the five submissions by using multiple different templates (structurally diverse classes) and placing them by quality.",
+  "id": "I026",
+  "public": [
+   "D060",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Build a TBM ranking dataset with TM-score labels for query-template and template-template pairs (CUDA US-align).",
+  "id": "I027",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W04"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "data",
+  "idea": "Geometry-aware gap filling of template-missing residues by interpolating along helical trajectories.",
+  "id": "I028",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "features",
+  "idea": "Template retrieval by global pairwise sequence alignment of query against known/training sequences, ranked by normalized alignment score/similarity, with thresholds (length filter, identity) to pick top template candidates.",
+  "id": "I029",
+  "public": [
+   "D003",
+   "D005",
+   "D009",
+   "D011",
+   "D015",
+   "D021",
+   "D037",
+   "D066",
+   "D070"
+  ],
+  "hidden": [
+   "W01",
+   "W09"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "features",
+  "idea": "Transfer template C1' 3D coordinates onto query residues via the alignment mapping, copying only aligned positions and filling gaps (NaN, interpolation, extrapolation).",
+  "id": "I030",
+  "public": [
+   "D033",
+   "D047",
+   "D061"
+  ],
+  "hidden": [
+   "W06",
+   "W12"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "features",
+  "idea": "Extract per-residue C1' representative coordinates from Protenix atom arrays using centre_atom_mask with fallback, plus sequence truncation to 512.",
+  "id": "I031",
+  "public": [
+   "D001"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "features",
+  "idea": "Multi-chain target segmentation using stoichiometry and all_sequences fields into per-chain residue segments.",
+  "id": "I032",
+  "public": [
+   "D007",
+   "D011",
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Build multi-chain model input by including other chains (RNA/protein), repeating by stoichiometry and subsampling to a token budget.",
+  "id": "I033",
+  "public": [
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Include ligands/proteins as prediction input where supported, but output only RNA.",
+  "id": "I034",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Filter crystallization/buffer artifact ligands via blacklist before injecting ligands into Protenix.",
+  "id": "I035",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "features",
+  "idea": "Use RibonanzaNet (pretrained) as encoder producing sequence/pair embeddings as features for structure prediction.",
+  "id": "I036",
+  "public": [
+   "D004",
+   "D025"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "features",
+  "idea": "Fallback lightweight Transformer encoder with nucleotide embedding if pretrained RibonanzaNet fails.",
+  "id": "I037",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Provide RNA MSAs as model input for evolutionary information (including Protenix/RhoFold+ MSA features, quality and depth-stratified use).",
+  "id": "I038",
+  "public": [
+   "D004",
+   "D014",
+   "D063",
+   "D071"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "features",
+  "idea": "Provide 3D structure templates as additional input to the predictor.",
+  "id": "I039",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use MSA to find homologs then select PDB templates; also MMseqs2 search for templates.",
+  "id": "I040",
+  "public": [
+   "D012",
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Derive per-position conservation scores from MSA.",
+  "id": "I041",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use chemical mapping reactivity profiles as input signal.",
+  "id": "I042",
+  "public": [
+   "D028"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Retrieve templates using character n-gram TF-IDF nearest-neighbour search.",
+  "id": "I043",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use parasail for fast alignment/distance computation.",
+  "id": "I044",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Precompute training features once to speed template search.",
+  "id": "I045",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Filter templates by secondary-structure compatibility (Watson-Crick complementary positions).",
+  "id": "I046",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Augment sequence with ViennaRNA secondary-structure bracket encoding for alignment.",
+  "id": "I047",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "features",
+  "idea": "Compute base pair probability matrices with EternaFold rather than ViennaRNA.",
+  "id": "I048",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "features",
+  "idea": "Template ranking features: sequence similarity, text-embedding similarity of descriptions, protein/DNA/ligand similarity, composition and chain-count features.",
+  "id": "I049",
+  "public": [
+   "D034"
+  ],
+  "hidden": [
+   "W03",
+   "W11"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "features",
+  "idea": "Template scoring with GC/AU content features.",
+  "id": "I050",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Dynamic TBM vs Protenix slot allocation based on best-template quality.",
+  "id": "I051",
+  "public": [
+   "D060"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Build a conventional TBM baseline from a public notebook.",
+  "id": "I052",
+  "public": [
+   "D020"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 20,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Integer/one-hot nucleotide encoding of A,C,G,U (including robust Biostrings encoding for long sequences and 'X' for modified residues).",
+  "id": "I053",
+  "public": [
+   "D017",
+   "D023",
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Per-residue sequence-context features: neighbour nucleotides, relative position, GC content.",
+  "id": "I054",
+  "public": [
+   "D043",
+   "D059",
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Sequence-level composition and length features (GC content, nucleotide frequencies, sequence length).",
+  "id": "I055",
+  "public": [
+   "D041",
+   "D059",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Template-based modeling (TBM): align query to training/validation template structures with global pairwise alignment and transfer template 3D coordinates, with interpolation over gaps; the core non-deep-learning approach.",
+  "id": "I056",
+  "public": [
+   "D002",
+   "D003",
+   "D005",
+   "D013",
+   "D021",
+   "D027",
+   "D029",
+   "D037",
+   "D058",
+   "D065"
+  ],
+  "hidden": [
+   "W01",
+   "W08",
+   "W11"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Advanced TBM template merging/selection/diversification: two-stage weighted merging, secondary-structure-aware substitution matrix alignment, dual alignment configs, learned template scorers (LightGBM, cross-attention TM predictor).",
+  "id": "I057",
+  "public": [
+   "D029"
+  ],
+  "hidden": [
+   "W03",
+   "W04",
+   "W08"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Multi-chain aware template alignment using Hungarian assignment, chain-order robustness, and extension to complexes with proteins/ligands.",
+  "id": "I058",
+  "public": [
+   "D012",
+   "D042"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "Use Protenix (base model) for template-free structure prediction of targets lacking good templates, with RNA MSA.",
+  "id": "I059",
+  "public": [
+   "D001",
+   "D011",
+   "D014",
+   "D019"
+  ],
+  "hidden": [
+   "W01",
+   "W06",
+   "W07"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Protenix with MSA and template inputs enabled, including multi-chain splitting; also 2025 version for complexes with stoichiometry JSON.",
+  "id": "I060",
+  "public": [
+   "D004"
+  ],
+  "hidden": [
+   "W08",
+   "W11"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "Choose among Protenix model variants (base, 2025, multimer, RNA3DB fine-tuned) per sequence type.",
+  "id": "I061",
+  "public": [],
+  "hidden": [
+   "W11",
+   "W12",
+   "W13"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "model",
+  "idea": "Combine TBM with Protenix in a single pipeline / adapt existing predictors with TBM.",
+  "id": "I062",
+  "public": [
+   "D024",
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Run Protenix in MSA and noMSA modes, Kabsch-align and average the outputs.",
+  "id": "I063",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "model",
+  "idea": "Chunk long sequences into overlapping windows, predict, Kabsch-align and blend.",
+  "id": "I064",
+  "public": [
+   "D031"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "RNAPro as the base/refinement model conditioned on template coordinates (TBM or Protenix templates), run per template slot.",
+  "id": "I065",
+  "public": [
+   "D008",
+   "D013"
+  ],
+  "hidden": [
+   "W01",
+   "W06",
+   "W10",
+   "W11",
+   "W12"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Boltz2 as deep-learning structure predictor for shorter sequences.",
+  "id": "I066",
+  "public": [
+   "D013"
+  ],
+  "hidden": [
+   "W01",
+   "W09"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "DRFold2 for short sequences with energy-based ranking.",
+  "id": "I067",
+  "public": [
+   "D045"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune Protenix and RNAPro on competition data restricted to short sequences.",
+  "id": "I068",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "model",
+  "idea": "RhoFold/RhoFold+ pretrained model for direct RNA 3D prediction.",
+  "id": "I069",
+  "public": [
+   "D057",
+   "D063",
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Other state-of-the-art predictors and fragment assembly: AlphaFold3, RoseTTAFold2NA, FARFAR2.",
+  "id": "I070",
+  "public": [
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "VFold-like motif-based TBM using SPOTRNA secondary structures.",
+  "id": "I071",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune RibonanzaNet (pairwise config) with a linear xyz head to regress 3D coordinates.",
+  "id": "I072",
+  "public": [
+   "D025",
+   "D031",
+   "D055",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Sequence-based neural regressors (Bi-LSTM, Bi-GRU) predicting coordinates per residue.",
+  "id": "I073",
+  "public": [
+   "D023",
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Per-residue windowed-feature regression with supervised regressor and linear baseline.",
+  "id": "I074",
+  "public": [
+   "D059",
+   "D069",
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Idealized A-form helix generation as fallback or starting structure.",
+  "id": "I075",
+  "public": [
+   "D021",
+   "D033",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "OffsetMLP to refine per-residue coordinate offsets.",
+  "id": "I076",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Inject BPP matrix into Protenix pair representation via linear and binned embeddings, and BppEmbedder pairformer.",
+  "id": "I077",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Start from public Part 1 notebooks or top solutions adapted to Part 2 data.",
+  "id": "I078",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Develop new modeling strategies beyond existing notebooks.",
+  "id": "I079",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use secondary structure restrictions to constrain predictions (not implemented).",
+  "id": "I080",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune the pretrained RNAPro checkpoint (pretrained on the earlier Stanford RNA 3D Folding data) on this competition's data instead of using it zero-shot.",
+  "id": "I081",
+  "public": [
+   "D008",
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train RNAPro from scratch using only the current competition dataset to enhance TBM predictions.",
+  "id": "I082",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Filter retrieved templates by length ratio and query coverage thresholds, keeping the top 32 for ensembling.",
+  "id": "I083",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use high dropout (0.5) and careful coordinate scaling so predicted structures form a connected backbone path.",
+  "id": "I084",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train the model to predict per-residue 3D coordinates with a dRMAE loss on predicted vs ground-truth coordinates, using cosine LR schedule, gradient clipping and AdamW at lr 3e-4.",
+  "id": "I085",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Build the training set from validation_labels coordinates, skipping residues with missing coordinates, unmatched targets, or out-of-range indices.",
+  "id": "I086",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune the pretrained Protenix checkpoint with BPP conditioning (crop 550, diffusion batch 32, lr 1e-4, EMA 0.995, 4960 steps).",
+  "id": "I087",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Train a cross-attention predictor on template pairs binarized at TM>=0.5, with TM range filtering, negative downsampling and pos_weighted BCE loss.",
+  "id": "I088",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Expand the template pool with Ribonanza templates, post-cutoff PDB entries, and the full PDB-RNA set to improve coverage.",
+  "id": "I089",
+  "public": [
+   "D028"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune Protenix on competition data with a custom differentiable TM-score-like loss and augmentation to improve multi-chain placement (abandoned due to seed variance and catastrophic forgetting).",
+  "id": "I090",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "Apply diversity transforms (hinge, jitter, wiggle) to TBM templates above 50% identity, while running Protenix with multiple seeds for lower-identity targets.",
+  "id": "I091",
+  "public": [
+   "D060"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 16,
+  "also_public": true
+ },
+ {
+  "component": "validation",
+  "idea": "Score predictions locally on the validation set with the official USalign-based TM-score metric (metric.py, permute chains), per target and averaged, to evaluate models/TBM candidates before submission.",
+  "id": "I092",
+  "public": [
+   "D005",
+   "D017",
+   "D026",
+   "D046",
+   "D058",
+   "D063"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "validation",
+  "idea": "Inspect per-target validation TM-scores (distribution) to find failing/weak targets, e.g. low template identity, rather than relying on the mean.",
+  "id": "I093",
+  "public": [
+   "D006",
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Apply a temporal cutoff for template selection during validation (disabled for test), and use a train-only template pool for validation but merged train+validation pool for test submissions.",
+  "id": "I094",
+  "public": [
+   "D011"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "validation",
+  "idea": "Avoid Protenix on sequences in its leakage window (May 29–June 30, 2025) when hill-climbing on validation, using another model there.",
+  "id": "I095",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Run data/tensor diagnostics before training to check balance and outliers.",
+  "id": "I096",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Benchmark progress against RNA-Puzzles papers to understand field challenges.",
+  "id": "I097",
+  "public": [
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Do not use pairwise distance matrix agreement as a validation proxy since it is reflection-invariant and misses handedness errors.",
+  "id": "I098",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Measure structural similarity within a sequence cluster via max all-vs-all TM-score between train entries.",
+  "id": "I099",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate dRMAE on a validation split each epoch and checkpoint the lowest validation loss plus a final checkpoint.",
+  "id": "I100",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use the same alignment-based TM-score for training and validation since no ML model is trained, so no separate CV metric is needed.",
+  "id": "I101",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate models with 5-fold cross-validation.",
+  "id": "I102",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Sanity-check predicted backbones via consecutive residue distances, flagging mean bond length far from 5.9 Å.",
+  "id": "I103",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate BPP calculator quality by checking whether high-BPP pairs are in 3D contact (C1'-C1' <12 Å, separation ≥4).",
+  "id": "I104",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "validation",
+  "idea": "Detect pseudoknots from ground-truth 3D coordinates with biotite to analyze BPP-based model weakness on pseudoknotted targets.",
+  "id": "I105",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "validation",
+  "idea": "Split train/validation by mmseqs cluster (15% held out) with cross-cluster pair constraints and use validation Spearman for early stopping.",
+  "id": "I106",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "validation",
+  "idea": "Rely on RNAPro's internal confidence to handle template quality rather than thresholding templates.",
+  "id": "I107",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "ensembling",
+  "idea": "Submit multiple (five/ten) distinct candidate structures per target in the coordinate slots so best-of-N TM-score can pick the best; generic statement of the multi-prediction format.",
+  "id": "I108",
+  "public": [
+   "D001",
+   "D003",
+   "D033",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Generate five diverse candidates from template-derived structures by perturbation (Gaussian noise on refined templates/helix base, scaled variously) to create diversity.",
+  "id": "I109",
+  "public": [
+   "D007",
+   "D015",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend template-derived structures with random/helix-based structures at fixed weights to create five seeds-varied candidates.",
+  "id": "I110",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fill the five slots with models each built from different templates or alternative conformations, rather than noise on one structure.",
+  "id": "I111",
+  "public": [
+   "D039",
+   "D065",
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Submit identical coordinates in all five slots (no diversity).",
+  "id": "I112",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Combine five predictions with confidence-based ensemble weights to rank candidates.",
+  "id": "I113",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Select the 5 submitted conformations by energy scoring, ranking by deviation from the mean energy.",
+  "id": "I114",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average predictions from LightGBM and XGBoost models (numeric blending of regressors).",
+  "id": "I115",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Generic ensembling of several models, tracking the ensemble size as a benefit source.",
+  "id": "I116",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend candidates by centroid-aligning and averaging structures from different predictors (Boltz-2/TBM, RNAPro/Boltz-2) as extra candidates.",
+  "id": "I117",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Tri-model hybrid candidate pool of TBM, Boltz-2, and RNAPro best predictions.",
+  "id": "I118",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Mix de-novo predictor (Protenix) outputs with template-based outputs across the top-5 slots, with a fixed or heuristic slot allocation across TBM, Protenix and RNAPro.",
+  "id": "I119",
+  "public": [
+   "D014",
+   "D060"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W10",
+   "W11"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "ensembling",
+  "idea": "Allocate slots across methods by sequence length tier, with the length boundary tuned for inference time versus score, and later models overwriting earlier ones.",
+  "id": "I120",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W09"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "ensembling",
+  "idea": "Empirically re-balance slots (TBM down to 1, RNAPro 2, BPP-Protenix more) to raise the leaderboard score.",
+  "id": "I121",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "ensembling",
+  "idea": "Multi-phase pipeline in which RNAPro refinements conditioned on TBM/Protenix templates fill most slots, keeping the best earlier-phase or raw Protenix prediction in the remaining slot.",
+  "id": "I122",
+  "public": [],
+  "hidden": [
+   "W06",
+   "W07"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "ensembling",
+  "idea": "Priority slot filling with fallbacks: RNAPro first, then pre-saved Protenix/TBM backups, then helix fallback.",
+  "id": "I123",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "ensembling",
+  "idea": "Diversify by running the pipeline with and without RNA MSA for Protenix/RNAPro.",
+  "id": "I124",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "ensembling",
+  "idea": "Add DRFold2, Chai and Protenix to increase ensemble coverage (proposed, not implemented).",
+  "id": "I125",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "ensembling",
+  "idea": "Consistency/cluster-based selection among multi-seed Protenix predictions using RMSD (consensus anchor, clustering, ranking with PARSEbp), with a TBM slot guaranteed.",
+  "id": "I126",
+  "public": [],
+  "hidden": [
+   "W12",
+   "W13"
+  ],
+  "best_rank": 16
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Clip predicted coordinates to [-999.999, 9999.999] (and round) before writing the submission to avoid invalid-coordinate failures.",
+  "id": "I127",
+  "public": [
+   "D002",
+   "D007",
+   "D025",
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Check for NaN values and convert them to zero before submitting so scoring does not fail.",
+  "id": "I128",
+  "public": [
+   "D050",
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Submit multiple diverse candidate structures per target, since the metric takes the best TM-score across predictions.",
+  "id": "I129",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Ensure residue numbering matches the reference so residues count as aligned under the stricter TM-score.",
+  "id": "I130",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Handle multi-chain targets by permutation-matching predicted chains to native chains for the best TM-score alignment.",
+  "id": "I131",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Output all chains of the assembly when a template is found for a multi-chain target.",
+  "id": "I132",
+  "public": [
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply adaptive RNA geometric constraints (bond length, i+2 distance, smoothing, self-avoidance) to template/TBM-derived coordinates, with strength scaled by template similarity/confidence.",
+  "id": "I133",
+  "public": [
+   "D007",
+   "D009",
+   "D015",
+   "D037",
+   "D066"
+  ],
+  "hidden": [
+   "W01",
+   "W05",
+   "W06",
+   "W07",
+   "W10"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply adaptive RNA constraints to de novo structures (using the segment map) before use.",
+  "id": "I134",
+  "public": [
+   "D001",
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Apply geometry constraints to all Protenix/Boltz2 predictions for physical validity.",
+  "id": "I135",
+  "public": [
+   "D013"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Do not apply extra constraint/clash correction to Protenix outputs since it degrades them.",
+  "id": "I136",
+  "public": [
+   "D019",
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Generic physics-based/bond-length and clash refinement of predicted coordinates, followed by centering, despiking, and smoothing.",
+  "id": "I137",
+  "public": [
+   "D021",
+   "D029",
+   "D043",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Blend Protenix predictions with TBM outputs and select the final five by ranking/thresholds across sources.",
+  "id": "I138",
+  "public": [
+   "D014"
+  ],
+  "hidden": [
+   "W08",
+   "W09",
+   "W13"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Transfer template coordinates onto the target sequence and interpolate/extrapolate across gaps (with fallbacks such as linear chain, filling chains by copying).",
+  "id": "I139",
+  "public": [
+   "D009",
+   "D017",
+   "D061",
+   "D070"
+  ],
+  "hidden": [
+   "W01",
+   "W08"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Reconstruct 3D coordinates from model outputs (inverting normalization, converting frames to C1', extracting C1' from PDBs).",
+  "id": "I140",
+  "public": [
+   "D023",
+   "D045",
+   "D051",
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Pad or truncate predicted coordinate arrays to match target sequence length.",
+  "id": "I141",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Move neighbouring residues along with base-pair-folded segments after a template-based fold so the structure bends properly.",
+  "id": "I142",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Base-pair attraction forces pulling complementary residues together toward helix geometry.",
+  "id": "I143",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Create diversity among candidates by noise jitter, smoothed noise, hinge rotations, and selective transformations of template-derived structures.",
+  "id": "I144",
+  "public": [
+   "D033",
+   "D043",
+   "D060",
+   "D066"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Ensure predictions are not mirror images and favor right-handed helix geometry.",
+  "id": "I145",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Gradient-based coordinate optimization on the best candidate for short sequences.",
+  "id": "I146",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use a template-style baseline fallback to guarantee a valid submission when model weights are unavailable.",
+  "id": "I147",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Skip Amber relaxation.",
+  "id": "I148",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use the special d0 values for short sequences under 30 nt in TM-score.",
+  "id": "I149",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Slice MSA and template inputs consistently with chunk indices when splitting long sequences for RNAPro.",
+  "id": "I150",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Enforce template diversity across slots via clustering or greedy quality-diversity selection, and select a single template per slot rather than averaging.",
+  "id": "I151",
+  "public": [
+   "D065"
+  ],
+  "hidden": [
+   "W04",
+   "W05"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use per-target wall-clock budgets and save backup submissions so a valid submission exists on timeouts.",
+  "id": "I152",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W12"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Refine TBM predictions with RNAPro using masked templates, each processed independently.",
+  "id": "I153",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 20
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Average candidate structures within 2 Å RMSD after Kabsch alignment.",
+  "id": "I154",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Quality control Protenix outputs by rejecting collapsed samples and padding valid ones.",
+  "id": "I155",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Include ligand information in Protenix only when it helps.",
+  "id": "I156",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use PDB title and release date metadata to filter or annotate templates.",
+  "id": "I157",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Render 3D scatterplots of predicted coordinates as a visual check.",
+  "id": "I158",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Route each target by template quality/availability: poor or no template goes to de-novo Protenix, good templates go to TBM, and Protenix is skipped when enough high-scoring templates exist.",
+  "id": "I159",
+  "public": [
+   "D001",
+   "D011",
+   "D026",
+   "D030",
+   "D060"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "inference",
+  "idea": "Fill the N candidate slots in priority order: template-based first, then Protenix samples, then de-novo fallback.",
+  "id": "I160",
+  "public": [
+   "D001",
+   "D019",
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Chunk long sequences into overlapping windows (about 512 length, 64-192 overlap) with simple stitching/averaging or overwrite of overlaps.",
+  "id": "I161",
+  "public": [
+   "D001",
+   "D019",
+   "D025",
+   "D031",
+   "D053"
+  ],
+  "hidden": [
+   "W01",
+   "W10",
+   "W11"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Chunk long sequences into overlapping windows, align chunks by Kabsch superposition on the overlap, and blend boundaries with smooth weights.",
+  "id": "I162",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W04",
+   "W05",
+   "W12"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "De-novo seeded structure generator (generate_rna_structure) as fallback for empty slots, including multi-seed alternates.",
+  "id": "I163",
+  "public": [
+   "D001",
+   "D011",
+   "D015",
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use multiple predictions per target to capture different conformational states and to maximize best-of-5 scoring; five slots required by the metric.",
+  "id": "I164",
+  "public": [
+   "D002",
+   "D003",
+   "D027",
+   "D046",
+   "D064",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Prepare/precompute templates in a separate step or database ahead of inference.",
+  "id": "I165",
+  "public": [
+   "D004",
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run RNAPro inference with a TBM-derived template input (RNAPro refinement of TBM/Protenix predictions with MSA and RibonanzaNet2, many cycles/steps).",
+  "id": "I166",
+  "public": [
+   "D005",
+   "D008"
+  ],
+  "hidden": [
+   "W03",
+   "W06",
+   "W07",
+   "W09",
+   "W10",
+   "W12"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "Template search via MMseqs2 or sequence alignment against training structures to find templates.",
+  "id": "I167",
+  "public": [
+   "D006",
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Find templates by functional similarity when sequence search fails.",
+  "id": "I168",
+  "public": [
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Template-based modeling: transfer coordinates from the best-matching training structures to the query via sequence alignment, with interpolation across gaps and confidence weighting.",
+  "id": "I169",
+  "public": [
+   "D007",
+   "D009",
+   "D015",
+   "D019",
+   "D020",
+   "D026",
+   "D027",
+   "D039",
+   "D047"
+  ],
+  "hidden": [
+   "W04",
+   "W09",
+   "W10"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "inference",
+  "idea": "TBM diversification via structural perturbations: hinge rotation, inter-chain jitter, and smooth low-frequency wiggle.",
+  "id": "I170",
+  "public": [
+   "D007"
+  ],
+  "hidden": [
+   "W06",
+   "W07",
+   "W09"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Generate five diverse predictions by adding similarity-scaled Gaussian noise to template-based or base structures, using top-5 templates.",
+  "id": "I171",
+  "public": [
+   "D009",
+   "D025",
+   "D029",
+   "D033",
+   "D037",
+   "D066"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "inference",
+  "idea": "Multi-chain handling: split chains using stoichiometry and map each to its template or entity separately.",
+  "id": "I172",
+  "public": [
+   "D009",
+   "D070"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "inference",
+  "idea": "Tiered fallbacks when models are unavailable or fail: hinge/jitter variants, straight-line or helical placeholder geometry, random coordinates.",
+  "id": "I173",
+  "public": [
+   "D013",
+   "D037",
+   "D051",
+   "D066",
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run Protenix v1 pretrained inference (sequence-only or with MSA/co-folded partners) to produce structures.",
+  "id": "I174",
+  "public": [
+   "D014",
+   "D036",
+   "D051",
+   "D053",
+   "D068"
+  ],
+  "hidden": [
+   "W03",
+   "W04",
+   "W05",
+   "W07",
+   "W11",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "inference",
+  "idea": "Make stochastic inference reproducible via fixed seeds, deterministic kernels, or choosing best of reruns.",
+  "id": "I175",
+  "public": [
+   "D016",
+   "D048",
+   "D053"
+  ],
+  "hidden": [
+   "W05",
+   "W08"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "inference",
+  "idea": "Keep runtime and memory within limits: parallel GPUs, bin-packing, skipping very long sequences, memory-leak checks, precision.",
+  "id": "I176",
+  "public": [
+   "D016",
+   "D030",
+   "D045",
+   "D050"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W05",
+   "W06",
+   "W07",
+   "W08"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Pure TBM as the primary method; hybrid with RNAPro may lower the score.",
+  "id": "I177",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Length-adaptive slot allocation between TBM and model predictions.",
+  "id": "I178",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W05",
+   "W09"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "inference",
+  "idea": "Extend Protenix token limit and handle long sequences with dynamic chunk size and per-chain windows or cropping.",
+  "id": "I179",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W03",
+   "W08"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "inference",
+  "idea": "Use model-based ensembles: DRfold2 conformations, dropout ensembles, repeats, TTA, RhoFold+.",
+  "id": "I180",
+  "public": [
+   "D031",
+   "D045",
+   "D051",
+   "D057",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Predict test coordinates with a trained regression model using the fitted imputer and scaler.",
+  "id": "I181",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Always generate Protenix samples explicitly rather than skipping them, and keep the raw Protenix prediction as a slot without refinement.",
+  "id": "I182",
+  "public": [],
+  "hidden": [
+   "W06",
+   "W10"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "other",
+  "idea": "Use template-based modeling (TBM) with provided 3D templates as a baseline, then add geometric refinement to improve TM-score.",
+  "id": "I183",
+  "public": [
+   "D028",
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Select among simpler public TBM variants (primary chain) for the final submission, since the elaborate primary plus side chain search generalised poorly on the leaderboard.",
+  "id": "I184",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "other",
+  "idea": "Build on provided TBM, RNAPro and Protenix solutions, extending them to handle proteins, DNA, ligands, multiple chains and long sequences in Part 2.",
+  "id": "I185",
+  "public": [
+   "D012"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Query LLMs (via Kaggle API or attached models) to exploit memorized scientific literature and database knowledge.",
+  "id": "I186",
+  "public": [
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Fall back to a noisy linear chain structure when the model fails so every target gets five predictions.",
+  "id": "I187",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Ensure notebooks are robust and reproducible, running successfully on rerun and using fixed random seeds with deterministic cuDNN.",
+  "id": "I188",
+  "public": [
+   "D016",
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Prioritise stability, generalisation and physical structural integrity over raw leaderboard accuracy when choosing architecture and training setup.",
+  "id": "I189",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ }
+]

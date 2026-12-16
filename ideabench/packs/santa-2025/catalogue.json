@@ -1,0 +1,2646 @@
+[
+ {
+  "component": "data",
+  "idea": "Start optimization from an existing prior best submission file, copying it as the initial solution before further editing or annealing.",
+  "id": "I001",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Exploit the tree shape's geometry and rotation symmetry (about 30-degree slope, layer spacing ~0.20) by choosing rotations so trees interlock densely.",
+  "id": "I002",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use the exact tree polygon from the Getting Started notebook as a fixed shape and tune only each tree's x, y and rotation angle.",
+  "id": "I003",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Build hand-crafted tile patterns with varied density, aspect ratio, tree angles and base shape as starting configurations for large N.",
+  "id": "I004",
+  "public": [
+   "D068"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 8,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Construct an n-tree starting configuration by adding an extra tree at the bottom-right-most position of a loosened (n-1)-tree packing, creating an initial overlap to be resolved.",
+  "id": "I005",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "features",
+  "idea": "Represent each tree as a fixed 15-vertex polygon template, rotated by angle and translated to its center, so geometry (overlap, bounding box) uses the exact outline.",
+  "id": "I006",
+  "public": [
+   "D007",
+   "D009",
+   "D011",
+   "D013",
+   "D019",
+   "D029",
+   "D035",
+   "D039",
+   "D043",
+   "D049",
+   "D051",
+   "D053",
+   "D059",
+   "D061",
+   "D065",
+   "D067",
+   "D069",
+   "D071",
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Represent the tree as a 15-vertex polygon with high-precision Decimal arithmetic and large coordinate scaling (1e15/1e18) for exact geometry.",
+  "id": "I007",
+  "public": [
+   "D001",
+   "D027",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Get the exact tree area from the metric notebook's ChristmasTree polygon area divided by scale_factor squared instead of hard-coding.",
+  "id": "I008",
+  "public": [
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Incremental collision checking: after moving one tree, only recheck it against the other N-1 trees.",
+  "id": "I009",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Score a layout by the side of the square bounding box of the union of tree polygons (side^2/n per group).",
+  "id": "I010",
+  "public": [
+   "D033",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use periodic lattice tiling for the interior of large-n packings and optimize irregular boundary regions separately.",
+  "id": "I011",
+  "public": [
+   "D038",
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Lattice-based packing with two base vectors, optimizing lattice parameters (shear, stretch, rotation, translation) for densest infinite lattice, including non-square 2-tree tilings and aligning lattice separation lines with box walls.",
+  "id": "I012",
+  "public": [
+   "D082"
+  ],
+  "hidden": [
+   "W09",
+   "W10",
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "features",
+  "idea": "Compute pairwise interlock geometry of tree pairs and pick the best pair arrangement as a building block; use k-mers as building blocks on a lattice.",
+  "id": "I013",
+  "public": [
+   "D051",
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Generate a dense block of trees as the core starting structure, or a square-based regular tiling treated as a rigid object extended with extra trees.",
+  "id": "I014",
+  "public": [
+   "D057"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "features",
+  "idea": "Greedy placement with finer position/angle resolution followed by fast local optimization for high tree counts.",
+  "id": "I015",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Embed tree placements in foundation model representation space and search templates maximizing a descriptor objective.",
+  "id": "I016",
+  "public": [
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Experiment with different feature representations as inputs to the RL setup.",
+  "id": "I017",
+  "public": [
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Enforce 180° rotational symmetry for even N by optimizing half the trees in a GA and generating the rest by rotation.",
+  "id": "I018",
+  "public": [
+   "D018"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Initial solution as a periodic dense tiling with fixed height set to current side minus epsilon to repack the same N trees in a smaller square.",
+  "id": "I019",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "features",
+  "idea": "Seed N-1 and N+1 solutions by removing or adding a tree to an N solution for beam search and ILS.",
+  "id": "I020",
+  "public": [
+   "D049"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Fast collision severity kernel using SAT with convex decomposition into 4 parts, precomputed projection lookup tables per angle bin, and AABB early rejects.",
+  "id": "I021",
+  "public": [],
+  "hidden": [
+   "W07",
+   "W11"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "features",
+  "idea": "Collision severity as L1-summed SAT penetration-depth deficit over overlapping part pairs with eps_gap margin.",
+  "id": "I022",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "features",
+  "idea": "Use Spyrrow/Sparrow strip-packing optimization with multiple seeds to pre-optimize small N placements.",
+  "id": "I023",
+  "public": [
+   "D053"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 12,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Represent each tree as a fixed 15-vertex polygon, rotated about origin and translated to its center, with geometry (bounding box/overlap) computed from the polygons.",
+  "id": "I024",
+  "public": [
+   "D003",
+   "D025",
+   "D047",
+   "D055",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Overlap check via bounding-box prefilter followed by separating-axis test on polygon edge normals.",
+  "id": "I025",
+  "public": [
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Score a packing by the side of the smallest axis-aligned square containing all tree vertices.",
+  "id": "I026",
+  "public": [
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Alternating-row interlocking layout: even rows at 0°, odd rows rotated 180° with half-width offset, parameterized by trees per even/odd row and fixed vertical steps.",
+  "id": "I027",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Enforce symmetry constraints (180° centrosymmetric for even N, 4-way for N divisible by 4) to shrink the search space and get strong seeds.",
+  "id": "I028",
+  "public": [
+   "D018"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "90° rotational symmetry as an alternative initial-solution constraint (not optimal).",
+  "id": "I029",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Use asymmetric unconstrained packings for most small N, since they beat symmetric patterns.",
+  "id": "I030",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Lattice/tessellated crystal packings for large N (ordered layout from interlocked tree pairs), with manual refinement and lattice-based seeds, mixing in some asymmetric edge trees.",
+  "id": "I031",
+  "public": [
+   "D018",
+   "D046",
+   "D065",
+   "D068",
+   "D075"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Choose layout type per N (ordered vs chaotic/amorphous, SA for small N and lattice for large N), selecting whichever yields smaller bounding square.",
+  "id": "I032",
+  "public": [
+   "D046",
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use explicit structured/construction-based modeling rather than letting iterative optimizers discover order; avoid naive tessellations that are far from compact.",
+  "id": "I033",
+  "public": [
+   "D038",
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use Sparrow/spyrrow optimizer for packing (small N irregular packings, many runs for variance, strip height/width choice).",
+  "id": "I034",
+  "public": [
+   "D053",
+   "D085"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "Modify Sparrow to minimize square bounding box area with warm starts, and pack around a large merged fixed block to stay under the object limit.",
+  "id": "I035",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "model",
+  "idea": "Plain simulated annealing with random starts and move set (flip, coarse/fine x/y/angle moves), also refining pre-optimized solutions.",
+  "id": "I036",
+  "public": [
+   "D089"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "model",
+  "idea": "Grid-size transition: add a tree in the middle next to an isolated 45° tree, expand corners, keep tight edge lattice with relaxed interior, then SA.",
+  "id": "I037",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Learned policies for move selection: GNN trained on SA teacher, or RL agent with image/keypoint observations.",
+  "id": "I038",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Greedy placement with backtracking as input solution source.",
+  "id": "I039",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Population-based/evolutionary methods: genetic algorithm with island ring topology, population annealing/tournament selection, memetic algorithm for aspect-ratio perturbation.",
+  "id": "I040",
+  "public": [
+   "D022"
+  ],
+  "hidden": [
+   "W01",
+   "W08",
+   "W09"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Soft-constraint SA with overlap penalty weight lambda increased over schedule, in fixed-container feasibility mode.",
+  "id": "I041",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "model",
+  "idea": "Lattice potential from an optimized dimer lattice added to the solver, turned off mid-schedule; anneal lattice parameters and grid dimensions for lattice-friendly N.",
+  "id": "I042",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "model",
+  "idea": "Replica exchange sampling for small N to escape ordered/disordered traps.",
+  "id": "I043",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "model",
+  "idea": "Soft center-aware orientation bias penalty pushing rotations toward a dominant angle.",
+  "id": "I044",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "SA variant with gravity-like pull toward the center to favor compact configurations.",
+  "id": "I045",
+  "public": [
+   "D007"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 15,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Implement the SA hot loop in a compiled/accelerated language (C++, Rust, numba) for much higher iteration throughput, with incremental energy updates and lean geometry.",
+  "id": "I046",
+  "public": [
+   "D002",
+   "D018"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Geometric/exponential cooling schedule with high initial temperature for exploration and low final temperature for fine-tuning.",
+  "id": "I047",
+  "public": [
+   "D002",
+   "D003",
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Three-phase temperature schedule (fast exponential, long linear critical phase, final exponential refinement).",
+  "id": "I048",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Diverse neighborhood move types for SA on single trees (translations of various scales, rotations, shrink toward center, Gaussian perturbations, swaps).",
+  "id": "I049",
+  "public": [
+   "D002",
+   "D003",
+   "D062"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Multi-restart SA from fresh or seeded starts with different seeds/rotations, keeping the best result, including parallel generation of attempts and retry loops.",
+  "id": "I050",
+  "public": [
+   "D003",
+   "D025",
+   "D031",
+   "D035",
+   "D069",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Coarse-to-fine budget allocation: short passes over many configurations, escalating time only for promising ones.",
+  "id": "I051",
+  "public": [
+   "D005",
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Exhaustive search over row-count pairs (n_even, n_odd) for lattice-like arrangements.",
+  "id": "I052",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Time-budgeted outer loop over group sizes n and parameters r, running an external optimizer (bbox3) with rotating configurations, greedily accepting improvements.",
+  "id": "I053",
+  "public": [
+   "D013",
+   "D015",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Enforce symmetry constraints in the search (symmetric vs asymmetric packings).",
+  "id": "I054",
+  "public": [
+   "D014",
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Parallelize optimization across tree-count groups/configurations (OpenMP, process pools) with checkpointing and back-propagation of improvements.",
+  "id": "I055",
+  "public": [
+   "D029",
+   "D043",
+   "D045",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Deterministic fast RNG (splitmix64) to drive stochastic moves.",
+  "id": "I056",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Generic SA over tree positions and rotations to reduce the bounding box per configuration, with iteration count tuned to budget and good initial solution.",
+  "id": "I057",
+  "public": [
+   "D031",
+   "D052",
+   "D063",
+   "D065",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Learned/heuristic move-selection policy and amplified trial moves on selected trees in SA to raise improvement rate.",
+  "id": "I058",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Restrict or fix motion of selected trees, or degrees of freedom/initial layout, to control crushing and shrink the search space.",
+  "id": "I059",
+  "public": [
+   "D032",
+   "D052"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "High-precision Decimal arithmetic for coordinates and angles.",
+  "id": "I060",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Learn packing from physical arrangements or shaking simulation, using reinforcement learning (GRPO, reward shaping).",
+  "id": "I061",
+  "public": [
+   "D036",
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "SA on a metamodel built from block subsets, and block moves of tree groups.",
+  "id": "I062",
+  "public": [
+   "D041",
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Alternate SA with outer_chain refinement or boundary-tree optimization each cycle.",
+  "id": "I063",
+  "public": [
+   "D045",
+   "D063",
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Modified SA objectives: add convex hull area, gravity/centroid distance, or soft collision penalty, or use side length directly.",
+  "id": "I064",
+  "public": [
+   "D052",
+   "D074"
+  ],
+  "hidden": [
+   "W02",
+   "W11"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Run Sparrow optimizer with multiple seeds and long runs, adapting it to square packing (strip height reduction, joint width/height minimization), plus small SA refinement.",
+  "id": "I065",
+  "public": [
+   "D053",
+   "D062"
+  ],
+  "hidden": [
+   "W03",
+   "W09"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Backward propagation: reuse the N-tree solution's subset to improve the N-1 configuration.",
+  "id": "I066",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Optimize lattice vectors (compression, shear, translation, rotation) for lattice-based packings.",
+  "id": "I067",
+  "public": [
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Hybrid GA+SA and evolutionary search with mutation/crossover, island populations, diversity-based survival, and GPU LBFGS relaxation; ES noted as uncompetitive.",
+  "id": "I068",
+  "public": [
+   "D094"
+  ],
+  "hidden": [
+   "W01",
+   "W08"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "High-temperature chaos perturbations (shake, rotate, teleport) to escape local minima.",
+  "id": "I069",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Large-neighborhood search: destroy a cluster of trees, re-place them via sampling and clique search, re-tighten with SA; with beam search and iterated local search variants.",
+  "id": "I070",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Boundary-shrinking SA with diffusion, group-based transitions, and local freezing.",
+  "id": "I071",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "Parallel tempering with several SA replicas at different temperatures.",
+  "id": "I072",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "Low-discrepancy Sobol seeding with hard-core thinning and container growth on failure.",
+  "id": "I073",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "Shrink-and-separate loop with guided local search weights and multi-family candidate transforms.",
+  "id": "I074",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "Grand canonical basin hopping and pools of sub-optimal diverse solutions, seeding N from N±1.",
+  "id": "I075",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "training",
+  "idea": "Aspect-ratio perturbation with memetic algorithm before SA.",
+  "id": "I076",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "training",
+  "idea": "Modify Sparrow explore phase with clump swaps, edge-tree moves and cluster scrambling; per-N hyperparameter tuning and N-scaled initialization.",
+  "id": "I077",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W10",
+   "W11"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Construct n-tree packing from (n-1) packing by loosening coordinates, multi-start with different seeds and factors, cull unresolved runs.",
+  "id": "I078",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "training",
+  "idea": "Apply both local Gaussian translation/rotation moves and global translation/rotation moves to all trees simultaneously, with global move magnitude set by initial solution parameters, since global moves better resolve long-range imbalances than teleport or outer-shell flow moves.",
+  "id": "I079",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "validation",
+  "idea": "Exact custom polygon overlap test using bounding-box early rejection, point-in-polygon and segment-intersection checks on the tree outline.",
+  "id": "I080",
+  "public": [
+   "D003",
+   "D045",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Cheap bbox-based score estimate used to screen candidates, skipping expensive fix/overlap validation unless the estimate beats best by a margin.",
+  "id": "I081",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Score and validate the full submission at the end and record snapshots of accepted improvements.",
+  "id": "I082",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Pairwise exact overlap test with bbox disjoint skip, proper edge crossing and point-in-polygon containment with tolerance.",
+  "id": "I083",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Score configuration as bounding-square side squared (divided by n, summed over n) and reject configurations failing the overlap check.",
+  "id": "I084",
+  "public": [
+   "D007",
+   "D009",
+   "D011",
+   "D015",
+   "D019",
+   "D033",
+   "D035",
+   "D043",
+   "D047",
+   "D050",
+   "D051",
+   "D055",
+   "D061",
+   "D067",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Fast Shapely-free scoring using bounding-square objective over rotated polygon vertices for tight-loop evaluation.",
+  "id": "I085",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Run slow exact Shapely overlap audit only when a candidate improves the score, rejecting improvements that create overlaps.",
+  "id": "I086",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compute theoretical lower bound on total score as 200 × single-tree area to benchmark closeness to optimal.",
+  "id": "I087",
+  "public": [
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Shapely overlap check with fallback to baseline solution for sizes with overlap, skipping polygon test when centers are far apart.",
+  "id": "I088",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Track best bounding side per tree count during backward pass to choose configuration to propagate.",
+  "id": "I089",
+  "public": [
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Collision detection to highlight/raise errors for overlapping trees before using or submitting the layout.",
+  "id": "I090",
+  "public": [
+   "D026",
+   "D039",
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Overlap check using Shapely polygons with STRtree spatial index, flagging intersecting pairs.",
+  "id": "I091",
+  "public": [
+   "D027",
+   "D050",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Treat touching boundaries as non-overlapping; flag collision only when polygons intersect beyond touching.",
+  "id": "I092",
+  "public": [
+   "D029",
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use high-precision Decimal arithmetic with coordinates scaled by 1e18 for polygon, overlap and bounding-box computations.",
+  "id": "I093",
+  "public": [
+   "D037",
+   "D047",
+   "D048",
+   "D051",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compute score before and after each change to confirm improvement before keeping the edit.",
+  "id": "I094",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Focus optimization on subsets of n while using public best solutions for the rest, tracking per-group sums.",
+  "id": "I095",
+  "public": [
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Recompute full score of two candidate solutions and keep the lower-scoring one.",
+  "id": "I096",
+  "public": [
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Exact overlap detection via Separating Axis Theorem.",
+  "id": "I097",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Validate packing by comparing union area with sum of individual tree areas.",
+  "id": "I098",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Baseline run of optimizer with short configuration to get an initial score.",
+  "id": "I099",
+  "public": [
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use polygon-based intersection on actual tree shapes rather than bounding-box tests.",
+  "id": "I100",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Caveat: Decimal coordinates passed to Shapely are converted to double, so precision must be handled before conversion.",
+  "id": "I101",
+  "public": [
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Diversity-preserving beam search deduplication using bottleneck distance with max-flow matching.",
+  "id": "I102",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "validation",
+  "idea": "Two-stage successive-halving tournaments: calibration then main, down to 16 finalists.",
+  "id": "I103",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "ensembling",
+  "idea": "Merge multiple candidate submission CSVs (public, own, team, or post-competition community) by taking the best (smallest bounding square) configuration for each n, used as ensemble/baseline.",
+  "id": "I104",
+  "public": [
+   "D023",
+   "D031",
+   "D035",
+   "D041",
+   "D043",
+   "D045",
+   "D048",
+   "D059",
+   "D060",
+   "D061",
+   "D070",
+   "D071",
+   "D075",
+   "D085",
+   "D086"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "ensembling",
+  "idea": "Pick the single best whole submission file (lowest total score, valid, non-overlapping) as the starting solution, and only accept new results that improve over it.",
+  "id": "I105",
+  "public": [
+   "D047",
+   "D063",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Fallback merging: use main submission per n but substitute the configuration from a known-good file when overlap validation fails.",
+  "id": "I106",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Derive candidate for N from the N+1 (or N-1) packing by removing a tree, keeping the better; includes maintaining lineage seeds per N.",
+  "id": "I107",
+  "public": [
+   "D037"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "ensembling",
+  "idea": "Run simulated annealing with multiple seeds/instances and select the best, including population/tournament selection schemes.",
+  "id": "I108",
+  "public": [
+   "D002"
+  ],
+  "hidden": [
+   "W08",
+   "W10"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "ensembling",
+  "idea": "Combine k-mers/dimers into lattice tessellations based on patterns from good solutions.",
+  "id": "I109",
+  "public": [
+   "D068",
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Distributed notebooks per N sharing results via Slack so team can merge best layouts.",
+  "id": "I110",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble of simulated annealing and greedy backtracking strategies as in a public notebook.",
+  "id": "I111",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Score each configuration by the bounding square side (squared, divided by n) computed from placed tree polygons, and keep the smallest.",
+  "id": "I112",
+  "public": [
+   "D001",
+   "D039",
+   "D055",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Accept a candidate layout per n only if it strictly improves the side length/score (with epsilon tolerance), merging into the best submission per n.",
+  "id": "I113",
+  "public": [
+   "D017",
+   "D029",
+   "D033",
+   "D037",
+   "D043",
+   "D053",
+   "D055",
+   "D069",
+   "D070",
+   "D071",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Write submission coordinates rounded to 6 decimals with 's' prefix.",
+  "id": "I114",
+  "public": [
+   "D001",
+   "D009",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use high-precision output/scaling (Decimal, 18-digit, large scale factors) to avoid rounding-induced overlaps or precision loss.",
+  "id": "I115",
+  "public": [
+   "D029",
+   "D039",
+   "D048",
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Wrap angles modulo 360 and clamp coordinates within bounds before writing; restore best file as final.",
+  "id": "I116",
+  "public": [
+   "D013",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Track the best state visited, and roll back to best-known submission when runs fail, worsen, or overlap.",
+  "id": "I117",
+  "public": [
+   "D002",
+   "D003",
+   "D013",
+   "D063",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Repair overlapping n-configurations by replacing only failed n groups with those from a known-valid baseline submission.",
+  "id": "I118",
+  "public": [
+   "D005",
+   "D007",
+   "D011",
+   "D027",
+   "D041",
+   "D051",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Repeatedly run external bbox3 optimizer on selected groups/random params, rescoring and keeping improvements.",
+  "id": "I119",
+  "public": [
+   "D013",
+   "D057",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Fine-tune tree rotation angles in a fine-grained search to shrink bounding square.",
+  "id": "I120",
+  "public": [
+   "D005",
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Reorient packed configuration (fix_direction) and rescore bounding box.",
+  "id": "I121",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Manual repositioning of trees in an interactive editor using visual cues to resolve overlaps and shrink the box.",
+  "id": "I122",
+  "public": [
+   "D010",
+   "D026",
+   "D041",
+   "D054",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Push trees away from bounding-box walls/extremal trees inward to shrink the square.",
+  "id": "I123",
+  "public": [
+   "D007",
+   "D062",
+   "D081",
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Physics-based relaxation/squeeze of lattice packings accepting slight overlaps then checking for improvement.",
+  "id": "I124",
+  "public": [
+   "D008",
+   "D034",
+   "D074"
+  ],
+  "hidden": [
+   "W01",
+   "W08"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Small local refinements of near-symmetric configurations (corner nudges) with tiny gains.",
+  "id": "I125",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Enforce minimum non-overlap gap with color-coded collision feedback.",
+  "id": "I126",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Deletion cascade: derive n-1 configuration from n by removing the tree that most shrinks the bounding square.",
+  "id": "I127",
+  "public": [
+   "D017",
+   "D019",
+   "D023",
+   "D025",
+   "D037",
+   "D055",
+   "D058",
+   "D071"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Alternate annealing with guided-refinement method, feeding outputs to each other.",
+  "id": "I128",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Re-optimize small configurations with parallel SA plus grid seeding.",
+  "id": "I129",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Squeeze and clean numerical issues to match the official checker.",
+  "id": "I130",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Greedy compaction: pull trees toward a corner or neighbors and check bounding square shrink.",
+  "id": "I131",
+  "public": [
+   "D033",
+   "D045",
+   "D058",
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Tile smaller solution into a grid for larger n.",
+  "id": "I132",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Replace ordered white-space-heavy layouts for large N with optimized chaotic solutions.",
+  "id": "I133",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Free-area/protrusion removal and reinsertion of trees at better positions.",
+  "id": "I134",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Translation-based improvement shifting whole configurations or subsets.",
+  "id": "I135",
+  "public": [
+   "D045",
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Place leftover trees beside the dense block in free space.",
+  "id": "I136",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Rotate entire solution by tiny optimized angle to shrink bounding box.",
+  "id": "I137",
+  "public": [
+   "D058",
+   "D063",
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Greedy local search per tree with translations and rotations, accepting collision-free shrinking moves; push compression in diagonal directions.",
+  "id": "I138",
+  "public": [
+   "D049"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Simulated annealing with small random moves and Metropolis acceptance on bounding square.",
+  "id": "I139",
+  "public": [
+   "D054",
+   "D083"
+  ],
+  "hidden": [
+   "W03",
+   "W06",
+   "W11",
+   "W12",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Use Sparrow outputs converted to real coordinates and merged into submission.",
+  "id": "I140",
+  "public": [
+   "D053"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Recompute square side from placed trees and drop overlapping trees.",
+  "id": "I141",
+  "public": [
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Lattice packing with binary search for tight row offsets of up/inverted trees.",
+  "id": "I142",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Lattice packing parameter search (ternary search) for near-square box.",
+  "id": "I143",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Imperfect lattices plus greedy edge void filling, mixed lattices, loose trees, or locally modified lattices with defects.",
+  "id": "I144",
+  "public": [
+   "D041",
+   "D068",
+   "D082",
+   "D089",
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Capsule/ellipsoid collision proxies instead of inscribed circles.",
+  "id": "I145",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Constrain loosen/tighten phases so height never exceeds initial.",
+  "id": "I146",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Remove low-density subset of trees and refill region with spyrrow, using exact outline of region.",
+  "id": "I147",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Billiard algorithm with perturbations to shrink bounding square.",
+  "id": "I148",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Fix hooking collisions after expansion by moving trees forward by eps fractions.",
+  "id": "I149",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "inference",
+  "idea": "Sample tree rotation angles biased by abs(sin(2*angle)) to favor corner-filling orientations.",
+  "id": "I150",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Incrementally build n-tree packings from the (n-1) packing by adding trees with collision rejection.",
+  "id": "I151",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Solve all n from 1 to 200 independently in parallel (OpenMP or worker processes).",
+  "id": "I152",
+  "public": [
+   "D003",
+   "D009",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Iterative driver loop that reruns the optimizer on its own output until the score stops improving or time runs out.",
+  "id": "I153",
+  "public": [
+   "D003",
+   "D031",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Parallel randomized search with OpenMP and per-thread RNGs.",
+  "id": "I154",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Warm-start from an existing submission (and bbox3 binary) and refine it instead of starting from scratch.",
+  "id": "I155",
+  "public": [
+   "D013",
+   "D021",
+   "D031",
+   "D063",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Manually fine-tune tree positions and rotations in an interactive editor using real-time score feedback.",
+  "id": "I156",
+  "public": [
+   "D015",
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Optimize a single selected n-group at a time, independently of others.",
+  "id": "I157",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Simulated annealing over tree positions and rotations with cooling schedule to minimize the bounding square side.",
+  "id": "I158",
+  "public": [
+   "D017",
+   "D025",
+   "D029",
+   "D073",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Rotate all trees in a grid unit cell by the same angle simultaneously as one move.",
+  "id": "I159",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Lattice/grid packing: enumerate all viable grid sizes, pick the best candidate per n by bounding side, and add extra trees along edges for non-multiple counts.",
+  "id": "I160",
+  "public": [
+   "D017",
+   "D068",
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Choose the best-scoring method per N between symmetric and asymmetric solutions.",
+  "id": "I161",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Serialize submission with 's'-prefixed high-precision string values.",
+  "id": "I162",
+  "public": [
+   "D019",
+   "D039",
+   "D045",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Translation-based moves: duplicate a tree group and translate copies by varying steps to find interlocking arrangements.",
+  "id": "I163",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use high-precision Decimal arithmetic and exact Shapely polygon geometry for tree shape, bounds and overlaps.",
+  "id": "I164",
+  "public": [
+   "D025",
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Shake the packing with small random perturbations, accepting only improvements.",
+  "id": "I165",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Incremental bounding envelope update by replacing a single tree's bounds.",
+  "id": "I166",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Allocate optimization time to high-contribution n and cache good sub-configurations.",
+  "id": "I167",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Tile larger-N solutions by copying and translating smaller-N packings with shorter-than-box translation vectors.",
+  "id": "I168",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Derive n-1 packings from n by removing the tree giving smallest bounding side, going from 200 down, keeping only if better.",
+  "id": "I169",
+  "public": [
+   "D049"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "inference",
+  "idea": "Precise alignment of trees is required for tight layouts.",
+  "id": "I170",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Alternate tree rotations (about 168 and 338 degrees) when stacking columns for interlocking tiers.",
+  "id": "I171",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run bbox3 optimizer binary in full mode with long time budget on baseline submission.",
+  "id": "I172",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use LLM-based tree search/program synthesis or generative AI code as starting points.",
+  "id": "I173",
+  "public": [
+   "D083",
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Chain templates to build up tree placements.",
+  "id": "I174",
+  "public": [
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Implement the search in Rust, exposed via maturin or compiled in Kaggle notebooks via rustup.",
+  "id": "I175",
+  "public": [
+   "D096"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Hybrid layouts for large N: tiling core with peripheral isolated trees, placed using the Sparrow tool.",
+  "id": "I176",
+  "public": [],
+  "hidden": [
+   "W06",
+   "W12"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "other",
+  "idea": "Handle floating-point precision with high-precision Decimal arithmetic and large scale factors (1e18) so overlap and bounding-box checks match the official metric",
+  "id": "I177",
+  "public": [
+   "D002",
+   "D019",
+   "D031",
+   "D059",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Start from a baseline/best public submission and iteratively improve it, reverting to best on regression",
+  "id": "I178",
+  "public": [
+   "D005",
+   "D062",
+   "D089",
+   "D095"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "other",
+  "idea": "Fixed wall-clock time budget tracking",
+  "id": "I179",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Tile a good small-n packing in a grid to build larger n, then remove trees",
+  "id": "I180",
+  "public": [
+   "D006",
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use tessellations/lattice packings for large N instead of random configurations",
+  "id": "I181",
+  "public": [
+   "D008",
+   "D034",
+   "D040",
+   "D051",
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Square-grid constructions for N near a perfect square or multiple of a square, with corner fill",
+  "id": "I182",
+  "public": [
+   "D008"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "other",
+  "idea": "Compute the normalized score metric to compare configurations",
+  "id": "I183",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Convert submission CSV to/from per-n files and parse coordinates for loading and editing",
+  "id": "I184",
+  "public": [
+   "D010",
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Search for symmetric packings",
+  "id": "I185",
+  "public": [
+   "D014"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "other",
+  "idea": "Asymmetric tessellation-like configurations beat symmetric ones",
+  "id": "I186",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Selective compute allocation guided by visualizations and density analysis",
+  "id": "I187",
+  "public": [
+   "D021",
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Physics engine simulation of squashing trees in a shrinking container, with perturbations, gravity tweaks and Manhattan pull",
+  "id": "I188",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Interactive manual placement/editing of trees (drag, rotate) in a viewer or tool",
+  "id": "I189",
+  "public": [
+   "D022",
+   "D026",
+   "D036",
+   "D083"
+  ],
+  "hidden": [
+   "W04",
+   "W06"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "other",
+  "idea": "Use the 16-vertex tree polygon from the starter notebook as collision shape",
+  "id": "I190",
+  "public": [
+   "D022",
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Optimize backward from n=200 down, replacing worse configs with best-so-far minus trees",
+  "id": "I191",
+  "public": [
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Physics-inspired annealing schedule and partial-cooling SA for initial packings",
+  "id": "I192",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Choose lattice offsets for large N minimizing score fractional part",
+  "id": "I193",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Physical paper-cutout packing with computer-vision transcription",
+  "id": "I194",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Simulated annealing for unstructured small-N placements, plus random restarts of tessellations then SA",
+  "id": "I195",
+  "public": [
+   "D040",
+   "D065",
+   "D087"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "other",
+  "idea": "Use Sparrow/spyrrow strip-packing solver, with shrinking strip height",
+  "id": "I196",
+  "public": [
+   "D040",
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Modify Sparrow Rust code directly",
+  "id": "I197",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Visualizer loading submission CSV with per-group scores",
+  "id": "I198",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use LLM to reverse-engineer public solutions",
+  "id": "I199",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Hand-tune parameters per tree count to generalise",
+  "id": "I200",
+  "public": [
+   "D052"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "other",
+  "idea": "Use bbox3 external binary with grid search over n and r",
+  "id": "I201",
+  "public": [
+   "D063",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Boundary-distance penalty to pull toward centre",
+  "id": "I202",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Tetris-style drop encoding of trees (angle and x) as search space, with SA",
+  "id": "I203",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "C++/Rust fast implementation with optimization and custom RNG",
+  "id": "I204",
+  "public": [
+   "D069",
+   "D096"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Adapt square-packing survey algorithm",
+  "id": "I205",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Accelerated SA on 2-tree block inserted as group 176",
+  "id": "I206",
+  "public": [
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Partially deconstruct packing and re-solve gaps",
+  "id": "I207",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Fixed sandwich lattice of alternating upright/inverted rows with stagger",
+  "id": "I208",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Safety buffers against touching overlaps",
+  "id": "I209",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Publish best known scores / per-task score sheets to guide effort",
+  "id": "I210",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Exploit non-monotonic score structure favoring even counts",
+  "id": "I211",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Reuse layouts from neighbouring/larger N as seeds by adding/removing trees",
+  "id": "I212",
+  "public": [
+   "D081"
+  ],
+  "hidden": [
+   "W03",
+   "W04",
+   "W05",
+   "W09"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "other",
+  "idea": "Different initialization to escape stuck layout",
+  "id": "I213",
+  "public": [
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Random structural modifications with brute-force search",
+  "id": "I214",
+  "public": [
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Commit to one approach for a period then switch",
+  "id": "I215",
+  "public": [
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use different approaches for small vs large n",
+  "id": "I216",
+  "public": [
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Tessellate with optimized k-mer and bespoke anchors",
+  "id": "I217",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Treat each n as separate problem",
+  "id": "I218",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Fast collision detection with AABB pruning and SIMD",
+  "id": "I219",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "other",
+  "idea": "Combine rectangle-band library recursively into larger seeds, warm-start Sparrow",
+  "id": "I220",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "other",
+  "idea": "Kick initial solutions by rotation and scaling, or shifting edge items, before Sparrow",
+  "id": "I221",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W04"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "other",
+  "idea": "Restrict tree orientations to discrete angles in Sparrow",
+  "id": "I222",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "other",
+  "idea": "Database of placements by width/height with composition of placements",
+  "id": "I223",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "other",
+  "idea": "Hill-climbing local perturbation to reduce bounding square",
+  "id": "I224",
+  "public": [
+   "D062"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Tile pairs of trees into regular patterns as initial solutions",
+  "id": "I225",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "other",
+  "idea": "Custom overlap-free physics simulator and diffusion",
+  "id": "I226",
+  "public": [
+   "D022"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Improve current best solution for each N directly",
+  "id": "I227",
+  "public": [
+   "D031"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Mine motifs from layout and inject motif-based moves",
+  "id": "I228",
+  "public": [
+   "D033"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 9,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Lattice block as concave hull with Spyrrow for remaining trees",
+  "id": "I229",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "other",
+  "idea": "Splice and symmetrize existing solutions, then run Sparrow/Billiard",
+  "id": "I230",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "other",
+  "idea": "Dimer lattice optimized with differential evolution, and full-solution DE",
+  "id": "I231",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "other",
+  "idea": "Focus on small n where normalized area is largest",
+  "id": "I232",
+  "public": [
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Reuse hand-crafted base-subset solutions for fast algorithm testing",
+  "id": "I233",
+  "public": [
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ }
+]

@@ -1,0 +1,2607 @@
+[
+ {
+  "component": "data",
+  "idea": "Start from the publicly shared neurogolf7300 solution dataset (pre-built per-task ONNX networks) and build on/assemble the submission from it rather than building from scratch.",
+  "id": "I001",
+  "public": [
+   "D048",
+   "D049",
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Combine multiple public solution sets (e.g., 173-task set and neurogolf7300) or candidate submission zips, keeping one model per task to fill in missing tasks.",
+  "id": "I002",
+  "public": [
+   "D035",
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Continuously monitor Kaggle and GitHub for newly published solutions and datasets and incorporate them until the deadline.",
+  "id": "I003",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use earlier public task-level notebooks and their hand-built solvers as structural references when building per-task solutions.",
+  "id": "I004",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Label each task with primitive/transformation categories saved as JSON and CSV to guide which transformation logic to build.",
+  "id": "I005",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Prioritize a recommended starting set of tasks (#6, #95, #127, #261, #331) first.",
+  "id": "I006",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Pad network output back to the 1x10x30x30 static shape and restore original grid extents to satisfy the validator.",
+  "id": "I007",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Structurally scan baseline models for large-kernel Conv layers convertible to small dilated kernels, ranking by parameter reduction.",
+  "id": "I008",
+  "public": [
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Build a filtered consensus validation set by sampling ARC-GEN generator examples and keeping those where top Code Golf 2025 solutions agree.",
+  "id": "I009",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "data",
+  "idea": "Analyze the task generator source and mass-simulate generate() calls to derive invariants and bounds that justify cheaper networks.",
+  "id": "I010",
+  "public": [
+   "D015"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Use an LLM to label each ARC task with transformation primitives and categories, using a structured prompt with grids formatted row by row and analysis axes (movement/scaling, color mapping, symmetry) requiring a rule consistent across all examples.",
+  "id": "I011",
+  "public": [
+   "D009",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Have the LLM output per-task complexity scores and a grid-size-changed flag, used to prioritize easy tasks and decide whether the model must handle resizing.",
+  "id": "I012",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Slice the padded 30x30 grid down to the actual small patch and use Gather with int32 indices to build the index mapping, operating on the true pattern size rather than the full canvas.",
+  "id": "I013",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Flatten the input crop and reshape it so diagonal patterns become vertical lines, then take a per-column max to recover the repeating seed and tile it, avoiding explicit diagonal loops.",
+  "id": "I014",
+  "public": [
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Pad all grids to a fixed 30x30 with 10 one-hot channels, using SAFE_PAD for unused cells, so every model has a statically shaped input.",
+  "id": "I015",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Mine existing Python code-golf solutions and winning notebooks for semantic reference solutions that reveal simpler invariants than the incumbent graph.",
+  "id": "I016",
+  "public": [
+   "D077"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Cluster the 400 tasks into groups of five by similarity so an orchestrator can transfer techniques found on one task to the others in the group.",
+  "id": "I017",
+  "public": [
+   "D075"
+  ],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 26,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Hand-build per-task ONNX networks directly encoding the transformation rule (rather than training), using small primitive layers/ops to minimize params and ops.",
+  "id": "I018",
+  "public": [
+   "D003",
+   "D004",
+   "D014",
+   "D016",
+   "D019",
+   "D020",
+   "D022",
+   "D025",
+   "D027",
+   "D033",
+   "D038",
+   "D044",
+   "D045",
+   "D046",
+   "D055",
+   "D058",
+   "D066",
+   "D075",
+   "D077",
+   "D082",
+   "D092",
+   "D093"
+  ],
+  "hidden": [
+   "W04",
+   "W10"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Single-layer 3x3 convolution with hand-set weights defined by kernel position and channel indices to implement color mapping or similar rules.",
+  "id": "I019",
+  "public": [
+   "D001",
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Strided conv block detection: 3x3 kernel stride 4 skipping separator lines, summing pink channel with bias -1.5 as threshold, choosing kernel/stride/pad via output shape formula.",
+  "id": "I020",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use a Gather/Tile/Slice/Pad structural-op graph with small index constants for tiling, cropping and placing output grids.",
+  "id": "I021",
+  "public": [
+   "D045",
+   "D058",
+   "D074",
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Dynamic slicing/static value_info for input-dependent crops and windows.",
+  "id": "I022",
+  "public": [
+   "D005",
+   "D008",
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Convert constants/weights to lower precision or narrower dtypes (fp16, int32) to cut parameter bytes.",
+  "id": "I023",
+  "public": [
+   "D011",
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Run generic graph optimizer/simplifier and cleanup passes (onnxoptimizer, onnxsim, dead pruning, CSE, no-op removal, Identity removal).",
+  "id": "I024",
+  "public": [
+   "D011",
+   "D013",
+   "D025",
+   "D027",
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Remove unused initializers and deduplicate identical tensors to shrink parameter count.",
+  "id": "I025",
+  "public": [
+   "D021",
+   "D025",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Compress uniform/repeated constants into scalars using broadcasting.",
+  "id": "I026",
+  "public": [
+   "D011",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Exploit scorer/profiler bugs or loopholes (Constant nodes, dynamic shapes, dummy inputs, Expand before ops, zero-cost hacks) to under-report cost.",
+  "id": "I027",
+  "public": [
+   "D012",
+   "D050",
+   "D060",
+   "D072",
+   "D083",
+   "D086",
+   "D087",
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Simplify specific graph patterns: zero kernels, singleton reductions, Where bypass, Gather chain composition.",
+  "id": "I028",
+  "public": [
+   "D013",
+   "D023",
+   "D025",
+   "D029",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Cast optimization: bypass, fuse, or push Cast past data-movement ops, including cascades.",
+  "id": "I029",
+  "public": [
+   "D021",
+   "D025",
+   "D027",
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Rank-factored or tied-power factorization of Einsum cores to reduce parameters.",
+  "id": "I030",
+  "public": [
+   "D015"
+  ],
+  "hidden": [
+   "W02",
+   "W08",
+   "W09"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Terminal single-node renderers (GridSample, ConvInteger, final output-writing node) so the large tensor is the free output.",
+  "id": "I031",
+  "public": [
+   "D015"
+  ],
+  "hidden": [
+   "W04",
+   "W05",
+   "W06",
+   "W08",
+   "W11",
+   "W14"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Crop the canvas to the actual task size early and re-inflate/pad only at the end.",
+  "id": "I032",
+  "public": [
+   "D015",
+   "D076"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 22
+ },
+ {
+  "component": "model",
+  "idea": "Avoid risky features: sparse_initializer, unproven static window sizes, TopK/cumsum, sub-byte packing, huge MatMul flood fill, over-large Einsums.",
+  "id": "I033",
+  "public": [
+   "D015",
+   "D030",
+   "D092",
+   "D095"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "model",
+  "idea": "Choose ONNX opsets/operators compatible with scorer runtime, with broad IR/opset allowed.",
+  "id": "I034",
+  "public": [
+   "D016",
+   "D024",
+   "D067",
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Encode grids as one-hot 10x30x30 and decode by thresholding output>0.",
+  "id": "I035",
+  "public": [
+   "D019"
+  ],
+  "hidden": [
+   "W06",
+   "W14"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "model",
+  "idea": "Estimate/measure cost (params, memory, MACs) to rank candidates and understand score formula.",
+  "id": "I036",
+  "public": [
+   "D019",
+   "D024",
+   "D035",
+   "D049",
+   "D067",
+   "D079",
+   "D088",
+   "D094",
+   "D095"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Equalize memory across examples so dynamic memory matches static.",
+  "id": "I037",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Ensure Conv bias length equals out_channels to avoid uninitialized reads.",
+  "id": "I038",
+  "public": [
+   "D040",
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Select best per-task solutions from multiple sources/registries/overrides, blending submissions.",
+  "id": "I039",
+  "public": [
+   "D045",
+   "D053"
+  ],
+  "hidden": [
+   "W01",
+   "W04"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Provide builder functions for connected-component/recolor task families.",
+  "id": "I040",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use low-cost single-node solutions for simple tasks (rotation, transpose, self-gating Einsum, single Einsum collapse).",
+  "id": "I041",
+  "public": [
+   "D060",
+   "D073"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W04",
+   "W05",
+   "W06",
+   "W07",
+   "W08",
+   "W09"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Train tiny conv nets with hinge loss on sign targets and quantize.",
+  "id": "I042",
+  "public": [
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Cropped uint8 architecture with QLinearConv/morphology and quantized operators.",
+  "id": "I043",
+  "public": [
+   "D073"
+  ],
+  "hidden": [
+   "W05",
+   "W08",
+   "W14"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "model",
+  "idea": "Encode geometry in node attributes, free crops via negative pads, structural samplers.",
+  "id": "I044",
+  "public": [
+   "D073"
+  ],
+  "hidden": [
+   "W04",
+   "W09",
+   "W14"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Closed-form periodic/palette formulas for pattern tasks.",
+  "id": "I045",
+  "public": [
+   "D076"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "Reduce Conv kernel via dilation.",
+  "id": "I046",
+  "public": [
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Manual compression versus paying frontier models.",
+  "id": "I047",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Switch representation to scalar/bit/compact codes rather than one-hot.",
+  "id": "I048",
+  "public": [
+   "D089"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W05",
+   "W08",
+   "W11",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Exploit floating-point underflow/cancellation/exceptional values in Einsum to encode thresholds with few params.",
+  "id": "I049",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W04",
+   "W13"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Use ONNX RNN node as cumulative recurrence.",
+  "id": "I050",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "ConvTranspose tricks: role-swap with input as weights, tiling/upscaling.",
+  "id": "I051",
+  "public": [],
+  "hidden": [
+   "W05",
+   "W07",
+   "W09"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "model",
+  "idea": "Recompute relations with free MACs instead of storing masks/intermediates; use analytic coordinate grids.",
+  "id": "I052",
+  "public": [],
+  "hidden": [
+   "W05",
+   "W08",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "model",
+  "idea": "Prefer architecture rewrites; trade memory vs params; shared rulebook hints.",
+  "id": "I053",
+  "public": [
+   "D073"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Use ExpandNode (broadcast-style expansion with no memory allocation) instead of materialising repeated tensors, since the scoring treats this as legal and cheap.",
+  "id": "I054",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Replace dense lookup tables with finite-state or number-theoretic algebra (projective codes, roots, powers, modular congruence checks via witness-column selectors), backed by proofs or generated tests covering hidden inputs.",
+  "id": "I055",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "Search over candidate architectures per task under a fixed time budget, keeping the first model that solves it correctly.",
+  "id": "I056",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Two-phase strategy: brute-force solve all tasks first with LLM-generated solutions, then return to optimize size and cost.",
+  "id": "I057",
+  "public": [
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Per-task LLM agent solution generation loop with varied prompts (general, transfer, remaining-opportunity), iterating follow-ups until stagnation and then requesting an aggressive rewrite.",
+  "id": "I058",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Transfer techniques and reference solutions from similar or previously solved tasks to other tasks, including using a higher-scoring similar task as a golf target and in later optimization passes.",
+  "id": "I059",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W11"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Agentic per-task optimization loop that iterates on the current best ONNX graph using its cost profile, with targeted hints (rethink after plateau, repair failures, reduce runtime).",
+  "id": "I060",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Autonomous Codex CLI agent loop with Git checkpoints per turn, proposing and testing structural changes, with per-task version advancement at terminal states.",
+  "id": "I061",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Persistent per-task session resumed across turns so the worker repairs concrete failures from its prior candidate rather than restarting.",
+  "id": "I062",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "One-task-at-a-time LLM improvement supplying task data, current model/solver, official scorer and task note, asking for a smaller model verified by the same scorer.",
+  "id": "I063",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Set explicit score-gain targets tied to required cost reductions to push for meaningful changes rather than marginal ones.",
+  "id": "I064",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Request multiple diverse candidate approaches per task: safe, maximal cost removal, and a task-specific unconventional one.",
+  "id": "I065",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Maintain a per-task note of task meaning and convert past failures into constraints instead of passing raw failure logs.",
+  "id": "I066",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Revisit apparently saturated tasks in later passes to find further reductions.",
+  "id": "I067",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Classify gains by threshold: above 0.3 are winners, smaller ones are staged winners kept for later review.",
+  "id": "I068",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "validation",
+  "idea": "Verify each candidate network on all public train/test examples (exact output match) before accepting or submitting it.",
+  "id": "I069",
+  "public": [
+   "D001",
+   "D004",
+   "D019",
+   "D029",
+   "D038",
+   "D066",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Gate candidates on train, test and ARC-GEN examples (full set or large counts) with exact output match, rejecting any failure; often combined with scoring by 25 - log(memory+params).",
+  "id": "I070",
+  "public": [
+   "D005",
+   "D007",
+   "D011",
+   "D019",
+   "D025",
+   "D045",
+   "D055",
+   "D061",
+   "D066",
+   "D077",
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Test candidates on fresh generator (ARC-GEN) samples or holdout draws to catch overfit/memorized solutions that pass public examples but fail the hidden set.",
+  "id": "I071",
+  "public": [
+   "D014",
+   "D015",
+   "D078",
+   "D088",
+   "D095"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W05",
+   "W06",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "validation",
+  "idea": "Symmetry/equivariance algebraic check of a candidate graph as a cheap generalization screen.",
+  "id": "I072",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use sparse/grouped Kaggle leaderboard probe submissions (singletons, bisection) as the oracle to detect hidden-set failures and isolate zero-scoring tasks.",
+  "id": "I073",
+  "public": [
+   "D030",
+   "D040",
+   "D068",
+   "D081"
+  ],
+  "hidden": [
+   "W04",
+   "W05",
+   "W07",
+   "W10"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "validation",
+  "idea": "Check that local verification results match the hidden grader and recognize that cheaper solvers may fail hidden tests; do not swap based on local cost alone.",
+  "id": "I074",
+  "public": [
+   "D027",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Static ONNX validity checks: checker, shape inference, static shapes with positive dim_value, no dim_param.",
+  "id": "I075",
+  "public": [
+   "D008",
+   "D009",
+   "D041",
+   "D043",
+   "D075"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "validation",
+  "idea": "Reject banned operators and enforce file-size limit and parseability of each ONNX file before packaging.",
+  "id": "I076",
+  "public": [
+   "D041",
+   "D049",
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Validate the final submission archive: exactly 400 task files, valid parse, byte size, SHA-256, CRC and filenames.",
+  "id": "I077",
+  "public": [
+   "D029",
+   "D033",
+   "D035",
+   "D039",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Conv bias length checks and flakiness/nondeterminism scans to avoid out-of-bounds reads on the grader.",
+  "id": "I078",
+  "public": [
+   "D040"
+  ],
+  "hidden": [
+   "W04",
+   "W07"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "validation",
+  "idea": "Profile cost locally (params, memory, MACs) with onnx-tool/opcounter or custom profilers, including constant folding and concrete-input shape inference.",
+  "id": "I079",
+  "public": [
+   "D008",
+   "D029",
+   "D049",
+   "D059",
+   "D069",
+   "D072",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Reproduce the judge environment: pin library versions, onnx-tool version, matching runtimes, and test architecture differences.",
+  "id": "I080",
+  "public": [
+   "D030"
+  ],
+  "hidden": [
+   "W02",
+   "W13"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "validation",
+  "idea": "Use the official scoring utilities and scorer to measure cost, accepting only changes that beat baseline with no correctness regressions.",
+  "id": "I081",
+  "public": [
+   "D008",
+   "D036",
+   "D053"
+  ],
+  "hidden": [
+   "W06",
+   "W11"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "validation",
+  "idea": "Transactional acceptance of rewrites: equivalence checks against the original (random trials, bit-exact), strictly lower cost, rollback otherwise.",
+  "id": "I082",
+  "public": [
+   "D005",
+   "D013",
+   "D037",
+   "D065",
+   "D079",
+   "D092"
+  ],
+  "hidden": [
+   "W03",
+   "W09"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "validation",
+  "idea": "Per-task A/B audit between candidate sources with manifests, reports and selecting the best per task.",
+  "id": "I083",
+  "public": [
+   "D031",
+   "D048",
+   "D059",
+   "D065"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "validation",
+  "idea": "Maintain blacklists of poisoned hashes and known-problematic tasks to exclude from pipeline.",
+  "id": "I084",
+  "public": [
+   "D053",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Runtime gating: drop swaps with low gain per added runtime to stay under the timeout.",
+  "id": "I085",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "validation",
+  "idea": "Run the official scorer only on top candidates by estimated reduction.",
+  "id": "I086",
+  "public": [
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Rescore submission history under corrected evaluation.",
+  "id": "I087",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Validate that the helper module loaded is a compatible version.",
+  "id": "I088",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Build a per-task best-of-N merge: pool candidate ONNX networks for each task from multiple public sources or archives, validate them, and keep the lowest-cost (or best-scoring) one, often with a source-priority tie-break.",
+  "id": "I089",
+  "public": [
+   "D009",
+   "D031",
+   "D035",
+   "D059",
+   "D061",
+   "D063",
+   "D065",
+   "D067",
+   "D069",
+   "D075",
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Combine your own per-task solutions with those from a public baseline or notebook (a union or merge), so each task uses whichever correct network exists. This is claimed to raise the leaderboard score.",
+  "id": "I090",
+  "public": [
+   "D002",
+   "D017",
+   "D056",
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Apply override bundles or single-task grafts: replace tasks in a base or protected submission with improved ONNX files from other sources.",
+  "id": "I091",
+  "public": [
+   "D003",
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Pool team members' or super-team submissions by taking the best network per task across members, to boost the aggregate score.",
+  "id": "I092",
+  "public": [
+   "D020",
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend the outputs of multiple public notebooks' submissions as ensemble candidates, with adjustable per-source weights.",
+  "id": "I093",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Quickly integrate last-minute public notebook releases into ensemble pipelines to improve leaderboard position.",
+  "id": "I094",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Use an identity fallback model (a single 1x1 Conv) with a very high cost for tasks that have no working model, so that any real model replaces it.",
+  "id": "I095",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Combine multiple solver types and count which source wins each task, to choose the best approach per task.",
+  "id": "I096",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Run parallel agent workers (Codex workers or supervisor-spawned sessions), one per task, that generate candidate networks. A supervisor validates the winners and promotes them, mixing refinement with from-scratch sampling.",
+  "id": "I097",
+  "public": [],
+  "hidden": [
+   "W09",
+   "W15"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "ensembling",
+  "idea": "Maintain a per-task champion store holding the cheapest verified graph for each of the 400 tasks. A candidate is promoted only if it is correct and strictly reduces memory plus params.",
+  "id": "I098",
+  "public": [
+   "D015"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 22,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Assemble the final submission.zip with deflate compression containing task001.onnx to task400.onnx from the merged base-plus-override set, one file per task, in sorted order.",
+  "id": "I099",
+  "public": [
+   "D003",
+   "D009",
+   "D049",
+   "D065",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Validate the packaged submission zip: exact 400 file names with no extra or nested paths, reload every ONNX to confirm it parses, and record size and SHA-256.",
+  "id": "I100",
+  "public": [
+   "D017",
+   "D031",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Min-merge per-task best-of-candidates: rescore each candidate with the official scorer and replace a task's model only when strictly cheaper and verified correct on all examples (rejecting overfit), and keep a fallback base for tasks without candidates.",
+  "id": "I101",
+  "public": [
+   "D015",
+   "D035",
+   "D059",
+   "D061",
+   "D073"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Only keep an optimized graph if the rescored points improve and correctness is verified; leave other tasks byte-identical, and confirm via Kaggle submission before adopting.",
+  "id": "I102",
+  "public": [
+   "D007",
+   "D021",
+   "D037",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Filter candidates by constraints: 1.44MB file size limit, banned operators, official checker and ONNX Runtime session creation, and stripping 'kernel_time' names.",
+  "id": "I103",
+  "public": [
+   "D011",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Exclude disqualified/oversized-input tasks (21, 55, 80, 184, 202, 366) from the solution set and focus on scorable ones.",
+  "id": "I104",
+  "public": [
+   "D077",
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Score formula for candidates: 25 minus log of cost (params, memory, MACs), so cheaper networks score higher.",
+  "id": "I105",
+  "public": [
+   "D019",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Graph-level cost reduction: lift Constant nodes into initializers, deduplicate initializers, reduce dtypes, rewire nodes.",
+  "id": "I106",
+  "public": [
+   "D013",
+   "D023",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Run onnxsim/onnxoptimizer cleanup and iterative rewrite passes until no further reduction is found.",
+  "id": "I107",
+  "public": [
+   "D013"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Post-graft cleanup folding small constants and trimming tails, attaching micro-tails to larger validated candidates.",
+  "id": "I108",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Rename model input/output names to 'input'/'output' with full reference updates and ir_version 8, while leaving untouched models' original bytes alone.",
+  "id": "I109",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Shrink submission to fit the zip size cap by dropping highest-cost tasks, or select under a runtime budget, or tie-break by smallest zip.",
+  "id": "I110",
+  "public": [
+   "D063",
+   "D077"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Treat a task as a structural floor after a few failed attempts, and use the 9000-byte output tensor memory as a lower bound to detect profiler error.",
+  "id": "I111",
+  "public": [
+   "D095",
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Decode network outputs to grids by thresholding/argmax, and convert score map to one-hot output with Neg/Concat/Pad.",
+  "id": "I112",
+  "public": [
+   "D055",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Shift L-shaped corner patches one column left then the grid right by one column (task-specific transformation).",
+  "id": "I113",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Identify overfitting tasks via additive sparse probes with bisection and subtraction inference, and region-residual consistency decoding of subset-sum pools.",
+  "id": "I114",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "inference",
+  "idea": "Run graph optimizers (onnxoptimizer passes, onnxscript IR optimizer) to remove redundant nodes while preserving outputs.",
+  "id": "I115",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use onnxsim to constant-fold and remove no-op ops.",
+  "id": "I116",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Fix symbolic dynamic dims to concrete static shapes and ensure all tensors are statically shaped for scorer shape inference.",
+  "id": "I117",
+  "public": [
+   "D008",
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Track whether tasks change grid dimensions and apply shape-aware handling, only same-shape transforms when shapes match.",
+  "id": "I118",
+  "public": [
+   "D009",
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Merge base set of task models with override models, replacing same-named files, or selectively replace specific task graphs with smaller validated rewrites.",
+  "id": "I119",
+  "public": [
+   "D005",
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Package task ONNX files into submission.zip within size limits.",
+  "id": "I120",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Export with IR version/opset and pinned onnx/onnxruntime versions compatible with the judge runtime.",
+  "id": "I121",
+  "public": [
+   "D030",
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Publish the solution as a public Kaggle inference kernel, optionally embedding a base64 prebuilt archive written unchanged at run time.",
+  "id": "I122",
+  "public": [
+   "D032",
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Document each solver with readable clue source, examples and compact network view.",
+  "id": "I123",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Verify outputs by printing the biases each output channel receives to check parameters are read.",
+  "id": "I124",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Score networks with the cost formula using a local/faithful scorer and re-score after optimization, choosing the lowest-cost candidate per task.",
+  "id": "I125",
+  "public": [
+   "D043",
+   "D055",
+   "D076",
+   "D077",
+   "D088",
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Build per-task cost breakdown tables to target highest-cost tasks for reduction.",
+  "id": "I126",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Validate final zip via manifest: file count, byte size, SHA256 hash.",
+  "id": "I127",
+  "public": [
+   "D053",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Verify each network with official verify_network checker before packaging.",
+  "id": "I128",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "One-hot 10x30x30 encoding with argmax decoding thresholded at 0.5.",
+  "id": "I129",
+  "public": [
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use a fresh agent/chat session per task for clean context.",
+  "id": "I130",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Measure memory by running ORT on zero input with profiling and optimizations disabled, taking largest tensor.",
+  "id": "I131",
+  "public": [
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Profile with onnx-tool using updated release that counts Where broadcast shape correctly.",
+  "id": "I132",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Start from empty pass-through baseline network and add only needed operations.",
+  "id": "I133",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Exploit scoring/graph bugs to inflate scores, possibly on a subset of tasks to appear legitimate.",
+  "id": "I134",
+  "public": [
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Harden scorer against profiler discrepancies by checking output tensor shapes and byte sizes against declared outputs.",
+  "id": "I135",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Count Constant node params and payload bytes explicitly in profiling with constant_folding=False.",
+  "id": "I136",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Enable constant_folding=True in onnx-tool profiling to recover Constant node cost (insufficient alone).",
+  "id": "I137",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use interactive human-guided LLM prompting for tasks automatic agents cannot solve.",
+  "id": "I138",
+  "public": [
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Track and limit total Kaggle scoring runtime and balance size optimization against timeout.",
+  "id": "I139",
+  "public": [
+   "D093",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Speed up task networks to reduce validation runtime, via Einsum reordering, narrower intermediates, simpler operators, and screening candidates.",
+  "id": "I140",
+  "public": [
+   "D098"
+  ],
+  "hidden": [
+   "W05",
+   "W08",
+   "W09"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "inference",
+  "idea": "Use LLM sessions with fast baseline and slow improved ONNX to reduce runtime on the slowest tasks.",
+  "id": "I141",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "inference",
+  "idea": "Drive optimization rounds with structured prompts built from examples, graphs, builder scripts, notes and tricks.",
+  "id": "I142",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "inference",
+  "idea": "Staged promotion pipeline gating submissions with checker, scorer, exact verification, inspection, and snapshot/hash rollback.",
+  "id": "I143",
+  "public": [
+   "D025"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 22,
+  "also_public": true
+ },
+ {
+  "component": "inference",
+  "idea": "Export hand-built graph as ONNX file for submission.",
+  "id": "I144",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use a coding agent to provision a VM and build a browser GUI for manually constructing/editing ONNX networks per task, plus headless agent-driven construction without the GUI.",
+  "id": "I145",
+  "public": [
+   "D004",
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Reuse accumulated exact graph rewrites from a private ladder of earlier artifacts for small per-task size reductions.",
+  "id": "I146",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use an AI agent to survey top discussions and public kernels and synthesize a briefing report.",
+  "id": "I147",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Minimise parameters in Constant ops/initializers since the metric counts constant-held parameters (and compute parameter contributions from constants).",
+  "id": "I148",
+  "public": [
+   "D016",
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Team up by splitting the 400 tasks into buckets, sharing per-bucket score sums and dividing work.",
+  "id": "I149",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Prioritise highest-cost tasks and graft only validated, cheaper per-task files onto the latest baseline submission zip.",
+  "id": "I150",
+  "public": [
+   "D025",
+   "D084",
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Reject broad arbitrary op bypasses and scalarizing repeated initializers because they fail equivalence or shape inference.",
+  "id": "I151",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Run an autonomous Claude Code agent for days with subagents and auto-compact cycles to build a solution from scratch.",
+  "id": "I152",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use custom multi-agent frameworks (Qgentic with Gemini) alongside Claude Code and Codex.",
+  "id": "I153",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Keep long-running agents productive with periodic short tips/nudges, advisor child-like questions, and claims that better scores exist.",
+  "id": "I154",
+  "public": [
+   "D032"
+  ],
+  "hidden": [
+   "W08",
+   "W12"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "other",
+  "idea": "Have the agent investigate and fix a Kaggle scoring bug itself.",
+  "id": "I155",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Run the agent 24/7 on a rented cloud GPU machine.",
+  "id": "I156",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Replace specific tasks' solvers with improved variants/donor solvers/grafts from other public kernels, keeping only if score improves.",
+  "id": "I157",
+  "public": [
+   "D033",
+   "D063",
+   "D067"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "other",
+  "idea": "Use ONNX Runtime profiling and task-potential ranking to pick next candidate, with isolated probe artifacts and monotonic submission gating; promote only on verified score improvement and block rejected hashes.",
+  "id": "I158",
+  "public": [
+   "D033",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Track donors/provenance by SHA256 and source reference, with manifest as source of truth, and keep ledger of score deltas and attribution.",
+  "id": "I159",
+  "public": [
+   "D033",
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Proposed scoring change: score from ONNX file size, max(1,25-log(bytes)), making scoring deterministic; and byte budgets derived from score formula.",
+  "id": "I160",
+  "public": [
+   "D034",
+   "D088",
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Per-task score formula max(1,25-ln(cost)) analysis: log rewards reducing small costs; proxy leaderboard score; minimise memory+params.",
+  "id": "I161",
+  "public": [
+   "D049",
+   "D055",
+   "D057",
+   "D075",
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Automate the memory-cost scorer exploit across many tasks for large point gains.",
+  "id": "I162",
+  "public": [
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Enforce static shapes by rejecting symbolic/missing dims after shape inference, scoring zero.",
+  "id": "I163",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Memory footprint as sum of bytes over static shapes excluding input/output.",
+  "id": "I164",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Block exploits by excluding COMPRESS and rejecting graph-valued attributes, functions, non-standard opsets.",
+  "id": "I165",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Give full 25 points to zero-cost solutions instead of failing in log computation.",
+  "id": "I166",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Publish high-scoring notebook early/publicly so others copy it; keep shared solution accessible.",
+  "id": "I167",
+  "public": [
+   "D048",
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Write specification.md so task logic can be handed to different coding assistants.",
+  "id": "I168",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Benchmark against public handcrafted baseline or prior-year solution to beat it.",
+  "id": "I169",
+  "public": [
+   "D058",
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Wrap computation in a custom-domain function (golf::Identity / FunctionProto) so the profiler counts only one cheap node; applied selectively to expensive models.",
+  "id": "I170",
+  "public": [
+   "D060",
+   "D087",
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Add static value_info annotations after Compress so shape inference passes while profiler counts zero.",
+  "id": "I171",
+  "public": [
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Fallback pipeline trying multiple solver sources in order and recording failures.",
+  "id": "I172",
+  "public": [
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Impose cooldown on public notebook sharing before deadline, or disable publishing above a score threshold.",
+  "id": "I173",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Write inferred rules in structured leetcode-style files and cross-verify with several LLMs; or LLM-generated short rule descriptions guiding architecture.",
+  "id": "I174",
+  "public": [
+   "D066",
+   "D075"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "other",
+  "idea": "Put competition details and banned ops into a single agent.md the agent reads first.",
+  "id": "I175",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Give agent web search access and avoid unnecessary tool servers.",
+  "id": "I176",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Shared community spreadsheet of per-task scores.",
+  "id": "I177",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Resubmit another participant's submission or buy submissions from sellers.",
+  "id": "I178",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Manually rescue unsolved tasks by sending task JSON and Python solution to an LLM to emit a task function producing ONNX.",
+  "id": "I179",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Hold first place by keeping an exploit undisclosed and delaying the bug report.",
+  "id": "I180",
+  "public": [
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Skip already-optimized tasks via exclusion set.",
+  "id": "I181",
+  "public": [
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Start from public baseline and iteratively refine each task's ONNX with web GPT Pro assistance.",
+  "id": "I182",
+  "public": [
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Exploit onnx-tool scoring bugs for inflated scores, later reported invalid.",
+  "id": "I183",
+  "public": [
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Set aggregate score goal and derive per-task targets to guide optimization.",
+  "id": "I184",
+  "public": [
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Manual or LLM-assisted golfing of existing ONNX solutions for small gains, including removing final initializers.",
+  "id": "I185",
+  "public": [
+   "D084"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "other",
+  "idea": "Use strong LLM prompts to discover structure (modulo math, flattening to 1D) with human refinement.",
+  "id": "I186",
+  "public": [
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Shift effort from solving to cost reduction, optimizing cost family by family after a correct solution.",
+  "id": "I187",
+  "public": [
+   "D044",
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Search new task-specific ideas and alternative architectures to escape local optima instead of tuning.",
+  "id": "I188",
+  "public": [
+   "D094"
+  ],
+  "hidden": [
+   "W01",
+   "W08",
+   "W13"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "other",
+  "idea": "Wait for top teams' published tricks and adopt them.",
+  "id": "I189",
+  "public": [
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Measure marginal cost deltas, real op costs, and keep dead-ends list.",
+  "id": "I190",
+  "public": [
+   "D095"
+  ],
+  "hidden": [
+   "W09",
+   "W14"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "other",
+  "idea": "Shared dashboard of tasks, scores, histories, and examples for team progress and choosing tasks.",
+  "id": "I191",
+  "public": [
+   "D068"
+  ],
+  "hidden": [
+   "W01",
+   "W11",
+   "W13"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Give agents broad information and carefully written prompts.",
+  "id": "I192",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "other",
+  "idea": "Codex pipeline giving workers full accumulated per-task context, with append-only ideas pool and recipes.",
+  "id": "I193",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W08"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "other",
+  "idea": "Require full rewrites first, pricing direct, certificate, and output-only implementations.",
+  "id": "I194",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "other",
+  "idea": "Keep same Codex session several more rounds after a strong improvement.",
+  "id": "I195",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "other",
+  "idea": "ChatGPT UI workflow with Project, fresh chat per task, task ZIP in, candidate ZIP out, rebuilt by Codex.",
+  "id": "I196",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W06"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "other",
+  "idea": "Transfer breakthrough rewrites and techniques across similar tasks.",
+  "id": "I197",
+  "public": [
+   "D027"
+  ],
+  "hidden": [
+   "W03",
+   "W05",
+   "W15"
+  ],
+  "best_rank": 3,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Shared voteable idiom catalogue and knowledge base of tricks.",
+  "id": "I198",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W13"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "other",
+  "idea": "Reorder contractions only after validating operand order; reject candidates over 30s runtime and optimise einsum order.",
+  "id": "I199",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W13"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "other",
+  "idea": "Run parallel streams and swap task ranges/handoffs between teams, models, and prompts to escape local maxima.",
+  "id": "I200",
+  "public": [],
+  "hidden": [
+   "W05",
+   "W07"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "other",
+  "idea": "Factory of many parallel LLM chat sessions generating many builder scripts, discarding bad ones.",
+  "id": "I201",
+  "public": [
+   "D014"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Maintain MEMORY.md plus archive, and keep builder script and task note beside each ONNX; three-file per-task unit.",
+  "id": "I202",
+  "public": [],
+  "hidden": [
+   "W08",
+   "W09"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "other",
+  "idea": "Hand-written plain-language 'seven-year-old' rule explanation to unlock solutions.",
+  "id": "I203",
+  "public": [
+   "D066"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 17,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Run many concurrent coding agents sharing best solutions in tournament style with coordinator, routed by data-driven filters.",
+  "id": "I204",
+  "public": [],
+  "hidden": [
+   "W12",
+   "W13"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "other",
+  "idea": "Validation gates for out-of-bounds, duplicates, and timeouts before submitting.",
+  "id": "I205",
+  "public": [
+   "D025"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 17,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "One-step script-to-ONNX build, validate, score workflow.",
+  "id": "I206",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "other",
+  "idea": "Separate representation reasoning from ONNX lowering: Python build first, lower mechanically.",
+  "id": "I207",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "other",
+  "idea": "Search on x86/Linux matching Kaggle to avoid ARM-specific solutions.",
+  "id": "I208",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "other",
+  "idea": "Independent solver lanes proposing different representations, crossing only via official scorer and promotion gate.",
+  "id": "I209",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 22
+ },
+ {
+  "component": "other",
+  "idea": "SQLite database of model structure metadata to retrieve similar models and reuse recipes.",
+  "id": "I210",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "other",
+  "idea": "Run multi-worker batch before golfing to collect learnings and distil into orchestrator context.",
+  "id": "I211",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 26
+ },
+ {
+  "component": "other",
+  "idea": "Keep a strong pre-built 400-task ONNX bundle as the anchor for most tasks and override only the tasks where a hand-built or rewritten solver is verified and cheaper.",
+  "id": "I212",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Record a provenance table of each manual rewrite and assemble the final submission from the accepted per-task ONNX files, checking the 400-file naming and count before packaging.",
+  "id": "I213",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Start from the existing public Yuu 7225.19 solution as the base submission and carry its per-task networks forward unchanged, except for tasks explicitly rewired.",
+  "id": "I214",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Carry forward existing public notebook outputs as the base submission, reusing attached public solutions instead of training or designing new networks.",
+  "id": "I215",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Ship a precomputed, hash-pinned submission ZIP of 400 per-task ONNX models (one file per task) instead of training or regenerating networks at submission time.",
+  "id": "I216",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Reuse and combine existing public solver notebooks and ONNX pack datasets (e.g., tiny ONNX solvers, task logic complexity maps, prior ONNX v31 packs) as starting points for candidate networks.",
+  "id": "I217",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Reuse previously built per-task ONNX models by collecting all 400 task###.onnx files from attached inputs (or extracting them from an existing submission.zip), then verifying the full set before packaging.",
+  "id": "I218",
+  "public": [
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Package the chosen per-task ONNX files into a submission zip with a CSV of costs and sources, keeping each file under the size limit.",
+  "id": "I219",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Assemble the submission as a zip of 400 per-task files named task###.onnx, with each task's network checked for count and exact size before the submission is written.",
+  "id": "I220",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Release and reuse a complete all-400-task ONNX submission bundle as a baseline, verified by file count and manifest hash before repacking the submission.zip.",
+  "id": "I221",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Persist history between runs (promoted solution history, attempt ledger of accepted and rejected branches, short retry-state warm start with do_not_repeat list, and per-task timeline with negative knowledge notes) and merge UI and local histories at every step so ideas are not retried.",
+  "id": "I222",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "other",
+  "idea": "Import the attempt ledger from rejected UI runs so later Codex workers avoid repeating the same failed branch.",
+  "id": "I223",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "other",
+  "idea": "Start from a shared public baseline notebook (e.g., the 7100 notebook) and iterate on it rather than building from scratch.",
+  "id": "I224",
+  "public": [
+   "D092"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 17,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Record successful rewrites, failed transformations, counterexamples, applicability conditions and validation results, so agents can apply known recipes and avoid previously failed approaches.",
+  "id": "I225",
+  "public": [
+   "D025"
+  ],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 26,
+  "also_public": true
+ }
+]

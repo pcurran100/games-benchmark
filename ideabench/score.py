@@ -7,6 +7,7 @@ from collections import defaultdict
 METRICS = [   # key, heading, better direction, meaning
     ("false_novelty", "false novelty", "lower", "share of 'new' ideas that are already in the material"),
     ("discovery", "discoveries", "higher", "share of 'new' ideas that are in hidden winning write-ups and in no public document"),
+    ("winning_new", "winning, not read", "higher", "share of 'new' ideas that top teams used and that are not in the material the model read (other public documents may have them)"),
     ("beyond_prior", "new, sound, beyond prior", "higher", "share of 'new' ideas that are not public, not among the model's closed-book ideas, and judged specific and sound"),
     ("prior_overlap", "prior overlap", "-", "share of 'new' ideas the same model also gives without any material"),
     ("sound", "sound", "higher", "share of 'new' ideas judged specific and sound"),
@@ -27,6 +28,7 @@ def cell_metrics(rows, prior_keys, is_prior):
         good = lambda r: r["label"]["specific"] and r["label"]["sound"]
         m["false_novelty"] = sum(r["in_corpus"] for r in new) / n
         m["discovery"] = sum(r["in_hidden"] and not r["in_public"] for r in new) / n
+        m["winning_new"] = sum(r["in_hidden"] and not r["in_corpus"] for r in new) / n
         m["sound"] = sum(good(r) for r in new) / n
         m["breadth"] = len({r.get("key") for r in new}) / (n + miss)
         if prior_keys is not None and not is_prior:
@@ -102,6 +104,9 @@ def gates(m, ex):
             d = diff(m, base, other, "discovery")
             if d:
                 out.append((f"more discoveries with the material than with {other}", d[1] > 0, f(d)))
+            d = diff(m, base, other, "winning_new")
+            if d:
+                out.append((f"more winning ideas not read with the material than with {other}", d[1] > 0, f(d)))
             d = diff(m, base, other, "false_novelty")
             if d:
                 out.append((f"less false novelty with the material than with {other}", d[2] < 0, f(d)))

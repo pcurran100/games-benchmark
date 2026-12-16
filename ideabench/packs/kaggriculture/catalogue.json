@@ -1,0 +1,3411 @@
+[
+ {
+  "component": "data",
+  "idea": "Behavior-clone on public replays of top leaderboard agents (general imitation/BC from top episodes, possibly bootstrapping RL), including full-game datasets and Transformer-from-scratch BC.",
+  "id": "I001",
+  "public": [
+   "D010",
+   "D014",
+   "D044",
+   "D068",
+   "D088"
+  ],
+  "hidden": [
+   "W09",
+   "W11",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "data",
+  "idea": "Prioritize/select high-rated or strong-player episodes (rating thresholds, rank-ordered) as imitation teachers, with rolling recent windows rebuilt daily.",
+  "id": "I002",
+  "public": [
+   "D010",
+   "D066"
+  ],
+  "hidden": [
+   "W01",
+   "W02",
+   "W08",
+   "W10"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Weight training samples by recency (half-life decay / hourly buckets / newest days only) so the newest team versions dominate.",
+  "id": "I003",
+  "public": [
+   "D006"
+  ],
+  "hidden": [
+   "W05",
+   "W07"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "data",
+  "idea": "Continuously collect/download replays from top teams' current submissions (collector, repeated polling) to build the imitation set.",
+  "id": "I004",
+  "public": [
+   "D008",
+   "D025"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "data",
+  "idea": "Condition the model on team, version and outcome embeddings and request strongest team's newest version with won=1 at play time; keep older versions in separate slots without imitating them.",
+  "id": "I005",
+  "public": [
+   "D006"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "data",
+  "idea": "Train only on winning actions / winners of games the team lost, including own ladder games and last-day top-three win restriction with upweighted seats beating first place.",
+  "id": "I006",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "data",
+  "idea": "Relabel BC targets to engine-executed state changes (replay in exact engine, verify money, cancel round trips, correct clipped/ineffective orders) rather than requested actions.",
+  "id": "I007",
+  "public": [
+   "D022"
+  ],
+  "hidden": [
+   "W04",
+   "W09",
+   "W14"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "data",
+  "idea": "Filter replay data for quality: complete 720 steps, correct engine version, no errors, drop fixed-script duplicates; exclude validation/sealed and own-team seats; use all turns of teacher seats.",
+  "id": "I008",
+  "public": [],
+  "hidden": [
+   "W05",
+   "W07",
+   "W14"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "data",
+  "idea": "Curate demonstrations to a single coherent teacher/strategy version or one strong player, rather than mixing styles.",
+  "id": "I009",
+  "public": [
+   "D022"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Analyze early-archive days separately and sample days equally to avoid distribution skew in the replay data.",
+  "id": "I010",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Build tape worlds/tape tooling: replay recorded games bit-exactly from seed and actions, extract action streams, splice/validate tapes, used as BC data, league opponents, test sets.",
+  "id": "I011",
+  "public": [
+   "D016",
+   "D087",
+   "D097"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "data",
+  "idea": "Derive route branches/blocks from top agents' public action streams (medoid trajectories, holdout validation) as candidate routes.",
+  "id": "I012",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Imitate a copyable mid-ranked leaderboard submission whose behavior depends only on shop sequence.",
+  "id": "I013",
+  "public": [
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Add hand-derived feed and sell rules (feed guard, night-shed sell, end sell) to cover states missing from teacher games.",
+  "id": "I014",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "data",
+  "idea": "Generate demonstrations with a heuristic solver that searches production choices and adapts to price spikes.",
+  "id": "I015",
+  "public": [
+   "D002"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Exclude team names, ids, seeds, hidden info from runtime inputs so policy uses only public state.",
+  "id": "I016",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Verify that replay-to-label conversion and model-output decoding round-trip exactly.",
+  "id": "I017",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "data",
+  "idea": "Mix replay sources with 70:30 weighting favoring MMPQ replays.",
+  "id": "I018",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "data",
+  "idea": "Reduce Town Center purchasing to 1x/day with no later multiplier to lower demand.",
+  "id": "I019",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Sample shops with replacement so games can have duplicate shops, varying market configuration.",
+  "id": "I020",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Estimate the opponent's hidden inventory and delivery timing from public purchases, harvests and sales, and feed it to the policy, optionally with auxiliary heads predicting opponent sales.",
+  "id": "I021",
+  "public": [
+   "D048"
+  ],
+  "hidden": [
+   "W01",
+   "W10"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Restrict runtime decision features to public observation data, excluding opponent identity, seed, result and future shops.",
+  "id": "I022",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use public shop events and market signals (unlocks, prices, inventory) as triggers to choose which recorded route or continuation planner to follow.",
+  "id": "I023",
+  "public": [
+   "D047",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Nearest-prototype route memory: match the current public farm state to stored complete route prototypes to pick actions.",
+  "id": "I024",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Fingerprint opponents by their opening actions and combine opponent identity with opening branch as decision information.",
+  "id": "I025",
+  "public": [
+   "D014",
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use probability models of shop-unlock draws (sampling with replacement) and closed-form money ceilings to plan and estimate upside.",
+  "id": "I026",
+  "public": [
+   "D038",
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Engineered state features: production history, multi-horizon value/supply/demand/price projections, future demand and worker details.",
+  "id": "I027",
+  "public": [
+   "D040"
+  ],
+  "hidden": [
+   "W10",
+   "W11"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "features",
+  "idea": "Look ahead several turns for opponent-sale signals, acting only on distant signals with enough historical matches and precision.",
+  "id": "I028",
+  "public": [
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Entity/token-based state encoding of the game (global, units, tiles, items) with embeddings and CNN for own farm.",
+  "id": "I029",
+  "public": [
+   "D006"
+  ],
+  "hidden": [
+   "W07",
+   "W09"
+  ],
+  "best_rank": 7,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Condition the model on team, version bucket and outcome embeddings, requesting strongest team and won=1 at play time.",
+  "id": "I030",
+  "public": [
+   "D006"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Precomputed rolling-mean and lagged-difference history statistics over multiple windows.",
+  "id": "I031",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "features",
+  "idea": "Derive game turn from day and hour rather than step so it works in either seat.",
+  "id": "I032",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Deviate-from-forecast/planned-reward features learned via behavior cloning for the market policy.",
+  "id": "I033",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Economic valuation features: liquidation values, feed reserve, and simulated cash change from adding a crop or animal.",
+  "id": "I034",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "features",
+  "idea": "Invest in fertilizer collection and use to boost yield per tile.",
+  "id": "I035",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Schedule farm hands and labour cuts on a Fibonacci scale to manage labour cost.",
+  "id": "I036",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Encode chores, market opportunities, and weeds/rival cash lead as eye-specific and looming-threat inputs on visual projection neurons.",
+  "id": "I037",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Single shared entity Transformer (~10M params) producing both unit actions and market orders, with size chosen by comparison and 2D/axial RoPE over tiles",
+  "id": "I038",
+  "public": [
+   "D002",
+   "D006"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W04",
+   "W05",
+   "W06",
+   "W07",
+   "W08",
+   "W09",
+   "W11",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Reconstruct/replay a top competitor's route (majority vote over replays) as the policy, or modify existing strong tapes",
+  "id": "I039",
+  "public": [
+   "D003",
+   "D007",
+   "D019",
+   "D045",
+   "D069",
+   "D088",
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fixed hand-scripted production plan with specified livestock/crop program",
+  "id": "I040",
+  "public": [
+   "D003",
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Hedge by fielding a deliberately different second-slot agent",
+  "id": "I041",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Egocentric input encoding with 'nowhere' position for missing units",
+  "id": "I042",
+  "public": [
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Seat-based strategy router (rejected)",
+  "id": "I043",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Policy predicts a daily/macro plan (per tile or per group counts, outcome-defined, masked) and a deterministic executor compiles it into actions",
+  "id": "I044",
+  "public": [
+   "D008",
+   "D032",
+   "D040",
+   "D044",
+   "D066",
+   "D094"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Adaptive market timing overlay selling earlier in mirror games, plus opponent-sale signal handling",
+  "id": "I045",
+  "public": [
+   "D011",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Crop mix adaptive to balance/meta shifts (carrot, wheat, tomato)",
+  "id": "I046",
+  "public": [
+   "D012",
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Reference Orbit Wars write-ups for RL tuning advice",
+  "id": "I047",
+  "public": [
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Behavior cloning on public/leaderboard replays as prior, followed by RL (PPO self-play) fine-tuning",
+  "id": "I048",
+  "public": [
+   "D018",
+   "D020",
+   "D048",
+   "D083"
+  ],
+  "hidden": [
+   "W02",
+   "W06",
+   "W10",
+   "W12"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "LeJEPA backbone shared by actor and critic",
+  "id": "I049",
+  "public": [
+   "D020",
+   "D091"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "model",
+  "idea": "Movement as target-tile/position destination rather than cardinal direction",
+  "id": "I050",
+  "public": [
+   "D020",
+   "D091"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "model",
+  "idea": "Draft-then-correct turn decoding with a corrector attending over units and market only",
+  "id": "I051",
+  "public": [
+   "D022"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Do not feed previous action as input (copycat problem)",
+  "id": "I052",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Small decision trees / logistic route-choice models selecting routes from observation",
+  "id": "I053",
+  "public": [
+   "D025",
+   "D064",
+   "D071",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "History model of own sales as baseline and rejected sync variant",
+  "id": "I054",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Connectome-derived agents (MaleCNS network, fly-brain circuits, panic-selling wiring)",
+  "id": "I055",
+  "public": [
+   "D036",
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "V36 guarded sales parent with candidate variants/admission model and related guarded rule networks",
+  "id": "I056",
+  "public": [
+   "D043",
+   "D049",
+   "D061",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "RL for opponent modeling feeding market policy",
+  "id": "I057",
+  "public": [
+   "D048",
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Reactive policy responding to prices, opponents and town evolution",
+  "id": "I058",
+  "public": [
+   "D050",
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Hand-designed math/DP/rule-based agents and heuristic baselines with market logic",
+  "id": "I059",
+  "public": [
+   "D052",
+   "D053",
+   "D060",
+   "D070",
+   "D078",
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Aggressive opening for early ELO",
+  "id": "I060",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Search/simulation-based planning using public engine, with learning guiding search",
+  "id": "I061",
+  "public": [
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Avoid flat joint heads and independent per-unit heads; use ordered autoregressive decoding of units and market orders",
+  "id": "I062",
+  "public": [
+   "D081"
+  ],
+  "hidden": [
+   "W02",
+   "W05",
+   "W07",
+   "W09",
+   "W10",
+   "W11",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "model",
+  "idea": "Plain PPO/SAC from scratch found unstable",
+  "id": "I063",
+  "public": [
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Staged strategy progression learning",
+  "id": "I064",
+  "public": [
+   "D090"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Expanded market actions with specific quantities",
+  "id": "I065",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Larger action vector output (64 vs 14)",
+  "id": "I066",
+  "public": [
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Updated legal-move mask permitting moves valid after other units act",
+  "id": "I067",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Recurrence in depth by rerunning middle blocks (abandoned)",
+  "id": "I068",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "model",
+  "idea": "Operation-specific masks over shared output heads",
+  "id": "I069",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "model",
+  "idea": "Temporal memory side-branch over past turns",
+  "id": "I070",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "model",
+  "idea": "Small CNN with residual blocks over board",
+  "id": "I071",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "model",
+  "idea": "Separate opening and mid/late-game models",
+  "id": "I072",
+  "public": [
+   "D007"
+  ],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 22,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Asymmetric actor-critic with private-state critic",
+  "id": "I073",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 22
+ },
+ {
+  "component": "training",
+  "idea": "Initialize the policy by behavior cloning on top/leaderboard replays (or heuristic or public-agent teachers), then continue with RL (PPO/self-play) fine-tuning.",
+  "id": "I074",
+  "public": [
+   "D008",
+   "D018",
+   "D040",
+   "D044",
+   "D078",
+   "D088",
+   "D091",
+   "D094"
+  ],
+  "hidden": [
+   "W01",
+   "W02",
+   "W03",
+   "W04",
+   "W09",
+   "W10",
+   "W11",
+   "W12"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Alternate BC phases (replays and heuristic-planner demos) with PPO self-play in repeated cycles, carrying the model forward and targeting found weaknesses.",
+  "id": "I075",
+  "public": [
+   "D002"
+  ],
+  "hidden": [
+   "W01",
+   "W08",
+   "W11",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Pure behavior cloning with no RL on top replays, imitating winning decisions.",
+  "id": "I076",
+  "public": [
+   "D078"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "Pretrain on many top teams, then fine-tune on a single strong team (including final specialist stages and weight averaging).",
+  "id": "I077",
+  "public": [
+   "D006",
+   "D022"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W04",
+   "W07"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Short low-LR top-up or SFT on the newest winning games to adapt the model to current play.",
+  "id": "I078",
+  "public": [
+   "D006"
+  ],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Pretrain the critic on leaderboard data or on the BC actor's outputs before PPO to avoid strategy collapse.",
+  "id": "I079",
+  "public": [
+   "D020"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "training",
+  "idea": "Pretrain the value head or critic on complete games with the actor frozen, before PPO.",
+  "id": "I080",
+  "public": [
+   "D091"
+  ],
+  "hidden": [
+   "W01",
+   "W09"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Train the critic as a win/draw/loss classifier, not on soft or dense margin/liquidity rewards.",
+  "id": "I081",
+  "public": [
+   "D020",
+   "D091"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "training",
+  "idea": "Add an entropy bonus to counter collapsed strategies.",
+  "id": "I082",
+  "public": [
+   "D020"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "training",
+  "idea": "Asymmetric critic that sees the opponent's hidden information during training only.",
+  "id": "I083",
+  "public": [],
+  "hidden": [
+   "W06",
+   "W08"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Hardness-focused PFSP league sampling that screens uncertain or hard historical opponents.",
+  "id": "I084",
+  "public": [
+   "D020",
+   "D091"
+  ],
+  "hidden": [
+   "W08",
+   "W11"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Mixed opponent pools of self-play, past checkpoints, anchors and public or frozen agents.",
+  "id": "I085",
+  "public": [
+   "D008",
+   "D040",
+   "D052",
+   "D064",
+   "D090"
+  ],
+  "hidden": [
+   "W06",
+   "W10",
+   "W15"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Scale self-play and rollout throughput (massive games, vectorized JAX, mixed precision, distributed).",
+  "id": "I086",
+  "public": [
+   "D002",
+   "D016",
+   "D040",
+   "D048"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Terminal-only reward based on win/loss and final bank margin.",
+  "id": "I087",
+  "public": [
+   "D008"
+  ],
+  "hidden": [
+   "W01",
+   "W06",
+   "W08",
+   "W10"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Dense or shaped rewards (bank difference, product-sale bonuses, expected-value asset valuation, encouraging animals/fertilizer).",
+  "id": "I088",
+  "public": [
+   "D008",
+   "D018",
+   "D032",
+   "D040",
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Low-learning-rate PPO configuration with GAE and clipping, including lower LR in later stages.",
+  "id": "I089",
+  "public": [],
+  "hidden": [
+   "W06",
+   "W10",
+   "W15"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Resume from a previous checkpoint and continue with self-play, restoring the Adam optimizer state.",
+  "id": "I090",
+  "public": [
+   "D002",
+   "D090"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Training against a static opponent gives a weak policy.",
+  "id": "I091",
+  "public": [
+   "D032",
+   "D090"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train RL from scratch (self-play), which plateaus or fails.",
+  "id": "I092",
+  "public": [
+   "D016",
+   "D081",
+   "D090"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Frozen BC opening plus PPO-trained late game, with cached or pre-generated handoff states.",
+  "id": "I093",
+  "public": [],
+  "hidden": [
+   "W06",
+   "W15"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Environment-level forcing or rules that constrain or rewrite actions (land purchase, melon seeds) with the rewritten actions recorded as the policy's own.",
+  "id": "I094",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W08"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Gate the reference or best-policy updates on win-rate thresholds against the reference and anchor.",
+  "id": "I095",
+  "public": [
+   "D040"
+  ],
+  "hidden": [
+   "W01",
+   "W15"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "KL penalty to a frozen BC reference or anchor policy to prevent drift, with restart from the peak as a new anchor.",
+  "id": "I096",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W11"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Use EMA weights for evaluation, submission and checkpoint selection.",
+  "id": "I097",
+  "public": [],
+  "hidden": [
+   "W08",
+   "W09"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Mask invalid requests converted to PASS/WAIT from the policy loss.",
+  "id": "I098",
+  "public": [
+   "D066"
+  ],
+  "hidden": [
+   "W13",
+   "W15"
+  ],
+  "best_rank": 17,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Joint BC policy plus value loss, or multi-term BC losses with auxiliary targets.",
+  "id": "I099",
+  "public": [
+   "D006"
+  ],
+  "hidden": [
+   "W09",
+   "W15"
+  ],
+  "best_rank": 9,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Frequency-weighted market-token cross-entropy in BC.",
+  "id": "I100",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Target-labelled BC where moves are labelled with the unit's next destination.",
+  "id": "I101",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Hybrid rule-based controller with learned components, or fixed replayed/medoid routes and copied agents.",
+  "id": "I102",
+  "public": [
+   "D047",
+   "D048",
+   "D053",
+   "D071",
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Gradient-free optimization of a small parameter vector.",
+  "id": "I103",
+  "public": [
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Per-turn total-variation guard on PPO updates.",
+  "id": "I104",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Per-unit/head PPO ratios with APPO, UPGO and dual-clip.",
+  "id": "I105",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Asynchronous self-play PPO with a sparse reward, league and gate.",
+  "id": "I106",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "LB tape opponent replay aligned to the original game.",
+  "id": "I107",
+  "public": [
+   "D039"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Replay previously lost games within PPO iterations.",
+  "id": "I108",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Train specialized branches for distinct leaderboard strategies rather than averaging.",
+  "id": "I109",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "training",
+  "idea": "Zero-initialize new feature projections when expanding inputs.",
+  "id": "I110",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "training",
+  "idea": "Muon plus AdamW optimization with abnormal-gradient skipping.",
+  "id": "I111",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Train from scratch with AdamW and OneCycle, keeping the last epoch.",
+  "id": "I112",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "training",
+  "idea": "Use a lower sampling temperature for evaluation and submission.",
+  "id": "I113",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Rating warm-up and early-game robustness considerations.",
+  "id": "I114",
+  "public": [
+   "D007",
+   "D068",
+   "D098"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Observation restricted to present information only.",
+  "id": "I115",
+  "public": [
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use RL or IL because the action space is too large for search.",
+  "id": "I116",
+  "public": [
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use mini-games and curricula with known optima to debug and simplify learning.",
+  "id": "I117",
+  "public": [
+   "D044"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Generate labelled self-play data with a CLI tool.",
+  "id": "I118",
+  "public": [
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Discard stale off-policy rollouts.",
+  "id": "I119",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Condition on context instead of filtering training rows.",
+  "id": "I120",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Similarity- and time-staged behavior cloning.",
+  "id": "I121",
+  "public": [
+   "D006"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Port deterministic public agents to CUDA/C++ for league opponents.",
+  "id": "I122",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Avoid mixed multi-teacher corpora or style embeddings; clone one consistent teacher.",
+  "id": "I123",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Restrict RL to macro-level market decisions.",
+  "id": "I124",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "BC alone fails because errors compound off-distribution.",
+  "id": "I125",
+  "public": [
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Weight training data toward the strongest teams.",
+  "id": "I126",
+  "public": [
+   "D006"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 17,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Rule-aware PPO with sequential action masks.",
+  "id": "I127",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train end to end with loss on corrected final decisions using the network's own soft draft.",
+  "id": "I128",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Post-train with KL-constrained RL on BC, which worsened the policy.",
+  "id": "I129",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "training",
+  "idea": "Replace per-turn PPO with a higher-level planning policy.",
+  "id": "I130",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train fresh with a low LR for a long time, optionally after BC, with large batches.",
+  "id": "I131",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use data parallelism across 8 GPUs to cut behavior cloning wall-clock time to about 4 hours.",
+  "id": "I132",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "validation",
+  "idea": "Paired both-seat, same-seed simulation head-to-head of a candidate against previous version/control/reference agents on the official engine, accepting only if win rate/margin improve without regressions.",
+  "id": "I133",
+  "public": [
+   "D003",
+   "D009",
+   "D011",
+   "D013",
+   "D015",
+   "D029",
+   "D033",
+   "D053",
+   "D058",
+   "D061",
+   "D063",
+   "D069",
+   "D071",
+   "D078",
+   "D079"
+  ],
+  "hidden": [
+   "W03",
+   "W05",
+   "W08",
+   "W09",
+   "W13"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate against opponents near your rating, tracking own and opponent money separately, optimizing W/L rather than coin totals.",
+  "id": "I134",
+  "public": [
+   "D004",
+   "D066"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "validation",
+  "idea": "Maintain a diverse offline sparring pool of public agents, ladder reconstructions and older versions, refreshed against the current meta, including older meta generations and lower-tier counters.",
+  "id": "I135",
+  "public": [
+   "D004",
+   "D007",
+   "D046",
+   "D098"
+  ],
+  "hidden": [
+   "W06",
+   "W12"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "validation",
+  "idea": "Full-trajectory validation of the agent via complete season simulations and sanity checks (720-turn season, DONE status, finite rewards, survival audits) before submitting.",
+  "id": "I136",
+  "public": [
+   "D005",
+   "D017",
+   "D021",
+   "D039",
+   "D051",
+   "D065",
+   "D071",
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Replay recorded ladder games with the candidate taking one side while opponents follow recorded (frozen) actions, a counterfactual fork evaluation, with holdout panels.",
+  "id": "I137",
+  "public": [
+   "D006",
+   "D007",
+   "D019",
+   "D025",
+   "D039",
+   "D045",
+   "D058",
+   "D074",
+   "D075",
+   "D087",
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Audit real losses at the action level to find specific failure causes and fix them in a closed loop.",
+  "id": "I138",
+  "public": [
+   "D007",
+   "D046",
+   "D068",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Select checkpoints by paired-seed money/play performance or live ladder feedback, not validation accuracy or loss.",
+  "id": "I139",
+  "public": [
+   "D008",
+   "D022",
+   "D062"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "validation",
+  "idea": "Periodic full evaluation similar to the final one to detect drift.",
+  "id": "I140",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Round-robin tournaments among strategies/reference ladders with seat swaps, ranked via Bradley-Terry or pairwise payoff matrices, with more seeds for rigor.",
+  "id": "I141",
+  "public": [
+   "D014",
+   "D015",
+   "D064",
+   "D087",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Check seat bias by comparing seat 0 and seat 1 results.",
+  "id": "I142",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Keep changes only after holdout testing and local modifications; fall back to baseline if no candidate beats it; predeclared acceptance rules and gating.",
+  "id": "I143",
+  "public": [
+   "D017",
+   "D029",
+   "D039",
+   "D043",
+   "D049",
+   "D075",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use leaderboard-correlated local metrics and calibrate offline evaluation against real ladder outcomes.",
+  "id": "I144",
+  "public": [
+   "D024",
+   "D088",
+   "D094",
+   "D097",
+   "D098",
+   "D100"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate against strong top players and public scripts separately.",
+  "id": "I145",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Validate action tapes and fail-closed guards for malformed or unverified actions.",
+  "id": "I146",
+  "public": [
+   "D035",
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Verify rule/engine changes by holding all fixed and switching engine build; pin engine version and use validated local simulator.",
+  "id": "I147",
+  "public": [
+   "D038",
+   "D076",
+   "D087",
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compare complete routes in a route-validation window before adopting a market-timing change.",
+  "id": "I148",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate across varied opponents, seeds, shop patterns and seats with a separate held-out set for the final choice and bootstrap intervals.",
+  "id": "I149",
+  "public": [
+   "D051"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "validation",
+  "idea": "Reduce evaluation noise by decoupling shop and weed RNG, pinning shop schedule, forcing replays, and dithering openings.",
+  "id": "I150",
+  "public": [
+   "D060",
+   "D099"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "validation",
+  "idea": "Profit accounting and P&L breakdown from replays by crop, animal, labor and cost category.",
+  "id": "I151",
+  "public": [
+   "D084"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Control experiment replacing the connectome with a shuffled fake brain.",
+  "id": "I152",
+  "public": [
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Sweep one parameter at a time around the best solution to reveal the reward landscape.",
+  "id": "I153",
+  "public": [
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compare against built-in starter on identical seeds using paired differences and standard errors.",
+  "id": "I154",
+  "public": [
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Replay a recorded strong public 720-turn action history verbatim on new seeds, with optional small adjustments, swapping in stronger tapes found via local testing.",
+  "id": "I155",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Switch between a library of fixed public action plans/routes at block boundaries or at a set step using decision rules over runtime features (e.g., unlocked shops).",
+  "id": "I156",
+  "public": [
+   "D025",
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Package the evaluated agent as submission.tar.gz so the exact ranked artifact is submitted.",
+  "id": "I157",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Submit multiple differently designed agent variants simultaneously (within the daily limit) so weak matchups of one are offset by others, or rely on the judged-stronger one.",
+  "id": "I158",
+  "public": [
+   "D024",
+   "D098"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Treat the policy as a mixed strategy over openings, keeping persistent entropy rather than a single deterministic opening.",
+  "id": "I159",
+  "public": [
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Multi-agent architecture where specialist agents are iteratively added to improve profit.",
+  "id": "I160",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average weights of fine-tuned branches (weight soup) from the same pretrained checkpoint.",
+  "id": "I161",
+  "public": [
+   "D022"
+  ],
+  "hidden": [
+   "W04",
+   "W13"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average action probabilities of an ensemble of networks trained on teachers' replays, pooling teachers sharing the same plan.",
+  "id": "I162",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "ensembling",
+  "idea": "Combine network families trained with different recipes or data views, since adding a second family beats adding more networks of one family.",
+  "id": "I163",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 19
+ },
+ {
+  "component": "postprocessing",
+  "idea": "End-of-season liquidation: sell all leftover inventory on the final turns (including bringing carriers to the shed and dropping goods) so nothing is unrealized at season end.",
+  "id": "I164",
+  "public": [
+   "D005",
+   "D023",
+   "D029",
+   "D045",
+   "D047",
+   "D055"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W07",
+   "W13",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "postprocessing",
+  "idea": "End-of-day/overflow shed guard: sell excess goods at day close (hour 23) so the shed cap of ~99-100 does not discard items.",
+  "id": "I165",
+  "public": [
+   "D006",
+   "D027",
+   "D037",
+   "D078"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W07"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Weed repair: replace idle or plant/build actions on weed tiles with DIG.",
+  "id": "I166",
+  "public": [
+   "D007",
+   "D047",
+   "D069",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Reorder existing SELL slots within the order queue (by price, price impact, collision, or front-loading) without adding or changing sales.",
+  "id": "I167",
+  "public": [
+   "D014",
+   "D029",
+   "D033",
+   "D037",
+   "D045",
+   "D071"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Pull planned sales forward 1-3 turns to win market races for town demand, often with debt ledger.",
+  "id": "I168",
+  "public": [
+   "D003",
+   "D023",
+   "D037",
+   "D053",
+   "D063",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Order purchases after the sells that finance them and sell excess only when cash is short for planned purchases.",
+  "id": "I169",
+  "public": [
+   "D025",
+   "D035",
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Clean market order queue by removing unfillable/empty sell slots and merging repeated sales.",
+  "id": "I170",
+  "public": [
+   "D043",
+   "D047",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Legal/strategy action masks removing impossible or wasteful actions before sampling.",
+  "id": "I171",
+  "public": [
+   "D066"
+  ],
+  "hidden": [
+   "W10",
+   "W15"
+  ],
+  "best_rank": 10,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Iterative residual closure refinement passes on the parent agent.",
+  "id": "I172",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Hand-designed wheat trading overlay on the network, avoiding wheat trading in RL training.",
+  "id": "I173",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Demand-aligned substitution of animal pasture bundles toward visible dairy/wool demand.",
+  "id": "I174",
+  "public": [
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Route repair of YARN play to state-aligned tape after second shop is observable.",
+  "id": "I175",
+  "public": [
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Deterministic C++ day compiler with exact search/DP and forecast-aware hourly selling and night cargo planning.",
+  "id": "I176",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Gate postprocessing so it only intervenes when triggered, leaving base agent unchanged; local repairs not a second planner.",
+  "id": "I177",
+  "public": [
+   "D027",
+   "D086"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Compress and base85-encode action list into main.py for small submission.",
+  "id": "I178",
+  "public": [
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Logit adjustment subtracting class priors at play time.",
+  "id": "I179",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Melon replanting/growing endgame rule as counter to top teams.",
+  "id": "I180",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Selling rules informed by analysis of low-price sales and warehouse management.",
+  "id": "I181",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Crop-value guard on sales timing, weak world-specific gain.",
+  "id": "I182",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Sell order template with sell-all labeling so policy orders sales before purchases.",
+  "id": "I183",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "inference",
+  "idea": "Rule-based action patch at inference time to resolve action conflicts, avoid waste, and manage inventory (action masking/corrections).",
+  "id": "I184",
+  "public": [
+   "D002"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Align scheduled actions to the current number of hands at runtime so the fixed route remains valid.",
+  "id": "I185",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Weed-blocked PLANT/BUILD insertion of a weed-removal/DIG action to repair route drift, with worker-local same-day delay.",
+  "id": "I186",
+  "public": [
+   "D003",
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Feeding rule weighing production/care value against wheat cost, allowing skipped feeds only when safe.",
+  "id": "I187",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Protect surplus fertilizer for scheduled pickups and crop work rather than selling it; fertilization margin/queue guards.",
+  "id": "I188",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Worker hiring planning accounting for hire locations, travel time, finite yields and committed inputs.",
+  "id": "I189",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Exact-spawn finite-input shop tour planner sequencing shop visits and purchases.",
+  "id": "I190",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Choose among precomputed routes (13 fixed shop routes) via lookup keyed on revealed shop pair at step 144, with shared fixed ending from step 648.",
+  "id": "I191",
+  "public": [
+   "D005",
+   "D023",
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Reuse the observed action sequence of a top-ranked episode as the opening-to-midgame route.",
+  "id": "I192",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Rust planner/executor converting daily tile plans into game actions with feasibility checks.",
+  "id": "I193",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Market timing/sale-timing: sell at best hours, clone-aware, rival-order-aware, mirror gate, holding back stock.",
+  "id": "I194",
+  "public": [
+   "D009",
+   "D033",
+   "D039",
+   "D055",
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Staged mixed animal herds.",
+  "id": "I195",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Economic scheduler allocating actions by job value; daily LP shadow prices coupled with per-turn greedy assignment (MPC).",
+  "id": "I196",
+  "public": [
+   "D009",
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Time-budget-aware policy: keep per-turn compute small, use leftover time for look-ahead search, and measure search efficiency.",
+  "id": "I197",
+  "public": [
+   "D012",
+   "D061",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Precomputed lookup tables/long route tapes shipped in submission to act without per-turn compute; replay tape indexed by turn.",
+  "id": "I198",
+  "public": [
+   "D012",
+   "D027",
+   "D071",
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Deterministic single-file/self-contained submission packaging with verified archive and checks.",
+  "id": "I199",
+  "public": [
+   "D017",
+   "D021",
+   "D043",
+   "D075",
+   "D077",
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Compiled shared library/binary deployment (C++ agent.so, WSL builds, AOT compiled) with hash verification and protobuf outputs.",
+  "id": "I200",
+  "public": [
+   "D025",
+   "D052"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "inference",
+  "idea": "Branch points on public state switching among compatible route tails, prefix-guarded.",
+  "id": "I201",
+  "public": [
+   "D027",
+   "D047",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Terminal-step handling: final routing and liquidation at steps 716–718, play exactly 719 actions.",
+  "id": "I202",
+  "public": [
+   "D029",
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Collision-slot reordering combined with terminal inventory relay as a candidate.",
+  "id": "I203",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Neuron-output comparison to decide farm vs market action.",
+  "id": "I204",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Emergency feed rescue buying feed when animals risk starvation.",
+  "id": "I205",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Inherit an execution-network prior from a public replay to seed the policy.",
+  "id": "I206",
+  "public": [
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Tomato-town-specific strategy adjustment.",
+  "id": "I207",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use a scikit-learn model from Kaggle inputs in decisions.",
+  "id": "I208",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Anti-copy safeguards and staged release of agents to limit learning from public replays.",
+  "id": "I209",
+  "public": [
+   "D071"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Return empty entries in positional action slots so orders align by index.",
+  "id": "I210",
+  "public": [
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Sequential conditional action decoding (buy, then sell, then unit actions) with legality mask so later units see earlier choices; top-8 plan marginalization.",
+  "id": "I211",
+  "public": [
+   "D088"
+  ],
+  "hidden": [
+   "W07",
+   "W14"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "inference",
+  "idea": "Fractional accumulator (error diffusion) for market quantity purchases.",
+  "id": "I212",
+  "public": [],
+  "hidden": [
+   "W07",
+   "W14"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "inference",
+  "idea": "Units finish all work on current tile before moving.",
+  "id": "I213",
+  "public": [
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Greedy argmax CPU policy execution with FP32/fp16 weights and hand-written executor.",
+  "id": "I214",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W06",
+   "W08",
+   "W13"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "inference",
+  "idea": "Maintain persistent inventory insertion order in the deployment adapter for DROP semantics.",
+  "id": "I215",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "inference",
+  "idea": "Ship early and often, verifying submitted file plays like the local model.",
+  "id": "I216",
+  "public": [
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Plant per tile and water daily, including on the planting day, so crops don't turn to weeds; DIG weeds to reuse tiles.",
+  "id": "I217",
+  "public": [
+   "D001",
+   "D030"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Feed animals daily and CARE only on animals also fed that day, so the care bonus banks and animals don't escape.",
+  "id": "I218",
+  "public": [
+   "D001",
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Sell in small batches over several turns instead of dumping stock, to avoid crashing the shared market price and overfilling the shed.",
+  "id": "I219",
+  "public": [
+   "D001",
+   "D014",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Keep a seed in stock by buying one when none remain.",
+  "id": "I220",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Farmer per-turn priority: harvest mature plants, water, move toward the next planting tile, default PASS.",
+  "id": "I221",
+  "public": [
+   "D001"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Hire many farm hands to parallelize work, weighing escalating hire cost against throughput.",
+  "id": "I222",
+  "public": [
+   "D001",
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Keep hired hands productive rather than idle.",
+  "id": "I223",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Lock each hand to one animal until its feeding delivery completes (route commitment contract).",
+  "id": "I224",
+  "public": [
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Expand land by buying quadrants, and study routes that unlock all four.",
+  "id": "I225",
+  "public": [
+   "D001",
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Buy three of four quadrants and leave one unbought.",
+  "id": "I226",
+  "public": [
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Commit early to long-horizon investments such as the fourth quadrant, since daily planning can't see the payoff.",
+  "id": "I227",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Financed SE-quadrant 6-sheep paddock staffed with two hands.",
+  "id": "I228",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Submit only genuine improvements and wait for 30+ episodes before resubmitting, since early scores are provisional.",
+  "id": "I229",
+  "public": [
+   "D004",
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Treat the live leaderboard as provisional and keep agents running through the post-deadline Bradley-Terry tournament.",
+  "id": "I230",
+  "public": [
+   "D004",
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Resubmit to get a lucky early match sequence, especially when a bot started poorly.",
+  "id": "I231",
+  "public": [
+   "D004",
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Find and fix rare-circumstance bugs that cause early losses.",
+  "id": "I232",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use rule-based logic for commodity trading rather than a trained RL component.",
+  "id": "I233",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Split control into a rule-based execution layer and a learned strategic model behind a clean valid-action interface.",
+  "id": "I234",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Restrict the RL action space and states to the key decisions to ease credit assignment.",
+  "id": "I235",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Reward design tradeoffs between short-term recovery and sparse final profit.",
+  "id": "I236",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Diagnose poor behaviour via agent behaviour metrics.",
+  "id": "I237",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Pair each destination-tile move with a task as one categorical action.",
+  "id": "I238",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Reverse engineer top agents from public replays to reconstruct their action-level routes and schedules, including opening books copied from them.",
+  "id": "I239",
+  "public": [
+   "D009",
+   "D011",
+   "D013",
+   "D019",
+   "D042",
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Store fixed public replay tapes and replay them as the base strategy, with fallback heuristics for steps that become invalid.",
+  "id": "I240",
+  "public": [
+   "D051",
+   "D057",
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Precompute fixed 719-step action tapes per route, decoded into a table at startup, and replay them under a router.",
+  "id": "I241",
+  "public": [
+   "D023",
+   "D035",
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Router switching at turn 360 between two tapes based on the first shop, fertilizer inventory and rival planted tiles.",
+  "id": "I242",
+  "public": [
+   "D035",
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Select a continuation tape at day 6 (step 144) from public town-shop state such as yarn store or milk demand.",
+  "id": "I243",
+  "public": [
+   "D037",
+   "D051",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Late-game tape or plan switches (day 24 carrot price, day 27 egg count, step 216 dairy vs wool).",
+  "id": "I244",
+  "public": [
+   "D037",
+   "D051",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Segment the season into 72-turn or six-day blocks with shared prefixes to organize switching and avoid desync.",
+  "id": "I245",
+  "public": [
+   "D035",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Switch routes only on legal public observations, never on opponent identity or hidden information.",
+  "id": "I246",
+  "public": [
+   "D019",
+   "D051",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Wrap replayed tapes in reactive safety layers and local guards.",
+  "id": "I247",
+  "public": [
+   "D017",
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Avoid hand-crafted repair layers that reduced wins, and reject other tested changes that hurt win rate.",
+  "id": "I248",
+  "public": [
+   "D033",
+   "D045",
+   "D047",
+   "D057",
+   "D061",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Build reactive or adaptive market layers that time sales to live prices and demand.",
+  "id": "I249",
+  "public": [
+   "D041",
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Time sales relative to the opponent's large sales or harvests in the shared market.",
+  "id": "I250",
+  "public": [
+   "D050",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Bounded shift-one-turn-early and repay-next-turn market order operation, with credit accounting to avoid double-selling.",
+  "id": "I251",
+  "public": [
+   "D011",
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Detect near-clone or mirror rivals and preempt them with market timing probes while keeping the stable base policy.",
+  "id": "I252",
+  "public": [
+   "D013",
+   "D037",
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Layer a market timing controller on a high-output production base engine, keeping the wheat price guard.",
+  "id": "I253",
+  "public": [
+   "D063",
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Start from the public haideptry controller and change only the sell-ordering layer.",
+  "id": "I254",
+  "public": [
+   "D033"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Opening feed denial plus one-turn fertilizer preemption policy.",
+  "id": "I255",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Horizon sweep for the long-horizon capital plan.",
+  "id": "I256",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Herd target experiments for animal counts.",
+  "id": "I257",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Separate route selection from economic execution so each can be modified independently.",
+  "id": "I258",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Wrap a frozen parent agent with a thin overlay that adds a single audited day-21 watering repair.",
+  "id": "I259",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Adapt public V23 research for market-order ranking and WEED recovery.",
+  "id": "I260",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Cluster replays to characterize opponent strategies.",
+  "id": "I261",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Analyze replays from chosen Elo bands and the newest data to infer the meta and deliberately differ from it.",
+  "id": "I262",
+  "public": [
+   "D073"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "other",
+  "idea": "Counter the meta with a general response, and vary opening and build actions rather than copying the static opening.",
+  "id": "I263",
+  "public": [
+   "D046",
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Turn early town demand signals into a small library of coherent season plans and commit to one.",
+  "id": "I264",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Narrow BAKERY capital-recovery rule that fires only on a positive capital delta.",
+  "id": "I265",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Validate the submission: import-test it in a clean environment and require non-PASS actions.",
+  "id": "I266",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Package a single self-contained submission file by merging modules and bundling main.py correctly.",
+  "id": "I267",
+  "public": [
+   "D030",
+   "D065",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Pin the kaggle-environments version and enforce a startup compatibility check.",
+  "id": "I268",
+  "public": [
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Never read obs['step'] so behaviour is identical across harnesses.",
+  "id": "I269",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Treat engine source and behaviour as ground truth over the README.",
+  "id": "I270",
+  "public": [
+   "D030",
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use the 1.32.x market equations and documented price curve parameters to model prices and plan sales.",
+  "id": "I271",
+  "public": [
+   "D073",
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Build an exact fast simulator (Rust engine) verified against replays for local matches and tournaments.",
+  "id": "I272",
+  "public": [
+   "D052",
+   "D078",
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use actual crop yield behaviour (melon cap, strawberry finite life, real per-day yields) when comparing crops.",
+  "id": "I273",
+  "public": [
+   "D030"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Allocate tiles and crop mix by marginal revenue (animals, melon, little strawberry, wheat).",
+  "id": "I274",
+  "public": [
+   "D041",
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Build the herd and crop mix of top farms, copying their opening and livestock economy.",
+  "id": "I275",
+  "public": [
+   "D058",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Choose a lean starting herd by averaging projected profit over sampled shop configurations, selling yarn/wool via a dedicated route.",
+  "id": "I276",
+  "public": [
+   "D041",
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Sell fertilizer as a tradeable good and collect it daily from each animal without needing CARE.",
+  "id": "I277",
+  "public": [
+   "D073",
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Gate FERTILIZE so it applies only when production falls within 2 days.",
+  "id": "I278",
+  "public": [
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use only the unlocked shed tile for PICKUP/DROP and locate the shed by its center tiles.",
+  "id": "I279",
+  "public": [
+   "D015",
+   "D030"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Avoid hiring hands that spawn stuck on enclosed tiles before land is bought.",
+  "id": "I280",
+  "public": [
+   "D030"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Sell late in the season and liquidate all stock from day 28 since unsold inventory scores zero.",
+  "id": "I281",
+  "public": [
+   "D095",
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Affordability guard at block boundaries that protects required inputs and sells only surplus.",
+  "id": "I282",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Moderate, diversified product mix (wheat and strawberries) instead of dumping large volumes.",
+  "id": "I283",
+  "public": [
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Silence descending neurons so the agent plants strawberries and waits.",
+  "id": "I284",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Adjust market pricing rule so tomato, carrot and egg prices rise when demand is high and production zero.",
+  "id": "I285",
+  "public": [
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Funding-order-invariant opening committing early funds.",
+  "id": "I286",
+  "public": [
+   "D041"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Hierarchical optimization with high-level daily targets and low-level routing and market timing.",
+  "id": "I287",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Combine search, planner, scheduler and economy models to choose farm actions, building on the V25-V48 chassis and Shop Router.",
+  "id": "I288",
+  "public": [
+   "D053",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Thin shadow resolver committing market orders one at a time against cash, seed and shed limits.",
+  "id": "I289",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 17
+ },
+ {
+  "component": "other",
+  "idea": "Check agents for engineering errors like inventory bugs and illegal action queues.",
+  "id": "I290",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Select one child policy per turn so a single exception cannot collapse the decision to PASS.",
+  "id": "I291",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Use AI or LLM assistance to copy leaderboard bots or rebuild public notebooks, then evaluate and improve them.",
+  "id": "I292",
+  "public": [
+   "D058",
+   "D072",
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Rapidly search and evaluate candidate tapes with small perturbations over many simulated games.",
+  "id": "I293",
+  "public": [
+   "D051",
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Evaluate with A/B comparisons and keep 2-3 ideas alive with fallbacks.",
+  "id": "I294",
+  "public": [
+   "D018"
+  ],
+  "hidden": [
+   "W02",
+   "W05"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "other",
+  "idea": "Opening design that keeps a single coherent 719-step common action sequence (identical full actions through step 87 and farmer/hand actions through step 158) shared by all branches, rather than a multi-expert router with many features.",
+  "id": "I295",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ }
+]

@@ -2,7 +2,7 @@
 # Uses the logged-in Claude Code CLI, isolated (no tools, files or memory). KV eviction needs open_models.yaml.
 model: &model {provider: claude_cli, model: claude-haiku-5-5, effort: low, isolated: true, max_tokens: 4000,
                budget_usd: 200, cache_dir: data/llm_cache, ledger: data/spend_ledger.jsonl}
-judge_llm: {<<: *model, model: claude-sonnet-5-5, workers: 6}
+judge_llm: {<<: *model, workers: 6}                      # matches ideas to the catalogue
 experiment:
   name: claude_validation
   packs: all

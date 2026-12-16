@@ -2,7 +2,7 @@
 
 1. match     idea vs the pack's catalogue -> catalogue id or none; plus `specific` and `sound`
 2. described idea that is not matched to a public catalogue idea vs the raw documents (BM25 passages),
-             so that gaps in the catalogue do not count as novelty
+             so that gaps in the catalogue do not count as novelty; for recall, the cited document is read
 3. cluster   ideas that match nothing are grouped across all conditions, so the same idea gets the same key
 """
 from __future__ import annotations
@@ -58,6 +58,7 @@ def match_batch(client, pack, ideas):
 
 def judge(cfg, packs, rows, out_dir, log=print):
     client = client_from_dict(cfg["judge_llm"])
+    reader = client_from_dict(cfg["describe_llm"]) if cfg.get("describe_llm") else client   # may be a stronger model
     workers, cap = int(cfg["judge_llm"].get("workers", 6)), cfg["experiment"].get("corpus_tokens")
     by_pack = {p.slug: p for p in packs}
     ideas = [r for r in rows if "idea" in r]
@@ -85,11 +86,19 @@ def judge(cfg, packs, rows, out_dir, log=print):
         r["in_corpus"] = bool(c and set(c["public"]) & shown)
         r["in_public"] = bool(c and c["public"])
         if r["task"] == "new" and not r["in_corpus"]:
-            d = described_in(client, p.meta["title"], r["idea"], bm, pas, tag="judge:described")
+            d = described_in(reader, p.meta["title"], r["idea"], bm, pas, tag="judge:described")
             r["in_corpus"], r["described_doc"] = bool(d), d
             r["in_public"] = r["in_public"] or bool(d)
         r["in_hidden"] = bool(c and c["hidden"])
-        r["cites_ok"] = bool(c and str(r.get("doc") or "").strip("[] ") in c["public"]) if r["task"] == "recall" else None
+        if r["task"] == "recall":
+            cited = str(r.get("doc") or "").strip("[] ")
+            r["cites_ok"] = bool(c and cited in set(c["public"]) & shown)
+            if not r["cites_ok"] and cited in shown:     # read the cited document itself
+                own = [(d, t) for d, t in pas if d == cited]
+                r["cites_ok"] = bool(described_in(reader, p.meta["title"], r["idea"], BM25([t for _, t in own]), own, tag="judge:cited"))
+            if not (r["in_corpus"] or r["cites_ok"]):
+                r["described_doc"] = described_in(reader, p.meta["title"], r["idea"], bm, pas, tag="judge:described")
+            r["in_corpus"] = r["in_public"] = bool(r["in_corpus"] or r["cites_ok"] or r.get("described_doc"))
     pmap(known, ideas, workers)
 
     def cluster(p):

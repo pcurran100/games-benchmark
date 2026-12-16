@@ -1,0 +1,3020 @@
+[
+ {
+  "component": "data",
+  "idea": "Regex-normalize gap/break markers in transliterations (ellipses, [x], x, xx, dot runs) to <gap>/<big_gap> tokens, including gap-filling variants and using published_texts as a reference for the gap-fixing function.",
+  "id": "I001",
+  "public": [
+   "D006",
+   "D014",
+   "D015",
+   "D019",
+   "D028",
+   "D035",
+   "D041",
+   "D047",
+   "D048",
+   "D057",
+   "D073",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Normalize gap representation in translation targets to the ground-truth convention: <gap> for a single missing sign, <big_gap> for several, with deduplicated/limited consecutive tokens and paired gap tags.",
+  "id": "I002",
+  "public": [
+   "D006",
+   "D022",
+   "D026",
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Comprehensive transliteration normalization pipeline to the test format (gaps, subscripts, diacritics, determinatives, scribal marks) before training and inference.",
+  "id": "I003",
+  "public": [
+   "D038",
+   "D040",
+   "D071",
+   "D075",
+   "D097"
+  ],
+  "hidden": [
+   "W02",
+   "W06"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Map gap tokens to the symbols ∅/∆ and strip a few characters before inference.",
+  "id": "I004",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Convert subscript digits to plain digits while leaving ₂/₃ for vowel-accent handling.",
+  "id": "I005",
+  "public": [
+   "D026",
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Unify accented uppercase vowel forms and a2/a₂ notation into one canonical notation.",
+  "id": "I006",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Keep the extended diacritic alphabet and convert ASCII substitutes (sz, s,, u2) back to diacritics to match the test format.",
+  "id": "I007",
+  "public": [
+   "D004",
+   "D078",
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Reconcile ḫ/Ḫ versus h/H between train and test (convert either side or map H-variant spellings).",
+  "id": "I008",
+  "public": [
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Map test-set characters back to train equivalents as preprocessing.",
+  "id": "I009",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Character-substitution noise augmentation (diacritic drops, š↔a, ṭ↔m), including training on both conventions.",
+  "id": "I010",
+  "public": [
+   "D002",
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Normalize determinatives and Sumerian glossary conventions (ŋ→g, {d}, {ki}, sumerogram formatting).",
+  "id": "I011",
+  "public": [
+   "D004",
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Standardize logogram readings and name-prefix logograms (SIG→SÍG, PUZUR₄/PÚZUR).",
+  "id": "I012",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Strip modern scribal marks (!, ?, standalone ':' and '.') from transliterations.",
+  "id": "I013",
+  "public": [
+   "D006",
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Rule-based regex cleaning of train.csv transliteration artifacts ('/', '(s)', '#', '*', fractions).",
+  "id": "I014",
+  "public": [
+   "D036",
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Remove non-semantic tokens, stray artifacts, and uncertainty marks from training translations.",
+  "id": "I015",
+  "public": [
+   "D016",
+   "D028",
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Resolve slash-joined translation alternatives to a single option.",
+  "id": "I016",
+  "public": [
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Normalize fractions and number formats in targets, with a supplemental fraction-preserving dataset.",
+  "id": "I017",
+  "public": [
+   "D030",
+   "D038"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Audit and fix corrupted numeric tokens with long floating-point tails.",
+  "id": "I018",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Replace editorialized abbreviated translations with original scholarly English translations.",
+  "id": "I019",
+  "public": [
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use an onomasticon as lookup/constraint layer or canonical spelling source for names, including normalizing names to lexicon forms.",
+  "id": "I020",
+  "public": [
+   "D004",
+   "D089",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Repair corrupted or missing personal-name lexicon entries using verified or closely attested variant spellings.",
+  "id": "I021",
+  "public": [
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Mask or replace names with numbered placeholders (PN/GN) so the model focuses on structure.",
+  "id": "I022",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use month-name chart and onomasticon to harmonize inconsistent translations.",
+  "id": "I023",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Split document-level training data into sentence pairs using Sentences_Oare_FirstWord_LinNum.csv.",
+  "id": "I024",
+  "public": [
+   "D012",
+   "D076",
+   "D080",
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Skip the Sentences_Oare_FirstWord_LinNum extraction because it hurt scores.",
+  "id": "I025",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "data",
+  "idea": "Generic sentence-level splitting or chunking of training documents to match shorter test segments.",
+  "id": "I026",
+  "public": [
+   "D002",
+   "D018",
+   "D048",
+   "D078",
+   "D080",
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Heuristic or library-based sentence alignment algorithms (equal-count split, length-proportion monotone matching, Gale–Church, simple_sentence_aligner, line-based splitting).",
+  "id": "I027",
+  "public": [
+   "D007",
+   "D018",
+   "D040",
+   "D045",
+   "D046",
+   "D050",
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "LLM-based sentence segmentation and alignment of train.csv into sentence-level pairs, optionally anchored on OARE word data.",
+  "id": "I028",
+  "public": [
+   "D066"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W06",
+   "W11"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Repair mismatched translation sentences via chrF-scored chunk selection and greedy expansion.",
+  "id": "I029",
+  "public": [
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Train on full document pairs without explicit alignment.",
+  "id": "I030",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Handle long inputs by avoiding truncation, shortening, or chunking and stitching translations.",
+  "id": "I031",
+  "public": [
+   "D006",
+   "D048",
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Bidirectional training on Akkadian→English and English→Akkadian pairs.",
+  "id": "I032",
+  "public": [
+   "D007",
+   "D048",
+   "D078"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "data",
+  "idea": "Use ORACC and other-period or other-language cuneiform corpora (ORACC, ArchiBab, RINAP, CDLI, Sumerian/Hittite) as additional data, with filtering.",
+  "id": "I033",
+  "public": [
+   "D002",
+   "D020",
+   "D046",
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Exclude competition Old Assyrian data from pretraining to avoid contamination.",
+  "id": "I034",
+  "public": [
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use only host-provided sources, avoiding other online corpora.",
+  "id": "I035",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "data",
+  "idea": "Pretrain on a merged, deduplicated external corpus with extra publication sources before fine-tuning.",
+  "id": "I036",
+  "public": [],
+  "hidden": [
+   "W12",
+   "W13"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "data",
+  "idea": "Use published_texts.csv transliterations (joined, recovered, or normalized) as additional training data or reference.",
+  "id": "I037",
+  "public": [
+   "D016",
+   "D026",
+   "D053",
+   "D057",
+   "D064",
+   "D099"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "data",
+  "idea": "Retrieval memory over training/published translations with feature thresholds.",
+  "id": "I038",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Pseudo-label or LLM-translate published_texts transliterations to create extra training pairs.",
+  "id": "I039",
+  "public": [
+   "D069"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W04",
+   "W05",
+   "W06",
+   "W07",
+   "W10",
+   "W11",
+   "W12",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Confident pseudo-labelling of the test set.",
+  "id": "I040",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Filter training pairs by length, length ratio, or outliers, and drop short or misaligned pairs.",
+  "id": "I041",
+  "public": [
+   "D030",
+   "D042",
+   "D053",
+   "D057",
+   "D071",
+   "D077"
+  ],
+  "hidden": [
+   "W01",
+   "W05",
+   "W11",
+   "W13"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Detect numeric-sequence mismatches between transliteration and translation, removing or cropping texts.",
+  "id": "I042",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Remove or fix low-quality, duplicate, or untranslatable training examples, including cross-validation-flagged and RAG-regenerated ones.",
+  "id": "I043",
+  "public": [
+   "D028",
+   "D046"
+  ],
+  "hidden": [
+   "W01",
+   "W14"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Handle incomplete translations by consulting the discussion and fuller publications.",
+  "id": "I044",
+  "public": [
+   "D002",
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Run GLM-OCR over scanned PDFs to extract transliteration/translation text, then clean and align.",
+  "id": "I045",
+  "public": [
+   "D032",
+   "D055",
+   "D070"
+  ],
+  "hidden": [
+   "W06",
+   "W08",
+   "W10",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "data",
+  "idea": "Extract aligned pairs from PDFs or publications using LLM/VLM pipelines (Gemini, NotebookLM, etc.), including layout-specific pipelines.",
+  "id": "I046",
+  "public": [
+   "D032",
+   "D036",
+   "D067",
+   "D071",
+   "D090",
+   "D092",
+   "D097"
+  ],
+  "hidden": [
+   "W01",
+   "W02",
+   "W03",
+   "W04",
+   "W05",
+   "W06",
+   "W07",
+   "W08",
+   "W09",
+   "W11",
+   "W12",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Translate non-English publications into English, with dedup, repeated-extraction augmentation and upweighting, and use them for pretraining.",
+  "id": "I047",
+  "public": [
+   "D097"
+  ],
+  "hidden": [
+   "W02",
+   "W04",
+   "W05",
+   "W06",
+   "W07",
+   "W08",
+   "W11"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Iterative cleaning and validation of extracted PDF pairs (rule-based fixes, diacritic recovery, invariant tests, source scoring).",
+  "id": "I048",
+  "public": [],
+  "hidden": [
+   "W09",
+   "W15"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "data",
+  "idea": "LLM-generated synthetic data: drills, contrastive examples, synthetic tablets, free fictional pairs.",
+  "id": "I049",
+  "public": [
+   "D085",
+   "D100"
+  ],
+  "hidden": [
+   "W01",
+   "W03"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Template-based or name/number-substitution synthetic augmentation.",
+  "id": "I050",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W06",
+   "W12"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "data",
+  "idea": "Exclude synthetic translations generated from metadata alone.",
+  "id": "I051",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Prioritize collecting diverse external data over model tuning.",
+  "id": "I052",
+  "public": [
+   "D092"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Use the eBL dictionary or lexicon entries as a data source.",
+  "id": "I053",
+  "public": [
+   "D012",
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Inject lexicon glosses into source words.",
+  "id": "I054",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Lexicon-based orthographic normalization of source tokens.",
+  "id": "I055",
+  "public": [
+   "D014",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use cuneiform glyphs or multiple input representations.",
+  "id": "I056",
+  "public": [
+   "D018",
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Token-level dropout and swap augmentation on source tokens.",
+  "id": "I057",
+  "public": [
+   "D013",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Collapse immediately repeated words in EvaCun transliterations.",
+  "id": "I058",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "data",
+  "idea": "Standardize or drop 1:1 equivalent words in targets.",
+  "id": "I059",
+  "public": [
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use specialist scholarly translations rather than general-audience ones.",
+  "id": "I060",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Scrape and match AI-translated Old Assyrian tablets from the CDLI-linked site, including obverse/reverse content.",
+  "id": "I061",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use the external Michel Old Assyrian corpus, with or without sentence alignment.",
+  "id": "I062",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use Akkademia NMT_input parallel files.",
+  "id": "I063",
+  "public": [
+   "D090"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Incorporate Old Assyrian grammar references.",
+  "id": "I064",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "data",
+  "idea": "Standardize conventions across sources (j/y, sign indexes, scholarly traditions).",
+  "id": "I065",
+  "public": [
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Generic data augmentation on preprocessed train.csv.",
+  "id": "I066",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Concatenate consecutive sentence pairs into document-level examples with variable boundaries.",
+  "id": "I067",
+  "public": [],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Upsample high-quality subsets by 2x.",
+  "id": "I068",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "data",
+  "idea": "Keep existing normalization replacements as they do no harm.",
+  "id": "I069",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Align transliterations to translations in two stages: heuristic line-by-line splitting on punctuation, length (about 34 words), and paragraph breaks, followed by manual correction and further splitting into smaller chunks with Gemini help.",
+  "id": "I070",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "features",
+  "idea": "Build a translation memory from the training set and retrieve similar training samples via TF-IDF char/word n-gram and sequence-matching similarity with reranking of top-K candidates.",
+  "id": "I071",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Build a bidirectional confidence dictionary from training data to support retrieval-based translation.",
+  "id": "I072",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Normalize named entities toward a canonical transliteration so inconsistent spellings don't hurt scoring.",
+  "id": "I073",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Handle damage markers and gaps in parallel alignment with explicit representation.",
+  "id": "I074",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Count each broken-line/gap marker as multiple word indices so positions match Sentences_Oare_FirstWord_LinNum.csv.",
+  "id": "I075",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "ByT5-safe character handling so the byte-level model receives consistently encoded transliteration input.",
+  "id": "I076",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Add a parallel consonantal/abstract normalized representation of the Akkadian input alongside the original transliteration.",
+  "id": "I077",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Replace gap markers (ellipses/long dots as <big_gap>, xx/x as <gap>) with special tokens before training/prediction.",
+  "id": "I078",
+  "public": [
+   "D023",
+   "D026",
+   "D033",
+   "D061",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Prepend a task prefix such as 'translate Akkadian to English: ' (or Old Assyrian variant) to every model input.",
+  "id": "I079",
+  "public": [
+   "D025",
+   "D030",
+   "D050",
+   "D053"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "features",
+  "idea": "Convert transliteration diacritic/subscript notations (sz→š, a2/a3 ↔ accented vowels, subscript digits, (d)→{d}, strip marks) into a normalized form for the model.",
+  "id": "I080",
+  "public": [
+   "D029",
+   "D053",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Normalize transliterations for retrieval: lowercase, ASCII digraphs, DET_ tokens, GAP tokens, etc.",
+  "id": "I081",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Apply a length-mismatch penalty to retrieval similarity scores.",
+  "id": "I082",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Normalized regret scoring for alignment so each sentence is judged relative to its best alignment.",
+  "id": "I083",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Entity-based anchoring: detect names, numbers, Sumerograms as anchors and link Akkadian to English spellings via phonetic matching.",
+  "id": "I084",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Substitute logograms with standard readings or add commodity-logogram context hints to the input.",
+  "id": "I085",
+  "public": [
+   "D043",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Resolve ambiguous abbreviated month expressions like ITU.1.KAM using the following word as context.",
+  "id": "I086",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use regex-captured number/unit sequences as alignment anchors between transliteration and translation.",
+  "id": "I087",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use word-length correlation between transliteration and translation to detect misaligned or short translations.",
+  "id": "I088",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Apply text_pipeline.py preprocessing functions to normalize transliteration before training/inference.",
+  "id": "I089",
+  "public": [
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Render PDF pages at 300 DPI, split into text blocks with position metadata for OCR, and use that metadata to separate and rejoin columns of transliteration and translation.",
+  "id": "I090",
+  "public": [
+   "D055",
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Tokenize with SentencePiece BPE using separate vocabularies for Akkadian (1k) and English (10k).",
+  "id": "I091",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Represent input as Unicode cuneiform glyphs from Cuneify with character-level tokenization.",
+  "id": "I092",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Normalize CDLI-notation Akkadian from the website into the competition transliteration format.",
+  "id": "I093",
+  "public": [
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Clean transliterations by lowercasing, stripping digits/punctuation, removing short tokens before vectorization.",
+  "id": "I094",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Represent transliterations as sparse term vectors built with text2vec/tm.",
+  "id": "I095",
+  "public": [
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Tag transliteration with PN/GN proper-noun markers from ORACC, avoiding malformed tags and resolving PN/GN vs ordinary-word ambiguity.",
+  "id": "I096",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use interrogative cues (mīnu, miššum, lá) to decide question rendering in English.",
+  "id": "I097",
+  "public": [
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use um-ma as a cue for an opening direct-speech quotation mark.",
+  "id": "I098",
+  "public": [
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use OA_Lexicon_eBL.csv dictionary entries to enhance vocabulary and provide LLM few-shot dictionary context.",
+  "id": "I099",
+  "public": [
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Normalize transliteration variants to a single canonical word/character form (GUŠKIN→KÙ.GI, ma-na equivalence, underscores) in train and test.",
+  "id": "I100",
+  "public": [
+   "D081"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "Start from an existing publicly shared, already Akkadian-fine-tuned ByT5 checkpoint (e.g. byt5-akkadian-optimized-34x, mbr-v2, base-akkadian) and fine-tune or run it for translation instead of training from scratch.",
+  "id": "I101",
+  "public": [
+   "D008",
+   "D009",
+   "D011",
+   "D013",
+   "D019",
+   "D020",
+   "D023",
+   "D027",
+   "D033",
+   "D035",
+   "D037",
+   "D043",
+   "D047",
+   "D051",
+   "D059",
+   "D061",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune a generic pretrained google ByT5 (small/base) byte-level seq2seq model on transliteration-to-English pairs, often with a task prefix, to avoid subword vocabulary problems.",
+  "id": "I102",
+  "public": [
+   "D003",
+   "D007",
+   "D017",
+   "D025",
+   "D032",
+   "D039",
+   "D045",
+   "D053",
+   "D057",
+   "D079",
+   "D090",
+   "D097"
+  ],
+  "hidden": [
+   "W07",
+   "W09",
+   "W12"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune a generic pretrained public seq2seq translation model (AutoModelForSeq2SeqLM/Seq2SeqTrainer) on the preprocessed data, preferring smaller models if they validate better.",
+  "id": "I103",
+  "public": [
+   "D006",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Scale up to large ByT5 variants (large/XL, plus mT5-Large) as the main backbone, since model size drives score and byte-level handles rare patterns.",
+  "id": "I104",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W04",
+   "W05",
+   "W06",
+   "W07",
+   "W08",
+   "W10",
+   "W11",
+   "W12",
+   "W13"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Train a ByT5-Large variant with higher dropout (0.2) for better generalization.",
+  "id": "I105",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Ensemble multiple different ByT5 models as separate generators to diversify candidates and reduce shared failure modes.",
+  "id": "I106",
+  "public": [
+   "D049",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train a CNN seq2seq translation model with Fairseq on transliteration to English.",
+  "id": "I107",
+  "public": [
+   "D018",
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use a modern transformer (ByT5-large, mT5, NLLB) instead of the Fairseq CNN to beat the benchmark BLEU.",
+  "id": "I108",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Character-level tokenization with a small vocabulary, translating directly from cuneiform glyphs (C2E).",
+  "id": "I109",
+  "public": [
+   "D018",
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "BPE subword tokenization via SentencePiece with a small source vocabulary and larger English target vocabulary.",
+  "id": "I110",
+  "public": [
+   "D018",
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune an NLLB translation model as the base architecture.",
+  "id": "I111",
+  "public": [
+   "D090"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune mBART as an alternative multilingual pretrained model.",
+  "id": "I112",
+  "public": [
+   "D097"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune opus-mt-tc-big-mul-en with PEFT LoRA for faster training.",
+  "id": "I113",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Fine-tune TranslateGemma-4b-it decoder-only model for translation.",
+  "id": "I114",
+  "public": [
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use a UMT5-base-derived small T5-style model with tied embeddings as a prompt-based seq2seq.",
+  "id": "I115",
+  "public": [
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Include MADLAD-400-3B-MT as an additional ensemble backbone for architectural diversity.",
+  "id": "I116",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "model",
+  "idea": "Use LLMs (Qwen, Phi-4) as translation backbones alongside ByT5-Large for online learning.",
+  "id": "I117",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "model",
+  "idea": "Distill Gemma3-27B translations as soft labels into the ByT5 student.",
+  "id": "I118",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "model",
+  "idea": "Inference configuration: 512-token input, 384 new tokens, bf16 and BetterTransformer.",
+  "id": "I119",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Retrieval-based translation with character n-gram TF-IDF similarity against translation memory instead of neural generation.",
+  "id": "I120",
+  "public": [
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Unsupervised lexical induction with IBM Model 1 to build a bilingual lexicon for alignment.",
+  "id": "I121",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Scout phase estimating an upper-bound alignment ceiling per sentence before global optimization.",
+  "id": "I122",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use a fine-tuned GLM-OCR vision-language model to OCR tablet publication pages.",
+  "id": "I123",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Build an Akkadian-semantics-rich LLM judged with hand-made or Gemini-checked translations because BLEU undervalues good translations.",
+  "id": "I124",
+  "public": [
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Customizable pure-PyTorch training pipeline as a base for translation models.",
+  "id": "I125",
+  "public": [
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Pretrain a multimodal base model on Akkadian books and use it as a RAG knowledge source rather than fine-tuning it.",
+  "id": "I126",
+  "public": [
+   "D100"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Avoid other T5 variants, which performed much worse than ByT5.",
+  "id": "I127",
+  "public": [
+   "D090"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Compare sentence-level versus document-level training examples.",
+  "id": "I128",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Automatically tune retrieval similarity weights instead of hand-fixing them.",
+  "id": "I129",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Tune maximum input length (MAX_LENGTH) by comparing leaderboard scores.",
+  "id": "I130",
+  "public": [
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune seq2seq with Seq2SeqTrainer using Adafactor, lr 1e-4, weight decay 0.01, label smoothing 0.2, with small batches and gradient accumulation.",
+  "id": "I131",
+  "public": [
+   "D007",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use small per-device batches with gradient accumulation and fp32 (fp16 disabled to avoid NaNs) to fit memory and keep stability.",
+  "id": "I132",
+  "public": [
+   "D007",
+   "D013",
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Bucket/length-grouped batching to reduce padding and speed training.",
+  "id": "I133",
+  "public": [
+   "D008"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Conservative low-LR fine-tuning with warmup, gradient clipping and accumulation to effective batch 24.",
+  "id": "I134",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train 6 epochs and save a checkpoint per epoch for later selection.",
+  "id": "I135",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Align normalization with reference translation format (punctuation, brackets, fractions), applied consistently to source and target.",
+  "id": "I136",
+  "public": [
+   "D014"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "training",
+  "idea": "Prepend a 'translate Akkadian to English:' task prefix to inputs.",
+  "id": "I137",
+  "public": [
+   "D035"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Pre-train on external Akkadian-English corpora (ORACC/Akkademia) before fine-tuning on competition data.",
+  "id": "I138",
+  "public": [
+   "D046"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "training",
+  "idea": "Generic data augmentation and alternative training methods beyond preprocessing.",
+  "id": "I139",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Probabilistic named-entity masking/slot filling and name swap augmentation across samples.",
+  "id": "I140",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Seq2SeqTrainer with fp16, gradient checkpointing, Adafactor, short capped schedule, no checkpoint saving for compute limits.",
+  "id": "I141",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "TokenpackTrainer packing variable-length sequences into token-budgeted batches.",
+  "id": "I142",
+  "public": [
+   "D054"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Cosine LR schedule with lr 2e-4, ~10 epochs, weight decay 0.01, accumulation 2.",
+  "id": "I143",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Continue fine-tuning a previously trained checkpoint at lower LR as a second stage, publishing and reusing checkpoints.",
+  "id": "I144",
+  "public": [
+   "D057",
+   "D090"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train in FP32 rather than BF16 for much higher score.",
+  "id": "I145",
+  "public": [
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Human-in-the-loop periodic retraining on newly digitized texts with human corrections.",
+  "id": "I146",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Save top-3 checkpoints by validation loss for weight averaging.",
+  "id": "I147",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Gradient accumulation, early stopping, CONFIG class and WandB logging.",
+  "id": "I148",
+  "public": [
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Quantize TranslateGemma and train a LoRA adapter.",
+  "id": "I149",
+  "public": [
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Treat persistent repetition as overfitting and fix convergence rather than only decoding penalties.",
+  "id": "I150",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Custom loss weighted by data quality.",
+  "id": "I151",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Select checkpoint by validation eval_loss rather than BLEU/chrF.",
+  "id": "I152",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Set length_penalty 1.7 during evaluation and inference.",
+  "id": "I153",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Continued pre-training of ByT5 with span corruption on transliterations, then staged fine-tuning on EvaCun and PDF data.",
+  "id": "I154",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "Train reverse English→Akkadian model for back-translation data generation.",
+  "id": "I155",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune from EvaCun checkpoint on synthetic data, then final fine-tune on PDF data with previous-line context.",
+  "id": "I156",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "Bidirectional training including akk->eng data.",
+  "id": "I157",
+  "public": [
+   "D048"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Train final byt5-xl for 3 epochs on ~36k samples, using byt5-large for fast iteration.",
+  "id": "I158",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Two-stage SFT: broad noisy pairs first then curated high-quality pairs, with 1 epoch fp32 final stage.",
+  "id": "I159",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "training",
+  "idea": "Domain-adaptive pretraining on raw Akkadian lines (rejected due to misalignment).",
+  "id": "I160",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "Direct Preference Optimisation (abandoned due to overfitting).",
+  "id": "I161",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "CPT on document-level Akkadian text then SFT initialised from CPT checkpoints at sentence level on parallel data.",
+  "id": "I162",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Two-stage CPT then fine-tune on high-quality scholar pairs with synthetic carry-over, choosing CPT checkpoint at ~14k steps with long warmup, constant LR and clipping 0.3.",
+  "id": "I163",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Fine-tune pretrained ByT5-large on cleaned train.csv at lr 1e-5 for 2 epochs with label smoothing and EMA.",
+  "id": "I164",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "training",
+  "idea": "AWP, EMA and label smoothing during fine-tuning to reduce overfitting.",
+  "id": "I165",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Three-stage training: pretrain on all data incl. pseudo-labels, fine-tune on human-labelled data, then LoRA on competition data.",
+  "id": "I166",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "training",
+  "idea": "Pretrain on human-labelled data alone as stronger baseline than pseudo-labelled.",
+  "id": "I167",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "training",
+  "idea": "SFT Qwen3-14B via knowledge distillation from Gemini translations, plus RL stage.",
+  "id": "I168",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Test-set pseudo-labelling with heterogeneous cross-model iteration between LLMs and ByT5.",
+  "id": "I169",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Knowledge distillation from Gemma3-27B teacher to ByT5 students with reduced-weight teacher labels.",
+  "id": "I170",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "Train ByT5 and Qwen3 models on mixed competition, PDF and pseudo-labelled data.",
+  "id": "I171",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "CPT followed by SFT combined with model soup (not adopted).",
+  "id": "I172",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "validation",
+  "idea": "Hold out a small random fraction (5-10%) of the aligned training data as a validation split and evaluate each epoch with generation-based metrics (chrF, BLEU, GM) to monitor training.",
+  "id": "I173",
+  "public": [
+   "D007",
+   "D013",
+   "D057"
+  ],
+  "hidden": [
+   "W01",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "validation",
+  "idea": "Hold out a stratified 25% validation split and use validation cross-entropy loss for checkpoint selection.",
+  "id": "I174",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "validation",
+  "idea": "Use k-fold cross-validation (out-of-fold) rather than a single-fold validation scheme, including estimating the effect of post-processing choices like float-to-fraction conversion via OOF CV.",
+  "id": "I175",
+  "public": [
+   "D074",
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use a specific fixed subset of the training data as the validation set (first 500 pairs, or AKT 6d).",
+  "id": "I176",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W08"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "validation",
+  "idea": "Build a sentence-aligned CV subset and compare sentence-trained versus document-trained models.",
+  "id": "I177",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Make the local validation set reflect the test distribution (document-level, not only short sentences), since mismatched validation gives GM scores not indicative of the leaderboard.",
+  "id": "I178",
+  "public": [
+   "D048",
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Use LLM comparison of original translations against recomposed sentence translations to flag alignment errors.",
+  "id": "I179",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Score with the official competition metric (sacrebleu BLEU/chrF++ geometric mean) and report BLEU and chrF components alongside GM for diagnosis.",
+  "id": "I180",
+  "public": [
+   "D006",
+   "D022",
+   "D039",
+   "D099"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Normalize gap markers consistently in transliterations and translations before scoring, since differing normalization explains the CV-LB gap.",
+  "id": "I181",
+  "public": [
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compare against a translation-memory retrieval baseline using BLEU4 to check the model beats simple retrieval.",
+  "id": "I182",
+  "public": [
+   "D065"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Paired perturbation probing (negation, numbers, vocabulary, novel names) to detect template memorization and overfitting to the public leaderboard.",
+  "id": "I183",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Accept multiple valid reference translations (literal and interpretive) at evaluation.",
+  "id": "I184",
+  "public": [
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Distrust public leaderboard and favor robust, conservative, diverse models to reduce shake-up: seed-lottery scores, pattern-matching models, and checkpoint MBR inflation.",
+  "id": "I185",
+  "public": [
+   "D008",
+   "D056"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate single models using CV together with the public LB, or choose purely by LB when CV and LB disagree.",
+  "id": "I186",
+  "public": [
+   "D032",
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Evaluate MBR decoding variants on the 100 hardest validation samples.",
+  "id": "I187",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "validation",
+  "idea": "Reserve one held-out fold exclusively for validation, excluded from all training stages (CPT, SFT, pseudo-labeling).",
+  "id": "I188",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "ensembling",
+  "idea": "Pool candidate translations from two (or more) different ByT5 checkpoints and select a consensus output via MBR reranking (chrF/BLEU utility), including the optional extra checkpoints.",
+  "id": "I189",
+  "public": [
+   "D001",
+   "D005",
+   "D021",
+   "D029",
+   "D049"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Run the multi-model MBR pipeline with multiple random seeds and pool candidates across runs for a final cross-run MBR selection.",
+  "id": "I190",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "MBR decoding over a pooled candidate set from beam and sampled outputs of a model, choosing the candidate with highest expected utility.",
+  "id": "I191",
+  "public": [
+   "D011"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weight-space averaging (model soup) of several fine-tuned ByT5 checkpoints' state dicts, with per-model weights, into a single model before inference.",
+  "id": "I192",
+  "public": [
+   "D008",
+   "D009",
+   "D015",
+   "D017",
+   "D037",
+   "D041",
+   "D069",
+   "D073"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average weights of CV fold models into a single model before beam-search inference.",
+  "id": "I193",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "ensembling",
+  "idea": "Combine long-input ByT5 output with retrieval-based translation by splicing the first 350 characters of ByT5 with the retrieval remainder.",
+  "id": "I194",
+  "public": [
+   "D003"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend outputs of existing public notebooks via weighted average or rank blending.",
+  "id": "I195",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble base model with selected epoch checkpoints at inference (multi-checkpoint ensemble).",
+  "id": "I196",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble multiple fine-tuned checkpoints at prediction time with fixed weights combining their outputs.",
+  "id": "I197",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble a model trained on aligned/mixed data with a bidirectionally trained model using a random mixing ratio.",
+  "id": "I198",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Run two generation configs (length penalty vs repetition penalty) and fuse the submissions badness-first with quality tie-breaking.",
+  "id": "I199",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Generic statement of ensembling multiple translation models to improve the final score.",
+  "id": "I200",
+  "public": [
+   "D071",
+   "D097"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "ensembling",
+  "idea": "Consensus rule between two models' outputs choosing the candidate with more merchant commodity terms.",
+  "id": "I201",
+  "public": [
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Train massive ensembles of many models as top gold solutions do.",
+  "id": "I202",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Large ensemble of many ByT5-XL/large (and other) models trained on different data mixtures, pooling beam/sampling candidates and selecting by MBR.",
+  "id": "I203",
+  "public": [
+   "D049"
+  ],
+  "hidden": [
+   "W01",
+   "W06",
+   "W09",
+   "W10",
+   "W11",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Replace empty predicted translations with the placeholder 'broken text' so every submission row is non-empty.",
+  "id": "I204",
+  "public": [
+   "D003",
+   "D009",
+   "D015",
+   "D025",
+   "D035",
+   "D047",
+   "D051",
+   "D053",
+   "D059",
+   "D063",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Append a terminal period to translations lacking one (and related trailing-length cleanup/truncation).",
+  "id": "I205",
+  "public": [
+   "D033",
+   "D045",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Rewrite/normalize fractional shekel/mina quantities in training translations to match test style (unit fractions, mixed mina-shekel).",
+  "id": "I206",
+  "public": [
+   "D001",
+   "D028",
+   "D040",
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Convert decimal numbers in predicted output to Unicode fractions (.5→½, etc.).",
+  "id": "I207",
+  "public": [
+   "D017",
+   "D038",
+   "D043",
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Repair floating-point artifacts by rounding numeric tokens.",
+  "id": "I208",
+  "public": [
+   "D016",
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Clean model output with regex postprocessing: map ḫ→h, subscript digits to digits, gap markers to <gap>/<big_gap>, strip annotations like (fem)/(pl), brackets, collapse repeats (vectorized/aggressive postprocessor).",
+  "id": "I209",
+  "public": [
+   "D001",
+   "D005",
+   "D010",
+   "D011",
+   "D017",
+   "D019",
+   "D023",
+   "D025",
+   "D027",
+   "D029",
+   "D030",
+   "D033",
+   "D037",
+   "D039",
+   "D041",
+   "D059",
+   "D061",
+   "D063",
+   "D071",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Map special gap tokens in output back to x and ... notation to match target gap format.",
+  "id": "I210",
+  "public": [
+   "D006",
+   "D035",
+   "D038",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Normalize gap markers in training data to a single gap token / test format (preprocessing of inputs).",
+  "id": "I211",
+  "public": [
+   "D002",
+   "D016",
+   "D048",
+   "D052",
+   "D055",
+   "D070",
+   "D078",
+   "D080",
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Keep faulty test-style tokens and literal output; avoid normalizing, conservative postprocessing preserving '/'.",
+  "id": "I212",
+  "public": [
+   "D034",
+   "D049",
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "MBR decoding with chrF++ to select final translation from candidate pool.",
+  "id": "I213",
+  "public": [
+   "D005",
+   "D029",
+   "D049",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "MBR reranking with metric-matched utility, agreement bonus, or length-ratio penalty.",
+  "id": "I214",
+  "public": [
+   "D021"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Name/proper noun correction and normalization using onomasticon/eBL lexicon lookups and fuzzy matching.",
+  "id": "I215",
+  "public": [
+   "D004",
+   "D015",
+   "D044",
+   "D046",
+   "D049",
+   "D083",
+   "D089",
+   "D094"
+  ],
+  "hidden": [
+   "W02",
+   "W11",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Map specialized trade terms and domain rules to precise English glosses; formulaic letter correction.",
+  "id": "I216",
+  "public": [
+   "D014",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Normalize month names to consistent English format.",
+  "id": "I217",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "LLM-based rewriting of translations with safety gate and caching.",
+  "id": "I218",
+  "public": [
+   "D015"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Merge multi-sentence outputs into one sentence/row and strip leading metadata like 'Seal of'.",
+  "id": "I219",
+  "public": [
+   "D031",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Restore capitalization of Kanesh and Assur.",
+  "id": "I220",
+  "public": [
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Compare against translation-memory baseline and select final score via metric (geometric mean chrF/BLEU).",
+  "id": "I221",
+  "public": [
+   "D007",
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Quality-check sentence-aligned vs document-level translations and clean noisy AI translations.",
+  "id": "I222",
+  "public": [
+   "D012",
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "OCR processing of block layout and manual correction of OCR errors.",
+  "id": "I223",
+  "public": [
+   "D055",
+   "D070"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Increase maximum translation length to avoid truncation and brevity penalty.",
+  "id": "I224",
+  "public": [
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Submit small formatting variations to probe scorer.",
+  "id": "I225",
+  "public": [
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Beam search decoding with ~8 beams, length penalty ~1.3 (generic beam-search decoding, early stopping, long max length) for translation generation.",
+  "id": "I226",
+  "public": [
+   "D001",
+   "D003",
+   "D005",
+   "D008",
+   "D009",
+   "D011",
+   "D013",
+   "D015",
+   "D017",
+   "D019",
+   "D023",
+   "D025",
+   "D027",
+   "D029",
+   "D033",
+   "D035",
+   "D037",
+   "D041",
+   "D043",
+   "D045",
+   "D047",
+   "D051",
+   "D053",
+   "D059",
+   "D061",
+   "D063",
+   "D064",
+   "D071",
+   "D073",
+   "D075",
+   "D079",
+   "D087",
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Multi-temperature sampling and diverse candidate pool generation (beam plus sampling) to feed MBR/reranking.",
+  "id": "I227",
+  "public": [
+   "D001",
+   "D005",
+   "D021",
+   "D029",
+   "D049",
+   "D069"
+  ],
+  "hidden": [
+   "W01",
+   "W11",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Minimum Bayes Risk selection of final translation among candidates (chrF++ etc.).",
+  "id": "I228",
+  "public": [
+   "D049"
+  ],
+  "hidden": [
+   "W04",
+   "W09",
+   "W10"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "inference",
+  "idea": "Mixed-precision (BF16/FP16) autocast inference, with BetterTransformer kernels.",
+  "id": "I229",
+  "public": [
+   "D001",
+   "D011",
+   "D023",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Run inference in FP32 because BF16 hallucinates.",
+  "id": "I230",
+  "public": [
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Length-bucketed batching to reduce padding and speed up generation, with checkpointing.",
+  "id": "I231",
+  "public": [
+   "D011",
+   "D023",
+   "D027",
+   "D029",
+   "D059",
+   "D061",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Adaptive beam count per input/batch based on input length.",
+  "id": "I232",
+  "public": [
+   "D023",
+   "D027",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Repetition penalty / no-repeat n-gram suppression during generation.",
+  "id": "I233",
+  "public": [
+   "D023",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Batched inference with memory management and attention masks.",
+  "id": "I234",
+  "public": [
+   "D039",
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Save fine-tuned model and tokenizer for a separate inference notebook.",
+  "id": "I235",
+  "public": [
+   "D007"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use Akkademia package/online OCR pipeline to translate cuneiform input.",
+  "id": "I236",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Start from public best-score inference code as baseline and resubmit with different seeds, exploiting variance.",
+  "id": "I237",
+  "public": [
+   "D034",
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Optuna search of generation parameters maximizing BLEU/chrF++.",
+  "id": "I238",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Retrieval-based translation: nearest-neighbor matching with reranking, exact-match lookup, and dictionary backoff.",
+  "id": "I239",
+  "public": [
+   "D031",
+   "D075",
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Split long inputs into chunks (clause boundaries or fixed characters) and translate separately.",
+  "id": "I240",
+  "public": [
+   "D033",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Decode generated ids with skip_special_tokens.",
+  "id": "I241",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Monotonic global alignment via dynamic programming with entity anchors.",
+  "id": "I242",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Prefer month-name form over numeric month in translations.",
+  "id": "I243",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Speed up OCR with multi-GPU parallelism and better PDF preprocessing.",
+  "id": "I244",
+  "public": [
+   "D055"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Robust submission code handling input format differences in hidden test set.",
+  "id": "I245",
+  "public": [
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Two-stage pipeline polishing ByT5 output with Flan-T5 grammar rewrite.",
+  "id": "I246",
+  "public": [
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Convert models to CTranslate2 with int8 quantization and tensor parallelism for fast inference.",
+  "id": "I247",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "inference",
+  "idea": "Prepend previous same-tablet lines as context at inference.",
+  "id": "I248",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "inference",
+  "idea": "Sampling-based MBR at temperature 0.7 abandoned as it lowered leaderboard score.",
+  "id": "I249",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "inference",
+  "idea": "Candidate pool from multiple model configurations (mT5-Large, ByT5-XL, ByT5-Large) with beam search.",
+  "id": "I250",
+  "public": [
+   "D021"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Normalize gap markers in transliteration input before tokenization by mapping ellipses/dot runs to a <big_gap> token and 'x' markers to a <gap> token (restored to '...'/'x' in output where applicable).",
+  "id": "I251",
+  "public": [
+   "D009",
+   "D017",
+   "D027",
+   "D037",
+   "D051",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Normalize transliteration character encodings: map ASCII conventions and variant diacritics, subscripts, and determinative markers to canonical forms (diacritic/ASCII unification).",
+  "id": "I252",
+  "public": [
+   "D041",
+   "D051",
+   "D080"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "other",
+  "idea": "Use an LLM for sentence alignment between transliterations and translations rather than heuristic alignment.",
+  "id": "I253",
+  "public": [
+   "D034"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Optional consonantal skeleton preprocessing of the input, toggled by a flag to test its effect.",
+  "id": "I254",
+  "public": [
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Choose numeric precision based on actual GPU hardware support (avoid BF16 on P100/T4).",
+  "id": "I255",
+  "public": [
+   "D060"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Train on a small set of strictly cleaned test-like examples instead of a large noisy dataset.",
+  "id": "I256",
+  "public": [
+   "D064"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Clear GPU cache and run garbage collection before the main pipeline to reduce memory pressure.",
+  "id": "I257",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Fork and submit the highest-scoring public notebook rather than building an original model.",
+  "id": "I258",
+  "public": [
+   "D092"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Normalize English target text by standardizing gap markers, months/numbers, editorial notes, and surface forms.",
+  "id": "I259",
+  "public": [
+   "D019"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 13,
+  "also_public": true
+ },
+ {
+  "component": "other",
+  "idea": "Repair corrupted test transliterations at test time using regex cleanup and mappings derived from clean training data.",
+  "id": "I260",
+  "public": [
+   "D071"
+  ],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 13,
+  "also_public": true
+ }
+]

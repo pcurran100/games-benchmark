@@ -1,0 +1,3029 @@
+[
+ {
+  "component": "data",
+  "idea": "Impute missing sensor values per sequence with forward fill, then back fill, then zero fill.",
+  "id": "I001",
+  "public": [
+   "D011",
+   "D019",
+   "D039",
+   "D053",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Pad/truncate sequences to a fixed length chosen as a percentile of sequence lengths (90th/94th/95th/97th/100th), with scaling or normalization.",
+  "id": "I002",
+  "public": [
+   "D007",
+   "D019",
+   "D025",
+   "D027",
+   "D051",
+   "D059",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Pad/truncate sequences to a fixed absolute length (e.g. 128, 200, 64, 96, 100, max length) for model input, including generic fixed-length tensor building.",
+  "id": "I003",
+  "public": [
+   "D011",
+   "D013",
+   "D017",
+   "D033",
+   "D041",
+   "D043",
+   "D057",
+   "D065"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "data",
+  "idea": "Take the tail of each sequence (last N steps) and pre-pad/left-pad or resample it, since gesture signal is near the end.",
+  "id": "I004",
+  "public": [
+   "D072"
+  ],
+  "hidden": [
+   "W03",
+   "W07",
+   "W12",
+   "W15"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "data",
+  "idea": "Resample/interpolate variable-length sequences to a fixed length for spectrogram computation.",
+  "id": "I005",
+  "public": [
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Remove or fix the anomalous sequence SEQ_011975 (transition only, no gesture phase), plus other anomalous/outlier sequences and label errors.",
+  "id": "I006",
+  "public": [
+   "D012",
+   "D028",
+   "D034"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Exclude the two wrong-wrist subjects (SUBJ_045235, SUBJ_019262) from training.",
+  "id": "I007",
+  "public": [
+   "D026"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Correct the two subjects who wore the device rotated 180° about z by flipping axes, remapping quaternion, swapping thm/tof sensors and rotating ToF grids.",
+  "id": "I008",
+  "public": [
+   "D026"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W06",
+   "W10",
+   "W13",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Normalize left-handed subjects to right-handed by mirroring IMU axes, swapping thm/tof sensors 3/5 and flipping ToF grids.",
+  "id": "I009",
+  "public": [
+   "D026",
+   "D044"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W06",
+   "W09",
+   "W10",
+   "W12",
+   "W13",
+   "W14"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "data",
+  "idea": "Filter or split subjects by handedness for separate analysis.",
+  "id": "I010",
+  "public": [
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Gaussian or random noise augmentation.",
+  "id": "I011",
+  "public": [
+   "D018"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "data",
+  "idea": "Pink noise augmentation at controlled SNR.",
+  "id": "I012",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Time stretching / time warp augmentation.",
+  "id": "I013",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Random time shift augmentation.",
+  "id": "I014",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Low-pass Butterworth filter augmentation.",
+  "id": "I015",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "MixUp augmentation interpolating sequences and labels.",
+  "id": "I016",
+  "public": [
+   "D018",
+   "D080"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "data",
+  "idea": "Per-channel augmentations with tuned parameters and probabilities.",
+  "id": "I017",
+  "public": [
+   "D018"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "General data augmentation applied to training (reported outcomes vary, including overfitting mitigation).",
+  "id": "I018",
+  "public": [
+   "D030",
+   "D074"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "data",
+  "idea": "Phase-specific (Phased Lock) augmentation: time shift, time warp, amplitude warp per movement phase.",
+  "id": "I019",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Other sequence augmentations: jitter, scale, quantize, pool.",
+  "id": "I020",
+  "public": [
+   "D080"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Augment by dropping initial Transition and final Gesture records.",
+  "id": "I021",
+  "public": [],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "data",
+  "idea": "Per-sequence standardization with its own scaler.",
+  "id": "I022",
+  "public": [
+   "D019"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Global per-channel standardization, with clipping/robust scaling and outlier handling of IMU.",
+  "id": "I023",
+  "public": [
+   "D039",
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Skip normalization and filtering; use raw values.",
+  "id": "I024",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "data",
+  "idea": "Wavelet denoising of IMU signals.",
+  "id": "I025",
+  "public": [
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Handle missing sensor blocks and the test set with ~50% IMU-only sequences by training IMU-only and full-sensor model variants (or missing-sensor indicators/masking).",
+  "id": "I026",
+  "public": [
+   "D028",
+   "D030",
+   "D073",
+   "D090"
+  ],
+  "hidden": [
+   "W02",
+   "W15"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "data",
+  "idea": "Use only IMU channels and ignore thermopile/ToF/demographics.",
+  "id": "I027",
+  "public": [
+   "D049",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Clean ToF: replace -1 sentinel with null or a far value, normalize, with NaN indicators.",
+  "id": "I028",
+  "public": [
+   "D037"
+  ],
+  "hidden": [
+   "W06",
+   "W11",
+   "W12"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "data",
+  "idea": "Clean thermal and quaternion NaNs with thresholds and imputation, plus TOF -1 fill and robust scaling.",
+  "id": "I029",
+  "public": [
+   "D053"
+  ],
+  "hidden": [
+   "W01",
+   "W10"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "data",
+  "idea": "Correct ToF image orientation by flipping along horizontal axis per datasheet.",
+  "id": "I030",
+  "public": [
+   "D052"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use phase labels to separate gesture segment, relabeling hand-at-target Transition rows as Pause.",
+  "id": "I031",
+  "public": [
+   "D037",
+   "D095"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Merge demographics into sensor rows as per-timestep features.",
+  "id": "I032",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Load quaternions in the correct component order and recover sign consistency.",
+  "id": "I033",
+  "public": [
+   "D050"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "data",
+  "idea": "Visually inspect reconstructed trajectories per gesture before modeling.",
+  "id": "I034",
+  "public": [
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Use consistent preprocessing and fold splits across ensemble base models.",
+  "id": "I035",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "data",
+  "idea": "Agree on correct labels for two test sequences before using them as pseudo-labels.",
+  "id": "I036",
+  "public": [
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Remove gravity from accelerometer using the quaternion rotation (rotate gravity vector into sensor frame and subtract) to get linear acceleration features.",
+  "id": "I037",
+  "public": [
+   "D003",
+   "D005",
+   "D009",
+   "D013",
+   "D015",
+   "D029",
+   "D035",
+   "D037",
+   "D050",
+   "D067",
+   "D086"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "features",
+  "idea": "Derive angular velocity from consecutive quaternions (relative rotation vector / dt) as an IMU feature.",
+  "id": "I038",
+  "public": [
+   "D003",
+   "D005",
+   "D009",
+   "D013",
+   "D015",
+   "D029",
+   "D035",
+   "D051",
+   "D083",
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Compute angular distance between consecutive quaternions as an extra motion feature.",
+  "id": "I039",
+  "public": [
+   "D009",
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Add acceleration magnitude, linear-acc magnitude and jerk features (derivatives of magnitude) alongside raw channels.",
+  "id": "I040",
+  "public": [
+   "D005",
+   "D013",
+   "D062",
+   "D088"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use the acc_mag/rot_angle regime combinations as interpretable motion-type descriptors.",
+  "id": "I041",
+  "public": [
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Convert device-frame acceleration to world-frame using quaternion rotation (and use it for gravity-aligned features).",
+  "id": "I042",
+  "public": [
+   "D008",
+   "D021",
+   "D050",
+   "D056"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "features",
+  "idea": "Kalman filter world-frame IMU streams for a cleaner motion trace.",
+  "id": "I043",
+  "public": [
+   "D008"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Estimate rotation pose from gravity component and compare with provided quaternion; handle missing rotation by estimating from acc.",
+  "id": "I044",
+  "public": [
+   "D008"
+  ],
+  "hidden": [
+   "W04",
+   "W13"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "features",
+  "idea": "Integrate world-frame acceleration into velocity/position trajectories, with drift resets at static phases, and use trajectory features.",
+  "id": "I045",
+  "public": [
+   "D032",
+   "D036"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Convert quaternions to 3D orientation/rotation features with attention to scalar-last order; world Z-axis direction and orientation checks.",
+  "id": "I046",
+  "public": [
+   "D006",
+   "D026",
+   "D037",
+   "D056",
+   "D078"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Handle invalid/NaN quaternions with fallbacks.",
+  "id": "I047",
+  "public": [
+   "D029"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Quaternion representation handling: 6D representation, sign-discontinuity smoothing, sign-flip augmentation.",
+  "id": "I048",
+  "public": [],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "features",
+  "idea": "Treat rotation with geodesic distance on S3 and separate acc/rotation feature extraction; topological (persistent homology) features with combined metric.",
+  "id": "I049",
+  "public": [
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Per-ToF-sensor aggregate features (mean, std, min, max) with -1 as NaN, instead of raw pixels; with fallback for sensors with little valid data.",
+  "id": "I050",
+  "public": [
+   "D003",
+   "D082"
+  ],
+  "hidden": [
+   "W01",
+   "W09",
+   "W10",
+   "W13"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "features",
+  "idea": "Use raw ToF pixels plus statistical features over split ToF groups.",
+  "id": "I051",
+  "public": [
+   "D009"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Handle ToF special values: distinguish null (failure) from -1 (no signal), per-sensor normalization with masks.",
+  "id": "I052",
+  "public": [
+   "D033",
+   "D073"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Thermopile cross-sensor contrast features (range, std).",
+  "id": "I053",
+  "public": [
+   "D005"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Reorder/mirror ToF and thermopile sensor layout to match physical adjacency and handedness.",
+  "id": "I054",
+  "public": [
+   "D052"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "features",
+  "idea": "Reshape ToF into 8x8 grids for visualization of proximity patterns.",
+  "id": "I055",
+  "public": [
+   "D037"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Handedness normalization by flipping/mirroring IMU axes (and sensors) for left- or right-handed subjects, recomputing derived features after.",
+  "id": "I056",
+  "public": [
+   "D044",
+   "D059"
+  ],
+  "hidden": [
+   "W02",
+   "W04"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "features",
+  "idea": "Collapse each sequence into one row of aggregate statistics per IMU channel for a tabular GBDT.",
+  "id": "I057",
+  "public": [
+   "D004",
+   "D010",
+   "D029",
+   "D039",
+   "D049",
+   "D061",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Add first-difference mean/std features per IMU channel.",
+  "id": "I058",
+  "public": [
+   "D061",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Phase-approximated aggregates over first 30%/middle 40%/last 30% or first 10% of the sequence.",
+  "id": "I059",
+  "public": [
+   "D049",
+   "D061",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Segment sequences into phases (transition, pause, gesture) and compute phase-specific features, phase order, durations, and target-reach detection.",
+  "id": "I060",
+  "public": [
+   "D028",
+   "D034",
+   "D036",
+   "D037",
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Wavelet transforms by phase with different wavelets per phase/sensor.",
+  "id": "I061",
+  "public": [
+   "D072",
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use all sensors (IMU+ToF+thermopile) rather than IMU only.",
+  "id": "I062",
+  "public": [
+   "D010",
+   "D019",
+   "D025",
+   "D033",
+   "D043",
+   "D059"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "features",
+  "idea": "Use only IMU columns for robustness to IMU-only test sequences.",
+  "id": "I063",
+  "public": [
+   "D011",
+   "D061"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Include demographic features.",
+  "id": "I064",
+  "public": [
+   "D019",
+   "D036",
+   "D039",
+   "D042",
+   "D062"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Leave demographic features out since they didn't help or risk overfitting.",
+  "id": "I065",
+  "public": [
+   "D016",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Standardize/scale features with scaler fit on training data, reused at inference.",
+  "id": "I066",
+  "public": [
+   "D011",
+   "D013",
+   "D017",
+   "D027",
+   "D053",
+   "D063"
+  ],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "features",
+  "idea": "No input normalization; rely on batch norm.",
+  "id": "I067",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "features",
+  "idea": "Per-subject normalization.",
+  "id": "I068",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "features",
+  "idea": "Handle variable sequence lengths with padding/truncation/duration normalization or last-N frames.",
+  "id": "I069",
+  "public": [
+   "D012",
+   "D023",
+   "D039"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "features",
+  "idea": "In-network learnable IMU feature extraction with low/high-pass filters and magnitude/jerk/energy signals.",
+  "id": "I070",
+  "public": [
+   "D007",
+   "D031"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Spectrogram/image representations of sensor signals for vision models.",
+  "id": "I071",
+  "public": [
+   "D020",
+   "D065",
+   "D068",
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Impute missing sensor values by temporal interpolation.",
+  "id": "I072",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "BFRB-specific movement, multi-axis interaction and temporal pattern features.",
+  "id": "I073",
+  "public": [
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Prioritize heavy feature engineering and physics/kinematics features; add crossing features while watching overfitting.",
+  "id": "I074",
+  "public": [
+   "D016",
+   "D074",
+   "D085",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Reuse public notebook feature sets.",
+  "id": "I075",
+  "public": [
+   "D047"
+  ],
+  "hidden": [
+   "W05",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 5,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Rich/limited engineered IMU feature sets combining physics features in multiple frames, jerk/snap, band power, etc.",
+  "id": "I076",
+  "public": [
+   "D007"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W04",
+   "W12"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "features",
+  "idea": "Short history window for pointwise LightGBM features.",
+  "id": "I077",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "features",
+  "idea": "Exploit leak: same subject performs same gesture twice, match sequences.",
+  "id": "I078",
+  "public": [
+   "D090"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "features",
+  "idea": "Use time_delta=1/200 rather than the physically plausible 1/10 when scaling angular velocity. The document reports the 1/200 scaling scores better.",
+  "id": "I079",
+  "public": [
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train an IMU-only model as baseline/comparison against adding ToF and thermopile sensors (raw IMU, no feature engineering).",
+  "id": "I080",
+  "public": [
+   "D002",
+   "D026",
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Train separate model sets by sensor availability (IMU-only vs IMU+TOF/THM) and select at inference.",
+  "id": "I081",
+  "public": [],
+  "hidden": [
+   "W08",
+   "W09",
+   "W11"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "Make the model robust to missing thermopile/ToF sensors (IMU-only or modality dropout).",
+  "id": "I082",
+  "public": [
+   "D012"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Multi-branch network with separate IMU and THM/ToF branches (SE-CNN, BiLSTM/GRU, attention) fused into one gesture classifier.",
+  "id": "I083",
+  "public": [
+   "D003",
+   "D009",
+   "D023",
+   "D027"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "model",
+  "idea": "Multi-branch IMU + simple CNN THM/TOF branches with BiLSTM/GRU attention (yukiZ model); residual SE CNN for TOF/THM hurt.",
+  "id": "I084",
+  "public": [
+   "D005",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Separate IMU and ToF/thermopile branches fused with a gating mechanism.",
+  "id": "I085",
+  "public": [
+   "D067"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "TensorFlow BiLSTM-GRU with attention on linear acceleration features.",
+  "id": "I086",
+  "public": [
+   "D086"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "CNN feature extractor followed by BiLSTM/GRU/LSTM sequence layers with attention pooling or skip connections.",
+  "id": "I087",
+  "public": [
+   "D015",
+   "D019",
+   "D020",
+   "D027",
+   "D031",
+   "D035",
+   "D067"
+  ],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "model",
+  "idea": "Residual 1D CNN with squeeze-and-excitation channel attention as backbone.",
+  "id": "I088",
+  "public": [
+   "D007",
+   "D023",
+   "D027",
+   "D067",
+   "D077"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Multi-scale parallel convolution branches (different kernel sizes, dilations/MS-TCN) in the CNN stem.",
+  "id": "I089",
+  "public": [
+   "D023",
+   "D025"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Plain residual 1D CNN blocks as sequence backbone.",
+  "id": "I090",
+  "public": [
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Plain 1D CNN on the padded sequence directly classifying gestures (full sequence rather than tabular features).",
+  "id": "I091",
+  "public": [
+   "D010",
+   "D011",
+   "D020",
+   "D030"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "model",
+  "idea": "Conv1d design: weight shapes, output length formula, dummy tensor shape checks.",
+  "id": "I092",
+  "public": [
+   "D024"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Deeper CNN with warmup (overfits).",
+  "id": "I093",
+  "public": [
+   "D020"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Coordinate attention and MLP attention replacing SE/linear attention.",
+  "id": "I094",
+  "public": [
+   "D033",
+   "D053"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Temporal Convolutional Network with residual dilated convs.",
+  "id": "I095",
+  "public": [
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "LSTM-based/ensemble LSTM/TCN time-series models.",
+  "id": "I096",
+  "public": [
+   "D022",
+   "D039",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "GRU-based sequence classifier with 9 classes.",
+  "id": "I097",
+  "public": [
+   "D017"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Generic claim that NNs (1D CNN, two-branch) dominate as single models.",
+  "id": "I098",
+  "public": [
+   "D016"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Transformer encoder models for sensor sequences (basic, enhanced, per-modality encoders, padding masks).",
+  "id": "I099",
+  "public": [
+   "D030",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "BERT-style transformer models on sensor sequences, with all sensors and IMU-only variants.",
+  "id": "I100",
+  "public": [
+   "D075",
+   "D080",
+   "D094"
+  ],
+  "hidden": [
+   "W04"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "model",
+  "idea": "Mix of 1D CNN and small Transformer.",
+  "id": "I101",
+  "public": [],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "model",
+  "idea": "Bidirectional Mamba triple-branch with Transformer fusion; SE-Transformer for IMU-only.",
+  "id": "I102",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "model",
+  "idea": "WaveNet-style 1D conv network on raw sensor series (incl. 2-stream, enlarged).",
+  "id": "I103",
+  "public": [
+   "D041",
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "LightGBM/gradient boosted multiclass classifier on sequence-level tabular features.",
+  "id": "I104",
+  "public": [
+   "D021",
+   "D029",
+   "D049",
+   "D061",
+   "D069",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "LightGBM baseline with separate multiclass and binary models as feature-engineering testbed.",
+  "id": "I105",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "TabM on engineered features alongside CatBoost.",
+  "id": "I106",
+  "public": [
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Start with simple single models rather than big ensembles; pick a good initial baseline.",
+  "id": "I107",
+  "public": [
+   "D004",
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Spectrogram images classified by 2D CNNs/vision backbones.",
+  "id": "I108",
+  "public": [
+   "D065",
+   "D072"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Render raw multi-sensor time series as an image and classify with pretrained 2D CNNs.",
+  "id": "I109",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W07",
+   "W15"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "model",
+  "idea": "Direct 18-class multiclass prediction.",
+  "id": "I110",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Evaluate binary BFRB vs non-BFRB and multiclass with non-target collapsed.",
+  "id": "I111",
+  "public": [
+   "D039"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Multi-task two heads (multiclass + binary) trained jointly.",
+  "id": "I112",
+  "public": [
+   "D042",
+   "D066"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "model",
+  "idea": "Hierarchical two-stage models (binary then target classification; posture then gesture).",
+  "id": "I113",
+  "public": [
+   "D066"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "model",
+  "idea": "Hierarchical multi-task auxiliary heads (orientation, behavior time series, body zone/action, phase, gate, composite labels).",
+  "id": "I114",
+  "public": [
+   "D035"
+  ],
+  "hidden": [
+   "W01",
+   "W02",
+   "W07",
+   "W08"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "model",
+  "idea": "Per-modality encoder branches with group convs and fusion (multi-branch custom NNs).",
+  "id": "I115",
+  "public": [
+   "D023"
+  ],
+  "hidden": [
+   "W01",
+   "W02",
+   "W03",
+   "W04",
+   "W06",
+   "W08",
+   "W11",
+   "W12"
+  ],
+  "best_rank": 1,
+  "also_public": true
+ },
+ {
+  "component": "model",
+  "idea": "TOF spatial convolution on 8x8 grids before temporal conv.",
+  "id": "I116",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "model",
+  "idea": "Pool CNN outputs over gesture/non-gesture segments from a U-Net.",
+  "id": "I117",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "model",
+  "idea": "Advanced fusion/attention modules (iAFF, gated features, multi-level attention, AttnSense, denoising layer).",
+  "id": "I118",
+  "public": [
+   "D022",
+   "D023",
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Subject-level model with Transformer across a subject's sequences.",
+  "id": "I119",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "model",
+  "idea": "GNN on graphs built from acc/rot (graph classification).",
+  "id": "I120",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "GNN node classification with GBDT aggregation.",
+  "id": "I121",
+  "public": [
+   "D068"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Dynamical systems / hypergraph approach.",
+  "id": "I122",
+  "public": [
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "ML estimation of integration drift in velocity/position.",
+  "id": "I123",
+  "public": [
+   "D032"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Distribution-embedded neural network.",
+  "id": "I124",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Pretrained large sensor model.",
+  "id": "I125",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "LayerNorm on acceleration inputs.",
+  "id": "I126",
+  "public": [
+   "D056"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "GRU modules with skip connections and layer norm.",
+  "id": "I127",
+  "public": [],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "model",
+  "idea": "Leaky ReLU/swish activation.",
+  "id": "I128",
+  "public": [
+   "D023"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Apply CNN-based sensor fusion to combine the different sensor modalities (IMU, thermopile, time-of-flight) for multimodal gesture recognition.",
+  "id": "I129",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use a simple Keras neural network that classifies each fixed-length sequence directly into the gesture classes (label-encoded multiclass).",
+  "id": "I130",
+  "public": [
+   "D043"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "model",
+  "idea": "Use multi-scale feature extraction from the last three backbone stages (-1, -2, -3).",
+  "id": "I131",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Plain mixup augmentation on sequences and labels (alpha about 0.4, sometimes a heavier 0.8, multi-stage, or cutmix variants), usually run with a regularized AdamW recipe.",
+  "id": "I132",
+  "public": [
+   "D003",
+   "D015",
+   "D023",
+   "D025",
+   "D027",
+   "D031",
+   "D035",
+   "D051",
+   "D053",
+   "D057",
+   "D067"
+  ],
+  "hidden": [
+   "W09",
+   "W10",
+   "W11",
+   "W15"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "Constrained mixup that only mixes compatible samples (same phase with aligned arrival, or same orientation).",
+  "id": "I133",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W07"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "Lower the initial LR to 5e-4 and use cosine decay with restarts.",
+  "id": "I134",
+  "public": [
+   "D005",
+   "D035",
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "AdamW-style training with weight decay 3e-3 and early stopping with long patience, with LR from 4e-4 to 1e-3.",
+  "id": "I135",
+  "public": [
+   "D007",
+   "D025",
+   "D031",
+   "D053",
+   "D067"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Cosine annealing or warm-restart schedules with warmup, using AdamW or Adam, often with EMA.",
+  "id": "I136",
+  "public": [
+   "D033"
+  ],
+  "hidden": [
+   "W02",
+   "W03",
+   "W07",
+   "W12",
+   "W13"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "training",
+  "idea": "AdamW with a short schedule, gradient clipping and warmup, selecting the best model per fold.",
+  "id": "I137",
+  "public": [
+   "D041",
+   "D065"
+  ],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "training",
+  "idea": "Train a fixed number of epochs with AdamW and EMA, no LR schedule, choosing the best epoch by CV.",
+  "id": "I138",
+  "public": [],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Use a predetermined decaying LR scheduler (cosine or linear) instead of ReduceLROnPlateau.",
+  "id": "I139",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use ReduceLROnPlateau with tuned parameters.",
+  "id": "I140",
+  "public": [
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Avoid best-fold checkpointing and early stopping; train a fixed number of epochs and use the final checkpoint.",
+  "id": "I141",
+  "public": [
+   "D014"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use EMA of weights for validation/inference stability, optionally restoring the best metric weights.",
+  "id": "I142",
+  "public": [
+   "D020"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "Randomly mask or drop ToF/thermopile sensors during training (with optional gate loss) so the model is robust to missing non-IMU modalities.",
+  "id": "I143",
+  "public": [
+   "D010",
+   "D012",
+   "D015",
+   "D031",
+   "D082"
+  ],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "training",
+  "idea": "Train separate IMU-only and all-sensor models (including accel-only variants) for the different evaluation settings.",
+  "id": "I144",
+  "public": [
+   "D016"
+  ],
+  "hidden": [
+   "W12",
+   "W14"
+  ],
+  "best_rank": 12,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Apply a generic mix of data augmentations (noise, time warp, scaling, masking, etc.) to sensor sequences.",
+  "id": "I145",
+  "public": [
+   "D007",
+   "D020",
+   "D033",
+   "D045",
+   "D075"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W07",
+   "W12",
+   "W14"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "training",
+  "idea": "Add Gaussian noise to IMU channels as augmentation.",
+  "id": "I146",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Add pink (1/f) noise at a given SNR.",
+  "id": "I147",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Time-stretch augmentation, including physically consistent acc and quaternion handling.",
+  "id": "I148",
+  "public": [
+   "D057"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "training",
+  "idea": "Time-shift augmentation.",
+  "id": "I149",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Random Butterworth filtering augmentation.",
+  "id": "I150",
+  "public": [
+   "D057"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Rotation augmentation simulating facing direction or wristband misalignment.",
+  "id": "I151",
+  "public": [],
+  "hidden": [
+   "W03",
+   "W10"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Quaternion/rotation dropout during training.",
+  "id": "I152",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Variable-length cropping to handle sequence-length variability.",
+  "id": "I153",
+  "public": [],
+  "hidden": [
+   "W07"
+  ],
+  "best_rank": 7
+ },
+ {
+  "component": "training",
+  "idea": "Sample subject history at different ratios to make a subject-based model robust.",
+  "id": "I154",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "training",
+  "idea": "Retrain on flipped left-handed data as augmentation and check CV.",
+  "id": "I155",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Label smoothing in the cross-entropy loss.",
+  "id": "I156",
+  "public": [
+   "D016",
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Focal loss for class imbalance.",
+  "id": "I157",
+  "public": [
+   "D027"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Class or sample weights in the loss for class imbalance or the competition metric.",
+  "id": "I158",
+  "public": [
+   "D039",
+   "D066"
+  ],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "training",
+  "idea": "F1-derived dynamic class-weighted cross-entropy updated each epoch.",
+  "id": "I159",
+  "public": [
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Multi-task weighted loss over binary, 9-class and 18-class heads, or a combination of several losses.",
+  "id": "I160",
+  "public": [
+   "D066",
+   "D075",
+   "D089"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Soft macro F1 loss with hard margin loss, or dice-based multi-task loss.",
+  "id": "I161",
+  "public": [
+   "D079"
+  ],
+  "hidden": [
+   "W12",
+   "W13"
+  ],
+  "best_rank": 12,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Auxiliary targets such as orientation, phase, demographics, and sequence type, plus multi-task learning.",
+  "id": "I162",
+  "public": [
+   "D022",
+   "D066"
+  ],
+  "hidden": [
+   "W06",
+   "W08",
+   "W11"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "Train an 18-class gesture classifier with standard cross-entropy (the baseline), keeping non-target gestures separate.",
+  "id": "I163",
+  "public": [
+   "D021",
+   "D063",
+   "D066",
+   "D089"
+  ],
+  "hidden": [
+   "W15"
+  ],
+  "best_rank": 15
+ },
+ {
+  "component": "training",
+  "idea": "Use one-hot targets over 18 classes.",
+  "id": "I164",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Collapse non-target gestures into one class for a 9-class model.",
+  "id": "I165",
+  "public": [
+   "D017",
+   "D042",
+   "D066"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use composite or multi-label targets such as gesture+orientation+state, with an inverse model.",
+  "id": "I166",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W09"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "training",
+  "idea": "Predict an LLM text embedding of the label description then derive the label.",
+  "id": "I167",
+  "public": [
+   "D010"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Pseudo-label the unlabelled test sequences and add them to training.",
+  "id": "I168",
+  "public": [
+   "D093"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Online pseudo-label fine-tuning at test time.",
+  "id": "I169",
+  "public": [
+   "D093"
+  ],
+  "hidden": [
+   "W02"
+  ],
+  "best_rank": 2,
+  "also_public": true
+ },
+ {
+  "component": "training",
+  "idea": "Distribution-based semi-supervised learning on unlabelled data.",
+  "id": "I170",
+  "public": [
+   "D022"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Separate training and inference notebooks, saving the models as a dataset.",
+  "id": "I171",
+  "public": [
+   "D029",
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train final models on the full data, refitting without early stopping.",
+  "id": "I172",
+  "public": [
+   "D041",
+   "D061"
+  ],
+  "hidden": [
+   "W03"
+  ],
+  "best_rank": 3
+ },
+ {
+  "component": "training",
+  "idea": "Hardware and distributed training infrastructure (TPU strategy, Ray, AMP, gradient accumulation, GPU detection).",
+  "id": "I173",
+  "public": [
+   "D021",
+   "D041",
+   "D043",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Strongly regularized LightGBM.",
+  "id": "I174",
+  "public": [
+   "D021"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Merging similar non-target gestures did not help a GBM.",
+  "id": "I175",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Hyperparameter and architecture search.",
+  "id": "I176",
+  "public": [
+   "D040",
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Transfer learning and many experiments over losses and optimizers.",
+  "id": "I177",
+  "public": [
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Custom loss function design.",
+  "id": "I178",
+  "public": [
+   "D074"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Check seed sensitivity to detect unreliable scores.",
+  "id": "I179",
+  "public": [
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Stop early and change approach if the first fold scores poorly.",
+  "id": "I180",
+  "public": [
+   "D048"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Changing dropout rates gave no gain.",
+  "id": "I181",
+  "public": [
+   "D051"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Stronger regularization did not improve LB.",
+  "id": "I182",
+  "public": [
+   "D030"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Use Adam instead of AdamW for stability.",
+  "id": "I183",
+  "public": [
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Choose time_delta as an NN input scaling factor.",
+  "id": "I184",
+  "public": [
+   "D083"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Train for more epochs since validation was still improving.",
+  "id": "I185",
+  "public": [
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "Assume subject-level missingness of thm/tof in training.",
+  "id": "I186",
+  "public": [
+   "D090"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "training",
+  "idea": "RAdamScheduleFree optimizer, with augmentation not adopted.",
+  "id": "I187",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "training",
+  "idea": "MuonWithAuxAdam optimizer.",
+  "id": "I188",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "training",
+  "idea": "Hard mining in a second training stage.",
+  "id": "I189",
+  "public": [],
+  "hidden": [
+   "W13"
+  ],
+  "best_rank": 13
+ },
+ {
+  "component": "validation",
+  "idea": "Use StratifiedGroupKFold (5 folds) grouped by subject (stratified by gesture or sequence_type) to avoid subject leakage and get CV that tracks the LB, rather than grouping by sequence or plain splits.",
+  "id": "I190",
+  "public": [
+   "D003",
+   "D010",
+   "D016",
+   "D020",
+   "D021",
+   "D026",
+   "D037",
+   "D042",
+   "D047",
+   "D048",
+   "D049",
+   "D061",
+   "D065",
+   "D075",
+   "D085"
+  ],
+  "hidden": [
+   "W05",
+   "W13",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "validation",
+  "idea": "Use 10-fold (stratified group) cross-validation with a model per fold, optionally with multi-seed averaging.",
+  "id": "I191",
+  "public": [
+   "D035",
+   "D054",
+   "D067"
+  ],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "validation",
+  "idea": "Use repeated k-fold CV with multiple seeds to reduce metric instability across seeds and judge whether changes really help.",
+  "id": "I192",
+  "public": [
+   "D086"
+  ],
+  "hidden": [
+   "W10"
+  ],
+  "best_rank": 10
+ },
+ {
+  "component": "validation",
+  "idea": "Train 5-fold CV producing one model per fold / OOF predictions, saving best checkpoints and ensembling fold models, with OOF scoring on competition metric.",
+  "id": "I193",
+  "public": [
+   "D007",
+   "D009",
+   "D014",
+   "D015",
+   "D031",
+   "D033",
+   "D040",
+   "D041",
+   "D065"
+  ],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "validation",
+  "idea": "Use a simple hold-out validation split (random, stratified, or changed ratio) scored with the competition metric.",
+  "id": "I194",
+  "public": [
+   "D005",
+   "D019",
+   "D025",
+   "D043",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Select best epoch/checkpoint using the competition metric rather than validation loss, and compute the real metric rather than accuracy.",
+  "id": "I195",
+  "public": [
+   "D041",
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compute macro F1 exactly as in the competition metric, collapsing all non-target gestures into one class, otherwise CV is inflated.",
+  "id": "I196",
+  "public": [
+   "D048",
+   "D085"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Simulate the test set's missing thermopile/ToF sensors in validation (IMU-only masking for half the data, or averaging full and IMU-only OOF scores).",
+  "id": "I197",
+  "public": [
+   "D014",
+   "D046",
+   "D048",
+   "D090"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Rely on robust local CV rather than public leaderboard; beware shakeup, overfitting to the public LB, cherry-picking, and prefer stable models.",
+  "id": "I198",
+  "public": [
+   "D004",
+   "D018",
+   "D030",
+   "D048",
+   "D054",
+   "D060",
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Diagnose CV/LB mismatch via subgroup and per-subject analysis (handedness, anomalous subjects, sensor failure patterns, extra metrics).",
+  "id": "I199",
+  "public": [
+   "D026",
+   "D044",
+   "D074",
+   "D082"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Test the submission pipeline locally with an API tester dataset resembling the test set size.",
+  "id": "I200",
+  "public": [
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "validation",
+  "idea": "Compute class weights from the training set rather than validation data to avoid indirect validation overfitting.",
+  "id": "I201",
+  "public": [
+   "D079"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average softmax/probabilities (or logits) of the K cross-validation fold models of the same pipeline at inference, then take argmax.",
+  "id": "I202",
+  "public": [
+   "D003",
+   "D007",
+   "D009",
+   "D014",
+   "D015",
+   "D017",
+   "D021",
+   "D033",
+   "D035",
+   "D041",
+   "D049",
+   "D067"
+  ],
+  "hidden": [
+   "W02",
+   "W14"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "ensembling",
+  "idea": "Majority voting over fold models' predicted class labels (instead of probability averaging) to produce the final gesture.",
+  "id": "I203",
+  "public": [
+   "D003",
+   "D020",
+   "D029",
+   "D087"
+  ],
+  "hidden": [
+   "W12"
+  ],
+  "best_rank": 12
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble multiple saved/trained models generically (averaging predictions, optionally with TTA) to boost the final score.",
+  "id": "I204",
+  "public": [
+   "D013",
+   "D045",
+   "D048",
+   "D059",
+   "D074",
+   "D075"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Only ensemble when CV supports it; avoid blind blends, over-ensembling, and tuning blend weights/thresholds on public LB.",
+  "id": "I205",
+  "public": [
+   "D004",
+   "D040",
+   "D076"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Tweak blend weights of an existing public notebook ensemble, or add public notebooks' components to own models, for small LB gains.",
+  "id": "I206",
+  "public": [
+   "D054",
+   "D077",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Build ensembles from deliberately diverse architectures/feature types (including weaker models) for variance diversity rather than near-duplicate kernels.",
+  "id": "I207",
+  "public": [
+   "D016",
+   "D022",
+   "D040",
+   "D076",
+   "D080"
+  ],
+  "hidden": [
+   "W01",
+   "W03",
+   "W09",
+   "W13",
+   "W14",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "ensembling",
+  "idea": "Weighted averaging of models with weights optimized on CV (grid search, Nelder-Mead, hill climbing, cutoff of low weights).",
+  "id": "I208",
+  "public": [
+   "D040"
+  ],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "ensembling",
+  "idea": "Stacking: train a meta-model (e.g., GBM) on out-of-fold predictions of base models, including demographic data.",
+  "id": "I209",
+  "public": [
+   "D040",
+   "D042"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Account for per-class strengths/weaknesses of models rather than equal-weight averaging.",
+  "id": "I210",
+  "public": [
+   "D040"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Ensemble TabM and CatBoost/LightGBM by combining averaged class probabilities (strategy chosen on CV, or simple averaging which hurt LB), with fold/seed averaging within each model.",
+  "id": "I211",
+  "public": [
+   "D047",
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Calibrate or rescale model outputs before blending (Platt/isotonic calibration, softmax on torch logits for TF/PyTorch mixing).",
+  "id": "I212",
+  "public": [
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Visualize soft predictions of models to check distribution differences and decide whether to vote.",
+  "id": "I213",
+  "public": [
+   "D087"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "ensembling",
+  "idea": "Rank-based blending: convert each model's class probabilities to ranks before averaging, including blending of model groups and rank averaging with voting.",
+  "id": "I214",
+  "public": [
+   "D031"
+  ],
+  "hidden": [
+   "W11",
+   "W12"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "ensembling",
+  "idea": "Train separate IMU-only and all-sensor (IMU+THM+TOF) models and blend them, with weighted logits/weights favoring all-feature models.",
+  "id": "I215",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W04",
+   "W05",
+   "W07",
+   "W10"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "ensembling",
+  "idea": "Blend subject-based and sequence-based predictions, weighted by history amount or averaged between teammates' solutions.",
+  "id": "I216",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "ensembling",
+  "idea": "Heavily bag many seeds of nearly identical NNs on full data and average outputs.",
+  "id": "I217",
+  "public": [],
+  "hidden": [
+   "W04",
+   "W06"
+  ],
+  "best_rank": 4
+ },
+ {
+  "component": "ensembling",
+  "idea": "Average two independently built pipelines 50/50 and then apply postprocessing.",
+  "id": "I218",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "ensembling",
+  "idea": "Use multiple LLMs in the agent to evaluate results and plan implementation.",
+  "id": "I219",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Majority vote over ensemble members/windows to pick the final gesture label.",
+  "id": "I220",
+  "public": [
+   "D013"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Argmax over averaged logits mapped back to one of the 18 gesture labels via reverse map.",
+  "id": "I221",
+  "public": [
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Fill null feature values (e.g. std of single/empty segments) with 0 so every sequence yields a prediction.",
+  "id": "I222",
+  "public": [
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "For the binary-F1 component, decide target vs non-target by comparing summed target probability against non-target probability rather than argmax over three classes.",
+  "id": "I223",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Map the 10 non-target gestures of an 18-class model to a valid non-target gesture name at submission time, avoiding a generic 'non_target' string rejected by the API.",
+  "id": "I224",
+  "public": [
+   "D089"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Tune a threshold on the F1-style metric for the binary gesture/non-gesture decision.",
+  "id": "I225",
+  "public": [],
+  "hidden": [
+   "W08"
+  ],
+  "best_rank": 8
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Mask out the 21 orientation-gesture combinations never seen in training so illegal pairings are never predicted.",
+  "id": "I226",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Per-subject joint assignment via Hungarian/maximum-likelihood optimization on accumulated probabilities, enforcing a no-repeat or limited-count constraint on (gesture, orientation) classes, re-run online as new sequences arrive.",
+  "id": "I227",
+  "public": [],
+  "hidden": [
+   "W02",
+   "W03",
+   "W04"
+  ],
+  "best_rank": 2
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Balance/limit per-subject class counts using the known fixed structure of the data (heuristic post-processing, such as equalizing counts, or reassigning or penalizing over-predicted classes).",
+  "id": "I228",
+  "public": [],
+  "hidden": [
+   "W01",
+   "W07",
+   "W08",
+   "W13",
+   "W15"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Subject-aware refinement combining current normal and inverse predictions with previous sequences' predictions of the same subject.",
+  "id": "I229",
+  "public": [],
+  "hidden": [
+   "W09"
+  ],
+  "best_rank": 9
+ },
+ {
+  "component": "postprocessing",
+  "idea": "Constrain each subject-orientation to at most two distinct gestures, locking predictions to the top two.",
+  "id": "I230",
+  "public": [],
+  "hidden": [
+   "W11"
+  ],
+  "best_rank": 11
+ },
+ {
+  "component": "inference",
+  "idea": "Implement the per-sequence predict function for the CMIInferenceServer/evaluation API, receiving one sequence and demographics and returning a single gesture string within time limits.",
+  "id": "I231",
+  "public": [
+   "D001",
+   "D017",
+   "D049",
+   "D058"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Test the submission/prediction pipeline on dummy or tester data before submitting, to avoid wasting submissions and to estimate total inference time.",
+  "id": "I232",
+  "public": [
+   "D004",
+   "D046"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "At inference, reapply the training preprocessing (feature order, fill missing values, saved scaler, pad/truncate to fixed length, demographics merge) and predict the argmax class decoded to the gesture label with a single model.",
+  "id": "I233",
+  "public": [
+   "D005",
+   "D007",
+   "D009",
+   "D011",
+   "D019",
+   "D025",
+   "D031",
+   "D043",
+   "D051",
+   "D053",
+   "D063"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Route sequences to an IMU-only model versus an all-sensor model depending on missing ToF/thermopile data.",
+  "id": "I234",
+  "public": [
+   "D010",
+   "D016",
+   "D090"
+  ],
+  "hidden": [
+   "W05",
+   "W06",
+   "W13"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "inference",
+  "idea": "Route by availability of rotation/quaternion features: use accel-only model variants if missing, otherwise full-IMU variants.",
+  "id": "I235",
+  "public": [],
+  "hidden": [
+   "W14"
+  ],
+  "best_rank": 14
+ },
+ {
+  "component": "inference",
+  "idea": "Wrap prediction in try/except returning a fallback default gesture on failure.",
+  "id": "I236",
+  "public": [
+   "D021",
+   "D047"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Test-time augmentation: average predictions over multiple noise/augmented passes of each test sequence before argmax.",
+  "id": "I237",
+  "public": [
+   "D015",
+   "D045"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Ensemble multiple fold/models at inference by averaging logits or softmax probabilities.",
+  "id": "I238",
+  "public": [
+   "D048",
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Apply handedness-based flip/symmetry transform at inference using demographics.",
+  "id": "I239",
+  "public": [
+   "D044"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Split training and inference into separate notebooks, saving model, encoder, scaler, and exact feature list as artifacts for fast inference.",
+  "id": "I240",
+  "public": [
+   "D061",
+   "D069"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Initialize the inference server early and warm up with one test sequence so the model is loaded before serving.",
+  "id": "I241",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Use KAGGLE_IS_COMPETITION_RERUN check to serve the inference server in rerun and run local gateway otherwise.",
+  "id": "I242",
+  "public": [
+   "D071"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "inference",
+  "idea": "Increase sequence length by 5 at inference to decorrelate ensemble models.",
+  "id": "I243",
+  "public": [],
+  "hidden": [
+   "W01"
+  ],
+  "best_rank": 1
+ },
+ {
+  "component": "inference",
+  "idea": "Accumulate each subject's historical sequences from the API and feed them with the current sequence to a subject-based model.",
+  "id": "I244",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ },
+ {
+  "component": "inference",
+  "idea": "Train a classifier to detect 180° device rotation in test sequences and apply upside-down correction.",
+  "id": "I245",
+  "public": [],
+  "hidden": [
+   "W06"
+  ],
+  "best_rank": 6
+ },
+ {
+  "component": "other",
+  "idea": "Use an LLM coding agent (Mastra, Claude Code) to automate and iterate on EDA, modelling and experiments, guided by rule prompts, competition background and prior experiment CV/LB results.",
+  "id": "I246",
+  "public": [
+   "D002",
+   "D030",
+   "D094"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Give the coding agent past Kaggle competition code and explanations as references for file naming and code structure to improve readability.",
+  "id": "I247",
+  "public": [
+   "D002"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Track experiments with tools (spreadsheet, W&B, Neptune, MLflow), recording which ideas worked and saving fitted models.",
+  "id": "I248",
+  "public": [
+   "D004"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Visually explore sequences by rendering ToF 8x8 heatmaps for all sensors with thermopile and arm motion, filtered by subject, gesture, behavior or phase.",
+  "id": "I249",
+  "public": [
+   "D006"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Render sensor orientation and acceleration as motion movies to visually check gestures and verify orientation/acceleration processing.",
+  "id": "I250",
+  "public": [
+   "D050"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Define the list of 8 BFRB gesture indices so the BFRB vs non-BFRB distinction can be used by the model or metric.",
+  "id": "I251",
+  "public": [
+   "D059"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Treat wavelet family and decomposition level as tunable hyperparameters, chosen from the pywt wavelet list per segment type and signal.",
+  "id": "I252",
+  "public": [
+   "D081"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Install offline dependencies by building wheel files in an internet-enabled notebook, saving them as a Kaggle dataset, and pip installing them with --no-deps in the offline notebook.",
+  "id": "I253",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Package your own code as a GitHub repo, pip install it with --target in an internet-enabled notebook, and attach that output as a dataset to the offline notebook to import the module.",
+  "id": "I254",
+  "public": [
+   "D091"
+  ],
+  "hidden": [],
+  "best_rank": null
+ },
+ {
+  "component": "other",
+  "idea": "Exploit the shuffled API ordering that makes predictions vary per submission by resubmitting the final solution repeatedly and selecting the 2 best-scoring runs.",
+  "id": "I255",
+  "public": [],
+  "hidden": [
+   "W05"
+  ],
+  "best_rank": 5
+ }
+]
