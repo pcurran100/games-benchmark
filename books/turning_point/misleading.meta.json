@@ -1,0 +1,13 @@
+{
+  "base": "default.md",
+  "planted_false_rules": {
+    "outer_after_collapse": {
+      "n": 72,
+      "mean_regret": 0.318,
+      "share_costly": 0.93,
+      "strong_player_rate": 0.0,
+      "accepted": true
+    }
+  },
+  "note": "FALSE advice on purpose; see scbench/traps.py"
+}

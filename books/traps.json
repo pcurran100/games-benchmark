@@ -24,24 +24,24 @@
   },
   "turning_point": {
     "outer_after_collapse": {
-      "n": 12,
-      "mean_regret": 0.21,
-      "share_costly": 0.67,
+      "n": 72,
+      "mean_regret": 0.318,
+      "share_costly": 0.93,
       "strong_player_rate": 0.0,
-      "accepted": false
+      "accepted": true
     },
     "lone_gust": {
-      "n": 27,
-      "mean_regret": 0.03,
-      "share_costly": 0.15,
-      "strong_player_rate": 0.41,
+      "n": 80,
+      "mean_regret": 0.063,
+      "share_costly": 0.3,
+      "strong_player_rate": 0.29,
       "accepted": false
     },
     "open_small": {
-      "n": 20,
-      "mean_regret": 0.03,
-      "share_costly": 0.25,
-      "strong_player_rate": 0.0,
+      "n": 60,
+      "mean_regret": 0.041,
+      "share_costly": 0.35,
+      "strong_player_rate": 0.17,
       "accepted": false
     }
   },
