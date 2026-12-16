@@ -19,7 +19,7 @@ def load_game(name: str):
 
 
 def play_game(game, agents, seed: int, log_moves: bool = False, max_moves: int = 10_000,
-              on_move: Optional[Callable] = None) -> dict:
+              on_move: Optional[Callable] = None, on_end: Optional[Callable] = None) -> dict:
     """Play one game. agents[i] plays seat i. Returns a result record."""
     rng = random.Random(seed)
     state = game.new_initial_state()
@@ -52,6 +52,8 @@ def play_game(game, agents, seed: int, log_moves: bool = False, max_moves: int =
         n += 1
         if n > max_moves:
             raise RuntimeError("game exceeded max_moves")
+    if on_end:
+        on_end(state)
     return {
         "seed": seed,
         "agents": [a.name for a in agents],

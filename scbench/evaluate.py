@@ -59,10 +59,12 @@ def estimate_cost(cfg: dict, games: list) -> dict:
         out_tok = int(cond.get("est_output_tokens", 2000 if cond.get("cot") else 800))
         moves = usd = 0.0
         for g in games:
-            n = len(ex["opponents"]) * int(ex.get("n_games", 10))
+            K = int(ex.get("match_length", 1))
+            n = len(ex["opponents"]) * int(ex.get("n_games", 10)) * K
             m = n * _game_decisions(g) / 2
             moves += m
-            usd += m * (_prompt_tokens(g, cond) * pin + out_tok * pout) / 1e6
+            past = 25 * _game_decisions(g) * (K - 1) / 2 if cond.get("carry_games") else 0   # average over the match
+            usd += m * ((_prompt_tokens(g, cond) + past) * pin + out_tok * pout) / 1e6
         press = (cond["llm"].get("kv_press") or {}).get("name", "")
         out["rows"].append({"condition": cond["label"], "model": model + (f" + {press}" if press else ""),
                             "moves": int(moves), "usd": round(usd, 2)})
@@ -130,7 +132,10 @@ def report_card(exp_dir: str, baseline: str) -> str:
     tail = []
     for adv in (["book"] if labels else []) + ["greedy"]:
         tail += ["", table(summarise(nov, adv, labels), adv)]
-    return head + "\n".join(rows) + "\n" + ("\n".join(tail) + "\n" if nov else "")
+    if any("game_index" in g for g in games):
+        from scbench.learning import report as learning_report
+        tail += ["", learning_report(games, nov)]
+    return head + "\n".join(rows) + "\n" + ("\n".join(tail) + "\n" if tail else "")
 
 
 def _novelty_cfg(cfg):

@@ -19,6 +19,12 @@ Config (YAML):
     - {label: llm_nobook, agent: llm, llm: {...}, book: false, cot: false}
     - {label: llm_book,   agent: llm, llm: {...}, book: true}
     - {label: llm_strict, agent: llm, llm: {...}, book: true, strict_book: true}
+
+Match mode (learning rate, v0.2): `match_length: K` plays matches of K consecutive games against the
+same opponent, seats alternating; `n_games` then counts matches. An LLM condition with
+`carry_games: true` sees the records of the earlier games of the match; the same condition without it
+is the control. Deals depend only on (match, game index), so conditions stay paired game by game.
+Analysis: scbench/learning.py.
 """
 
 from __future__ import annotations
@@ -34,16 +40,25 @@ from scbench.play import load_game, play_game
 
 
 def _job(job):
-    (game_name, cond, opp_spec, seed, subject_seat) = job
+    """One match (a single game unless match_length > 1). Returns a list of (game record, moves)."""
+    (game_name, cond, opp_spec, seeds, first_seat) = job
     from scbench.agents import make_agent
     from scbench.harness.llm_player import LLMAgent
     game = load_game(game_name)
     if cond["agent"] == "llm":
-        subject = LLMAgent(game, cond, seed=seed, label=cond["label"])
+        subject = LLMAgent(game, cond, seed=seeds[0], label=cond["label"])
     else:
-        subject = make_agent(cond["agent"], game, seed=seed)
+        subject = make_agent(cond["agent"], game, seed=seeds[0])
         subject.name = cond["label"]
-    opp = make_agent(opp_spec, game, seed=seed + 7919)
+    out = []
+    for k, seed in enumerate(seeds):
+        opp = make_agent(opp_spec, game, seed=seed + 7919)
+        out.append(_play_one(game, game_name, cond, subject, opp, opp_spec, seed, (first_seat + k) % 2,
+                             {"match": seeds[0], "game_index": k} if len(seeds) > 1 else {}))
+    return out
+
+
+def _play_one(game, game_name, cond, subject, opp, opp_spec, seed, subject_seat, extra):
     agents = [None, None]
     agents[subject_seat] = subject
     agents[1 - subject_seat] = opp
@@ -53,7 +68,7 @@ def _job(job):
         if p != subject_seat:
             return
         m = {"game": game_name, "condition": cond["label"], "opponent": opp_spec, "seed": seed,
-             "seat": subject_seat, "ply": before.move_number(), "action": int(action),
+             "seat": subject_seat, "ply": before.move_number(), "action": int(action), **extra,
              "action_str": before.action_to_string(p, action),
              "legal": {str(a): before.action_to_string(p, a) for a in before.legal_actions()},
              "status": before.status_text(p),
@@ -62,9 +77,13 @@ def _job(job):
         m["history_actions"] = [int(x) for x in before.history_actions()]
         moves.append(m)
 
+    def on_end(state):
+        if hasattr(subject, "end_game"):
+            subject.end_game(state, subject_seat)
+
     t0 = time.time()
-    r = play_game(game, agents, seed, on_move=on_move)
-    g = {"game": game_name, "condition": cond["label"], "opponent": opp_spec, "seed": seed,
+    r = play_game(game, agents, seed, on_move=on_move, on_end=on_end)
+    g = {"game": game_name, "condition": cond["label"], "opponent": opp_spec, "seed": seed, **extra,
          "subject_seat": subject_seat, "subject_return": r["returns"][subject_seat],
          "num_moves": r["num_moves"], "seconds": round(time.time() - t0, 2),
          "cost_usd": round(sum(m.get("cost_usd", 0.0) for m in moves), 6),
@@ -79,23 +98,27 @@ def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments"
     (out / "config.json").write_text(json.dumps({**cfg, "games_resolved": games}, indent=2, default=str))
     jobs = []
     base = int(cfg.get("seed", 0))
+    K = int(cfg.get("match_length", 1))
+    if int(cfg.get("n_games", 10)) * K > 1000:
+        raise ValueError("n_games * match_length must be <= 1000 (deal seeds would overlap between opponents)")
     for gi, game_name in enumerate(games):
         for ci, cond in enumerate(cfg["conditions"]):
             for oi, opp in enumerate(cfg["opponents"]):
                 for i in range(int(cfg.get("n_games", 10))):
                     # identical deal seeds across conditions => paired comparison
-                    seed = base + 100000 * gi + 1000 * oi + i
-                    jobs.append((game_name, cond, opp, seed, i % 2))
+                    seed = base + 100000 * gi + 1000 * oi + i * K
+                    jobs.append((game_name, cond, opp, list(range(seed, seed + K)), i % 2))
     processes = processes or int(cfg.get("processes", max(1, (os.cpu_count() or 2) - 1)))
     done = 0
     with open(out / "games.jsonl", "w") as fg, open(out / "moves.jsonl", "w") as fm, \
             mp.get_context("fork").Pool(processes) as pool:
-        for g, moves in pool.imap_unordered(_job, jobs):
-            fg.write(json.dumps(g) + "\n")
-            for m in moves:
-                fm.write(json.dumps(m) + "\n")
+        for played in pool.imap_unordered(_job, jobs):
+            for g, moves in played:
+                fg.write(json.dumps(g) + "\n")
+                for m in moves:
+                    fm.write(json.dumps(m) + "\n")
             fg.flush(); fm.flush()
             done += 1
             if done % 10 == 0 or done == len(jobs):
-                print(f"  [{name}] {done}/{len(jobs)} games", flush=True)
+                print(f"  [{name}] {done}/{len(jobs)} {'matches' if K > 1 else 'games'}", flush=True)
     return out

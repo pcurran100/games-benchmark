@@ -13,6 +13,8 @@ Config (dict, usually from YAML):
     keep_notes:   bool, keep the model's own reasoning from earlier moves in context
                   (context setup B); notes_mode "reason" (one line per move, default) or
                   "full" (the whole reasoning text; use with cot: true)
+    carry_games:  bool, match mode: the records of the earlier games of the match stay in context
+                  (part name "past_games", so memory methods can target it)
 
 The engine analysis (values of all legal moves, strongest agent's policy) and
 book-adherence labels are NOT computed here; the experiment runner computes
@@ -109,10 +111,24 @@ class LLMAgent(Agent):
         self._info = {}
         self.move_index = 0
         self.notes: List[str] = []
+        self.past_games: List[str] = []
 
     def reset(self):
+        """Start of a game. Records of earlier games of a match are kept (one agent per match)."""
         self.move_index = 0
         self.notes = []
+
+    def end_game(self, state, player):
+        """Called by the experiment runner after each game: store what this player observed."""
+        if not self.cfg.get("carry_games"):
+            return
+        r = state.returns()[player]
+        res = "you WON" if r > 0 else ("you LOST" if r < 0 else "DRAW")
+        rec = [f"### Game {len(self.past_games) + 1} of this match: you were Player {player}; result: {res}"]
+        rec += state.observation_log(player)
+        if self.cfg.get("keep_notes") and self.notes:
+            rec += ["Your notes from that game:"] + self.notes
+        self.past_games.append("\n".join(rec))
 
     # ---------------- prompt -----------------
     def context_parts(self, state, player) -> Dict[str, str]:
@@ -121,6 +137,7 @@ class LLMAgent(Agent):
         return {
             "rules": self.rules,
             "book": self.book,
+            "past_games": "\n\n".join(self.past_games),
             "state": self._status(state, player),
             "history": "\n".join(state.observation_log(player)),
             "notes": "\n".join(self.notes) if self.cfg.get("keep_notes") else "",
@@ -148,6 +165,9 @@ class LLMAgent(Agent):
         sec = [f"# Game rules\n{parts['rules']}"]
         if parts.get("book"):
             sec.append(f"# Strategy book\n{parts['book']}")
+        if parts.get("past_games"):
+            sec.append("# Earlier games of this match (same opponent; oldest first)\nUse them to learn how "
+                       f"this opponent plays and what works.\n{parts['past_games']}")
         sec.append(f"# You are Player {player}\n## Everything you have observed so far (oldest first)\n"
                    f"{parts['history'] or '(nothing yet)'}")
         if self.cfg.get("keep_notes"):
