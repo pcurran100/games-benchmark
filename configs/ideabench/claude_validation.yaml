@@ -1,0 +1,22 @@
+# Validates the benchmark itself with a Claude subject: do the gates pass, do text-level memory methods differ?
+# Uses the logged-in Claude Code CLI, isolated (no tools, files or memory). KV eviction needs open_models.yaml.
+model: &model {provider: claude_cli, model: claude-haiku-5-5, effort: low, isolated: true, max_tokens: 4000,
+               budget_usd: 200, cache_dir: data/llm_cache, ledger: data/spend_ledger.jsonl}
+judge_llm: {<<: *model, model: claude-sonnet-5-5, workers: 6}
+experiment:
+  name: claude_validation
+  packs: all
+  corpus_tokens: 30000
+  rounds: 3
+  ideas_per_round: 8
+  workers: 6
+  baseline_condition: full
+  prior_condition: closed_book
+  wrong_condition: wrong_corpus
+  conditions:
+    - {label: closed_book, corpus: none, rounds: 6, llm: *model}
+    - {label: wrong_corpus, corpus: wrong, llm: *model}
+    - {label: full, llm: *model}
+    - {label: sample_25, memory: {name: doc_sample, ratio: 0.25}, llm: *model}
+    - {label: retrieve_25, memory: {name: doc_retrieve, ratio: 0.25}, llm: *model}
+    - {label: notes_10, memory: {name: doc_notes, ratio: 0.10}, llm: *model}

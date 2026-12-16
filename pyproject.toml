@@ -26,9 +26,11 @@ dev = ["pytest"]
 
 [project.scripts]
 scbench = "scbench.__main__:main"
+ideabench = "ideabench.__main__:main"
 
 [tool.setuptools.packages.find]
-include = ["scbench*", "membench*"]
+include = ["scbench*", "membench*", "ideabench*"]
 
 [tool.setuptools.package-data]
 "scbench.games" = ["rules/*.md"]
+"ideabench" = ["packs.yaml", "packs/*/*.json", "packs/*/*.jsonl"]

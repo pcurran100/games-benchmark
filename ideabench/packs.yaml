@@ -1,0 +1,28 @@
+# The v0.1 competition set. Chosen 2026-12-16 from Meta Kaggle for: one competition per area, >= 5 write-ups from the
+# top 10, >= 80 notebooks with 10+ votes before the deadline, and a deadline after Qwen2.5's release (Sept 2024).
+# `late: true` = closed after June 2026 (the training cutoff the Claude 5.5 models report).
+defaults:
+  notebooks: 40
+  discussions: 60             # candidates; `catalogue` drops documents without any technical idea
+  doc_tokens: 1200
+  min_doc_tokens: 150
+  task_tokens: 900
+  max_rank: 30
+  max_hidden: 15
+  hidden_tokens: 3500
+  min_hidden_tokens: 200
+packs:
+  - {slug: arc-prize-2026-arc-agi-2, modality: abstract reasoning, late: true}
+  - {slug: rsna-knee-abnormality-detection, modality: medical imaging, late: true}
+  - {slug: biohub-cell-tracking-during-development, modality: microscopy video, late: true}
+  - {slug: rogii-wellbore-geology-prediction, modality: geoscience signals, late: true}
+  - {slug: neurogolf-2026, modality: program synthesis, late: true}
+  - {slug: kaggriculture, modality: game agents, late: true}
+  - {slug: birdclef-2026, modality: audio}
+  - {slug: csiro-biomass, modality: natural images}
+  - {slug: deep-past-initiative-machine-translation, modality: machine translation}
+  - {slug: map-charting-student-math-misunderstandings, modality: text classification}
+  - {slug: mitsui-commodity-prediction-challenge, modality: finance}
+  - {slug: cmi-detect-behavior-with-sensor-data, modality: wearable sensors}
+  - {slug: stanford-rna-3d-folding-2, modality: structural biology}
+  - {slug: santa-2025, modality: combinatorial optimisation}

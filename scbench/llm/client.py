@@ -14,7 +14,9 @@ hf          local open-weights model (Hugging Face transformers) run through NVI
             context the press compresses, everything after it (current decision) is never compressed.
 openai      OpenAI Chat Completions; also any OpenAI-compatible server via base_url
             (vLLM, OpenRouter, Together, local llama.cpp ...)
-claude_cli  shells out to `claude -p` (uses a logged-in Claude Code; no key)
+claude_cli  shells out to `claude -p` (uses a logged-in Claude Code; no key). Extra field `isolated: true`
+            runs it with no tools, project files, settings or memory, and replaces the system prompt
+            (needed whenever the CLI is the model under test or a blind judge).
 mock        deterministic offline stand-in for plumbing tests (NOT a model)
 
 Every call goes through `LLMClient.complete`, which
@@ -184,7 +186,9 @@ class LLMClient:
         resp.cost_usd = _cost(cfg.model, resp.input_tokens, resp.output_tokens)
         self.spend.record(resp, tag)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(asdict(resp)))
+        tmp = path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
+        tmp.write_text(json.dumps(asdict(resp)))
+        os.replace(tmp, path)
         return resp
 
     # ---------------- providers -----------------
@@ -309,14 +313,32 @@ class LLMClient:
         cmd = ["claude", "-p", "--output-format", "json"]
         if self.cfg.model and self.cfg.model != "default":
             cmd += ["--model", self.cfg.model]
-        if system:
+        cwd = None
+        if self.cfg.extra.get("isolated"):
+            import tempfile
+            cwd = Path(tempfile.gettempdir()) / "scbench_isolated"
+            cwd.mkdir(exist_ok=True)
+            cmd += ["--tools", "", "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands",
+                    "--no-session-persistence", "--system-prompt", system or "You are a helpful assistant."]
+        elif system:
             cmd += ["--append-system-prompt", system]
-        out = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600)
-        d = json.loads(out.stdout)
+        if params["effort"]:
+            cmd += ["--effort", params["effort"]]
+        out = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
+                             timeout=900, cwd=cwd)
+        try:
+            d = json.loads(out.stdout)
+        except json.JSONDecodeError:
+            raise RuntimeError(f"claude CLI failed: {(out.stderr or out.stdout)[-400:]}")
+        if isinstance(d, list):
+            d = d[-1]
+        if d.get("is_error"):                 # e.g. rate limit: never cache an error as an answer
+            raise RuntimeError(f"claude CLI error: {str(d.get('result'))[:400]}")
         u = d.get("usage", {})
-        return LLMResponse(text=d.get("result", ""), input_tokens=u.get("input_tokens", 0),
+        tin = sum(u.get(k) or 0 for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+        return LLMResponse(text=d.get("result", ""), input_tokens=tin,
                            output_tokens=u.get("output_tokens", 0), model=self.cfg.model,
-                           provider="claude_cli")
+                           provider="claude_cli", stop_reason=d.get("stop_reason") or "")
 
     def _call_mock(self, messages, system, params):
         """Offline stand-in: picks a random legal move id from the prompt.

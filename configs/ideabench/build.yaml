@@ -1,0 +1,5 @@
+# Maintainers: idea catalogues (python -m ideabench catalogue --config configs/ideabench/build.yaml)
+workers: 6
+extract_llm: &cli {provider: claude_cli, model: claude-sonnet-5-5, effort: low, isolated: true, max_tokens: 4000,
+                   budget_usd: 200, cache_dir: data/llm_cache, ledger: data/spend_ledger.jsonl}
+merge_llm: {<<: *cli}
