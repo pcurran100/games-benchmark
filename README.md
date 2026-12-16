@@ -10,7 +10,8 @@ while staying sound (good **and** novel).
 **[results/SUMMARY.md](results/SUMMARY.md)** and [docs/GAMES.md](docs/GAMES.md).
 Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md). Review pack:
 [docs/review/2026-12-15/](docs/review/2026-12-15/). A second benchmark for memory of long game histories is in
-progress: [docs/membench/](docs/membench/).
+progress: [docs/membench/](docs/membench/). A third, idea search over Kaggle research corpora, is in
+[docs/ideabench/](docs/ideabench/README.md).
 
 ## Quick start
 

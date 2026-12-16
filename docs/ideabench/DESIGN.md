@@ -1,6 +1,7 @@
 # ideabench (working name): idea search over a Kaggle research corpus
 
-Status: proposal, 2026-12-16. Nothing is built. Not yet approved by the lead.
+Status: original proposal, 2026-12-16, approved and built the same day with 14 competitions instead of a 3-competition
+pilot. What was built and the first results: [README.md](README.md).
 
 ## Question
 Given a competition and its public notebooks and discussions, does a memory method change
@@ -56,4 +57,4 @@ New: corpus builder, idea extractor, matcher, scorer.
 
 ## Data
 Meta Kaggle and Meta Kaggle Code are both listed as Apache 2.0 (Kaggle API, 2026-12-16).
-Unconfirmed: that forum message text and winning write-ups are included. Check first.
+Confirmed: both include what is needed (forum message text, linked write-ups with ranks, notebook source), without a login.

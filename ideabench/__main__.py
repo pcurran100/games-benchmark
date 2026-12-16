@@ -86,7 +86,7 @@ def main(argv=None):
         judge(cfg, packs, load("ideas.jsonl"), out)
     if a.command in ("eval", "judge", "report"):
         from .score import report
-        text = report(load("labels.jsonl"), ex, ex["name"])
+        text = report(load("labels.jsonl"), ex, ex["name"], packs)
         (out / "REPORT.md").write_text(text, encoding="utf-8")
         print(text)
 

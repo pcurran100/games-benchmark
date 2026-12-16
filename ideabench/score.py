@@ -41,14 +41,16 @@ def cell_metrics(rows, prior_keys, is_prior):
     return m
 
 
-def compute(rows, prior):
+def compute(rows, prior, rounds=None):
+    """`rounds`: score only the first N rounds of every condition. Later rounds drift to unusual ideas, so a condition
+    with extra rounds is not comparable; extra closed-book rounds only enlarge the set of prior ideas."""
     cells = defaultdict(list)
     for r in rows:
         cells[(r["condition"], r["pack"])].append(r)
     out = defaultdict(dict)
     for (c, p), rs in cells.items():
         pk = {r.get("key") for r in cells.get((prior, p), []) if r.get("label")} if prior else None
-        out[c][p] = cell_metrics(rs, pk, c == prior)
+        out[c][p] = cell_metrics([r for r in rs if rounds is None or r["round"] < rounds], pk, c == prior)
     return out
 
 
@@ -65,9 +67,21 @@ def diff(m, a, b, key):
     return boot([m[a][p][key] - m[b][p][key] for p in m[a] if key in m[a][p] and p in m[b] and key in m[b][p]])
 
 
-def report(rows, ex, name):
+def chance_winning(packs, cap):
+    """Expected `recall winning` if ideas were picked at random from the ideas in the full material."""
+    from .run import corpus_docs
+    v = []
+    for p in packs:
+        shown = {d["id"] for d in corpus_docs(p, packs, {}, cap)}
+        pool = [c for c in p.catalogue if set(c["public"]) & shown]
+        if pool:
+            v.append(sum(bool(c["hidden"]) for c in pool) / len(pool))
+    return sum(v) / len(v) if v else None
+
+
+def report(rows, ex, name, pack_objs=None):
     prior, base = ex.get("prior_condition", "closed_book"), ex.get("baseline_condition", "full")
-    m = compute(rows, prior)
+    m = compute(rows, prior, int(ex.get("rounds", 3)))
     order = [c["label"] for c in ex["conditions"] if c["label"] in m]
     packs = sorted({r["pack"] for r in rows})
     ctx = {c: [r["context_tokens"] for r in rows if r["condition"] == c and "idea" in r] for c in order}
@@ -83,6 +97,15 @@ def report(rows, ex, name):
             cells.append(s + (f" [{d[1]:+.2f}, {d[2]:+.2f}]" if d else ""))
         t = round(sum(ctx[c]) / len(ctx[c])) if ctx[c] else 0
         L.append(f"| {c} | {t:,} | " + " | ".join(cells) + " |")
+    ch = chance_winning(pack_objs, ex.get("corpus_tokens")) if pack_objs else None
+    if ch is not None:
+        L += ["", f"Chance level of recall winning (random ideas from the full material): {ch:.2f}."]
+    L += ["", "False novelty by round (the first round is the most informative):", "",
+          "| condition | " + " | ".join(f"round {i + 1}" for i in range(int(ex.get("rounds", 3)))) + " |", "|---" * (int(ex.get("rounds", 3)) + 1) + "|"]
+    for c in order:
+        rs = [r for r in rows if r["condition"] == c and r["task"] == "new" and r.get("label")]
+        by = [[r["in_corpus"] for r in rs if r["round"] == i] for i in range(int(ex.get("rounds", 3)))]
+        L.append(f"| {c} | " + " | ".join(f"{sum(x) / len(x):.2f}" if x else "–" for x in by) + " |")
     L += ["", "## Validity gates", ""]
     for g in gates(m, ex):
         L.append(f"- **{'PASS' if g[1] else 'FAIL'}** {g[0]}: {g[2]}")

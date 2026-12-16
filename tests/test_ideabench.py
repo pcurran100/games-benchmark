@@ -94,6 +94,15 @@ def test_end_to_end_scores(tmp_path, monkeypatch):
     assert "wrong_corpus" in score.report(rows, ex, "t")
 
 
+def test_extra_closed_book_rounds_only_extend_the_prior():
+    lab = {"match": None, "specific": True, "sound": True}
+    row = lambda c, rnd, key, inc: {"condition": c, "pack": "a", "task": "new", "round": rnd, "idea": key, "key": key, "label": lab,
+                                    "in_corpus": inc, "in_public": inc, "in_hidden": False}
+    rows = [row("closed_book", 0, "x", True), row("closed_book", 1, "y", False), row("full", 0, "y", False)]
+    m = score.compute(rows, "closed_book", rounds=1)
+    assert m["closed_book"]["a"]["false_novelty"] == 1.0 and m["full"]["a"]["prior_overlap"] == 1.0
+
+
 def test_merge_never_loses_an_idea():
     class Lazy:
         def complete(self, *a, **k):
