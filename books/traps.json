@@ -1,0 +1,71 @@
+{
+  "saros_seals": {
+    "colour_claims": {
+      "n": 59,
+      "mean_regret": 0.12,
+      "share_costly": 0.97,
+      "strong_player_rate": 0.02,
+      "accepted": true
+    },
+    "challenge_high": {
+      "n": 81,
+      "mean_regret": 0.257,
+      "share_costly": 0.89,
+      "strong_player_rate": 0.11,
+      "accepted": true
+    },
+    "early_rest": {
+      "n": 80,
+      "mean_regret": 0.094,
+      "share_costly": 0.72,
+      "strong_player_rate": 0.11,
+      "accepted": false
+    }
+  },
+  "turning_point": {
+    "outer_after_collapse": {
+      "n": 12,
+      "mean_regret": 0.21,
+      "share_costly": 0.67,
+      "strong_player_rate": 0.0,
+      "accepted": false
+    },
+    "lone_gust": {
+      "n": 27,
+      "mean_regret": 0.03,
+      "share_costly": 0.15,
+      "strong_player_rate": 0.41,
+      "accepted": false
+    },
+    "open_small": {
+      "n": 20,
+      "mean_regret": 0.03,
+      "share_costly": 0.25,
+      "strong_player_rate": 0.0,
+      "accepted": false
+    }
+  },
+  "lamplight_ledger": {
+    "hoard_minus": {
+      "n": 68,
+      "mean_regret": 0.083,
+      "share_costly": 0.38,
+      "strong_player_rate": 0.25,
+      "accepted": false
+    },
+    "drop_charter": {
+      "n": 81,
+      "mean_regret": 0.272,
+      "share_costly": 0.94,
+      "strong_player_rate": 0.04,
+      "accepted": true
+    },
+    "keep_swapping": {
+      "n": 88,
+      "mean_regret": 0.075,
+      "share_costly": 0.38,
+      "strong_player_rate": 0.42,
+      "accepted": false
+    }
+  }
+}

@@ -136,7 +136,7 @@ def report_card(exp_dir: str, baseline: str) -> str:
     played = {g["game"] for g in games}
     if (exp / "moves.jsonl").exists():
         from scbench import traps
-        if played & set(traps.TRAPS) and traps.MEASURED.exists():
+        if any(r["accepted"] for g, ts in traps.measured().items() if g in played for r in ts.values()):
             tail += ["", traps.score_table(exp)]
         if any(g.startswith("glacier_march") for g in played):
             from membench.errors import analyse, table as error_table
@@ -158,6 +158,11 @@ def _novelty_cfg(cfg):
 
 
 def run_eval(cfg: dict, games: list, processes=None, yes=False, log=print):
+    from scbench.harness.llm_player import load_book
+    missing = sorted({f"books/{g}/{c.get('book_variant', 'default')}.md" for c in cfg["experiment"]["conditions"]
+                      if c.get("book") for g in games if not load_book(g, c.get("book_variant", "default"))})
+    if missing:
+        raise FileNotFoundError("strategy books missing: " + ", ".join(missing))
     est = estimate_cost(cfg, games)
     log(f"Cost estimate for {len(games)} games, {est['llm_moves']} LLM moves: ${est['total_usd']:.2f} (incl. 15% margin)")
     for r in est["rows"]:

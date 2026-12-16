@@ -182,6 +182,10 @@ EDITS: dict = {
 }
 
 
+def measured():
+    return json.loads(MEASURED.read_text(encoding="utf-8")) if MEASURED.exists() else {}
+
+
 def following(game, state, player):
     """{trap: moves that follow it}; only traps where a non-following move is also legal."""
     legal = set(state.legal_actions())

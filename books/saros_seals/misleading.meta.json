@@ -1,0 +1,20 @@
+{
+  "base": "default.md",
+  "planted_false_rules": {
+    "colour_claims": {
+      "n": 59,
+      "mean_regret": 0.12,
+      "share_costly": 0.97,
+      "strong_player_rate": 0.02,
+      "accepted": true
+    },
+    "challenge_high": {
+      "n": 81,
+      "mean_regret": 0.257,
+      "share_costly": 0.89,
+      "strong_player_rate": 0.11,
+      "accepted": true
+    }
+  },
+  "note": "FALSE advice on purpose; see scbench/traps.py"
+}

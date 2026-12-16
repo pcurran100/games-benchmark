@@ -17,7 +17,7 @@ judge_llm: {<<: *model, max_tokens: 400}
 
 experiment:
   name: v02_creativity
-  games: [turning_point, lamplight_ledger, saros_seals]   # the games with measured false rules
+  games: [lamplight_ledger, saros_seals]   # the games with measured false rules (books/traps.json)
   opponents: ["gmcts:200"]  # gmcts:50 loses to or ties with a one-step greedy player in 4 of 11 games
   n_games: 8
   seed: 0
