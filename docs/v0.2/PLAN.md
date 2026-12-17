@@ -51,7 +51,10 @@ plays randomly in one third of the game scores this against its normal self (0.5
 | Saros Seals (the only game where early play clearly matters most) | 0.10 | 0.31 | 0.35 |
 | Tidepress (early play matters least) | 0.39 | 0.40 | 0.36 |
 
-This measures the cost of bad early play. It does not show that multi-step plans exist. No game carries
+This measures the cost of bad early play. It does not show that an early *strategy* pays off later, or that
+multi-step plans exist: **that is still untested**. What is shown is that early *information* matters later: full
+memory beats remembering only the last 16 log entries in Ferryman's Assay (0.85) and Firn Line (0.83), and the last
+64 in Glacier March load 3 (0.70). No game carries
 anything from one game to the next; match mode now adds that.
 
 ### Do we test learning rate?
