@@ -7,6 +7,10 @@ built from the public material and from winning write-ups the model never sees.
 **Status, 2026-12-16: built, only partly validated.** The recall task responds to memory methods. The new-idea task does
 not yet pass most of its validity gates. See "First results" before drawing conclusions from it.
 
+> **Being redesigned (2026-12-17).** The runs below read condensed documents, about 29k tokens per competition. That is too small and
+> too clean to test memory methods. Uncut corpora (0.34-5.3M tokens each) are now in `corpus.jsonl.gz`; the runner and the marking key
+> do not use them yet.
+
 ## Use
 
 ```bash

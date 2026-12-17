@@ -2,7 +2,8 @@
 
   python -m ideabench.build tables  --tables DIR                 download the tables that are needed (~0.8 GB)
   python -m ideabench.build stats   --tables DIR [--slugs ...]   write-up and notebook counts, to choose competitions
-  python -m ideabench.build packs   --tables DIR --spec ideabench/packs.yaml
+  python -m ideabench.build packs   --tables DIR --spec ideabench/packs.yaml   condensed documents (marking key, small models)
+  python -m ideabench.build raw     --tables DIR                                uncut research corpus, corpus.jsonl.gz
 
 Rules: the corpus holds only posts and notebook versions made BEFORE the deadline. Hidden documents are write-ups by
 highly placed teams. Author ids are never stored and @mentions are removed (names written out in running text can remain); every document
@@ -14,6 +15,7 @@ import argparse
 import csv
 import gzip
 import json
+import random
 import re
 import shutil
 import sys
@@ -25,7 +27,7 @@ from pathlib import Path
 
 from . import PACKS_DIR
 from .llm import pmap
-from .text import clean_markup, clip, notebook_text, tokens
+from .text import clean_markup, clip, notebook_text, scrub, tokens
 
 csv.field_size_limit(10 ** 9)
 TABLES = ["Competitions", "ForumTopics", "Kernels", "KernelVersionCompetitionSources", "Teams", "ForumMessages"]
@@ -239,10 +241,76 @@ def build_packs(d, spec, out=None, log=print):
             f"{len(hidden)} write-ups, ranks {[h['rank'] for h in hidden]}; kinds {dict(Counter(x['kind'] for x in mixed[:25]))} in first 25; {missing}/{len(ks)} sources missing")
 
 
+BLOB = re.compile(r"[A-Za-z0-9+/=_\\-]{400,}")
+
+
+def verbatim(raw, ext):
+    """Every cell of a notebook, uncut. Only embedded binary data (400+ characters without a space) is replaced."""
+    if ext == ".ipynb":
+        out = []
+        for c in json.loads(raw).get("cells", []):
+            src = c.get("source", "")
+            src = "".join(src) if isinstance(src, list) else src
+            if src.strip():
+                out.append(f"[{c.get('cell_type', 'cell')}]\n{src}")
+        raw = "\n\n".join(out)
+    return scrub(BLOB.sub(lambda m: f"[embedded data, {len(m.group())} characters]", raw))
+
+
+def build_raw(d, spec, out=None, log=print):
+    """corpus.jsonl.gz: the uncut research corpus. No idea filter, no near-copy filter, no length limit, shuffled."""
+    out = Path(out or PACKS_DIR)
+    slugs = [p["slug"] for p in spec["packs"]]
+    comps, forum, _, wid, topics, kernels = load(d, set(slugs))
+    ends = {c: when(x["DeadlineDate"]) for c, x in comps.items()}
+    pub = defaultdict(list)
+    for i, t in topics.items():
+        c = forum.get(t["ForumId"])
+        if c and i not in wid and when(t["CreationDate"]) <= ends[c]:
+            pub[c].append(t)
+    msgs = messages(d, {t["Id"] for ts in pub.values() for t in ts})
+    cache = Path(d) / "sources"
+    cache.mkdir(exist_ok=True)
+    n_nb = int(spec.get("defaults", {}).get("raw_notebooks", 80))
+    for cid, c in comps.items():
+        end, slug, docs = ends[cid], c["Slug"], []
+        for t in pub[cid]:
+            ms = sorted((m for m in msgs[t["Id"]] if when(m["PostDate"]) <= end), key=lambda m: (m["Id"] != t["FirstForumMessageId"], when(m["PostDate"])))
+            text = "\n\n".join(("" if i == 0 else "[comment]\n") + body(m) for i, m in enumerate(ms) if body(m))
+            if text:
+                docs.append({"kind": "discussion", "score": int(t["Score"] or 0), "title": clean_markup(t["Title"]), "text": text,
+                             "date": f"{when(t['CreationDate']):%Y-%m-%d}", "url": f"https://www.kaggle.com/competitions/{slug}/discussion/{t['Id']}"})
+        ks = [k for k in kernels[cid] if k["EvaluationDate"] and k["MadePublicDate"] and when(k["EvaluationDate"]) <= end]
+        ks = sorted(ks, key=lambda k: -int(k["TotalVotes"] or 0))[:n_nb]
+        src = pmap(lambda k: kernel_source(k["CurrentKernelVersionId"], cache), ks, 16)
+        bad = 0
+        for k, (raw, ext) in zip(ks, src):
+            try:
+                text = verbatim(raw, ext) if raw else ""
+            except (ValueError, AttributeError):
+                text = ""
+            bad += not text
+            if text:
+                docs.append({"kind": "notebook", "score": int(k["TotalVotes"] or 0), "title": k["CurrentUrlSlug"].replace("-", " "), "text": text,
+                             "date": f"{when(k['EvaluationDate']):%Y-%m-%d}", "url": f"https://www.kaggle.com/code?scriptVersionId={k['CurrentKernelVersionId']}"})
+        if bad > len(ks) / 2:
+            raise RuntimeError(f"{slug}: {bad} of {len(ks)} notebooks unreadable")
+        docs.sort(key=lambda x: x["url"])
+        random.Random(0).shuffle(docs)                   # position must not reveal how well a document was received
+        for i, x in enumerate(docs):
+            x["id"] = f"R{i + 1:04d}"
+        p = out / slug / "corpus.jsonl.gz"
+        with gzip.open(p, "wt", encoding="utf-8") as f:
+            f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in docs)
+        sz = sorted(tokens(x["text"]) for x in docs)
+        log(f"{slug} | {sum(x['kind'] == 'notebook' for x in docs)} notebooks ({bad} unreadable) | {sum(x['kind'] == 'discussion' for x in docs)} discussions | "
+            f"{sum(sz):,} tokens | longest {sz[-1]:,} | {p.stat().st_size / 1e6:.1f} MB", flush=True)
+
+
 def main(argv=None):
     import yaml
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["tables", "stats", "packs"])
+    ap.add_argument("command", choices=["tables", "stats", "packs", "raw"])
     ap.add_argument("--tables", required=True)
     ap.add_argument("--slugs", nargs="*")
     ap.add_argument("--spec", default=str(Path(__file__).with_name("packs.yaml")))
@@ -257,7 +325,7 @@ def main(argv=None):
         spec = yaml.safe_load(open(a.spec, encoding="utf-8"))
         if a.slugs:
             spec["packs"] = [p for p in spec["packs"] if p["slug"] in a.slugs]
-        build_packs(a.tables, spec, a.out)
+        (build_raw if a.command == "raw" else build_packs)(a.tables, spec, a.out)
 
 
 if __name__ == "__main__":

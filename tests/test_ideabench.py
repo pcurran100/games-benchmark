@@ -120,3 +120,16 @@ def test_packs_are_consistent(slug):
         assert set(c["public"]) <= pub and set(c["hidden"]) <= hid and (c["public"] or c["hidden"])
     for d in p.docs:
         assert d["date"] <= p.meta["deadline"]          # nothing written after the deadline reaches the model
+
+
+@pytest.mark.parametrize("slug", available())
+def test_raw_corpus_is_uncut_and_before_the_deadline(slug):
+    p = Pack(slug)
+    if not (p.dir / "corpus.jsonl.gz").exists():
+        pytest.skip("raw corpus not built")
+    assert sum(tokens(d["text"]) for d in p.corpus) > 300_000
+    assert all(d["date"] <= p.meta["deadline"] for d in p.corpus)
+    assert not {d["url"] for d in p.corpus} & {h["url"] for h in p.hidden}
+    raw = {d["url"]: d for d in p.corpus}                 # documents that the condensed pack had cut are whole here
+    cut = [d for d in p.docs if "[... cut ...]" in d["text"] and d["url"] in raw]
+    assert cut and all(tokens(raw[d["url"]]["text"]) > tokens(d["text"]) for d in cut)

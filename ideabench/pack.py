@@ -1,6 +1,7 @@
 """A pack = one competition: task, public documents (the corpus), hidden winning write-ups, idea catalogue."""
 from __future__ import annotations
 
+import gzip
 import json
 from functools import cached_property
 from pathlib import Path
@@ -26,6 +27,12 @@ class Pack:
     def docs(self):
         """Public documents in reading order (best-regarded first)."""
         return _jsonl(self.dir / "docs.jsonl")
+
+    @cached_property
+    def corpus(self):
+        """The uncut research corpus, shuffled (python -m ideabench.build raw)."""
+        with gzip.open(self.dir / "corpus.jsonl.gz", "rt", encoding="utf-8") as f:
+            return [json.loads(l) for l in f]
 
     @cached_property
     def hidden(self):
