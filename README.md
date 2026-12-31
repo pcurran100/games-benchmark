@@ -1,20 +1,23 @@
-# scbench — strategic creativity under LLM memory management
+# scbench — LLM memory management in strategy games
 
-Benchmark for testing whether LLM memory-management methods (prompt compression,
-KV-cache eviction, …) change **how creatively** a model uses in-context knowledge.
-Testbed: newly designed two-player hidden-information strategy games, each with a
-"strategy book" (conventional wisdom). Creativity = play that goes beyond the book
-while staying sound (good **and** novel).
+A benchmark suite for testing how LLM memory-management methods (prompt compression, KV-cache eviction,
+the model's own notes, …) change what a model can do in newly designed two-player hidden-information
+strategy games. **v0.2 (in progress)** has three tracks, each with its own score (normalised between random
+play = 0 and the search reference = 1) plus one aggregate:
 
-**Status (15 Dec 2026): v0.1 — 11 games, each with rules and a strategy book** — see
-**[results/SUMMARY.md](results/SUMMARY.md)** and [docs/GAMES.md](docs/GAMES.md).
-Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md). Review pack:
-[docs/review/2026-12-15/](docs/review/2026-12-15/). A second benchmark for memory of long game histories is in
-progress: [docs/membench/](docs/membench/).
+| track | question | config | docs |
+|---|---|---|---|
+| **creativity** | does the model use a strategy book well, notice bad advice, and find better moves than the book? | `configs/v02_creativity.yaml` | [docs/v0.2/PLAN.md](docs/v0.2/PLAN.md) |
+| **learning** | does the model improve over repeated games against the same opponent? | `configs/v02_learning.yaml` | [docs/v0.2/PLAN.md](docs/v0.2/PLAN.md) |
+| **memory** | does the model keep what it needs from a long game history (32k / 64k / 128k tokens)? (formerly "membench") | `configs/v02_memory.yaml` | [docs/membench/](docs/membench/) |
 
-**v0.2 in progress:** what is missing, what was measured and the work order are in
-[docs/v0.2/PLAN.md](docs/v0.2/PLAN.md). New: misleading books, learning over repeated games, a long memory game,
-and creativity measured as beating the advice (`configs/v02_*.yaml`).
+Overview of v0.2 and where everything lives: **[docs/v0.2/README.md](docs/v0.2/README.md)**. Decisions and their
+reasons: [docs/DECISIONS.md](docs/DECISIONS.md).
+
+**v0.1 (tag `v0.1`, branch `release/v0.1`)** is the creativity benchmark alone: 11 games, each with rules and a
+strategy book ([results/SUMMARY.md](results/SUMMARY.md), [docs/GAMES.md](docs/GAMES.md)). It is kept as a working
+baseline: the pipeline was validated on a real model (Qwen2.5-7B), but that model sat at the floor against the
+opponent, so no condition differed clearly from another.
 
 ## Quick start
 
