@@ -122,3 +122,27 @@ def test_v01_set_is_frozen_and_complete():
     for g in v:
         assert os.path.exists(os.path.join(root, "books", g, "default.md")), g
         assert os.path.exists(os.path.join(root, "scbench", "games", "rules", f"{g}.md")), g
+
+
+_ACTIVE = {"now": 0, "max": 0}
+
+
+def _slow_generate(context, question, max_new_tokens, **kw):
+    import json as _j
+    import time as _t
+    _ACTIVE["now"] += 1
+    _ACTIVE["max"] = max(_ACTIVE["max"], _ACTIVE["now"])
+    _t.sleep(0.02)
+    _ACTIVE["now"] -= 1
+    return _j.dumps({"book_moves": [], "follows_book": "no_rule", "rule": ""})
+
+
+def test_local_models_are_never_called_concurrently(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from scbench.llm.client import client_from_dict
+    c = client_from_dict({"provider": "python", "model": "x", "callable": "tests.test_harness:_slow_generate",
+                          "cache_dir": str(tmp_path / "c"), "ledger": str(tmp_path / "l.jsonl")})
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(lambda i: c.complete([{"role": "user", "content": f"q{i}"}]), range(16)))
+    import importlib
+    assert importlib.import_module("tests.test_harness")._ACTIVE["max"] == 1

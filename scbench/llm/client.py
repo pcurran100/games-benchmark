@@ -63,6 +63,9 @@ FALLBACK_MODELS = {"claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "c
 QUESTION_MARKER = "=== CURRENT DECISION ==="
 
 _HF_PIPES = {}  # (model, device, dtype) -> kvpress pipeline, one per process
+# Local models (hf, python providers) are loaded once per process and are not thread-safe: callers that use
+# threads (e.g. the book judge) are serialised here, so a model is never loaded or run twice at once.
+_LOCAL_LOCK = threading.Lock()
 
 
 def _ensure_pipes_module():
@@ -192,7 +195,11 @@ class LLMClient:
             return r
         self.spend.check(cfg.provider, cfg.model)
         fn = getattr(self, f"_call_{cfg.provider}")
-        resp = self._with_retries(lambda: fn(messages, system, params))
+        if cfg.provider in ("hf", "python"):
+            with _LOCAL_LOCK:
+                resp = self._with_retries(lambda: fn(messages, system, params))
+        else:
+            resp = self._with_retries(lambda: fn(messages, system, params))
         resp.cost_usd = _cost(cfg.model, resp.input_tokens, resp.output_tokens)
         self.spend.record(resp, tag)
         path.parent.mkdir(parents=True, exist_ok=True)
