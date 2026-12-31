@@ -65,6 +65,18 @@ QUESTION_MARKER = "=== CURRENT DECISION ==="
 _HF_PIPES = {}  # (model, device, dtype) -> kvpress pipeline, one per process
 
 
+def _ensure_pipes_module():
+    """kvpress pins fire<0.7, which imports the `pipes` module removed in Python 3.13. Provide the one
+    function fire uses (pipes.quote == shlex.quote) so kvpress imports on any Python version."""
+    import sys
+    if sys.version_info >= (3, 13) and "pipes" not in sys.modules:
+        import importlib.util
+        if importlib.util.find_spec("pipes") is None:
+            import shlex
+            import types
+            sys.modules["pipes"] = types.SimpleNamespace(quote=shlex.quote)
+
+
 def _import_target(target: str):
     """'pkg.module:attr' -> attr. The working directory is importable, as with `python -m`, so user code in
     the run directory (e.g. examples/my_model.py) is found when running the installed `scbench` command."""
@@ -241,6 +253,7 @@ class LLMClient:
 
     def _call_hf(self, messages, system, params):
         """Local open-weights model through kvpress. Greedy decoding (deterministic)."""
+        _ensure_pipes_module()
         import kvpress  # noqa: F401  (registers the "kv-press-text-generation" pipeline)
         import torch
         from transformers import pipeline
