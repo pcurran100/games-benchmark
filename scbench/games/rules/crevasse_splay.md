@@ -7,7 +7,7 @@ This version applies one revision to the original design: each player takes **3 
 ## Components
 - Board of 5 columns (A–E) by 4 rows (row 1 at the apex, row 4 at the sea): 20 plots, each with silt 0–3 (starts 0).
 - Each player: 5 claim markers, 2 breach tokens, and a private bag of 8 levee tiles valued 0, 0, 1, 1, 2, 2, 3, 3. Both bags' contents are public.
-- Player 1 starts with 1 point (seat balance); Player 0 starts with 0.
+- Both players start with 0 points (the design gave Player 1 one point; removed after the seat-balance screen).
 
 ## Setup
 Player 0 then Player 1 secretly draw 4 random tiles from their own bag. The crest columns of rounds 1 and 2 are revealed (each crest is a uniformly random column).

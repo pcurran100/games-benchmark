@@ -60,7 +60,7 @@ import pyspiel
 
 from scbench.games.base import SCGame, SCState
 
-KOMI = 1            # Player 1's starting points (seat balance; design default 1, tunable 0-2)
+KOMI = 0            # Player 1's starting points (design 1; seat screen 31 Dec 2026: with 1, Player 0 scored 0.33 [0.19, 0.51], n=30)
 NCOL, NROW = 5, 4
 NP = NCOL * NROW
 ROUNDS = 6

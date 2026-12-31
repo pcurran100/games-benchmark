@@ -64,7 +64,7 @@ import pyspiel
 from scbench.games.base import SCGame, SCState
 
 # Seat-balance knob (design: P2's extra blind vial, 0/1/2). Player 1 draws 1 + EXTRA_VIALS_P1 at setup.
-EXTRA_VIALS_P1 = 1
+EXTRA_VIALS_P1 = 0   # seat screen 31 Dec 2026: with 1, Player 0 scored 0.27 [0.14, 0.44] in gmcts:50 self-play (n=30)
 
 FAM = ["Citrus", "Floral", "Green", "Wood", "Amber"]
 CI, FL, GR, WO, AM = 0, 1, 2, 3, 4

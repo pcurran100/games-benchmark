@@ -24,7 +24,7 @@ Two perfumers (Player 0 moves first, then Player 1) draft essence vials and pour
 | Breeze | total strength ≤ 4 |
 
 ## Setup
-One random accord is public. Each player is dealt 2 secret private accords. The other 5 are set aside face-down. The organ is filled from the bag. Player 0 draws 1 vial blind (secretly); Player 1 draws 2.
+One random accord is public. Each player is dealt 2 secret private accords. The other 5 are set aside face-down. The organ is filled from the bag. Player 0 and Player 1 each draw 1 vial blind (secretly).
 
 ## Turn
 Players alternate turns. A turn has up to four decisions.
