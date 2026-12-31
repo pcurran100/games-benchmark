@@ -41,6 +41,10 @@ GAME_MODULES = [
     "brimful",            # cand_49 asymmetric roles
     "lanternwalk",        # cand_48 race with interference
     "shelfmark",          # cand_50 spatial packing
+    # v0.2 batch 4, creativity track (31 Dec 2026); see designs/judged/judge_report_batch4.md
+    "night_dial",         # cand4_25 multi-path tableau, dial-timed hidden logs
+    "heartnote",          # cand4_28 layered set building, shared decaying claim ladders
+    "crevasse_splay",     # cand4_26 hidden levees, deterministic flood cascade (judge's revision applied)
 ]
 
 GAMES = {}  # short_name -> game class
