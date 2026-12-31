@@ -34,24 +34,36 @@ Hidden values and facts
 
 Sampler (``world``)
 -------------------
-1. A forward pass over the opponent's card events chooses which card each delivery used (a quay-taken
-   card of a good that is still possible for one of the stall's words, weight 1; a blind card, weight
-   2/6, or 1/6 when the good is fixed by a refusal or a customs reveal). Dead ends backtrack.
-2. A delivery that used a known card k adds the clause (a = k or b = k). The lexicon is then drawn
-   exactly (uniformly) from all assignments satisfying every held lexicon fact plus these clauses:
-   unit propagation, then each connected group of unresolved clauses is enumerated (cached per view;
-   rejection sampling if a group has more than 4,000 solutions, randomised DFS as a last resort; both
-   counted in ``stats``). If the clauses of step 1 contradict the held facts, step 1 is redone.
-3. Blind cards get values (from the stall's two meanings for an accepted delivery, the shown good for a
-   refusal, uniform otherwise), sound-out cards are drawn uniformly from the hand at that time, the
-   opponent's gossip goods uniformly.
-Approximation (documented, tested against enumeration on a tiny instance): the lexicon is exact given
-the card choices of step 1, but the card choices use the fixed weights above instead of their exact
-posterior; every world satisfies every held fact and is a real game history (full memory).
+Target (full memory): the posterior given everything the player saw, with uniform chance outcomes and an
+opponent who plays a uniformly chosen card among those consistent with its public action (so a known
+quay card of an allowed good weighs 1 and a blind card 1/6 per allowed value). Hidden values: every
+meaning variable, the opponent's blind cards, which card each opponent delivery used (hence each
+face-down opponent crate), the opponent's sound-out cards and gossip goods.
+1. Initial state of a chain: a lexicon drawn exactly from the held facts, then a forward pass in which
+   every opponent delivery picks a card (and a blind card's value) with the weights above given that
+   lexicon. If the pass dead-ends (e.g. a delivery from an all-known hand that this lexicon cannot
+   explain), a backtracking pass (``_xpass``: known cards whose good is still possible) and a lexicon
+   drawn given its known-card clauses are used instead (``stats["fallback"]``).
+2. Gibbs sweeps over the two blocks: (a) card choices given the lexicon, delivery by delivery, jointly for
+   two consecutive deliveries when their cards could swap (exact conditionals given the other choices);
+   (b) the lexicon given the card choices: each delivery that used a card of value v adds the clause
+   (m(a) = v or m(b) = v); the lexicon is drawn exactly (uniformly) from all assignments satisfying the
+   held facts and these clauses (unit propagation, then each connected group of unresolved clauses is
+   enumerated; rejection sampling if a group has more than 4,000 solutions, randomised DFS as a last
+   resort; counted in ``stats``). The chain lives in the view: the first world of a view runs BURN = 10
+   sweeps, every further world SWEEPS = 2 more (the view is rebuilt at every decision).
+3. Unused blind cards, the opponent's gossip goods: uniform; each sound-out card: uniform over the hand
+   at that time.
+Approximation: a Markov chain run for finitely many sweeps (warm-started within a decision), so worlds
+are near-exact and consecutive worlds of one decision are correlated. Tested against exact enumeration
+of the target on tiny instances (tests/test_harbour_cant.py: marginals of every meaning variable and
+every opponent crate within 0.035; without the sweeps the initial pass alone was off by up to 0.14).
+Every world satisfies every held fact and (full memory) is a real game history. The opponent's rare
+"Wait" (it reveals a hand of one kind of good) is not used as evidence.
 
 Memory conditions: ``memory_view(p, mode)`` holds the facts of the condition (all; the facts stated in
-the remembered window; or the Belady summary's facts). Windows run the hand pass only over the
-remembered opponent events, starting from an all-blind hand at the cut; crates shipped before the cut
+the remembered window; or the Belady summary's facts). Windows run the same chain only over the
+remembered opponent events, starting from an all-blind hand of the known size at the cut; crates shipped before the cut
 are uniform (or their face-up good). The summary mode gets the opponent's hand flow for free (a perfect
 summariser would keep "opponent holds Tea + 3 unknown", a few tokens), but a crate's stall link only if
 its "k" fact is held. Forgetful worlds are not real histories (they need only match the status and the
@@ -61,7 +73,13 @@ What a k0 world still knows beyond the status: nothing hidden. Every variable is
 (uniform), the opponent's hand uniformly (size kept) and every face-down opponent crate uniformly. The
 clone keeps public past events (epoch structure, the opponent's past actions) but nothing in the future
 of the game depends on them except through the redrawn values. So measured memory dependence is not a
-lower bound on this account (the samplers' approximation in step 1 applies to full memory only).
+lower bound on this account. (The clone also keeps the true fact lists and the opponent's private lines;
+nothing in play, rollouts or the heuristic reads them.)
+
+Levels: W words, T tides, V visits, drift every D tides, customs every I tides, majority bonus B.
+T calibrated on cheap self-play (GreedyAgent with one world, both seats) to 32k / 64k / 128k Qwen2.5
+tokens of the player's own log at the last decision (measured 32.2k / 65.0k / 129.4k; an lfmcts:20
+self-play game at the old T = 216 gave the same tokens per tide as greedy). TOK_RATIO 1.62 measured.
 
 Public schedule of use (``next_use``): there is none for words. Proxy: a fact about a live variable is
 needed now; facts about dead variables and opponent crate links are needed at the next customs tide
@@ -97,7 +115,7 @@ BIG = 10 ** 6
 CAP = 4000
 BITS = tuple(tuple(g for g in range(NG) if (m >> g) & 1) for m in range(ALL + 1))
 # Qwen2.5 tokens per fact in the compact summary (aids text), measured (see the test-time report)
-N_COST, E_COST, C_COST, K_COST = 3.0, 5.0, 11.0, 10.0
+N_COST, E_COST, C_COST, K_COST = 5.0, 10.0, 14.0, 14.0
 
 
 # ---------------------------------------------------------------------- lexicon CSP helpers
@@ -223,7 +241,8 @@ def _dfs_draw(vs, cls, dom, rng):
 def draw_lexicon(dom, rest, rng, cache, stats=None):
     """Values for every variable: uniform over the assignments satisfying the propagated domains `dom`
     and the unresolved clauses `rest` (exact unless a group exceeds CAP solutions)."""
-    vals = [BITS[d][0] if not d & (d - 1) else rng.choice(BITS[d]) for d in dom]
+    rnd = rng.random
+    vals = [BITS[d][0] if not d & (d - 1) else BITS[d][int(rnd() * len(BITS[d]))] for d in dom]
     for cls in _groups(rest):
         key = (tuple(sorted(cls)), tuple(dom[v] for v in sorted({v for c in cls for v in c[:2]})))
         hit = cache.get(key)
@@ -255,13 +274,16 @@ def draw_lexicon(dom, rest, rng, cache, stats=None):
 class View:
     """What a player holds under a memory condition, prepared for fast world drawing."""
 
-    __slots__ = ("mask", "cons", "dom", "rest", "kctx", "cut", "smode", "full", "cache", "stats")
+    __slots__ = ("mask", "cons", "dom", "rest", "kctx", "cut", "smode", "full", "cache", "stats", "chain",
+                 "chain_static")
 
     def __init__(self, mask, cons, dom, rest, kctx, cut, smode, full):
         self.mask, self.cons, self.dom, self.rest = mask, cons, dom, rest
         self.kctx, self.cut, self.smode, self.full = kctx, cut, smode, full
         self.cache = {}
         self.stats = {}
+        self.chain = None        # sampler state carried from one world draw to the next
+        self.chain_static = None  # the opponent's private lines, prepared once per view
 
 
 # ---------------------------------------------------------------------- state
@@ -445,7 +467,7 @@ class HarbourState(LongState):
                 self.hev[p].append(("Q", len(self._obs[o]), sum(self.hand[p]), g))
             self.hand[p][g] += 1
             self.tmp = (i, g)
-            self.cq += [("bd", p), ("rf", i)]
+            self.cq += [("rf", i), ("bd", p)]
             self.stage = 2
             return
         if a >= SOUND:
@@ -1002,7 +1024,7 @@ class HarbourState(LongState):
     def _xpass(self, o, view, rng):
         """Choose the card every remembered opponent delivery used (see module doc). Returns
         (cards, uses, sounds, start index) or None."""
-        ev = self.hev[o]
+        ev = self.hev[o].tolist()
         n = len(ev)
         if view.full or view.smode:
             i0 = 0
@@ -1083,58 +1105,238 @@ class HarbourState(LongState):
             i += 1
         return cards, uses, sounds, hand, i0
 
+    def _start(self, o, view):
+        """(first remembered opponent card event, hand size there) of a view."""
+        ev = self.hev[o].tolist()
+        n = len(ev)
+        if view.full or view.smode:
+            return 0, 0
+        i0 = n
+        for i in range(n):
+            if ev[i][1] >= view.cut:
+                i0 = i
+                break
+        return i0, (ev[i0][2] if i0 < n else sum(self.hand[o]))
+
+    def _fpass(self, o, view, rng, vals):
+        """Forward pass: each delivery picks a card (and a blind card's value) with the exact local
+        weights given the lexicon `vals` (see _opts). None at a dead end."""
+        ev = self.hev[o].tolist()
+        i0, nb = self._start(o, view)
+        cards = [(-1, -1)] * nb
+        hand = list(range(nb))
+        dl, ch, sounds = [], [], []
+        for i in range(i0, len(ev)):
+            e = ev[i]
+            k = e[0]
+            if k == "I":
+                for h in e[3]:
+                    hand.append(len(cards))
+                    cards.append((-1, h))
+            elif k == "Q":
+                hand.append(len(cards))
+                cards.append((e[3], -1))
+            elif k == "B":
+                hand.append(len(cards))
+                cards.append((-1, e[3]))
+            elif k == "S":
+                sounds.append((e[3], None))
+            else:
+                oo = self._opts(cards, hand, self._allowed(o, view, e, vals))
+                if not oo:
+                    return None
+                r = rng.random() * sum(x[2] for x in oo)
+                for x in oo:
+                    r -= x[2]
+                    if r <= 0:
+                        break
+                hand.remove(x[0])
+                dl.append(i)
+                ch.append((x[0], x[1]))
+        return cards, dl, ch, sounds, i0
+
+    def _entries(self, o, i0, ncards):
+        """Event index at which each card of the pass entered the opponent's hand (-1: before the cut)."""
+        ev = self.hev[o].tolist()
+        ent = []
+        for i in range(i0, len(ev)):
+            k = ev[i][0]
+            if k == "I":
+                ent += [i] * HAND0
+            elif k == "Q" or k == "B":
+                ent.append(i)
+        return [-1] * (ncards - len(ent)) + ent
+
+    def _allowed(self, o, view, e, vals):
+        """Goods the card of delivery event e may have, given the lexicon `vals` (None: any)."""
+        if e[0] == "R":
+            return (e[3],)
+        d = e[3]
+        if (self.up[o] >> d) & 1:
+            return (self.crates[o][d],)
+        if d in view.kctx:
+            a, b = vals[e[4]], vals[e[5]]
+            return (a,) if a == b else (a, b)
+        return None
+
+    @staticmethod
+    def _opts(cards, cs, allowed):
+        """(card, value, weight) options of one delivery among cards `cs`: a known card weighs 1 if its
+        good is allowed; a blind card weighs 1/6 per allowed value (1 in total if anything goes)."""
+        out = []
+        for c in cs:
+            kg = cards[c][0]
+            if kg >= 0:
+                if allowed is None or kg in allowed:
+                    out.append((c, kg, 1.0))
+            elif allowed is None:
+                out.append((c, -1, 1.0))
+            else:
+                for v in allowed:
+                    out.append((c, v, 1.0 / 6))
+        return out
+
+    def _gibbs(self, o, view, rng, cards, ent, dl, ch, vals, sweeps):
+        """Gibbs sweeps over (card choices, lexicon); see the module doc. dl: delivery event indices;
+        ch: per delivery (card, value); ent: event index at which each card entered the hand."""
+        ev = self.hev[o].tolist()
+        free = set(range(len(cards))) - {c for c, _ in ch}
+        nd = len(dl)
+        for _ in range(sweeps):
+            al = [self._allowed(o, view, ev[i], vals) for i in dl]
+            j = 0
+            while j < nd:
+                t = dl[j]
+                ct = ch[j][0]
+                u = dl[j + 1] if j + 1 < nd else None
+                cu = ch[j + 1][0] if u is not None else -1
+                if u is not None and ent[cu] < t:
+                    # joint resample of deliveries j, j+1 (their cards may swap)
+                    pool = {ct, cu} | free
+                    ot = self._opts(cards, [c for c in pool if ent[c] < t], al[j])
+                    ou = self._opts(cards, [c for c in pool if ent[c] < u], al[j + 1])
+                    combos = [(x, y, x[2] * y[2]) for x in ot for y in ou if x[0] != y[0]]
+                    r = rng.random() * sum(cw for _, _, cw in combos)
+                    for x, y, cw in combos:
+                        r -= cw
+                        if r <= 0:
+                            break
+                    free |= {ct, cu}
+                    free -= {x[0], y[0]}
+                    ch[j], ch[j + 1] = (x[0], x[1]), (y[0], y[1])
+                    j += 2
+                    continue
+                oo = self._opts(cards, [c for c in ({ct} | free) if ent[c] < t], al[j])
+                r = rng.random() * sum(x[2] for x in oo)
+                for x in oo:
+                    r -= x[2]
+                    if r <= 0:
+                        break
+                free.add(ct)
+                free.discard(x[0])
+                ch[j] = (x[0], x[1])
+                j += 1
+            xc = []
+            for (c, v), i in zip(ch, dl):
+                e = ev[i]
+                if e[0] == "A" and v >= 0 and e[3] in view.kctx:
+                    xc.append((e[4], e[5], v))
+            dom = view.dom[:]
+            rest = propagate(dom, view.rest + xc)
+            vals = draw_lexicon(dom, rest, rng, view.cache, view.stats)
+        return ch, vals
+
     def world(self, player, rng, view):
         o = 1 - player
         stats = view.stats
-        for _ in range(60):
-            xp = self._xpass(o, view, rng)
-            if xp is None:
-                stats["xfail"] = stats.get("xfail", 0) + 1
-                continue
-            cards, uses, sounds, hand, i0 = xp
-            ev = self.hev[o]
-            xc = []
-            for i, c, typ in uses:
-                kg = cards[c][0]
-                if typ == "l" and kg >= 0:
-                    e = ev[i]
-                    xc.append((e[4], e[5], kg))
-            dom = view.dom[:]
-            rest = propagate(dom, view.rest + xc) if xc else view.rest
-            if rest is not None:
-                break
-            stats["retry"] = stats.get("retry", 0) + 1
+        ev = self.hev[o].tolist()
+        if view.chain is None:
+            # initial state of the chain: a lexicon from the held facts, then a forward pass given it; if
+            # that dead-ends, the backtracking pass (_xpass) and a lexicon given its known-card clauses
+            vals = draw_lexicon(view.dom[:], view.rest, rng, view.cache, stats)
+            fp = self._fpass(o, view, rng, vals)
+            if fp is not None:
+                cards, dl, ch, sounds, i0 = fp
+            else:
+                stats["fallback"] = stats.get("fallback", 0) + 1
+                for _ in range(60):
+                    xp = self._xpass(o, view, rng)
+                    if xp is None:
+                        stats["xfail"] = stats.get("xfail", 0) + 1
+                        continue
+                    cards, uses, sounds, hand, i0 = xp
+                    xc = []
+                    for i, c, typ in uses:
+                        kg = cards[c][0]
+                        if typ == "l" and kg >= 0:
+                            e = ev[i]
+                            xc.append((e[4], e[5], kg))
+                    dom = view.dom[:]
+                    rest = propagate(dom, view.rest + xc) if xc else view.rest
+                    if rest is not None:
+                        break
+                    stats["retry"] = stats.get("retry", 0) + 1
+                else:
+                    raise RuntimeError("Harbour Cant sampler: no consistent world found")
+                vals = draw_lexicon(dom, rest, rng, view.cache, stats)
+                dl, ch = [], []
+                for i, c, typ in uses:
+                    kg = cards[c][0]
+                    if kg < 0:
+                        al = self._allowed(o, view, ev[i], vals)
+                        kg = -1 if al is None else rng.choice(al)
+                    dl.append(i)
+                    ch.append((c, kg))
+            nsw = self.C.BURN
         else:
-            raise RuntimeError("Harbour Cant sampler: no consistent world found")
-        vals = draw_lexicon(dom, rest, rng, view.cache, stats)
-        # blind values, crate goods, sound-out cards
+            cards, dl, ch, sounds, i0, vals = view.chain
+            ch = ch[:]
+            nsw = self.C.SWEEPS
+        if nsw and dl:
+            ent = self._entries(o, i0, len(cards))
+            ch, vals = self._gibbs(o, view, rng, cards, ent, dl, ch, vals, nsw)
+        elif not dl:
+            vals = draw_lexicon(view.dom[:], view.rest, rng, view.cache, stats)
+        view.chain = (cards, dl, ch[:], sounds, i0, vals)
+        # blind values, crate goods, sound-out cards, the final hand
         cv = [cg for cg, _ in cards]
-        ev = self.hev[o]
         crates = list(self.crates[o])
         upo = self.up[o]
         newv = {}
-        for i, c, typ in uses:
+        used = {}
+        for (c, v), i in zip(ch, dl):
             e = ev[i]
+            used[i] = c
             if cv[c] < 0:
-                if e[0] == "R" or typ == "f":
-                    cv[c] = e[3] if e[0] == "R" else crates[e[3]]
-                elif typ == "l":
-                    cv[c] = rng.choice((vals[e[4]], vals[e[5]]))
-                else:
-                    cv[c] = rng.randrange(NG)
+                cv[c] = v if v >= 0 else int(rng.random() * NG)
             if e[0] == "A":
                 crates[e[3]] = cv[c]
                 newv[e[6]] = cv[c] * 3 + e[7]
+        rnd = rng.random
         for c in range(len(cv)):
             if cv[c] < 0:
-                cv[c] = rng.randrange(NG)
-        for h, hd in sounds:
-            newv[h] = SOUND + cv[rng.choice(hd)]
+                cv[c] = int(rnd() * NG)
+        # replay the hand: the card each sound-out showed is uniform over the hand at that time
+        nb = len(cards) - sum(HAND0 if e[0] == "I" else 1 for e in ev[i0:] if e[0] in "IQB")
+        hand = list(range(nb))
+        nxt = nb
+        for i in range(i0, len(ev)):
+            k = ev[i][0]
+            if k == "I":
+                hand += range(nxt, nxt + HAND0)
+                nxt += HAND0
+            elif k == "Q" or k == "B":
+                hand.append(nxt)
+                nxt += 1
+            elif k == "S":
+                newv[ev[i][3]] = SOUND + cv[rng.choice(hand)]
+            else:
+                hand.remove(used[i])
         if not view.full:
-            done = {ev[i][3] for i, _, _ in uses if ev[i][0] == "A"}
+            done = {ev[i][3] for i in dl if ev[i][0] == "A"}
             for d in range(len(crates)):
                 if d not in done and not (upo >> d) & 1:
-                    crates[d] = rng.randrange(NG)
+                    crates[d] = int(rnd() * NG)
         w = self.clone()
         w.val = tuple(vals)
         hd = [0] * NG
@@ -1154,14 +1356,17 @@ class HarbourState(LongState):
         for c, (kg, h) in enumerate(cards):
             if h >= 0:
                 newv[h] = cv[c]
-        rec = {}
-        for li, kind, data in self.prv[o]:
-            rec[li] = (kind, data)
-            if kind == "g":
-                newv[data[0]] = rng.randrange(NG)
+        st = view.chain_static
+        if st is None:
+            rec = {}
+            for li, kind, data in self.prv[o]:
+                rec[li] = (kind, data)
+            st = view.chain_static = ([(li, rec[li]) for li, _ in self._pd[o]],
+                                      [data[0] for _, kind, data in self.prv[o] if kind == "g"])
+        for h in st[1]:
+            newv[h] = int(rnd() * NG)
         pd = []
-        for li, d in self._pd[o]:
-            kind, data = rec[li]
+        for li, (kind, data) in st[0]:
             if kind == "i":
                 d = ("i", tuple(newv[h] for h in data))
             elif kind == "b":
@@ -1199,7 +1404,8 @@ class HarbourGame(SCGame):
     STATE_CLS = HarbourState
     NUM_DISTINCT_ACTIONS = NACT
     MAX_CHANCE_OUTCOMES = 24
-    TOK_RATIO_G = 1.6
+    TOK_RATIO_G = 1.62
+    BURN, SWEEPS = 10, 2       # Gibbs sweeps: first world of a view, each further world
     W, T, V, D, I, B = 16, 216, 2, 4, 18, 10
 
     @classmethod
@@ -1216,7 +1422,7 @@ def _level(lv, **kw):
 
 LEVELS = {
     0: _level(0, W=12, T=48, V=2, D=3, I=12, B=3),
-    1: _level(1, W=16, T=216, V=2, D=4, I=18, B=10),
-    2: _level(2, W=20, T=384, V=2, D=5, I=24, B=18),
-    3: _level(3, W=24, T=768, V=2, D=6, I=32, B=36),
+    1: _level(1, W=16, T=234, V=2, D=4, I=18, B=10),
+    2: _level(2, W=20, T=468, V=2, D=5, I=24, B=18),
+    3: _level(3, W=24, T=936, V=2, D=6, I=32, B=36),
 }
