@@ -8,6 +8,9 @@
 # D = a library of complete annotated gmcts:1000 self-play games of the same game next to the book
 # (scbench/library.py); memory methods are compared on it at one stated compression level (50%).
 # Log: docs/v0.2/logs/creativity-setups.md.
+# Compression level (31 Dec 2026): one keep ratio over everything before the current decision, in the tested
+# model's tokens; every method on the library (SnapKV, text50, LLMLingua-2, LLM summary) is at 50%, and the
+# achieved ratio is logged per move (`compression` in moves.jsonl). Log: docs/v0.2/logs/baselines.md.
 model: &model
   provider: hf
   model: Qwen/Qwen2.5-7B-Instruct
@@ -55,3 +58,15 @@ experiment:
     - {label: library32k_text50, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000},
        memory: {name: budget, ratio: 0.5, targets: [rules, book, library, history, notes],
                 policies: {rules: keep, book: keep, history: keep, notes: keep, library: games}}}
+    # Required baselines for every compression / KV method (lead, 31 Dec 2026), at the SAME 50% of the
+    # compressible context, counted in the tested model's (Qwen2.5) tokens; parts and policies as text50.
+    # LLMLingua-2 (xlm-roberta-large, on the GPU) deletes low-information words of the library until it is
+    # down to its share; the rate is searched so the total lands at 50% (-3%).
+    - {label: library32k_llmlingua2_50, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000},
+       memory: {name: llmlingua2, ratio: 0.5, targets: [rules, book, library, history, notes],
+                policies: {rules: keep, book: keep, history: keep, notes: keep}}}
+    # LLM summary: the tested model itself (same config, no press) rewrites the library to its share, in
+    # chunks of whole games (map, then reduce if needed); summaries are cached, about one per game.
+    - {label: library32k_llm_summary50, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000},
+       memory: {name: llm_summary, ratio: 0.5, targets: [rules, book, library, history, notes],
+                policies: {rules: keep, book: keep, history: keep, notes: keep}}}

@@ -30,9 +30,9 @@ def _game_decisions(game):
     return float(getattr(load_game(game), "TYPICAL_DECISIONS", 60))
 
 
-def _prompt_tokens(game, cond):
-    """Average prompt tokens per move: rules + book (+ library) + half the final history (+ notes).
-    A budget memory method with `ratio` over all these parts keeps that share of them (setup D)."""
+def _part_tokens(game, cond):
+    """Average size per move of each compressible part (Qwen2.5-like tokens): rules, book, library, half the
+    final history, notes."""
     from scbench.play import load_game
     g = load_game(game)
     rules = len(g.RULES) / 4
@@ -46,13 +46,84 @@ def _prompt_tokens(game, cond):
         library = build_library(game, g, cond["library"])["tokens"]     # calibrated to Qwen2.5 tokens
     hist = 25 * _game_decisions(game) / 2          # ~25 tokens of log per decision, half on average
     notes = (40 if cond.get("notes_mode") != "full" else 300) * _game_decisions(game) / 4 if cond.get("keep_notes") else 0
+    return {"rules": rules, "book": book, "library": library, "history": hist, "notes": notes}
+
+
+JOINT_METHODS = ("budget", "llmlingua2", "llm_summary")
+_DEFAULT_TARGETS = {"llm_summary": ["history"]}
+
+
+def _prompt_tokens(game, cond):
+    """Average prompt tokens per move. A joint-budget memory method (budget, llmlingua2, llm_summary) with
+    `ratio` keeps that share of its targeted parts (keep parts included), `max_tokens` caps them."""
+    parts = _part_tokens(game, cond)
+    total = sum(parts.values()) + 300
     mem = cond.get("memory") or {}
-    keep = 1.0
-    if isinstance(mem, dict) and mem.get("name") in ("budget", "truncate", "llm_summary"):
-        keep = float(mem.get("ratio", 0.5)) if mem.get("ratio") else 0.6
-    if library and isinstance(mem, dict) and mem.get("name") == "budget" and "library" in (mem.get("targets") or []):
-        return (rules + book + library + hist + notes) * keep + 300
-    return rules + book + library + (hist + notes) * keep + 300
+    if not isinstance(mem, dict):
+        return total
+    if mem.get("name") in JOINT_METHODS:
+        tg = sum(parts.get(t, 0) for t in (mem.get("targets") or _DEFAULT_TARGETS.get(mem["name"], ["book"])))
+        if mem.get("max_tokens") is not None:
+            return total - tg + min(tg, float(mem["max_tokens"]))
+        return total - tg + tg * float(mem.get("ratio", 0.5))
+    if mem.get("name") == "truncate":
+        return total - parts["book"] * (1 - float(mem.get("ratio", 0.5)))
+    return total
+
+
+def _prefill_s(n):
+    return n / 1100 * (1 + n / 37500)
+
+
+DECODE_TOK_S = 17.0
+LINGUA_TOK_S = 3000.0       # xlm-roberta-large forward on one T4, fp32 (assumed; not measured)
+LINGUA_SELECT_S = 2.0e-5    # CPU seconds per token per rate-search pass (llmlingua word selection; measured on WSL CPU)
+
+
+def memory_seconds_t4(game, cond, games_played, llm_moves):
+    """Extra model time of a memory method beyond the moves themselves (2x T4), for the whole condition.
+
+    llmlingua2: one forward pass over each targeted part per game and process (memoised), plus ~4 passes of
+    word selection per move (the budget changes as the kept history grows).
+    llm_summary: static parts (rules, book, library) summarised once per game (map step: read the part, write
+    its budget; a cache hit when the same budget bucket recurs on another deal, so this is an upper bound);
+    growing parts (history, notes, past_games) re-summarised whenever summary + new lines no longer fit
+    (headroom 0.2): geometric growth, each refresh reads the whole part and writes (1 - headroom) x its
+    budget. Decode at 17 tokens/s dominates; the model usually writes less than asked, so this is an upper
+    bound."""
+    mem = cond.get("memory") or {}
+    if not isinstance(mem, dict) or mem.get("name") not in ("llmlingua2", "llm_summary") or mem.get("ratio") is None:
+        return 0.0
+    parts = _part_tokens(game, cond)
+    targets = mem.get("targets") or _DEFAULT_TARGETS.get(mem["name"], ["book"])
+    pols = mem.get("policies") or {}
+    r = float(mem["ratio"])
+    tg_total = sum(parts.get(t, 0) for t in targets)
+    kept = sum(parts.get(t, 0) for t in targets if pols.get(t) == "keep")
+    rest = tg_total - kept
+    if rest <= 0:
+        return 0.0
+    keep_rest = max(0.0, (r * tg_total - kept) / rest)         # keep fraction of the compressed parts
+    comp = [t for t in targets if pols.get(t) != "keep" and parts.get(t, 0) > 0]
+    secs = 0.0
+    if mem["name"] == "llmlingua2":
+        n = sum(parts[t] for t in comp)
+        secs += games_played * n / LINGUA_TOK_S + llm_moves * 4 * n * LINGUA_SELECT_S
+        return secs
+    h = float(mem.get("headroom", 0.2))
+    for t in comp:
+        if t in ("history", "notes", "past_games"):
+            final = 2 * parts[t]                                  # parts[] holds the per-move average (half)
+            size, per_game = max(200.0, final * 0.05), 0.0
+            grow = 1 + max(0.02, h * keep_rest / max(1e-6, 1 - keep_rest))
+            while size < final:
+                per_game += _prefill_s(size) + (1 - h) * keep_rest * size / DECODE_TOK_S
+                size *= grow
+            secs += games_played * per_game
+        else:
+            secs += games_played * (_prefill_s(min(parts[t], 6000)) * parts[t] / min(parts[t], 6000)
+                                    + keep_rest * parts[t] / DECODE_TOK_S)
+    return secs
 
 
 def seconds_per_move_t4(prompt_tokens: float, output_tokens: float = 60) -> float:
@@ -86,12 +157,18 @@ def estimate_cost(cfg: dict, games: list) -> dict:
         press = (cond["llm"].get("kv_press") or {}).get("name", "")
         ptok = sum(_prompt_tokens(g, cond) for g in games) / max(1, len(games))
         hours = None
+        mem_hours = None
         if cond["llm"].get("provider") == "hf":
-            hours = sum(len(ex["opponents"]) * int(ex.get("n_games", 10)) * int(ex.get("match_length", 1))
-                        * _game_decisions(g) / 2 * seconds_per_move_t4(_prompt_tokens(g, cond)) for g in games) / 3600
-        out["rows"].append({"condition": cond["label"], "model": model + (f" + {press}" if press else ""),
+            n_played = lambda g: len(ex["opponents"]) * int(ex.get("n_games", 10)) * int(ex.get("match_length", 1))
+            hours = sum(n_played(g) * _game_decisions(g) / 2 * seconds_per_move_t4(_prompt_tokens(g, cond)) for g in games) / 3600
+            mem_hours = sum(memory_seconds_t4(g, cond, n_played(g), n_played(g) * _game_decisions(g) / 2) for g in games) / 3600
+            hours += mem_hours
+        mname = (cond.get("memory") or {}).get("name", "") if isinstance(cond.get("memory"), dict) else ""
+        out["rows"].append({"condition": cond["label"], "model": model + (f" + {press}" if press else "")
+                            + (f" + {mname}" if mname in ("llmlingua2", "llm_summary") else ""),
                             "moves": int(moves), "usd": round(usd, 2), "prompt_tokens": int(ptok),
-                            "t4_hours": None if hours is None else round(hours, 1)})
+                            "t4_hours": None if hours is None else round(hours, 1),
+                            "memory_method_hours": None if not mem_hours else round(mem_hours, 1)})
         out["total_usd"] += usd
         out["llm_moves"] += int(moves)
     out["total_usd"] = round(out["total_usd"] * 1.15, 2)   # +15% for retries, judge calls, summaries
@@ -192,6 +269,8 @@ def run_eval(cfg: dict, games: list, processes=None, yes=False, log=print):
     log(f"Cost estimate for {len(games)} games, {est['llm_moves']} LLM moves: ${est['total_usd']:.2f} (incl. 15% margin)")
     for r in est["rows"]:
         t4 = f"  ~{r['t4_hours']:.1f} h on 2x T4" if r.get("t4_hours") is not None else ""
+        if r.get("memory_method_hours"):
+            t4 += f" (of which memory method ~{r['memory_method_hours']:.1f} h)"
         log(f"   {r['condition']:28s} {r['model']:20s} {r['moves']:6d} moves  ~{r['prompt_tokens']:6d} prompt tokens/move"
             f"  ${r['usd']:.2f}{t4}")
     hrs = [r["t4_hours"] for r in est["rows"] if r.get("t4_hours") is not None]
