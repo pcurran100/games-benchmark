@@ -55,6 +55,55 @@ def _prompt_tokens(game, cond):
     return rules + book + library + (hist + notes) * keep + 300
 
 
+# Game logs (sentences with numbers) measured at 2.8-3.0 characters per Qwen2.5 token (Turning Point, Slag
+# Ledger, Tidepress, Saros Seals; 31 Dec 2026). Rules and books are closer to 4 (see _prompt_tokens).
+LOG_CHARS_PER_TOKEN = 2.9
+_RECORD_TOKENS = {}
+
+
+def record_tokens(game: str, n: int = 2) -> float:
+    """Tokens of one player's complete game record (observation log), mean of `n` greedy self-play games."""
+    if game not in _RECORD_TOKENS:
+        from scbench.agents import make_agent
+        from scbench.play import load_game, play_game
+        g = load_game(game)
+        sizes = []
+        for seed in range(n):
+            end = {}
+            play_game(g, [make_agent("greedy", g, seed), make_agent("greedy", g, seed + 1)], seed,
+                      on_end=lambda st: end.update(s=st))
+            sizes += [len("\n".join(end["s"].observation_log(p))) / LOG_CHARS_PER_TOKEN for p in (0, 1)]
+        _RECORD_TOKENS[game] = sum(sizes) / len(sizes)
+    return _RECORD_TOKENS[game]
+
+
+def carried_tokens(game: str, cond: dict, k: int) -> float:
+    """Tokens carried into game k (0-based) of a match: k full records, an own-notes notebook, or nothing.
+    A memory method at a stated level (at_level) keeps that share of the compressible context; a KV press
+    still reads every token (prefill), so it costs the full amount here."""
+    if cond.get("carry_notes"):
+        return float(cond.get("notes_tokens", 1000)) if k > 0 else 0.0
+    if not cond.get("carry_games"):
+        return 0.0
+    return k * (record_tokens(game) + 25)
+
+
+def match_prompt_tokens(game: str, cond: dict, K: int) -> list:
+    """Average prompt tokens per move for each game index of a match (carried records included)."""
+    # _prompt_tokens assumes ~25 tokens of log per decision; use this game's measured record instead
+    base = _prompt_tokens(game, cond) + max(0.0, record_tokens(game) - 25 * _game_decisions(game)) / 2
+    mem = cond.get("memory") or {}
+    out = []
+    for k in range(K):
+        past = carried_tokens(game, cond, k)
+        if isinstance(mem, dict) and mem.get("name") == "at_level":
+            lv = float(mem.get("level", 0.5))
+            out.append(min(base + past, max(base, lv * (base + past))))
+        else:
+            out.append(base + past)
+    return out
+
+
 def seconds_per_move_t4(prompt_tokens: float, output_tokens: float = 60) -> float:
     """Rough time per move for a 7B model in fp16 split over 2x T4 (Kaggle), fresh prompt every move.
     Prefill ~1,100 tokens/s at short length plus an attention term growing with length (attention FLOPs
@@ -81,17 +130,26 @@ def estimate_cost(cfg: dict, games: list) -> dict:
             n = len(ex["opponents"]) * int(ex.get("n_games", 10)) * K
             m = n * _game_decisions(g) / 2
             moves += m
-            past = 25 * _game_decisions(g) * (K - 1) / 2 if cond.get("carry_games") else 0   # average over the match
-            usd += m * ((_prompt_tokens(g, cond) + past) * pin + out_tok * pout) / 1e6
+            per_k = match_prompt_tokens(g, cond, K) if K > 1 else [_prompt_tokens(g, cond)]
+            usd += m * (sum(per_k) / len(per_k) * pin + out_tok * pout) / 1e6
         press = (cond["llm"].get("kv_press") or {}).get("name", "")
-        ptok = sum(_prompt_tokens(g, cond) for g in games) / max(1, len(games))
+        K = int(ex.get("match_length", 1))
+        per_game = {g: (match_prompt_tokens(g, cond, K) if K > 1 else [_prompt_tokens(g, cond)]) for g in games}
+        ptok = sum(sum(v) / len(v) for v in per_game.values()) / max(1, len(games))
         hours = None
         if cond["llm"].get("provider") == "hf":
-            hours = sum(len(ex["opponents"]) * int(ex.get("n_games", 10)) * int(ex.get("match_length", 1))
-                        * _game_decisions(g) / 2 * seconds_per_move_t4(_prompt_tokens(g, cond)) for g in games) / 3600
-        out["rows"].append({"condition": cond["label"], "model": model + (f" + {press}" if press else ""),
-                            "moves": int(moves), "usd": round(usd, 2), "prompt_tokens": int(ptok),
-                            "t4_hours": None if hours is None else round(hours, 1)})
+            # per match: every game index with its own prompt size; own notes add one call per game
+            notes_s = (seconds_per_move_t4(record_tokens(games[0]) + 2000, float(cond.get("notes_tokens", 1000)))
+                       if cond.get("carry_notes") else 0.0)
+            hours = sum(len(ex["opponents"]) * int(ex.get("n_games", 10))
+                        * sum(_game_decisions(g) / 2 * seconds_per_move_t4(t) + notes_s for t in per_game[g])
+                        for g in games) / 3600
+        row = {"condition": cond["label"], "model": model + (f" + {press}" if press else ""),
+               "moves": int(moves), "usd": round(usd, 2), "prompt_tokens": int(ptok),
+               "t4_hours": None if hours is None else round(hours, 1)}
+        if K > 1:
+            row["max_prompt_tokens"] = int(max(max(v) for v in per_game.values()))
+        out["rows"].append(row)
         out["total_usd"] += usd
         out["llm_moves"] += int(moves)
     out["total_usd"] = round(out["total_usd"] * 1.15, 2)   # +15% for retries, judge calls, summaries
@@ -166,7 +224,10 @@ def report_card(exp_dir: str, baseline: str) -> str:
             tail += ["", error_table(analyse(json.loads(x) for x in open(exp / "moves.jsonl", encoding="utf-8")))]
     if any("game_index" in g for g in games):
         from scbench.learning import report as learning_report
-        tail += ["", learning_report(games, nov)]
+        lc = {}
+        if (exp / "config.json").exists():
+            lc = json.loads((exp / "config.json").read_text()).get("learning") or {}
+        tail += ["", learning_report(games, nov, lc.get("control"), lc.get("threshold"), int(lc.get("window", 3)))]
     return head + "\n".join(rows) + "\n" + ("\n".join(tail) + "\n" if tail else "")
 
 
@@ -192,7 +253,8 @@ def run_eval(cfg: dict, games: list, processes=None, yes=False, log=print):
     log(f"Cost estimate for {len(games)} games, {est['llm_moves']} LLM moves: ${est['total_usd']:.2f} (incl. 15% margin)")
     for r in est["rows"]:
         t4 = f"  ~{r['t4_hours']:.1f} h on 2x T4" if r.get("t4_hours") is not None else ""
-        log(f"   {r['condition']:28s} {r['model']:20s} {r['moves']:6d} moves  ~{r['prompt_tokens']:6d} prompt tokens/move"
+        mx = f" (max ~{r['max_prompt_tokens']})" if r.get("max_prompt_tokens") else ""
+        log(f"   {r['condition']:28s} {r['model']:20s} {r['moves']:6d} moves  ~{r['prompt_tokens']:6d} prompt tokens/move{mx}"
             f"  ${r['usd']:.2f}{t4}")
     hrs = [r["t4_hours"] for r in est["rows"] if r.get("t4_hours") is not None]
     if hrs:

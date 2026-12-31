@@ -24,6 +24,11 @@ Match mode (learning rate, v0.2): `match_length: K` plays matches of K consecuti
 same opponent, seats alternating; `n_games` then counts matches. An LLM condition with
 `carry_games: true` sees the records of the earlier games of the match; the same condition without it
 is the control. Deals depend only on (match, game index), so conditions stay paired game by game.
+Opponent "rotate:A|B|..." (learning track, 31 Dec 2026): game k of a match is played against
+opponents[k % n], so what carries over is mostly about the game, not about one opponent. Game records
+keep the rotation spec as `opponent` (pairing key) and the actual one as `game_opponent`.
+Every game record sums the subject's model tokens (prompt, output, memory-method overhead, own-notes calls
+between games), so scbench/learning.py can report tokens needed to reach a level.
 Analysis: scbench/learning.py.
 """
 
@@ -55,10 +60,21 @@ def _job(job):
         subject.name = cond["label"]
     out = []
     for k, seed in enumerate(seeds):
-        opp = make_agent(opp_spec, game, seed=seed + 7919)
-        out.append(_play_one(game, game_name, cond, subject, opp, opp_spec, seed, (first_seat + k) % 2,
-                             {"match": seeds[0], "game_index": k} if len(seeds) > 1 else {}))
+        spec_k = opponent_for(opp_spec, k)
+        opp = make_agent(spec_k, game, seed=seed + 7919)
+        extra = {"match": seeds[0], "game_index": k} if len(seeds) > 1 else {}
+        if spec_k != opp_spec:
+            extra["game_opponent"] = spec_k
+        out.append(_play_one(game, game_name, cond, subject, opp, opp_spec, seed, (first_seat + k) % 2, extra))
     return out
+
+
+def opponent_for(opp_spec: str, k: int) -> str:
+    """Opponent of game k of a match: the spec itself, or the k-th of a 'rotate:A|B|...' spec."""
+    if opp_spec.startswith("rotate:"):
+        specs = opp_spec[len("rotate:"):].split("|")
+        return specs[k % len(specs)]
+    return opp_spec
 
 
 def _play_one(game, game_name, cond, subject, opp, opp_spec, seed, subject_seat, extra):
@@ -91,6 +107,14 @@ def _play_one(game, game_name, cond, subject, opp, opp_spec, seed, subject_seat,
          "num_moves": r["num_moves"], "seconds": round(time.time() - t0, 2),
          "cost_usd": round(sum(m.get("cost_usd", 0.0) for m in moves), 6),
          "fallbacks": sum(1 for m in moves if m.get("parse_ok") is False)}
+    if moves and "in_tokens" in moves[0]:
+        bg = getattr(subject, "between_game_tokens", (0, 0))
+        g.update({"subject_in_tokens": sum(m.get("in_tokens", 0) for m in moves),
+                  "subject_out_tokens": sum(m.get("out_tokens", 0) for m in moves),
+                  "memory_in_tokens": sum(m.get("memory_in_tokens", 0) for m in moves),
+                  "memory_out_tokens": sum(m.get("memory_out_tokens", 0) for m in moves),
+                  "between_game_in_tokens": bg[0], "between_game_out_tokens": bg[1],
+                  "max_context_tokens": max(m.get("context_tokens_after_memory", 0) for m in moves)})
     return g, moves
 
 
