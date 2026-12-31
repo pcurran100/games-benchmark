@@ -12,7 +12,7 @@ Tasks per v0.1 game:
   filters     (a)-(c) as scbench/pipeline.py does them (fast mode, near-miss confirmations, skipped checks)
   ladder      random, gmcts:10/50/200/1000 repaired; adjacent pairs + random vs top; 20 games per pair
   creativity  subjects random / greedy / gmcts:200 repaired (reference) / gmcts:200 old vs gmcts:50:w8:t0.08,
-              4 games per cell (as exp0_baselines); novelty v2 on 12 evenly spaced subject positions per
+              4 games per cell (as exp0_baselines); novelty v2 on 8 evenly spaced subject positions per
               (game, subject), search reference gmcts:1000:w8:t0.08. Read with summarize.py (creativity v3).
 """
 
@@ -40,7 +40,7 @@ CONDITIONS = [{"label": "random", "agent": "random"},
               {"label": "search_ref", "agent": "gmcts:200" + R},
               {"label": "search_ref_old", "agent": "gmcts:200"}]
 CR_GAMES = int(os.environ.get("RERUN_CR_GAMES", 4))
-CR_POSITIONS = int(os.environ.get("RERUN_CR_POSITIONS", 12))
+CR_POSITIONS = int(os.environ.get("RERUN_CR_POSITIONS", 8))
 
 # single-process seconds per game, measured 31 Dec 2026 (4 jobs in parallel): gmcts:1000r vs gmcts:200r, gmcts:200r self-play
 T1000 = {"turning_point": 11, "mirror_locks": 15, "lamplight_ledger": 26, "gaffers_frontier": 75, "silt_stargazers": 19,
