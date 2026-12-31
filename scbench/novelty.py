@@ -52,6 +52,7 @@ from __future__ import annotations
 import json
 import math
 import multiprocessing as mp
+import os
 import random
 import time
 from pathlib import Path
@@ -254,33 +255,77 @@ def _job(args):
     return rec
 
 
-def analyse_experiment(exp_dir, cfg, processes=4, limit=None):
+def _nice(n):
+    try:
+        os.nice(n)
+    except (AttributeError, OSError):
+        pass
+
+
+def analyse_experiment(exp_dir, cfg, processes=4, limit=None, stop_at=None, nice=0):
     """Write <exp>/novelty.jsonl: one record per subject move with >= 2 legal moves.
-    Resumable: keys already in the file are skipped."""
+    Resumable: keys already in the file are skipped. Safe to run while the experiment is still writing
+    moves.jsonl (a truncated last line is skipped; the next pass picks it up).
+    stop_at: Unix time after which no further result is waited for (the rest is left for the next pass).
+    nice: niceness of the worker processes (e.g. 10 when running next to a GPU experiment)."""
+    from scbench.experiment import read_jsonl
     exp = Path(exp_dir)
     out = exp / "novelty.jsonl"
-    done = set()
-    if out.exists():
-        done = {json.loads(l)["key"] for l in open(out)}
+    done = {r["key"] for r in read_jsonl(out) if "key" in r}
+    if out.exists() and out.stat().st_size:
+        with open(out, "rb") as f:           # a killed pass can leave a line without its newline
+            f.seek(-1, 2)
+            if f.read(1) != b"\n":
+                with open(out, "a") as g:
+                    g.write("\n")
     jobs = []
-    for line in open(exp / "moves.jsonl"):
-        m = json.loads(line)
+    for m in read_jsonl(exp / "moves.jsonl"):
         if len(m["legal"]) < 2 or "history_actions" not in m:
             continue
         key = f"{m['game']}|{m['condition']}|{m['opponent']}|{m['seed']}|{m['ply']}"
         if key in done:
             continue
+        done.add(key)
         jobs.append((m, cfg))
     if limit:
         jobs = jobs[:limit]
-    print(f"  [novelty] {len(jobs)} positions to analyse ({len(done)} already done)", flush=True)
-    with open(out, "a") as f, mp.get_context("fork").Pool(processes) as pool:
-        for i, rec in enumerate(pool.imap_unordered(_job, jobs, chunksize=1), 1):
+    print(f"  [novelty] {len(jobs)} positions to analyse ({len(done) - len(jobs)} already done)", flush=True)
+    if not jobs or (stop_at is not None and time.time() >= stop_at):
+        return out
+    n = 0
+    with open(out, "a") as f, mp.get_context("fork").Pool(processes, initializer=_nice, initargs=(nice,)) as pool:
+        it = pool.imap_unordered(_job, jobs, chunksize=1)
+        while n < len(jobs):
+            try:
+                rec = it.next(timeout=10)
+            except mp.TimeoutError:
+                if stop_at is not None and time.time() >= stop_at:
+                    print(f"  [novelty] stopped at the deadline after {n}/{len(jobs)}", flush=True)
+                    break
+                continue
+            n += 1
             f.write(json.dumps(rec) + "\n")
             f.flush()
-            if i % 50 == 0 or i == len(jobs):
-                print(f"  [novelty] {i}/{len(jobs)}", flush=True)
+            if n % 50 == 0 or n == len(jobs):
+                print(f"  [novelty] {n}/{len(jobs)}", flush=True)
+            if stop_at is not None and time.time() >= stop_at and n < len(jobs):
+                print(f"  [novelty] stopped at the deadline after {n}/{len(jobs)}", flush=True)
+                break
     return out
+
+
+def follow_experiment(exp_dir, cfg, stop_file, processes=4, stop_at=None, nice=0, idle_s=60):
+    """Novelty passes over an experiment that is still running: analyse the moves written so far, wait,
+    repeat, until `stop_file` exists (then one last pass) or `stop_at` passes."""
+    while True:
+        final = Path(stop_file).exists()
+        out = analyse_experiment(exp_dir, cfg, processes=processes, stop_at=stop_at, nice=nice)
+        if final or (stop_at is not None and time.time() >= stop_at):
+            return out
+        for _ in range(int(idle_s)):
+            if Path(stop_file).exists():
+                break
+            time.sleep(1)
 
 
 # ---------------- filter (d): room for creativity ----------------

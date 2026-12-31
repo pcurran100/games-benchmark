@@ -48,17 +48,29 @@ def move_key(m: dict) -> str:
 
 
 def judge_moves(exp_dir: str, llm_cfg: dict, variant: str = "default", threads: int = 8,
-                limit: int | None = None) -> Path:
+                limit: int | None = None, conditions: list | None = None, stop_at: float | None = None) -> Path:
+    """Label moves (resumable: keys already in book_labels.jsonl are skipped).
+    conditions: only these conditions, judged in this order (priority); default all.
+    stop_at: Unix time after which no new request is started (the rest is left for a later run)."""
+    import time
+    from scbench.experiment import read_jsonl
     exp = Path(exp_dir)
     out = exp / "book_labels.jsonl"
-    done = set()
-    if out.exists():
-        for line in open(out):
-            done.add(json.loads(line)["key"])
-    moves = [json.loads(l) for l in open(exp / "moves.jsonl")]
+    done = {r["key"] for r in read_jsonl(out) if "key" in r}
+    if out.exists() and out.stat().st_size:
+        with open(out, "rb") as f:          # a killed run can leave a line without its newline
+            f.seek(-1, 2)
+            if f.read(1) != b"\n":
+                with open(out, "a") as g:
+                    g.write("\n")
+    moves = read_jsonl(exp / "moves.jsonl")
     todo = [m for m in moves if move_key(m) not in done and len(m["legal"]) > 1]
+    if conditions is not None:
+        order = {c: i for i, c in enumerate(conditions)}
+        todo = sorted((m for m in todo if m["condition"] in order), key=lambda m: order[m["condition"]])
     if limit:
         todo = todo[:limit]
+    print(f"  [judge] {len(todo)} moves to label ({len(done)} already done)", flush=True)
     client = client_from_dict(llm_cfg)
     if getattr(getattr(client, "cfg", None), "provider", None) in ("hf", "python"):
         threads = 1                     # one local model on the GPU: no parallel requests
@@ -88,10 +100,20 @@ def judge_moves(exp_dir: str, llm_cfg: dict, variant: str = "default", threads: 
                 "follows_book": obj.get("follows_book", "parse_error"),
                 "rule": obj.get("rule", ""), "cost_usd": r.cost_usd}
 
+    n = 0
     with open(out, "a") as f, ThreadPoolExecutor(threads) as ex:
         try:
-            for rec in ex.map(one, todo):
-                f.write(json.dumps(rec) + "\n")
+            step = max(1, threads * 2)
+            for i in range(0, len(todo), step):
+                if stop_at is not None and time.time() >= stop_at:
+                    print(f"  [judge] stopped at the deadline after {n}/{len(todo)}", flush=True)
+                    break
+                for rec in ex.map(one, todo[i:i + step]):
+                    f.write(json.dumps(rec) + "\n")
+                    f.flush()
+                    n += 1
+                if n % 100 < step:
+                    print(f"  [judge] {n}/{len(todo)}", flush=True)
         except BudgetExceeded as e:
             print(f"  judge stopped: {e}")
     return out

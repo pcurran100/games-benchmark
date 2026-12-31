@@ -1,0 +1,41 @@
+# Kaggle stage 1 of configs/v02_creativity.yaml (notebooks/kaggle_v02.ipynb; 2x T4, Qwen2.5-7B-Instruct fp16).
+# Question: does a real model sit between random and the reference? Short prompts only (no library).
+#   python -m scbench eval --config configs/kaggle_v02_stage1.yaml                  # plan (dry run)
+#   python -m scbench session --config configs/kaggle_v02_stage1.yaml --hours 10   # one resumable session
+# Conditions, model settings, games, opponent, deals: copied unchanged from v02_creativity.yaml, so stage 1
+# and stage 2 write to the SAME experiment (results/experiments/v02_creativity) and stay paired.
+# Dry run: ~4.4 h of LLM moves (no_book 0.7, book 0.9, misleading_book 0.9, book_notes 1.0, book_yarn 0.9).
+model: &model
+  provider: hf
+  model: Qwen/Qwen2.5-7B-Instruct
+  device: auto
+  dtype: float16            # T4 has no bfloat16
+  max_tokens: 300
+  cache_dir: data/llm_cache
+  ledger: data/spend_ledger.jsonl
+
+model_long: &model_long
+  <<: *model
+  rope_scaling: {type: yarn, factor: 2.0, original_max_position_embeddings: 32768}
+
+judge_llm: {<<: *model, max_tokens: 400}
+# Book judge (GPU, one request at a time, ~6 s per move): only conditions that read a book, in this order.
+# Whatever is not labelled in this session is labelled in a later one (resumable).
+judge_conditions: [book, misleading_book, book_notes, book_yarn]
+
+experiment:
+  name: v02_creativity
+  games: [turning_point, lamplight_ledger, saros_seals]
+  opponents: ["gmcts:50:w8:t0.08"]
+  n_games: 8
+  seed: 0
+  processes: 1
+  baseline_condition: book
+  conditions:
+    - {label: random, agent: random}
+    - {label: greedy, agent: greedy}
+    - {label: no_book, agent: llm, llm: *model, book: false}
+    - {label: book, agent: llm, llm: *model, book: true}
+    - {label: misleading_book, agent: llm, llm: *model, book: true, book_variant: misleading}
+    - {label: book_notes, agent: llm, llm: *model, book: true, keep_notes: true}
+    - {label: book_yarn, agent: llm, llm: *model_long, book: true}

@@ -22,3 +22,6 @@ dist/
 
 # Raw downloads of remote runs (zips, logs; summaries go in results/experiments/)
 results/*_dl/
+
+# Kaggle push folders written by notebooks/kaggle_v02/make_session.py
+notebooks/kaggle_v02/session*/

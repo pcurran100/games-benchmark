@@ -141,34 +141,221 @@ def check_libraries(cfg: dict, games: list) -> None:
                 check_no_leak(g, cond["library"], seeds[g])
 
 
-def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments", processes=None) -> Path:
-    name = cfg.get("name", "exp")
-    check_libraries(cfg, games)
-    out = Path(out_root) / name
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "config.json").write_text(json.dumps({**cfg, "games_resolved": games}, indent=2, default=str))
-    jobs = []
+# Fields that do not change what a condition plays (paths, devices, budgets): ignored when a resumed run checks
+# that a condition with the same label is still the same condition.
+_NEUTRAL_KEYS = {"cache_dir", "ledger", "budget_usd", "device"}
+
+
+def _canon(x):
+    if isinstance(x, dict):
+        return {k: _canon(v) for k, v in sorted(x.items()) if k not in _NEUTRAL_KEYS}
+    if isinstance(x, list):
+        return [_canon(v) for v in x]
+    return x
+
+
+def read_jsonl(path) -> list:
+    """Records of a JSONL file. Blank lines and a truncated line (a run killed while writing) are skipped."""
+    path = Path(path)
+    out = []
+    if not path.exists():
+        return out
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+    return out
+
+
+def game_key(r: dict) -> tuple:
+    """(game, condition, opponent, seed): identifies one played game in games.jsonl and its moves."""
+    return (r["game"], r["condition"], r["opponent"], int(r["seed"]))
+
+
+def build_jobs(cfg: dict, games: list) -> list:
+    """Every match of the experiment, condition by condition (a run stopped at a deadline leaves whole
+    conditions done, and the model is switched only between conditions). Deal seeds do not depend on the
+    order, so conditions stay paired."""
     K = int(cfg.get("match_length", 1))
     if int(cfg.get("n_games", 10)) * K > 1000:
         raise ValueError("n_games * match_length must be <= 1000 (deal seeds would overlap between opponents)")
-    for gi, game_name in enumerate(games):
-        for ci, cond in enumerate(cfg["conditions"]):
+    jobs = []
+    for cond in cfg["conditions"]:
+        for gi, game_name in enumerate(games):
             for oi, opp in enumerate(cfg["opponents"]):
                 for i in range(int(cfg.get("n_games", 10))):
                     # identical deal seeds across conditions => paired comparison
                     seed = deal_seed(cfg, gi, oi, i)
                     jobs.append((game_name, cond, opp, list(range(seed, seed + K)), i % 2))
+    return jobs
+
+
+def _job_keys(job):
+    game_name, cond, opp, seeds, _ = job
+    return [(game_name, cond["label"], opp, s) for s in seeds]
+
+
+def _check_compatible(old: dict, cfg: dict, games: list):
+    """A resumed run must play the same deals: same seed, opponents, match length and game positions
+    (the deal seed depends on the game's index), and a condition label must still mean the same thing."""
+    for k in ("seed", "match_length", "opponents"):
+        if old.get(k, {"seed": 0, "match_length": 1}.get(k)) != cfg.get(k, {"seed": 0, "match_length": 1}.get(k)):
+            raise ValueError(f"resume: '{k}' differs from the existing experiment ({old.get(k)!r} vs {cfg.get(k)!r}); "
+                             "use a new experiment name")
+    og = old.get("games_resolved") or []
+    for i, g in enumerate(games):
+        if g in og and og.index(g) != i:
+            raise ValueError(f"resume: game {g} is at position {og.index(g)} in the existing experiment and {i} now "
+                             f"(deal seeds depend on it); keep the order {og}")
+    oc = {c["label"]: c for c in old.get("conditions", [])}
+    for c in cfg["conditions"]:
+        if c["label"] in oc and _canon(oc[c["label"]]) != _canon(c):
+            raise ValueError(f"resume: condition '{c['label']}' is defined differently in the existing experiment; "
+                             "rename it or use a new experiment name")
+
+
+def _merged_config(old: dict, cfg: dict, games: list) -> dict:
+    """config.json after a resumed run: conditions of earlier stages are kept (the judge reads each
+    condition's book variant there), the current stage's definitions are added."""
+    if not old:
+        return {**cfg, "games_resolved": games}
+    labels = [c["label"] for c in cfg["conditions"]]
+    conds = [c for c in old.get("conditions", []) if c["label"] not in labels] + list(cfg["conditions"])
+    og = list(old.get("games_resolved") or [])
+    merged_games = og + [g for g in games if g not in og] if all(
+        g not in og or og.index(g) == i for i, g in enumerate(games)) else games
+    return {**old, **cfg, "conditions": conds, "games_resolved": merged_games,
+            "n_games": max(int(old.get("n_games", 10)), int(cfg.get("n_games", 10)))}
+
+
+def _resume_state(out: Path, jobs: list):
+    """Completed game keys and the jobs still to play. Games of an unfinished match and moves without a
+    game record (a run killed mid-game) are dropped from the files, so the job is replayed cleanly."""
+    games = read_jsonl(out / "games.jsonl")
+    have = {}
+    for g in games:
+        have.setdefault(game_key(g), g)
+    complete = set()
+    todo = []
+    for job in jobs:
+        ks = _job_keys(job)
+        if all(k in have for k in ks):
+            complete.update(ks)
+        else:
+            todo.append(job)
+    # keep records of complete jobs, and of games outside this stage's job list (earlier stages)
+    stage_keys = {k for job in jobs for k in _job_keys(job)}
+    keep = {k for k in have if k in complete or k not in stage_keys}
+    moves = read_jsonl(out / "moves.jsonl")
+    kept_games = [have[k] for k in have if k in keep]
+    kept_moves = [m for m in moves if game_key(m) in keep]
+    if len(kept_games) != len(games) or len(kept_moves) != len(moves) or _has_bad_lines(out):
+        for name, recs in (("games.jsonl", kept_games), ("moves.jsonl", kept_moves)):
+            tmp = out / (name + ".tmp")
+            with open(tmp, "w", encoding="utf-8") as f:
+                for r in recs:
+                    f.write(json.dumps(r) + "\n")
+            os.replace(tmp, out / name)
+    return complete, todo, len(games) - len(kept_games), len(moves) - len(kept_moves)
+
+
+def _has_bad_lines(out: Path) -> bool:
+    for name in ("games.jsonl", "moves.jsonl"):
+        p = out / name
+        if p.exists() and p.stat().st_size:
+            with open(p, "rb") as f:
+                f.seek(-1, 2)
+                if f.read(1) != b"\n":
+                    return True
+    return False
+
+
+def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments", processes=None,
+                   resume: bool = False, stop_at: float = None) -> Path:
+    """Play every job of the experiment; results are appended to <out>/games.jsonl and moves.jsonl as each
+    game ends (moves first, then the game record, so a game record means its moves are complete).
+
+    resume: keep the existing results and play only the jobs not yet complete (matched on game, condition,
+    opponent and deal seed); the stored config must be compatible (same deals; same definition for a label
+    that is in both). Without resume the files are overwritten, as before.
+    stop_at: Unix time; no new job is started after it, and the job in progress is abandoned (it is
+    replayed on the next resumed run). <out>/progress.json says how far the run got."""
+    name = cfg.get("name", "exp")
+    check_libraries(cfg, games)
+    out = Path(out_root) / name
+    out.mkdir(parents=True, exist_ok=True)
+    jobs = build_jobs(cfg, games)
+    K = int(cfg.get("match_length", 1))
+    old = {}
+    if resume and (out / "config.json").exists():
+        old = json.loads((out / "config.json").read_text(encoding="utf-8"))
+        _check_compatible(old, cfg, games)
+    if resume:
+        complete, todo, dropped_g, dropped_m = _resume_state(out, jobs)
+        print(f"  [{name}] resume: {len(jobs) - len(todo)}/{len(jobs)} {'matches' if K > 1 else 'games'} already done"
+              + (f"; dropped {dropped_g} games / {dropped_m} moves of unfinished jobs" if dropped_g or dropped_m else ""),
+              flush=True)
+        mode = "a"
+    else:
+        todo, mode = jobs, "w"
+    (out / "config.json").write_text(json.dumps(_merged_config(old, cfg, games), indent=2, default=str))
     processes = processes or int(cfg.get("processes", max(1, (os.cpu_count() or 2) - 1)))
-    done = 0
-    with open(out / "games.jsonl", "w") as fg, open(out / "moves.jsonl", "w") as fm, \
-            mp.get_context("fork").Pool(processes) as pool:
-        for played in pool.imap_unordered(_job, jobs):
-            for g, moves in played:
-                fg.write(json.dumps(g) + "\n")
-                for m in moves:
-                    fm.write(json.dumps(m) + "\n")
-            fg.flush(); fm.flush()
-            done += 1
-            if done % 10 == 0 or done == len(jobs):
-                print(f"  [{name}] {done}/{len(jobs)} {'matches' if K > 1 else 'games'}", flush=True)
+    done, stopped = len(jobs) - len(todo), False
+
+    def progress(finished):
+        (out / "progress.json").write_text(json.dumps({
+            "jobs_total": len(jobs), "jobs_done": done, "finished": finished, "stopped_at_deadline": stopped,
+            "remaining_by_condition": _remaining(jobs, out), "time": time.time()}, indent=2))
+
+    if stop_at is not None and time.time() >= stop_at:
+        stopped = True
+        progress(False)
+        print(f"  [{name}] deadline already passed; nothing started", flush=True)
+        return out
+    with open(out / "games.jsonl", mode) as fg, open(out / "moves.jsonl", mode) as fm:
+        if todo:
+            with mp.get_context("fork").Pool(processes) as pool:
+                it = pool.imap_unordered(_job, todo)
+                n = 0
+                while n < len(todo):
+                    try:
+                        played = it.next(timeout=20)
+                    except mp.TimeoutError:
+                        if stop_at is not None and time.time() >= stop_at:
+                            stopped = True
+                            break
+                        continue
+                    n += 1
+                    for g, moves in played:
+                        for m in moves:
+                            fm.write(json.dumps(m) + "\n")
+                        fm.flush()
+                        fg.write(json.dumps(g) + "\n")
+                        fg.flush()
+                    done += 1
+                    if done % 10 == 0 or n == len(todo):
+                        print(f"  [{name}] {done}/{len(jobs)} {'matches' if K > 1 else 'games'}", flush=True)
+                    if stop_at is not None and time.time() >= stop_at and n < len(todo):
+                        stopped = True
+                        break
+                # leaving the with-block terminates the pool: a job in progress is abandoned
+    if stopped:
+        print(f"  [{name}] stopped at the deadline: {done}/{len(jobs)} done; resume to continue", flush=True)
+    progress(done == len(jobs))
     return out
+
+
+def _remaining(jobs, out):
+    have = {game_key(g) for g in read_jsonl(out / "games.jsonl")}
+    rem = {}
+    for job in jobs:
+        lab = job[1]["label"]
+        rem.setdefault(lab, 0)
+        if not all(k in have for k in _job_keys(job)):
+            rem[lab] += 1
+    return rem

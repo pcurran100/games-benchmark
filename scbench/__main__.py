@@ -16,7 +16,9 @@ Stages
   play          debug     play one game between two agent specs, print the log
   eval                    ONE COMMAND: cost estimate -> experiment -> novelty -> judge -> report card
                           (dry run unless --yes)
-  experiment    Stage 8   subject conditions vs ladder opponents
+  experiment    Stage 8   subject conditions vs ladder opponents (--resume, --stop-at, --conditions)
+  session                 one time-boxed, resumable session of a staged experiment (experiment + novelty
+                          + judge + report card), e.g. on Kaggle: --hours 10 [--conditions ...]
   margin-scale            typical final score margin of a game (needed by novelty v2)
   novelty       Stage 8b  novelty v2 analysis of an experiment's subject moves
   judge         Stage 8c  book-adherence labels for an experiment's moves
@@ -67,6 +69,16 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--yes", action="store_true", help="eval: actually run (otherwise cost estimate only)")
+    ap.add_argument("--resume", action="store_true",
+                    help="eval/experiment: keep existing results and play only the games not yet done")
+    ap.add_argument("--conditions", nargs="+", default=None, help="eval/experiment/session: only these condition labels")
+    ap.add_argument("--stop-at", type=float, default=None,
+                    help="experiment/eval/novelty/judge: Unix time after which nothing new is started")
+    ap.add_argument("--hours", type=float, default=None, help="session length (session); eval: same as --stop-at now+hours")
+    ap.add_argument("--judge-hours", type=float, default=1.5, help="session: time kept for the book judge")
+    ap.add_argument("--follow", default=None,
+                    help="novelty: keep analysing new moves until this file exists (then one last pass)")
+    ap.add_argument("--nice", type=int, default=0, help="novelty: niceness of the worker processes")
     a = ap.parse_args(argv)
     cfg = load_cfg(a.config)
 
@@ -135,8 +147,14 @@ def main(argv=None):
             print(f"{g}: {estimate_margin_scale(g):.1f}   (add to configs/default.yaml novelty.margin_scale)")
 
     elif a.stage == "novelty":
-        from scbench.novelty import analyse_experiment
-        out = analyse_experiment(a.exp, cfg.get("novelty"), processes=a.processes or 4, limit=a.limit)
+        from scbench.evaluate import _novelty_cfg
+        from scbench.novelty import analyse_experiment, follow_experiment
+        if a.follow:
+            out = follow_experiment(a.exp, _novelty_cfg(cfg), a.follow, processes=a.processes or 4,
+                                    stop_at=a.stop_at, nice=a.nice)
+        else:
+            out = analyse_experiment(a.exp, _novelty_cfg(cfg), processes=a.processes or 4, limit=a.limit,
+                                     stop_at=a.stop_at, nice=a.nice)
         print(f"== novelty records in {out}")
 
     elif a.stage == "ladder":
@@ -184,21 +202,34 @@ def main(argv=None):
 
     elif a.stage == "eval":
         from scbench.evaluate import run_eval
+        from scbench.evaluate import select_conditions
+        import time as _time
+        cfg = select_conditions(cfg, a.conditions)
         games = resolve_games(a.games or cfg["experiment"].get("games", ["passed"]))
-        run_eval(cfg, games, processes=a.processes, yes=a.yes)
+        stop_at = a.stop_at if a.stop_at is not None else (_time.time() + a.hours * 3600 if a.hours else None)
+        run_eval(cfg, games, processes=a.processes, yes=a.yes, resume=a.resume, stop_at=stop_at)
+
+    elif a.stage == "session":
+        from scbench.session import run_session
+        if not a.hours:
+            ap.error("session needs --hours")
+        sys.exit(run_session(a.config, a.hours, conditions=a.conditions, judge_hours=a.judge_hours,
+                             novelty_processes=a.processes))
 
     elif a.stage == "experiment":
         from scbench.experiment import run_experiment
-        ec = dict(cfg["experiment"])
+        from scbench.evaluate import select_conditions
+        ec = dict(select_conditions(cfg, a.conditions)["experiment"])
         if a.n:
             ec["n_games"] = a.n
         games = resolve_games(a.games or ec.get("games", ["passed"]))
-        out = run_experiment(ec, games, processes=a.processes)
+        out = run_experiment(ec, games, processes=a.processes, resume=a.resume, stop_at=a.stop_at)
         print(f"== results in {out}")
 
     elif a.stage == "judge":
         from scbench.harness.judge_book import judge_moves
-        out = judge_moves(a.exp, cfg.get("judge_llm", {}), limit=a.limit)
+        out = judge_moves(a.exp, cfg.get("judge_llm", {}), limit=a.limit, conditions=cfg.get("judge_conditions"),
+                          stop_at=a.stop_at)
         print(f"== labels in {out}")
 
     elif a.stage == "report":

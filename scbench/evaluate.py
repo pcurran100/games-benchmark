@@ -185,7 +185,9 @@ def seconds_per_move_t4(prompt_tokens: float, output_tokens: float = 60) -> floa
     return n / 1100 * (1 + n / 37500) + output_tokens / 17
 
 
-def estimate_cost(cfg: dict, games: list) -> dict:
+def estimate_cost(cfg: dict, games: list, remaining: dict = None) -> dict:
+    """Per LLM condition: moves, USD, prompt tokens, hours on 2x T4. `remaining` ({label: share of the
+    condition's games still to play}, from an experiment being resumed) adds `remaining_t4_hours`."""
     ex = cfg["experiment"]
     out = {"rows": [], "total_usd": 0.0, "llm_moves": 0}
     for cond in ex["conditions"]:
@@ -227,6 +229,8 @@ def estimate_cost(cfg: dict, games: list) -> dict:
                "memory_method_hours": None if not mem_hours else round(mem_hours, 1)}
         if K > 1:
             row["max_prompt_tokens"] = int(max(max(v) for v in per_game.values()))
+        if remaining is not None and hours is not None:
+            row["remaining_t4_hours"] = round(hours * float(remaining.get(cond["label"], 1.0)), 1)
         out["rows"].append(row)
         out["total_usd"] += usd
         out["llm_moves"] += int(moves)
@@ -247,11 +251,10 @@ def report_card(exp_dir: str, baseline: str) -> str:
     """Paired comparison of every condition against `baseline`."""
     from scbench.novelty import finalize
     exp = Path(exp_dir)
-    games = [json.loads(l) for l in open(exp / "games.jsonl")]
-    nov_p = exp / "novelty.jsonl"
-    nov = [json.loads(l) for l in open(nov_p)] if nov_p.exists() else []
-    lab_p = exp / "book_labels.jsonl"
-    labels = {json.loads(l)["key"]: json.loads(l) for l in open(lab_p)} if lab_p.exists() else {}
+    from scbench.experiment import read_jsonl
+    games = read_jsonl(exp / "games.jsonl")
+    nov = read_jsonl(exp / "novelty.jsonl")
+    labels = {r["key"]: r for r in read_jsonl(exp / "book_labels.jsonl")}
     sc = lambda r: 1.0 if r > 0 else (0.5 if r == 0 else 0.0)
     by = defaultdict(dict)  # (game, opp, seed) -> cond -> score
     cost = defaultdict(float)
@@ -299,7 +302,7 @@ def report_card(exp_dir: str, baseline: str) -> str:
             tail += ["", traps.score_table(exp)]
         if any(g.startswith("glacier_march") for g in played):
             from membench.errors import analyse, table as error_table
-            tail += ["", error_table(analyse(json.loads(x) for x in open(exp / "moves.jsonl", encoding="utf-8")))]
+            tail += ["", error_table(analyse(read_jsonl(exp / "moves.jsonl")))]
     if any("game_index" in g for g in games):
         from scbench.learning import report as learning_report
         lc = {}
@@ -319,7 +322,34 @@ def _novelty_cfg(cfg):
     return merged
 
 
-def run_eval(cfg: dict, games: list, processes=None, yes=False, log=print):
+def remaining_share(cfg: dict, games: list, out_root: str = "results/experiments") -> dict:
+    """{label: share of the condition's games not yet in <out_root>/<name>/games.jsonl} (1.0 if none)."""
+    from scbench.experiment import _job_keys, build_jobs, game_key, read_jsonl
+    ex = cfg["experiment"]
+    have = {game_key(g) for g in read_jsonl(Path(out_root) / ex.get("name", "exp") / "games.jsonl")}
+    tot, rem = defaultdict(int), defaultdict(int)
+    for job in build_jobs(ex, games):
+        lab = job[1]["label"]
+        tot[lab] += 1
+        rem[lab] += not all(k in have for k in _job_keys(job))
+    return {lab: rem[lab] / tot[lab] for lab in tot}
+
+
+def select_conditions(cfg: dict, labels) -> dict:
+    """Copy of cfg whose experiment keeps only the named conditions (in the config's order)."""
+    if not labels:
+        return cfg
+    conds = cfg["experiment"]["conditions"]
+    unknown = sorted(set(labels) - {c["label"] for c in conds})
+    if unknown:
+        raise ValueError(f"unknown condition(s) {unknown}; config has {[c['label'] for c in conds]}")
+    return {**cfg, "experiment": {**cfg["experiment"], "conditions": [c for c in conds if c["label"] in labels]}}
+
+
+def run_eval(cfg: dict, games: list, processes=None, yes=False, log=print, resume=False, stop_at=None):
+    """Dry run (estimate) unless yes. resume: continue an existing experiment (finished games are kept and
+    skipped; the estimate then also shows the remaining hours). stop_at: Unix time at which the experiment
+    stops starting games; the analysis steps then run on what was played."""
     from scbench.harness.llm_player import load_book
     missing = sorted({f"books/{g}/{c.get('book_variant', 'default')}.md" for c in cfg["experiment"]["conditions"]
                       if c.get("book") for g in games if not load_book(g, c.get("book_variant", "default"))})
@@ -327,18 +357,25 @@ def run_eval(cfg: dict, games: list, processes=None, yes=False, log=print):
         raise FileNotFoundError("strategy books missing: " + ", ".join(missing))
     from scbench.experiment import check_libraries
     check_libraries(cfg["experiment"], games)        # setup D: no library game may use an evaluation deal
-    est = estimate_cost(cfg, games)
+    rem = None
+    if resume and (Path("results/experiments") / cfg["experiment"].get("name", "exp") / "games.jsonl").exists():
+        rem = remaining_share(cfg, games)
+    est = estimate_cost(cfg, games, rem)
     log(f"Cost estimate for {len(games)} games, {est['llm_moves']} LLM moves: ${est['total_usd']:.2f} (incl. 15% margin)")
     for r in est["rows"]:
         t4 = f"  ~{r['t4_hours']:.1f} h on 2x T4" if r.get("t4_hours") is not None else ""
         if r.get("memory_method_hours"):
             t4 += f" (of which memory method ~{r['memory_method_hours']:.1f} h)"
+        if r.get("remaining_t4_hours") is not None:
+            t4 += f"  [remaining ~{r['remaining_t4_hours']:.1f} h]"
         mx = f" (max ~{r['max_prompt_tokens']})" if r.get("max_prompt_tokens") else ""
         log(f"   {r['condition']:28s} {r['model']:20s} {r['moves']:6d} moves  ~{r['prompt_tokens']:6d} prompt tokens/move{mx}"
             f"  ${r['usd']:.2f}{t4}")
     hrs = [r["t4_hours"] for r in est["rows"] if r.get("t4_hours") is not None]
     if hrs:
         log(f"   local model time, all conditions: ~{sum(hrs):.1f} h on 2x T4 (rough model, see seconds_per_move_t4)")
+        if rem is not None:
+            log(f"   remaining (resume): ~{sum(r.get('remaining_t4_hours') or 0 for r in est['rows']):.1f} h")
     budget = max([float((c.get("llm") or {}).get("budget_usd", 0)) for c in cfg["experiment"]["conditions"]] + [0])
     if est["total_usd"] > budget > 0:
         log(f"WARNING: estimate exceeds budget_usd {budget:.2f}; the client stops at the budget.")
@@ -347,12 +384,12 @@ def run_eval(cfg: dict, games: list, processes=None, yes=False, log=print):
         return None
     from scbench.experiment import run_experiment
     from scbench.novelty import analyse_experiment
-    out = run_experiment(cfg["experiment"], games, processes=processes)
+    out = run_experiment(cfg["experiment"], games, processes=processes, resume=resume, stop_at=stop_at)
     analyse_experiment(out, _novelty_cfg(cfg), processes=processes or 4)
     jl = cfg.get("judge_llm") or {}
     if jl and jl.get("provider") not in (None, "mock") and any(c.get("book") for c in cfg["experiment"]["conditions"]):
         from scbench.harness.judge_book import judge_moves
-        judge_moves(str(out), jl)
+        judge_moves(str(out), jl, conditions=cfg.get("judge_conditions"))
     card = report_card(str(out), cfg["experiment"].get("baseline_condition", cfg["experiment"]["conditions"][0]["label"]))
     (Path(out) / "REPORT.md").write_text(card, encoding="utf-8")
     log(card)
