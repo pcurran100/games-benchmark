@@ -19,3 +19,6 @@ membench/results/
 *.egg-info/
 build/
 dist/
+
+# Raw downloads of remote runs (zips, logs; summaries go in results/experiments/)
+results/*_dl/
