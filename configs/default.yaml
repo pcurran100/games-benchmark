@@ -62,7 +62,8 @@ novelty: &novelty
                  firn_long_1: 3, firn_long_2: 3, firn_long_3: 3,
                  waggle_long_1: 8, waggle_long_2: 8, waggle_long_3: 8,
                  # batch-4 memory games B (branch v02-memgames-b)
-                 harbour_cant_0: 4, harbour_cant_1: 4, harbour_cant_2: 4, harbour_cant_3: 4}
+                 harbour_cant_0: 4, harbour_cant_1: 4, harbour_cant_2: 4, harbour_cant_3: 4,
+                 bonded_relay_0: 5, bonded_relay_1: 5, bonded_relay_2: 5, bonded_relay_3: 5}
 
 ladder:
   levels: [random, "gmcts:10", "gmcts:50", "gmcts:200", "gmcts:1000"]
