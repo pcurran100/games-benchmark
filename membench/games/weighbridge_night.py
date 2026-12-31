@@ -667,6 +667,7 @@ class WeighbridgeState(LongState):
                         hsub[h0 + 3 + l] = start[l]
         # the opponent's private lines (slips, lantern results) about rows on the street, from the world
         newpd = []
+        relant = {}
         for li, d in self._pd[o]:
             row = d[1] if d[0] == "s" else d[2]
             st = starts.get(row)
@@ -692,7 +693,13 @@ class WeighbridgeState(LongState):
                             arr[g], arr[g + 1] = (hi, lo) if typ == 1 else (lo, hi)
                 c = arr[lane]
                 nd = ("l", tag, row, lane, c // 3, wt[c], nj)
+                relant.setdefault(row, {})[li] = ("o", lane, c // 3, wt[c])
             newpd.append((li, nd))
+        # the opponent's per-row event records hold its lantern results too; keep them equal to the rewritten
+        # lines, so that the opponent's own view of this world is consistent (used when a search draws the
+        # opponent's beliefs from inside a world, gmcts:...:b). Nothing else reads them in a world.
+        for row, rew in relant.items():
+            w.rv[o][row] = tuple((li, rew.get(li, ev)) for li, ev in w.rv[o][row])
         w._rewrite_private(o, newpd, hsub)
         return w
 

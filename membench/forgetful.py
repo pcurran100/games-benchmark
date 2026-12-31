@@ -344,14 +344,14 @@ class FMCTSAgent(GuidedISMCTSAgent):
     """``fmcts:<sims>:k<K>``: gmcts:<sims> with forgetful determinization (K int or 'all')."""
 
     def __init__(self, game, sims, k, seed=0, c=1.5, depth=20, tau=0.25, name=None, sampler_kw=None,
-                 root_worlds=1, relative=False):
+                 root_worlds=1, relative=False, belief=False):
         self.relative = relative
         self.sims = sims
         self.name = name or f"fmcts:{sims}:k{'all' if k is None else k}"
         self.rng = random.Random(seed)
         self.np_rng = np.random.RandomState(seed)
         gname = game.get_type().short_name
-        ev = GuidedEvaluator(random.Random(seed + 1), margin_scale(gname), depth=depth, tau=tau)
+        ev = GuidedEvaluator(random.Random(seed + 1), margin_scale(gname), depth=depth, tau=tau, belief=belief)
         self.bot = _ForgetfulBot(
             game, ev, c, sims, random_state=self.np_rng,
             final_policy_type=os_ismcts.ISMCTSFinalPolicyType.MAX_VISIT_COUNT,
