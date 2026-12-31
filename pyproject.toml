@@ -22,6 +22,10 @@ api = ["anthropic>=2.0", "openai>=1.0"]
 # Note: kvpress pins fire<0.7, which imports `pipes` (removed in Python 3.13). scbench patches this at
 # import time, so any Python >= 3.10 works; `pip install "fire>=0.7"` afterwards also fixes it.
 hf = ["torch", "transformers", "accelerate", "kvpress"]
+# Required compression baselines (31 Dec 2026): LLMLingua-2 (memory method `llmlingua2`). Tested with
+# llmlingua 0.2.2, torch 2.16.0 (CPU), transformers 5.27.1, tiktoken 0.14.0 on Python 3.14.
+# llmlingua downloads the tiktoken cl100k encoding on first use. `llm_summary` needs no extra.
+baselines = ["llmlingua==0.2.2", "torch", "transformers", "accelerate"]
 dev = ["pytest"]
 
 [project.scripts]

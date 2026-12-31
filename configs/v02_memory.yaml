@@ -27,3 +27,8 @@ experiment:
     - {label: status_only, agent: llm, llm: *model, memory: {name: budget, max_tokens: 1, targets: [history]}}
     - {label: recent_25, agent: llm, llm: *model, memory: {name: budget, ratio: 0.25, targets: [history]}}
     - {label: kv_snapkv75, agent: llm, llm: {<<: *model, kv_press: {name: SnapKVPress, compression_ratio: 0.75}}}
+    # Required baselines (lead, 31 Dec 2026) at the same level as kv_snapkv75: 25% of the WHOLE compressible
+    # context (rules + history), counted in Qwen2.5 tokens, like the press (which compresses everything before
+    # the current decision). recent_25 cuts the history only, so its overall keep ratio is higher (logged).
+    - {label: llmlingua2_25, agent: llm, llm: *model, memory: {name: llmlingua2, ratio: 0.25, targets: [rules, history]}}
+    - {label: llm_summary_25, agent: llm, llm: *model, memory: {name: llm_summary, ratio: 0.25, targets: [rules, history]}}

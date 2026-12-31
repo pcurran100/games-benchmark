@@ -6,3 +6,11 @@ PyYAML==6.0.4
 anthropic==2.19.0
 openai==3.66.0
 pytest==9.2.0
+
+# v0.2 compression baselines (optional: pip install -e .[baselines]); versions tested on 31 Dec 2026, CPU/WSL:
+# llmlingua==0.2.2
+# torch==2.16.0+cpu
+# transformers==5.27.1
+# accelerate==1.16.0
+# tiktoken==0.14.0
+# nltk==3.10.4
