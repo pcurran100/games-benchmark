@@ -15,6 +15,10 @@ Config (dict, usually from YAML):
                   "full" (the whole reasoning text; use with cot: true)
     carry_games:  bool, match mode: the records of the earlier games of the match stay in context
                   (part name "past_games", so memory methods can target it)
+    library:      dict, context setup D: a library of complete annotated games of the same game
+                  (gmcts:1000 self-play) placed after the book and before the current game's history,
+                  in the compressible context (part name "library"); see scbench/library.py.
+                  e.g. {size_tokens: 32000, alternatives: 3}
 
 The engine analysis (values of all legal moves, strongest agent's policy) and
 book-adherence labels are NOT computed here; the experiment runner computes
@@ -112,6 +116,10 @@ class LLMAgent(Agent):
         self.move_index = 0
         self.notes: List[str] = []
         self.past_games: List[str] = []
+        self.library = None
+        if cfg.get("library"):
+            from scbench.library import build_library
+            self.library = build_library(self.game_name, game, cfg["library"])
 
     def reset(self):
         """Start of a game. Records of earlier games of a match are kept (one agent per match)."""
@@ -138,6 +146,7 @@ class LLMAgent(Agent):
             "rules": self.rules,
             "book": self.book,
             "past_games": "\n\n".join(self.past_games),
+            "library": self.library["text"] if self.library else "",
             "state": self._status(state, player),
             "history": "\n".join(state.observation_log(player)),
             "notes": "\n".join(self.notes) if self.cfg.get("keep_notes") else "",
@@ -168,6 +177,8 @@ class LLMAgent(Agent):
         if parts.get("past_games"):
             sec.append("# Earlier games of this match (same opponent; oldest first)\nUse them to learn how "
                        f"this opponent plays and what works.\n{parts['past_games']}")
+        if parts.get("library"):
+            sec.append(f"# Library of annotated games ({self.library['n_games']} games)\n{parts['library']}")
         sec.append(f"# You are Player {player}\n## Everything you have observed so far (oldest first)\n"
                    f"{parts['history'] or '(nothing yet)'}")
         if self.cfg.get("keep_notes"):

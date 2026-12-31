@@ -9,7 +9,8 @@ python      bring your own model: extra field `callable: "my_package.my_module:g
             to plug in a model or KV-cache method that is not built on kvpress.
 hf          local open-weights model (Hugging Face transformers) run through NVIDIA kvpress, with an
             optional KV-cache compression "press" (extra field kv_press: {name: SnapKVPress,
-            compression_ratio: 0.5, ...}); fields device ("auto"/"cuda"/"cpu"), dtype ("bfloat16"/...)
+            compression_ratio: 0.5, ...}); fields device ("auto"/"cuda"/"cpu"), dtype ("bfloat16"/...),
+            rope_scaling (passed to the model config, e.g. YaRN for prompts past the native window)
             Needs the [hf] extra. The prompt is split at QUESTION_MARKER: everything before it is the
             context the press compresses, everything after it (current decision) is never compressed.
 openai      OpenAI Chat Completions; also any OpenAI-compatible server via base_url
@@ -78,6 +79,20 @@ def _ensure_pipes_module():
             import shlex
             import types
             sys.modules["pipes"] = types.SimpleNamespace(quote=shlex.quote)
+
+
+def _config_with_rope(model: str, rope: dict):
+    """Model config with RoPE scaling (e.g. YaRN) applied; works with transformers 4.x (`rope_scaling`) and
+    5.x (`rope_parameters`, which also holds rope_theta). Accepts `type` or `rope_type`."""
+    from transformers import AutoConfig
+    cfg = AutoConfig.from_pretrained(model)
+    rope = dict(rope)
+    kind = rope.pop("rope_type", None) or rope.pop("type")
+    if isinstance(getattr(cfg, "rope_parameters", None), dict):
+        cfg.rope_parameters = {**cfg.rope_parameters, "rope_type": kind, **rope}
+    else:
+        cfg.rope_scaling = {"rope_type": kind, "type": kind, **rope}
+    return cfg
 
 
 def _import_target(target: str):
@@ -267,13 +282,25 @@ class LLMClient:
         ex = self.cfg.extra
         device = ex.get("device", "auto")
         dtype = ex.get("dtype", "auto")
-        key = (self.cfg.model, device, dtype)
+        rope = ex.get("rope_scaling")       # e.g. {rope_type: yarn, factor: 2.0, original_max_position_embeddings: 32768}
+        key = (self.cfg.model, device, dtype, json.dumps(rope, sort_keys=True) if rope else "")
         if key not in _HF_PIPES:
             kw = {"model": self.cfg.model, "model_kwargs": {"dtype": dtype if dtype == "auto" else getattr(torch, dtype)}}
             if device == "auto":
                 kw["device_map"] = "auto"
             else:
                 kw["device"] = device
+            if rope:                         # long contexts beyond the native window (Qwen2.5: YaRN past 32k)
+                # load the model ourselves: pipeline(config=...) is ignored for the weights (transformers 5.2)
+                from transformers import AutoModelForCausalLM, AutoTokenizer
+                mkw = dict(kw["model_kwargs"])
+                if device == "auto":
+                    mkw["device_map"] = "auto"
+                model = AutoModelForCausalLM.from_pretrained(
+                    self.cfg.model, config=_config_with_rope(self.cfg.model, rope), **mkw)
+                if device != "auto":
+                    model = model.to(device)
+                kw = {"model": model, "tokenizer": AutoTokenizer.from_pretrained(self.cfg.model)}
             _HF_PIPES[key] = pipeline("kv-press-text-generation", **kw)
         pipe = _HF_PIPES[key]
         # first user message holds context + marker + question; later turns (retries, tool results) are
