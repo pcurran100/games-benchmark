@@ -60,7 +60,9 @@ novelty: &novelty
                  glacier_march_1: 3, glacier_march_2: 3, glacier_march_3: 3, glacier_march_4: 3,
                  # v0.2 long games (used with :rel, i.e. the margin change since the root)
                  firn_long_1: 3, firn_long_2: 3, firn_long_3: 3,
-                 waggle_long_1: 8, waggle_long_2: 8, waggle_long_3: 8}
+                 waggle_long_1: 8, waggle_long_2: 8, waggle_long_3: 8,
+                 # v0.2 batch 4 creativity games: implementer estimates (std of final margin in random/greedy play), 31 Dec 2026
+                 crevasse_splay: 8, night_dial: 15, heartnote: 4}
 
 ladder:
   levels: [random, "gmcts:10", "gmcts:50", "gmcts:200", "gmcts:1000"]

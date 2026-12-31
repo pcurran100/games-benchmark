@@ -183,6 +183,27 @@ Learning in general, not only learning about one opponent: how quickly the model
 games or fewer tokens. Opponent exploitation (match mode) is one part. Every compression or eviction method is
 compared with LLMLingua-2 and an LLM summary at the same compression level.
 
+**Design (proposed by Claude, 31 Dec 2026; log: [logs/crealearn-games.md](logs/crealearn-games.md)).**
+- **Matches** of K = 10 games of Slag Ledger, the same deals for every condition. Two parts: against greedy
+  (a fixed habit worth +0.13 when known) and against a rotation of the repaired search and greedy (what carries
+  over is then mostly about the game, not one opponent).
+- **Measures** (`scbench/learning.py`), each paired with the no-memory control `nocarry` on the same deals, 95% CIs
+  over matches: score per game index (learning curve); area under the curve (mean score over the match); slope per
+  game; **games to level** (first game where the 3-game trailing mean reaches the control's mean + 0.1); **tokens
+  to level** (prompt + output + memory-method + own-notes tokens up to that game). Per-move regret where novelty
+  analysis exists. Game 1 carries nothing, so conditions should agree there (pairing check).
+- **Conditions** (`configs/v02_learning.yaml`): no carried records; full records; records at 50% of the
+  compressible context by LLMLingua-2 (pending, other branch), LLM summary and SnapKV (same level by
+  construction: the `at_level` wrapper sets the text method's ratio so that 50% of everything before the current
+  decision is kept, as a KV press with ratio 0.5 does); the model's own notebook (≤ 1,000 tokens, rewritten after
+  each game).
+- **Genuinely long:** a Slag Ledger record is ~5,000 Qwen2.5 tokens (measured), so carried records reach ~45k
+  tokens at game 10 (prompts up to ~50k; YaRN factor 2 for every condition). No budgets on short contexts.
+- **Cost (dry run, 2× T4):** ~124 h for the full config (4 matches × 2 opponent parts × 6 conditions), mostly
+  re-reading the carried records at every move. **Prefix caching** (records are a fixed prefix within a game)
+  would cut the long conditions ~5× (estimate: carry 37 h → 7 h), to roughly 35–40 h in total. Until then, run
+  one opponent part first (~62 h) or build prefix caching.
+
 ## Not covered yet (integrate later)
 
 Recorded on 31 December 2026; v0.2 stays focused, these come back later.

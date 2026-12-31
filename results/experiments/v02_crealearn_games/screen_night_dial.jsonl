@@ -1,0 +1,6 @@
+{"game": "night_dial", "check": "ref_vs_random", "score": 1.0, "n": 8, "ci95": [0.6755843804891231, 1.0], "mean_decisions": 90, "seconds": 163.4}
+{"game": "night_dial", "check": "greedy_vs_ref", "score": 0.5, "n": 16, "ci95": [0.2799923761135083, 0.7200076238864916], "mean_decisions": 90, "seconds": 360.4}
+{"game": "night_dial", "check": "random_vs_ref", "score": 0.0, "n": 6, "ci95": [0.0, 0.3903430336530645], "mean_decisions": 90, "seconds": 144.0}
+{"game": "night_dial", "check": "seat0_selfplay_gmcts50", "score": 0.43333333333333335, "n": 30, "ci95": [0.2737723743061511, 0.6080299045459127], "mean_decisions": 90, "seconds": 1285.6}
+{"game": "night_dial", "check": "cheat_vs_honest_100", "score": 0.5833333333333334, "n": 12, "ci95": [0.3195073356553728, 0.8067425380947535], "mean_decisions": 90, "seconds": 658.4}
+{"game": "night_dial", "check": "ref200_vs_greedy", "score": 0.375, "n": 8, "ci95": [0.13684175946152105, 0.6942621454161981], "seconds": 467}

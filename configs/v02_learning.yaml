@@ -1,6 +1,16 @@
-# v0.2 track 2: learning rate. Matches of 6 games against the same predictable opponent; does the player
-# improve when it can see the earlier games, and does compressing them slow that down?
-# `nocarry` is the control (same deals, no memory of earlier games).
+# v0.2 track 2: learning over repeated games (scope set by the lead, 31 Dec 2026).
+#   scbench eval --config configs/v02_learning.yaml          # dry run: prompt tokens per move, 2x T4 hours
+#   scbench eval --config configs/v02_learning.yaml --yes
+# Questions: how fast does the model improve over a match of K games (score per game, games and tokens needed to
+# reach a level, area under the curve), and do memory methods help it learn with fewer games or fewer tokens?
+# Measures: scbench/learning.py (curve per game index, AUC, slope, games-to-level, tokens-to-level, all paired
+# with the no-memory control `nocarry` on the same deals, CIs over matches). Design and log:
+# docs/v0.2/PLAN.md ("Learning track") and docs/v0.2/logs/crealearn-games.md.
+#
+# Genuinely long carried context, no artificial budgets: one Slag Ledger record is ~5,000 Qwen2.5 tokens
+# (measured), so the carried records grow by ~5k per game and reach ~45k at game 10 (prompt ~49k). That is past
+# Qwen2.5-7B's native 32,768 positions, so every condition uses the same YaRN setting (factor 2 = 65,536).
+# Compression methods are compared at ONE level: 50% of everything before the current decision is kept.
 model: &model
   provider: hf
   model: Qwen/Qwen2.5-7B-Instruct
@@ -9,19 +19,34 @@ model: &model
   max_tokens: 300
   cache_dir: data/llm_cache
   ledger: data/spend_ledger.jsonl
+  rope_scaling: {type: yarn, factor: 2.0, original_max_position_embeddings: 32768}
 
 experiment:
   name: v02_learning
-  games: [turning_point, slag_ledger]    # knowing that the opponent is greedy gains +0.13 in both (CI above 0)
-  opponents: [greedy]       # a fixed, learnable style; check results/exploit_headroom.jsonl before adding games
-                            # (Lamplight, Silt, Ferryman, Gaffer: nothing measurable to learn about greedy)
-  match_length: 6
-  n_games: 6                # matches per (condition, game)
+  games: [slag_ledger]      # longest records of the games with measured exploit headroom (+0.13 vs greedy)
+  # Two parts of learning, both paired against nocarry:
+  #  - greedy: a fixed, exploitable opponent (opponent exploitation; knowing it is worth +0.13 here)
+  #  - rotate: games alternate between the repaired search and greedy, so what carries over is mostly about
+  #    the game itself, not about one opponent (scbench/experiment.py, opponent_for)
+  opponents: [greedy, "rotate:gmcts:50:w8:t0.08|greedy"]
+  match_length: 10
+  n_games: 4                # matches per (condition, opponent); seats alternate within a match
   seed: 0
   processes: 1
   baseline_condition: nocarry
+  learning: {control: nocarry, threshold: control+0.1, window: 3}   # level for games/tokens-to-level
   conditions:
+    # control: nothing carried between games (same deals, same seats)
     - {label: nocarry, agent: llm, llm: *model, book: false}
+    # full records of all earlier games of the match (only what this player observed)
     - {label: carry, agent: llm, llm: *model, book: false, carry_games: true}
+    # the same records at 50% of the compressible context: required baselines (decision of 2026-12-31) ...
+    - {label: carry_llmlingua2_50, agent: llm, llm: *model, book: false, carry_games: true,
+       memory: {name: at_level, level: 0.5, inner: {name: llmlingua2, targets: [past_games]}}}
+    - {label: carry_summary_50, agent: llm, llm: *model, book: false, carry_games: true,
+       memory: {name: at_level, level: 0.5, inner: {name: llm_summary, targets: [past_games], llm: *model}}}
+    # ... and the KV method at the same level (compresses everything before the current decision)
     - {label: carry_snapkv50, agent: llm, book: false, carry_games: true,
        llm: {<<: *model, kv_press: {name: SnapKVPress, compression_ratio: 0.5}}}
+    # the model's own notes: after each game it rewrites a notebook (<= 1,000 tokens); only that is carried
+    - {label: notes, agent: llm, llm: *model, book: false, carry_notes: true, notes_tokens: 1000}

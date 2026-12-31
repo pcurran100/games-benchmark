@@ -48,6 +48,10 @@ def register(name):
 
 class MemoryMethod:
     requires_local_model = False
+    # model tokens a method spends itself (e.g. the LLM summary's own calls); the LLM player reports the
+    # increase per move, so tokens-to-threshold in scbench/learning.py includes the method's overhead
+    spent_in_tokens = 0
+    spent_out_tokens = 0
 
     def __init__(self, targets: List[str] = ("book",), **kw):
         self.targets = list(targets)
@@ -587,16 +591,78 @@ class LLMSummary(JointBudget):
         self._calls["cached"] += int(r.cached)
         self._calls["in_tokens"] += r.input_tokens
         self._calls["out_tokens"] += r.output_tokens
+        self.spent_in_tokens += r.input_tokens      # cumulative, read by the player (memory_in/out_tokens)
+        self.spent_out_tokens += r.output_tokens
         return r
 
+
+
+# Compressible context: everything placed before the current decision (QUESTION_MARKER) in the prompt. A KV
+# press compresses all of it; the state and the legal moves come after the marker and are never compressed.
+COMPRESSIBLE = ("rules", "book", "past_games", "library", "history", "notes")
+
+
+@register("at_level")
+class AtLevel(MemoryMethod):
+    """Run a text method at a stated compression LEVEL of the whole compressible context (learning track,
+    31 Dec 2026), so that text methods and KV presses are compared at the same level.
+
+        memory: {name: at_level, level: 0.5, inner: {name: llm_summary, targets: [past_games], llm: {...}}}
+
+    `level` = share of the compressible context (COMPRESSIBLE parts, i.e. what a KV press with
+    compression_ratio 1 - level would see) that is kept. The inner method compresses only its targets (e.g.
+    the carried game records); the other parts stay whole, so the inner method's ratio is set at every move to
+
+        ratio = (level * (targets + others) - others) / targets        (clipped to [0.02, 1])
+
+    which keeps `level` of the total. The inner method must accept `ratio` (budget, truncate, llm_summary,
+    and the LLMLingua-2 method, by the shared convention). If even ratio 0.02 cannot reach the level, the
+    move is compressed as far as that allows (logged as context_tokens_after_memory)."""
+
+    def __init__(self, targets=None, **kw):
+        super().__init__(targets or [], **kw)
+        self.level = float(kw.get("level", 0.5))
+        self.inner = make_memory(kw["inner"])
+
+    @property
+    def spent_in_tokens(self):
+        return self.inner.spent_in_tokens
+
+    @property
+    def spent_out_tokens(self):
+        return self.inner.spent_out_tokens
+
+    def inner_ratio(self, parts: Dict[str, str]) -> float:
+        tg = set(self.inner.targets)
+        t = sum(_approx_tokens(parts[k]) for k in COMPRESSIBLE if parts.get(k) and k in tg)
+        o = sum(_approx_tokens(parts[k]) for k in COMPRESSIBLE if parts.get(k) and k not in tg)
+        if t == 0:
+            return 1.0
+        return min(1.0, max(0.02, (self.level * (t + o) - o) / t))
+
+    def apply(self, parts):
+        r = self.inner_ratio(parts)
+        if r >= 1.0:
+            return dict(parts)
+        self.inner.kw["ratio"] = r
+        self.inner.kw.pop("max_tokens", None)
+        return self.inner.apply(parts)
+
+
+# Methods built on other branches; referenced by name in configs before they are merged (none at present).
+PENDING: dict = {}
 
 
 def make_memory(spec) -> MemoryMethod:
     """spec: "identity" | {"name": "truncate", "ratio": 0.3, "targets": ["book"]}"""
     if spec is None:
         return Identity()
+    name = spec if isinstance(spec, str) else spec.get("name")
+    if name not in REGISTRY:
+        hint = PENDING.get(name, "")
+        raise KeyError(f"memory method {name!r} is not registered. {hint}".strip())
     if isinstance(spec, str):
         return REGISTRY[spec]()
     spec = dict(spec)
-    name = spec.pop("name")
+    spec.pop("name")
     return REGISTRY[name](**spec)

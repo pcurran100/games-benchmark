@@ -15,6 +15,10 @@ Config (dict, usually from YAML):
                   "full" (the whole reasoning text; use with cot: true)
     carry_games:  bool, match mode: the records of the earlier games of the match stay in context
                   (part name "past_games", so memory methods can target it)
+    carry_notes:  bool, match mode, the model's own notes (learning track): after each game the model
+                  rewrites a notebook of lessons from that game's record and its previous notebook (at most
+                  `notes_tokens`, default 1000); only the notebook is carried to the next game (part name
+                  "past_games"). The calls are counted in the game record (between_game_*_tokens).
     library:      dict, context setup D: a library of complete annotated games of the same game
                   (gmcts:1000 self-play) placed after the book and before the current game's history,
                   in the compressible context (part name "library"); see scbench/library.py.
@@ -119,6 +123,10 @@ class LLMAgent(Agent):
         self.move_index = 0
         self.notes: List[str] = []
         self.past_games: List[str] = []
+        self.notebook = ""
+        self.games_played = 0
+        self.between_game_tokens = (0, 0)    # (in, out) of the last end_game call (own notes)
+        self._mem_spent = (0, 0)
         self.library = None
         if cfg.get("library"):
             from scbench.library import build_library
@@ -129,17 +137,39 @@ class LLMAgent(Agent):
         self.move_index = 0
         self.notes = []
 
+    NOTEBOOK_PROMPT = (
+        "# Game rules\n{rules}\n\n# Your notebook so far\n{notebook}\n\n# Record of the game you just played\n"
+        "{record}\n\n# Task\nYou will play more games of this match (the earlier records show who you played). Rewrite your "
+        "notebook so that it helps you win the next games: how the opponents play, what worked and what did "
+        "not, mistakes to avoid, concrete plans. Keep what is still useful from the old notebook. At most {n} "
+        "tokens. Output only the new notebook.")
+
     def end_game(self, state, player):
         """Called by the experiment runner after each game: store what this player observed."""
-        if not self.cfg.get("carry_games"):
+        self.between_game_tokens = (0, 0)
+        self.games_played += 1
+        if not (self.cfg.get("carry_games") or self.cfg.get("carry_notes")):
             return
         r = state.returns()[player]
         res = "you WON" if r > 0 else ("you LOST" if r < 0 else "DRAW")
-        rec = [f"### Game {len(self.past_games) + 1} of this match: you were Player {player}; result: {res}"]
+        rec = [f"### Game {self.games_played} of this match: you were Player {player}; result: {res}"]
         rec += state.observation_log(player)
         if self.cfg.get("keep_notes") and self.notes:
             rec += ["Your notes from that game:"] + self.notes
-        self.past_games.append("\n".join(rec))
+        if not self.cfg.get("carry_notes"):
+            self.past_games.append("\n".join(rec))
+            return
+        n = int(self.cfg.get("notes_tokens", 1000))
+        prompt = self.NOTEBOOK_PROMPT.format(rules=self.rules, notebook=self.notebook or "(empty: first game)",
+                                             record="\n".join(rec), n=n)
+        r = self.client.complete([{"role": "user", "content": prompt}], system=SYSTEM,
+                                 tag=f"notes:{self.game_name}", max_tokens=int(n * 1.3) + 50,
+                                 seed=hash((self.seed, "notes", self.games_played)) % (2**31))
+        self.between_game_tokens = (r.input_tokens, r.output_tokens)
+        text = r.text.strip()
+        cap = n * 4                                       # characters; the model may overrun its budget
+        self.notebook = text if len(text) <= cap else text[:cap] + " [...]"
+        self.past_games = [f"### Your notebook after game {self.games_played} (written by you)\n{self.notebook}"]
 
     # ---------------- prompt -----------------
     def context_parts(self, state, player) -> Dict[str, str]:
@@ -199,8 +229,11 @@ class LLMAgent(Agent):
         sec = [f"# Game rules\n{parts['rules']}"]
         if parts.get("book"):
             sec.append(f"# Strategy book\n{parts['book']}")
-        if parts.get("past_games"):
-            sec.append("# Earlier games of this match (same opponent; oldest first)\nUse them to learn how "
+        if parts.get("past_games") and cfg.get("carry_notes"):
+            sec.append("# Your notes from the earlier games of this match\nYou wrote these after each game, "
+                       f"to learn how this opponent plays and what works.\n{parts['past_games']}")
+        elif parts.get("past_games"):
+            sec.append("# Earlier games of this match (oldest first)\nUse them to learn how "
                        f"this opponent plays and what works.\n{parts['past_games']}")
         if parts.get("library"):
             sec.append(f"# Library of annotated games ({self.library['n_games']} games)\n{parts['library']}")
@@ -254,13 +287,17 @@ class LLMAgent(Agent):
             move = self.rng.choice(legal)
             reason = "FALLBACK: unparseable/illegal answer; random legal move"
         self.move_index += 1
+        spent = (self.memory.spent_in_tokens, self.memory.spent_out_tokens)
+        mem_in, mem_out = spent[0] - self._mem_spent[0], spent[1] - self._mem_spent[1]
+        self._mem_spent = spent
         if self.cfg.get("keep_notes"):
             note = raw.strip() if self.cfg.get("notes_mode") == "full" else reason
             self.notes.append(f"Move {self.move_index} ({state.action_to_string(player, move)}): {note}")
         self._info = {"reason": reason, "parse_ok": parse_ok, "cost_usd": round(cost, 6),
                       "in_tokens": tin, "out_tokens": tout, "tool_calls": tool_calls,
                       "raw": raw[-1500:], "context_tokens_before_memory": self._sizes["before"],
-                      "context_tokens_after_memory": self._sizes["after"], "compression": self._compression}
+                      "context_tokens_after_memory": self._sizes["after"], "compression": self._compression,
+                      "memory_in_tokens": mem_in, "memory_out_tokens": mem_out}
         return move
 
     def info(self):
