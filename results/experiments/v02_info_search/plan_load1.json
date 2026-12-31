@@ -1,0 +1,5 @@
+[
+ {"game": "spurious_hands_1", "a": "greedy", "b": "gmcts:50:w8:t0.08:rel", "n": 16, "seed": 100, "block": 0},
+ {"game": "weighbridge_night_1", "a": "greedy", "b": "gmcts:50:w8:t0.08:rel", "n": 16, "seed": 100, "block": 0},
+ {"game": "turncoat_annals_1", "a": "greedy", "b": "gmcts:50:w8:t0.08:rel", "n": 16, "seed": 100, "block": 0}
+]
