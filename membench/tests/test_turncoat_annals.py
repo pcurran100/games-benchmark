@@ -125,7 +125,7 @@ def _exact(E, Y, ED, unit, letters, scribes):
     return ({k: v / Z for k, v in pt.items()}, {k: v / Z for k, v in pf.items()}, {k: v / Z for k, v in ptau.items()})
 
 
-@pytest.mark.parametrize("seed", [0, 1, 2])
+@pytest.mark.parametrize("seed", [0, 1, 2, 3, 4, 5])
 def test_gibbs_matches_exact_enumeration(seed):
     rng = random.Random(seed)
     E, Y, ED = 4, 3, 2

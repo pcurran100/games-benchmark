@@ -38,7 +38,13 @@ Determinization (``View``): Gibbs sampling with exact block conditionals, near-e
 rest: honest letters (written before their scribe's turn) restrict the true year, forged-annal letters
 restrict the annal year (f if forged, else t); with deeds and verdicts this gives two year bitmasks, from
 which (unforged, t) and (forged, t, f != t) are drawn with their prior weights. Per scribe: every turning
-edition whose letters before it fit the true annal and from it on the forged annal, uniformly. The chain
+edition whose letters before it fit the true annal and from it on the forged annal, uniformly. Three
+further moves make the chain irreducible on the small instances checked by exact enumeration
+(tests/test_turncoat_annals.py): a joint shift of each '='-cluster in both annals (exact Gibbs on the
+shift), Metropolis shifts of one annal's '='-cluster that move a forgery between events of the cluster,
+and Metropolis role swaps (true and forged year exchanged, turning editions of the scribes involved
+redrawn). Identical repeated letters are merged (they add no constraint) and cluster structures are
+cached per turning-point / forged-set configuration. The chain
 starts at the true world (the one state known to satisfy every remembered letter), burns in BURN sweeps
 when a view is first used and makes one sweep per world after that. Opponent deeds are redrawn uniformly
 and the opponent's private lines re-rendered from the world.
@@ -64,6 +70,9 @@ FORGE_P = 0.25
 BURN = 6                  # Gibbs sweeps when a view is first used (chain starts at the true world)
 LETTER_COST = 7.0         # Qwen2.5 tokens per letter in the compact fact table ("Odo A3<C7, "), measured
 VERDICT_COST = 8.0        # per verdict ("A3@5 Near, "), measured
+CHUNK = 1                 # turns whose offers are drawn together (hidden until their turn). Larger chunks were
+                          # tried: they do not lower the expected number of chance nodes a search resolves
+                          # (fewer, larger bursts), so offers are dealt every turn as in the design.
 FUTURE_ENTRY = 2.0        # heuristic: value (x w) of an entry still to be made this edition
 
 
@@ -101,7 +110,7 @@ class View:
     unit[x]: allowed true years of event x (bitmask, bit y = year y) from deeds and verdicts.
     letters: (s, e, x, y, r) remembered letters (r = 0 '<', 1 '=', 2 '>')."""
 
-    __slots__ = ("mask", "cons", "unit", "L", "S", "t", "f", "tau", "ready", "Y", "ED", "M", "FULL", "E")
+    __slots__ = ("mask", "cons", "unit", "L", "S", "t", "f", "tau", "ready", "Y", "ED", "M", "FULL", "E", "cache")
 
     def __init__(self, E, Y, ED, unit, letters, t, f, tau, fids=()):
         self.E, self.Y, self.ED = E, Y, ED
@@ -114,7 +123,8 @@ class View:
         self.L = [[] for _ in range(E)]
         self.S = [[] for _ in range(NS)]
         flip = (2, 1, 0)
-        for s, e, x, y, r in letters:
+        self.cache = {}
+        for s, e, x, y, r in sorted(set(letters)):     # repeated identical letters add no constraint
             self.L[x].append((s, e, y, r))
             self.L[y].append((s, e, x, flip[r]))
             self.S[s].append((e, x, y, r))
@@ -151,34 +161,151 @@ class View:
                     if a != b:
                         break
                 t[x], f[x] = a, b
-        ED = self.ED
         for s in range(NS):
-            Ls = self.S[s]
-            if not Ls:
-                tau[s] = rng.randint(1, ED + 1)
-                continue
-            hok = [True] * (ED + 2)
-            fok = [True] * (ED + 2)
-            for e, x, z, r in Ls:
-                tx, tz = t[x], t[z]
-                if hok[e] and (0 if tx < tz else (1 if tx == tz else 2)) != r:
-                    hok[e] = False
-                if fok[e]:
-                    ax, az = f[x] or tx, f[z] or tz
-                    if (0 if ax < az else (1 if ax == az else 2)) != r:
-                        fok[e] = False
-            okf = [True] * (ED + 2)
-            for k in range(ED, 0, -1):
-                okf[k] = okf[k + 1] and fok[k]
-            cand, okh = [], True
-            for k in range(1, ED + 2):
-                if okh and okf[k]:
-                    cand.append(k)
-                if k <= ED:
-                    okh = okh and hok[k]
+            cand = self.tau_cands(s, t, f)
             if cand:
                 tau[s] = cand[rng.randrange(len(cand))]
         self.shift(rng)
+        self.jumps(rng)
+        self.swaps(rng)
+
+    def tau_cands(self, s, t, f):
+        """Turning editions of scribe s allowed by its remembered letters, given years t, f."""
+        ED = self.ED
+        Ls = self.S[s]
+        if not Ls:
+            return list(range(1, ED + 2))
+        hok = [True] * (ED + 2)
+        fok = [True] * (ED + 2)
+        for e, x, z, r in Ls:
+            tx, tz = t[x], t[z]
+            if hok[e] and (0 if tx < tz else (1 if tx == tz else 2)) != r:
+                hok[e] = False
+            if fok[e]:
+                ax, az = f[x] or tx, f[z] or tz
+                if (0 if ax < az else (1 if ax == az else 2)) != r:
+                    fok[e] = False
+        okf = [True] * (ED + 2)
+        for k in range(ED, 0, -1):
+            okf[k] = okf[k + 1] and fok[k]
+        cand, okh = [], True
+        for k in range(1, ED + 2):
+            if okh and okf[k]:
+                cand.append(k)
+            if k <= ED:
+                okh = okh and hok[k]
+        return cand
+
+    def jumps(self, rng):
+        """Metropolis cluster moves that change which events are forged. Clusters: events tied by '='
+        letters within one annal (true-annal clusters from honest letters, forged-annal clusters from
+        forged-annal letters, T and A nodes kept apart). A move shifts one annal's values of a whole
+        cluster by d (uniform on +-1..+-(Y-1); symmetric) and leaves the other annal as it is: an event
+        whose two years become equal becomes unforged, an unforged event whose years split becomes
+        forged. Letters inside the cluster keep their relation; letters leaving it are checked; the
+        acceptance ratio is the prior ratio (each forged event weighs FORGE_P/(Y-1), unforged 1-FORGE_P).
+        Needed because single-event updates cannot move a forgery from one event of a cluster to the
+        others (exact-enumeration test)."""
+        E, Y, t, f, tau, unit = self.E, self.Y, self.t, self.f, self.tau, self.unit
+        if Y < 2:
+            return
+        rf = (FORGE_P / (Y - 1)) / (1 - FORGE_P)        # prior ratio forged / unforged
+        for annal in (0, 1):                             # 0: shift true years, 1: shift annal years
+            key = ("j", annal, tuple(tau))
+            c = self.cache.get(key)
+            if c is None:
+                par = list(range(E))
+
+                def find(a):
+                    while par[a] != a:
+                        par[a] = par[par[a]]
+                        a = par[a]
+                    return a
+                att = [set() for _ in range(E)]
+                for s in range(NS):
+                    ts = tau[s]
+                    for e, x, z, r in self.S[s]:
+                        if (e >= ts) != bool(annal):
+                            continue
+                        if r == 1:
+                            ra, rb = find(x), find(z)
+                            if ra != rb:
+                                par[ra] = rb
+                        lt = (x, z, r)
+                        att[x].add(lt)
+                        att[z].add(lt)
+                comps = {}
+                for x in range(E):
+                    comps.setdefault(find(x), []).append(x)
+                c = self.cache[key] = (list(comps.values()), [tuple(a) for a in att])
+            comps, att = c
+            for evs in comps:
+                d = rng.randint(1, Y - 1) * (1 if rng.random() < 0.5 else -1)
+                cur = [t[x] if annal == 0 else (f[x] or t[x]) for x in evs]
+                if min(cur) + d < 1 or max(cur) + d > Y:
+                    continue
+                ns = set(evs)
+                val = {x: v + d for x, v in zip(evs, cur)}
+                if annal == 0 and any(not (unit[x] >> val[x]) & 1 for x in evs):
+                    continue
+                good = True
+                for x in evs:
+                    for a, b, r in att[x]:
+                        ia, ib = a in ns, b in ns
+                        if ia and ib:
+                            continue
+                        u = val[a] if ia else (t[a] if annal == 0 else (f[a] or t[a]))
+                        w = val[b] if ib else (t[b] if annal == 0 else (f[b] or t[b]))
+                        if (0 if u < w else (1 if u == w else 2)) != r:
+                            good = False
+                            break
+                    if not good:
+                        break
+                if not good:
+                    continue
+                newtf = []
+                ratio = 1.0
+                for x in evs:
+                    tx, ax = t[x], f[x] or t[x]
+                    if annal == 0:
+                        tx = val[x]
+                    else:
+                        ax = val[x]
+                    nf = 0 if ax == tx else ax
+                    if bool(nf) != bool(f[x]):
+                        ratio *= rf if nf else 1.0 / rf
+                    newtf.append((x, tx, nf))
+                if ratio >= 1.0 or rng.random() < ratio:
+                    for x, tx, nf in newtf:
+                        t[x], f[x] = tx, nf
+
+    def swaps(self, rng, k=2):
+        """Role swap (Metropolis): for a forged event, exchange its true and forged years and redraw the
+        turning edition of every scribe with letters on it uniformly from its allowed set; acceptance
+        = prod |allowed after| / |allowed before| (the year prior is swap-invariant). Moves between the
+        'scribe turned early' and 'scribe turned late' explanations of the same letters."""
+        t, f, tau, unit = self.t, self.f, self.tau, self.unit
+        forged = [x for x in range(self.E) if f[x]]
+        if not forged:
+            return
+        for x in rng.sample(forged, min(k, len(forged))):
+            nt, nf = f[x], t[x]
+            if not (unit[x] >> nt) & 1:
+                continue
+            ss = sorted({s for s, e, z, r in self.L[x]})
+            if not ss:
+                continue
+            old = [self.tau_cands(s, t, f) for s in ss]
+            t[x], f[x] = nt, nf
+            new = [self.tau_cands(s, t, f) for s in ss]
+            ratio = 1.0
+            for a, b in zip(old, new):
+                ratio *= len(b) / max(1, len(a))
+            if ratio > 0 and (ratio >= 1.0 or rng.random() < ratio):
+                for s, c in zip(ss, new):
+                    tau[s] = c[rng.randrange(len(c))]
+            else:
+                t[x], f[x] = nf, nt
 
     def shift(self, rng):
         """Cluster move: events tied by '=' letters (in the annal each letter currently follows) move
@@ -187,35 +314,48 @@ class View:
         among the shifts that keep every remembered constraint; the prior is shift-invariant, so this
         is an exact Gibbs step on the delta. Single-site updates alone cannot move such clusters."""
         E, Y, t, f, tau = self.E, self.Y, self.t, self.f, self.tau
-        par = list(range(2 * E))
-
-        def find(a):
-            while par[a] != a:
-                par[a] = par[par[a]]
-                a = par[a]
-            return a
+        fm = 0
         for x in range(E):
-            if not f[x]:
-                par[find(E + x)] = find(x)
-        att = [[] for _ in range(2 * E)]
-        for s in range(NS):
-            ts = tau[s]
-            for e, x, z, r in self.S[s]:
-                o = 0 if e < ts else E
-                nx, nz = o + x, o + z
-                if r == 1:
-                    ra, rb = find(nx), find(nz)
-                    if ra != rb:
-                        par[ra] = rb
-                lt = (nx, nz, r)
-                att[nx].append(lt)
-                att[nz].append(lt)
-        comps = {}
-        for n in range(2 * E):
-            comps.setdefault(find(n), []).append(n)
+            if f[x]:
+                fm |= 1 << x
+        key = ("s", tuple(tau), fm)
+        c = self.cache.get(key)
+        if c is None:
+            par = list(range(2 * E))
+
+            def find(a):
+                while par[a] != a:
+                    par[a] = par[par[a]]
+                    a = par[a]
+                return a
+            for x in range(E):
+                if not f[x]:
+                    par[find(E + x)] = find(x)
+            att = [set() for _ in range(2 * E)]
+            for s in range(NS):
+                ts = tau[s]
+                for e, x, z, r in self.S[s]:
+                    o = 0 if e < ts else E
+                    nx, nz = o + x, o + z
+                    if r == 1:
+                        ra, rb = find(nx), find(nz)
+                        if ra != rb:
+                            par[ra] = rb
+                    lt = (nx, nz, r)
+                    att[nx].add(lt)
+                    att[nz].add(lt)
+            comps = {}
+            for n in range(2 * E):
+                comps.setdefault(find(n), []).append(n)
+            multi = [nodes for nodes in comps.values() if len({n % E for n in nodes}) >= 2]
+            c = self.cache[key] = (multi, [tuple(a) for a in att])
+            if len(self.cache) > 256:
+                self.cache.clear()
+                self.cache[key] = c
+        comps, att = c
         val = [t[x] for x in range(E)] + [f[x] or t[x] for x in range(E)]
         unit = self.unit
-        for nodes in comps.values():
+        for nodes in comps:
             evs = {n % E for n in nodes}
             if len(evs) < 2:
                 continue
@@ -256,6 +396,8 @@ class View:
                     ok.append(d)
             d = ok[rng.randrange(len(ok))]
             if d:
+                for n in nodes:               # later components check against the shifted values
+                    val[n] += d
                 for x in evs:
                     if x in ns:
                         t[x] += d
@@ -303,6 +445,7 @@ class TurncoatState(LongState):
         self.deeds = ((), ())
         self.nlet = 0
         self.offer = ()                       # ((letter id, scribe, x, y), ...)
+        self.future = ()                      # this edition's undealt offers: (s, x, y, hist s, hist x, hist y)
         self.pend = ()
         self.score = [0, 0]
         self.made = [0, 0]
@@ -351,7 +494,7 @@ class TurncoatState(LongState):
         if k == "lx":
             return C.OUT_E
         if k == "ly":
-            return C.OUT_EX[self.pend[1]]
+            return C.OUT_EX[self.pend[2]]
         have = self.deeds[t[1]]
         o = [x for x in range(C.E) if x not in have]
         return [(x, 1.0 / len(o)) for x in o]
@@ -360,7 +503,7 @@ class TurncoatState(LongState):
         if actor != CHANCE:
             return (True, True)
         k = self.cq[0][0]
-        if k in ("t", "f", "tau"):
+        if k in ("t", "f", "tau", "ls", "lx", "ly"):      # letters are drawn hidden, revealed per turn
             return (False, False)
         if k == "d":
             p = self.cq[0][1]
@@ -487,11 +630,36 @@ class TurncoatState(LongState):
         self.tn += 1
         if self.tn > 2 * self.C.T:
             return self._end_edition()
-        self._deal()
+        if not self.future:
+            return self._draw_chunk()
+        self._next_offer()
 
-    def _deal(self):
-        self.offer = ()
-        self.cq += [("ls",), ("lx",), ("ly",)] * NOFFER
+    def _draw_chunk(self):
+        """Draw (hidden) the offers of the next CHUNK turns of this edition; they are revealed one turn at
+        a time. Same distribution as dealing every turn; one-ply evaluations and rollouts then resolve
+        letter chance nodes only once per CHUNK turns (and the search tree's chance recursion stays short)."""
+        k = min(CHUNK, 2 * self.C.T - self.tn + 1)
+        self.cq += [("ls",), ("lx",), ("ly",)] * (NOFFER * k)
+
+    def _next_offer(self):
+        """Reveal the next seven pre-drawn letters (scribe and events) as this turn's offer."""
+        fut = self.future
+        off = []
+        for s, x, y, *_ in fut[:NOFFER]:
+            l = self.nlet
+            self.nlet += 1
+            if not self._nolog:
+                self.letters.append((s, self.ed, x, y))
+            off.append((l, s, x, y))
+        self.offer = tuple(off)
+        self.future = fut[NOFFER:]
+        p = self._active()
+        if not self._nolog:
+            self.emit(None, f"E{self.ed} T{self.tn} offer to P{p}: " + ", ".join(
+                f"{LABELS[i]} {SCRIBES[s]} {ename(x)}-{ename(y)}" for i, (l, s, x, y) in enumerate(self.offer)) + ".")
+        miss = self.R - self.made[p]
+        if miss > 0 and miss >= self.C.T - self.used[p]:
+            self._enter(p, forced=True)
 
     def _begin_edition(self, e):
         C = self.C
@@ -511,7 +679,8 @@ class TurncoatState(LongState):
                 self.estart[q].append(len(self._obs[q]))
         self.emit(None, f"Edition {e} of {C.ED} begins (weight {C.W[e - 1]}). Player {self.starter} starts. "
                         f"Each player must make {self.R} entries; {op} events are unsealed.")
-        self._deal()
+        self.future = ()
+        self._draw_chunk()
 
     def _end_edition(self):
         C = self.C
@@ -557,16 +726,12 @@ class TurncoatState(LongState):
         elif k == "tau":
             self.tau += (a + 1,)
         elif k == "ls":
-            self.pend = (a,)
+            self.pend = (a, hi)
         elif k == "lx":
-            self.pend = (self.pend[0], a)
+            self.pend = self.pend + (a, hi)
         elif k == "ly":
-            s, x = self.pend
-            l = self.nlet
-            self.nlet += 1
-            if not self._nolog:
-                self.letters.append((s, self.ed, x, a))
-            self.offer += ((l, s, x, a),)
+            s, hs, x, hx = self.pend
+            self.future += ((s, x, a, hs, hx, hi),)
             self.pend = ()
         else:                                  # deed
             p = t[1]
@@ -582,13 +747,7 @@ class TurncoatState(LongState):
             return
         if self.ed == 0:
             return self._begin_edition(1)
-        p = self._active()
-        tag = f"E{self.ed} T{self.tn}"
-        self.emit(None, f"{tag} offer to P{p}: " + ", ".join(
-            f"{LABELS[i]} {SCRIBES[s]} {ename(x)}-{ename(y)}" for i, (l, s, x, y) in enumerate(self.offer)) + ".")
-        miss = self.R - self.made[p]
-        if miss > 0 and miss >= C.T - self.used[p]:
-            self._enter(p, forced=True)
+        self._next_offer()
 
     # ------------------------------------------------------------ scoring
     def _returns(self):
@@ -816,6 +975,14 @@ class TurncoatState(LongState):
             hsub[2 * x + 1] = 0 if fx == 0 else (fx if fx < t[x] else fx - 1)
         for s in range(NS):
             hsub[2 * E + s] = tau[s] - 1
+        fut = []                               # undealt offers of this edition: nobody has seen them
+        for s, x, y, hs, hx, hy in self.future:
+            s, x = rng.randrange(NS), rng.randrange(E)
+            y = rng.randrange(E - 1)
+            y += y >= x
+            hsub[hs], hsub[hx], hsub[hy] = s, x, y
+            fut.append((s, x, y, hs, hx, hy))
+        w.future = tuple(fut)
         o = 1 - player
         new = rng.sample(range(E), len(self.deeds[o]))
         dd = list(w.deeds)
@@ -897,7 +1064,7 @@ def _level(lv, **kw):
 
 LEVELS = {
     0: _level(0, E=16, ED=2, T=25, N=3, DEEDS=1),     # 100 turns, ~136 decisions, ~13k Qwen tokens
-    1: _level(1, E=32, ED=4, T=31, N=4, DEEDS=2),     # 248 turns, ~345 decisions, ~32k
+    1: _level(1, E=32, ED=4, T=35, N=6, DEEDS=2),     # 280 turns, ~420 decisions, ~35k
     2: _level(2, E=48, ED=8, T=31, N=3, DEEDS=3),     # 496 turns, ~640 decisions, ~64k
     3: _level(3, E=64, ED=12, T=42, N=3, DEEDS=4),    # 1,008 turns, ~1,230 decisions, ~129k
 }

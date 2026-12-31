@@ -63,7 +63,8 @@ novelty: &novelty
                  waggle_long_1: 8, waggle_long_2: 8, waggle_long_3: 8,
                  # batch-4 memory games (v02-memgames-a)
                  weighbridge_night_0: 8, weighbridge_night_1: 8, weighbridge_night_2: 8, weighbridge_night_3: 8,
-                 spurious_hands_0: 6, spurious_hands_1: 25, spurious_hands_2: 50, spurious_hands_3: 90}
+                 spurious_hands_0: 6, spurious_hands_1: 25, spurious_hands_2: 50, spurious_hands_3: 90,
+                 turncoat_annals_0: 4, turncoat_annals_1: 12, turncoat_annals_2: 12, turncoat_annals_3: 12}
 
 ladder:
   levels: [random, "gmcts:10", "gmcts:50", "gmcts:200", "gmcts:1000"]
