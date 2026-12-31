@@ -104,7 +104,10 @@ class LLMAgent(Agent):
         self.game_name = game.get_type().short_name
         self.cfg = cfg
         self.client = client_from_dict(cfg.get("llm"))
-        self.memory = make_memory(cfg.get("memory", "identity"))
+        from scbench.harness.tokens import token_counter, tokenizer_for
+        self.tokenizer_name = tokenizer_for(cfg)
+        self.count = token_counter(self.tokenizer_name)          # tested model's tokens (compression level)
+        self.memory = make_memory(cfg.get("memory", "identity")).bind(self.tokenizer_name, cfg.get("llm"))
         self.book = load_book(self.game_name, cfg.get("book_variant", "default")) if cfg.get("book") else ""
         if cfg.get("book") and not self.book:
             raise FileNotFoundError(f"no book for {self.game_name}/{cfg.get('book_variant', 'default')}")
@@ -168,6 +171,28 @@ class LLMAgent(Agent):
         parts = self.memory.apply(raw_parts)
         self._sizes = {"before": sum(len(v) for v in raw_parts.values() if v) // 4,
                        "after": sum(len(v) for v in parts.values() if v) // 4}
+        prompt = self._render(parts, player)
+        self._compression = self._measure(self._render(raw_parts, player), prompt)
+        return prompt
+
+    def _measure(self, raw_prompt: str, prompt: str) -> dict:
+        """Achieved compression of the compressible context (system text + everything before the current
+        decision, exactly what a KV press compresses), in the tested model's tokens. keep_ratio = text method
+        keep x KV press keep; this is the number that must match across methods (31 Dec 2026)."""
+        from scbench.llm.client import QUESTION_MARKER
+        ctx = lambda p: SYSTEM + "\n\n" + p.split(QUESTION_MARKER, 1)[0]
+        full = self.count(ctx(raw_prompt))
+        after = full if prompt == raw_prompt else self.count(ctx(prompt))
+        press = (self.cfg.get("llm") or {}).get("kv_press") or {}
+        kv_keep = 1.0 - float(press["compression_ratio"]) if "compression_ratio" in press else (None if press else 1.0)
+        text_keep = after / full if full else 1.0
+        st = self.memory.last_stats or {}
+        return {"tokenizer": self.tokenizer_name, "context_tokens": full, "after_text_method": after,
+                "text_keep": round(text_keep, 4), "kv_keep": kv_keep,
+                "keep_ratio": None if kv_keep is None else round(text_keep * kv_keep, 4),
+                "memory": {k: v for k, v in st.items() if k != "method"} if st else None}
+
+    def _render(self, parts: Dict[str, str], player) -> str:
         cfg = self.cfg
         from scbench.llm.client import QUESTION_MARKER
         # Context first (what memory methods may compress), then the current decision (never compressed).
@@ -235,7 +260,7 @@ class LLMAgent(Agent):
         self._info = {"reason": reason, "parse_ok": parse_ok, "cost_usd": round(cost, 6),
                       "in_tokens": tin, "out_tokens": tout, "tool_calls": tool_calls,
                       "raw": raw[-1500:], "context_tokens_before_memory": self._sizes["before"],
-                      "context_tokens_after_memory": self._sizes["after"]}
+                      "context_tokens_after_memory": self._sizes["after"], "compression": self._compression}
         return move
 
     def info(self):
