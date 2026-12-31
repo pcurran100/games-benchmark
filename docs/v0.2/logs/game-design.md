@@ -1,0 +1,15 @@
+# Game-design programme: decision and finding log
+
+Decisions and findings of the v0.2 game-design programme (`docs/v0.2/GAME_DESIGN_PROGRAMME.md`). Newest first.
+"Claude" = proposed by Claude, not yet approved by the lead. The project-wide log is `docs/DECISIONS.md` (not edited
+from this branch).
+
+| date | decision / finding | why | status |
+|---|---|---|---|
+| 2026-12-31 | **Programme written** (`docs/v0.2/GAME_DESIGN_PROGRAMME.md`): proposed v0.2 targets memory 8, creativity 16, learning 6 games; ~45–50 memory designs, ~25 creativity designs; learning first via scripted habit opponents for existing games. | Lead wants many more suitable games; targets derived from measured pass rates (22% of designs passed for scbench; memory track estimated ~10%). | Claude; targets and scaling for the lead |
+| 2026-12-31 | **Memory-track planning pass rate ~10% of designs (~20% of implemented games)**: 15/28 implemented games passed all but (d); 7/17 tested reached (g) ≥ 0.65; (h), (j), length and summary resistance assumed to halve again. | No memory-track game has yet been filtered at 32k; re-plan after the first 4–6 implementations. | Claude, estimate |
+| 2026-12-31 | **Length budget in the designer prompt: ≤ ~500 decisions at load 1 and ≤ ~2,000 at load 3, so ≥ ~60 useful tokens per decision.** | At Glacier March's ~42 tokens per decision, 128k tokens is ~3,000 decisions, too slow for search filters and the history-replaying MCMC sampler. | Claude |
+| 2026-12-31 | **"Hard to summarise" made a required design section with a concrete test**: describe the best ~1,500-token note and the memory-aids fact table, and why both lose to full history. Four named sources of summary resistance (relevance unknown when seen, contextual evidence, large joint state, order/timing). | Glacier March failed this: its useful memory was one small table. Matches the lead's filter (full history vs a perfect summary, i.e. memory aids on). | Claude |
+| 2026-12-31 | **Load 0 screening variant** (~100–150 decisions, same rules) requested from memory designers. | Lets (a)–(c) be screened cheaply before the expensive long-game filters. Added after the first designer session had started; that session (d4_01) was re-run with the final prompt. | Claude |
+| 2026-12-31 | **Forced-reveal games excluded as a core loop in batch 4** (second batch, as the lead decided); the judge flags designs whose skill lies in concealment or signalling (`needs_better_reference`). | IS-MCTS undervalues concealment (`docs/membench/DECISIONS.md`, 17 Dec). | Lead's decision; flag by Claude |
+| 2026-12-31 | **Batch 4 composition: 30 independent designer sessions** (24 memory over 24 different mechanic families, 4 creativity, 2 learning), `claude -p` without tools, one family + seed each; one independent judge session with all designs inline. | Within the lead's limit (≤ 30 designers, one judge pass, ≤ 6 concurrent); memory track first; families chosen to fill gaps vs the 28 implemented games and to target summary resistance. | Claude |
