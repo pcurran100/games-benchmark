@@ -9,7 +9,7 @@ tracks of this suite. ideabench (research-idea search over Kaggle corpora) is se
 |---|---|---|---|
 | question | uses a strategy book well, notices bad advice, finds better moves than the book | improves over repeated games against one opponent | keeps what it needs from a long history |
 | games | v0.1 set (11); 3 with measured false rules in the first config | Turning Point, Slag Ledger (opponent worth learning about) | Glacier March (first step, up to 13.8k tokens); 3–4 ported long games next |
-| memory pressure | the model's own notes kept across moves (B); a library of annotated games in context (D, to build) | game records carried between games | real history of 32k / 64k / 128k tokens |
+| memory pressure | the model's own notes kept across moves (B); a library of complete annotated games in context, ~32k tokens (D; [log](logs/creativity-setups.md)) | game records carried between games | real history of 32k / 64k / 128k tokens |
 | main measures | score; creativity v3 (finds a clearly better move); trust in a misleading book | gain over a no-memory control on the same deals | retention relative to full history; forgetting errors by recall distance |
 | config | `configs/v02_creativity.yaml` | `configs/v02_learning.yaml` | `configs/v02_memory.yaml` |
 | spec / log | [PLAN.md](PLAN.md) | [PLAN.md](PLAN.md) | [../membench/SPEC.md](../membench/SPEC.md), [../membench/DECISIONS.md](../membench/DECISIONS.md) |
