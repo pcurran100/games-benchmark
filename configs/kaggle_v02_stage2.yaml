@@ -1,0 +1,51 @@
+# Kaggle stage 2 of configs/v02_creativity.yaml: setup D, the 32k-token library, and the memory methods at 50%.
+#   python -m scbench eval --config configs/kaggle_v02_stage2.yaml                  # plan (dry run)
+#   python -m scbench session --config configs/kaggle_v02_stage2.yaml --hours 11   # one resumable session
+# Same experiment as stage 1 (results/experiments/v02_creativity); definitions copied from
+# v02_creativity.yaml except LLMLingua-2's device (below). Conditions run in the order listed, one after the
+# other, so a session stopped at its deadline leaves whole conditions done. Dry run (extrapolated, not
+# measured): library32k 8.8 h, snapkv50 8.8 h, text50 3.7 h, llmlingua2_50 4.2 h, llm_summary50 <= 9.2 h
+# (upper bound; ~4-5 h expected) => 4-5 sessions of ~11 h.
+model: &model
+  provider: hf
+  model: Qwen/Qwen2.5-7B-Instruct
+  device: auto
+  dtype: float16
+  max_tokens: 300
+  cache_dir: data/llm_cache
+  ledger: data/spend_ledger.jsonl
+
+model_long: &model_long
+  <<: *model
+  rope_scaling: {type: yarn, factor: 2.0, original_max_position_embeddings: 32768}
+
+judge_llm: {<<: *model, max_tokens: 400}
+# library conditions read the book too; their judge labels come after the stage-1 ones (resumable)
+judge_conditions: [book, misleading_book, book_notes, book_yarn, library32k, library32k_snapkv50,
+                   library32k_text50, library32k_llmlingua2_50, library32k_llm_summary50]
+
+experiment:
+  name: v02_creativity
+  games: [turning_point, lamplight_ledger, saros_seals]
+  opponents: ["gmcts:50:w8:t0.08"]
+  n_games: 8
+  seed: 0
+  processes: 1
+  baseline_condition: library32k
+  conditions:
+    - {label: library32k, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000}}
+    - {label: library32k_snapkv50, agent: llm, book: true, library: {size_tokens: 32000},
+       llm: {<<: *model_long, kv_press: {name: SnapKVPress, compression_ratio: 0.5}}}
+    - {label: library32k_text50, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000},
+       memory: {name: budget, ratio: 0.5, targets: [rules, book, library, history, notes],
+                policies: {rules: keep, book: keep, history: keep, notes: keep, library: games}}}
+    # LLMLingua-2 on the CPU (device: cpu), not next to Qwen on a T4: the 32-38k-token library prefill needs
+    # all the GPU headroom it can get, and the classifier's forward pass over the library is needed only once
+    # per game and process (memoised; the library is the same for every deal), ~5 min each on Kaggle's CPU.
+    # Results are cached by device type, so CPU and GPU runs of this condition must not be mixed.
+    - {label: library32k_llmlingua2_50, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000},
+       memory: {name: llmlingua2, ratio: 0.5, device: cpu, targets: [rules, book, library, history, notes],
+                policies: {rules: keep, book: keep, history: keep, notes: keep}}}
+    - {label: library32k_llm_summary50, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000},
+       memory: {name: llm_summary, ratio: 0.5, targets: [rules, book, library, history, notes],
+                policies: {rules: keep, book: keep, history: keep, notes: keep}}}

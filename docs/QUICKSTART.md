@@ -51,6 +51,25 @@ To add your own KV method, write a kvpress press (subclass `kvpress.BasePress` o
 as `kv_press: {name: "my_package.my_module:MyPress", ...}`. Supported architectures: Llama, Mistral, Phi-3, Qwen2/3, Gemma 3.
 Rough cost: a 7B model on one modern GPU needs a few seconds per move; the full v0.1 config is ~7,800 moves.
 
+### Long runs in stages (free Kaggle GPUs, v0.2)
+Kaggle gives 2× T4 for at most 12 h per session (~30 GPU-hours a week); the v0.2 creativity config needs
+~35–40 h. `notebooks/kaggle_v02.ipynb` runs it in stages (`configs/kaggle_v02_stage1.yaml`: short-prompt
+conditions, one 10 h session; `configs/kaggle_v02_stage2.yaml`: the 32k-library conditions, 3–4 sessions),
+all writing to the same experiment so conditions stay paired. Steps for one session:
+1. Kaggle → Create → New Notebook → File → Import Notebook → `notebooks/kaggle_v02.ipynb`.
+2. Session options: Accelerator **GPU T4 x2**, Internet **On**.
+3. Parameters cell: `STAGE = "1"` (later `"2"`), `REF` = branch or commit to clone (pin a commit).
+4. From the second session on: **Add Input** → the previous session's notebook output (or the downloaded
+   `scbench_v02_results.zip` uploaded as a dataset). The notebook resumes from it.
+5. Save Version → **Save & Run All (Commit)**; afterwards download `scbench_v02_results.zip` from Output.
+Repeat stage 2 until the table at the end of the run shows no games left. CLI route:
+`notebooks/kaggle_v02/make_session.py` (see the notebook's first cell).
+
+The same pieces work anywhere: `scbench session --config C --hours H` runs one time-boxed session
+(experiment until `H − judge_hours`, novelty analysis in parallel on the CPU, book judge, report card);
+`scbench experiment|eval --resume` skips finished games; `--stop-at <unix time>` stops starting new work;
+`--conditions a b` runs a subset.
+
 ## 3. Add your memory method
 A memory method transforms the prompt's parts before every move. Parts: `rules`, `book`, `state` (current
 situation), `history` (everything observed so far), `notes` (the model's own earlier reasoning, if

@@ -1,0 +1,14 @@
+{
+ "id": "KAGGLE_USER/scbench-v02-s1",
+ "title": "scbench-v02-s1",
+ "code_file": "kaggle_v02.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

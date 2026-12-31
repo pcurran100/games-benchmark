@@ -69,6 +69,22 @@ _HF_PIPES = {}  # (model, device, dtype) -> kvpress pipeline, one per process
 _LOCAL_LOCK = threading.Lock()
 
 
+def release_local_models():
+    """Drop every loaded hf pipeline and free its GPU memory. Called before a model with a different setting
+    (e.g. the YaRN variant of the same model) is loaded, and by notebooks between steps."""
+    if not _HF_PIPES:
+        return
+    _HF_PIPES.clear()
+    import gc
+    gc.collect()
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except ImportError:
+        pass
+
+
 def _ensure_pipes_module():
     """kvpress pins fire<0.7, which imports the `pipes` module removed in Python 3.13. Provide the one
     function fire uses (pipes.quote == shlex.quote) so kvpress imports on any Python version."""
@@ -285,6 +301,7 @@ class LLMClient:
         rope = ex.get("rope_scaling")       # e.g. {rope_type: yarn, factor: 2.0, original_max_position_embeddings: 32768}
         key = (self.cfg.model, device, dtype, json.dumps(rope, sort_keys=True) if rope else "")
         if key not in _HF_PIPES:
+            release_local_models()          # one 7B model fills 2x T4: never keep two settings loaded at once
             kw = {"model": self.cfg.model, "model_kwargs": {"dtype": dtype if dtype == "auto" else getattr(torch, dtype)}}
             if device == "auto":
                 kw["device_map"] = "auto"
