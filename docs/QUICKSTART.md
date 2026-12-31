@@ -79,7 +79,7 @@ Override `apply(parts)` instead of `transform` if your method needs to see sever
 | name | what it does |
 |---|---|
 | `identity` | nothing (baseline) |
-| `budget` | cut the combined `targets` to `max_tokens` or `ratio`; policy `recent` (drop oldest lines), `spread` (keep evenly spaced lines), `sink` (keep the first lines + the most recent), `head` |
+| `budget` | cut the combined `targets` to `max_tokens` or `ratio`; policy `recent` (drop oldest lines), `spread` (keep evenly spaced lines), `sink` (keep the first lines + the most recent), `head`, `games` (keep evenly spaced whole `### ` sections, e.g. library games), `keep` (never cut this part; its share of the cut goes to the others) |
 | `truncate` | per-part truncation (head / tail / sink) |
 | `drop_sections` | remove named book sections |
 | `llm_summary` | an LLM compresses each part to a budget (abstractive compression; costs API calls) |
@@ -91,6 +91,7 @@ Override `apply(parts)` instead of `transform` if your method needs to see sever
 | `book: true/false` | include the strategy book |
 | `strict_book: true` | tell the model to follow the book strictly (conventional-play baseline) |
 | `keep_notes: true` | keep the model's own reasoning from earlier moves in context (`notes_mode: reason/full`) |
+| `library: {size_tokens: 32000}` | context setup D: complete annotated games of the same game (gmcts:1000 self-play) after the book, in the compressible context; library games never use evaluation deals (checked before a run) |
 | `memory_aids: true` | the current-situation text also lists remembered facts (upper-bound control) |
 | `cot: true` | ask for step-by-step reasoning before the answer |
 | `tools: true` | allow book / rules lookups |

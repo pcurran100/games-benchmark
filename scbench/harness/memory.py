@@ -123,6 +123,9 @@ class Budget(MemoryMethod):
       sink    keep the first `sink_lines` lines + the most recent     -- StreamingLLM-like
       head    keep the earliest lines                                  -- naive truncation
       spread  keep evenly spaced lines                                 -- for reference texts
+      games   keep evenly spaced whole sections ("### " headings, e.g. the games of the library, setup D);
+              text before the first section is always kept
+      keep    never cut this part, but count it in the total: its share of the cut goes to the others
     `policies: {part: policy}` overrides the policy for single parts. Recency makes sense for the
     history but not for a book: `recent` on a book always deletes its core principles and openings
     and keeps the endgame section. Use e.g. policies: {rules: spread, book: spread}.
@@ -146,11 +149,39 @@ class Budget(MemoryMethod):
         if budget >= total:
             return out
         policy = self.kw.get("policy", "recent")
-        for t in tg:
-            share = max(1, int(budget * _approx_tokens(out[t]) / total))
-            pol = (self.kw.get("policies") or {}).get(t, policy)
-            out[t] = _cut_lines(out[t], share, pol, int(self.kw.get("sink_lines", 3)))
+        pols = {t: (self.kw.get("policies") or {}).get(t, policy) for t in tg}
+        kept = sum(_approx_tokens(out[t]) for t in tg if pols[t] == "keep")
+        cut = [t for t in tg if pols[t] != "keep"]
+        rest_total = total - kept
+        rest_budget = max(0, budget - kept)
+        for t in cut:
+            share = max(1, int(rest_budget * _approx_tokens(out[t]) / rest_total))
+            if pols[t] == "games":
+                out[t] = _cut_sections(out[t], share)
+            else:
+                out[t] = _cut_lines(out[t], share, pols[t], int(self.kw.get("sink_lines", 3)))
         return out
+
+
+def _cut_sections(text, keep_tokens):
+    """Keep the preamble and the largest number of evenly spaced whole '### ' sections that fits."""
+    chunks = text.split("\n### ")
+    pre, secs = chunks[0], ["### " + c for c in chunks[1:]]
+    if pre.startswith("### "):
+        pre, secs = "", [pre] + secs
+    if _approx_tokens(text) <= keep_tokens or not secs:
+        return text
+    room = keep_tokens - _approx_tokens(pre)
+    idx = []
+    for k in range(len(secs), 0, -1):
+        idx = [int((i + 0.5) * len(secs) / k) for i in range(k)]
+        if sum(len(secs[i]) + 1 for i in idx) / 4 <= room:
+            break
+    else:
+        idx = []
+    body = [secs[i] for i in idx]
+    note = f"[... {len(secs) - len(idx)} of {len(secs)} sections omitted ...]"
+    return "\n".join(([pre] if pre else []) + [note] + body)
 
 
 def _line_tokens(line):

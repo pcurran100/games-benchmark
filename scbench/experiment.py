@@ -94,13 +94,36 @@ def _play_one(game, game_name, cond, subject, opp, opp_spec, seed, subject_seat,
     return g, moves
 
 
+def deal_seed(cfg: dict, gi: int, oi: int, i: int) -> int:
+    """First deal seed of match i against opponent oi in game gi (identical across conditions)."""
+    return int(cfg.get("seed", 0)) + 100000 * gi + 1000 * oi + i * int(cfg.get("match_length", 1))
+
+
+def eval_seeds(cfg: dict, games: list) -> dict:
+    """{game: set of every deal seed the experiment plays}."""
+    K = int(cfg.get("match_length", 1))
+    return {g: {deal_seed(cfg, gi, oi, i) + k for oi in range(len(cfg["opponents"]))
+                for i in range(int(cfg.get("n_games", 10))) for k in range(K)}
+            for gi, g in enumerate(games)}
+
+
+def check_libraries(cfg: dict, games: list) -> None:
+    """Context setup D: no library game may use an evaluation deal (raises ValueError)."""
+    from scbench.library import check_no_leak
+    seeds = eval_seeds(cfg, games)
+    for cond in cfg["conditions"]:
+        if cond.get("agent") == "llm" and cond.get("library"):
+            for g in games:
+                check_no_leak(g, cond["library"], seeds[g])
+
+
 def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments", processes=None) -> Path:
     name = cfg.get("name", "exp")
+    check_libraries(cfg, games)
     out = Path(out_root) / name
     out.mkdir(parents=True, exist_ok=True)
     (out / "config.json").write_text(json.dumps({**cfg, "games_resolved": games}, indent=2, default=str))
     jobs = []
-    base = int(cfg.get("seed", 0))
     K = int(cfg.get("match_length", 1))
     if int(cfg.get("n_games", 10)) * K > 1000:
         raise ValueError("n_games * match_length must be <= 1000 (deal seeds would overlap between opponents)")
@@ -109,7 +132,7 @@ def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments"
             for oi, opp in enumerate(cfg["opponents"]):
                 for i in range(int(cfg.get("n_games", 10))):
                     # identical deal seeds across conditions => paired comparison
-                    seed = base + 100000 * gi + 1000 * oi + i * K
+                    seed = deal_seed(cfg, gi, oi, i)
                     jobs.append((game_name, cond, opp, list(range(seed, seed + K)), i % 2))
     processes = processes or int(cfg.get("processes", max(1, (os.cpu_count() or 2) - 1)))
     done = 0

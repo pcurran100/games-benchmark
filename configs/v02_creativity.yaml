@@ -1,9 +1,13 @@
-# v0.2 track 1: creative use of a strategy book, under fairly matched compression.
-#   scbench eval --config configs/v02_creativity.yaml          # dry run
+# v0.2 track 1: creative use of a strategy book.
+#   scbench eval --config configs/v02_creativity.yaml          # dry run: estimate, prompt tokens, 2x T4 hours
 #   scbench eval --config configs/v02_creativity.yaml --yes
 # Read in REPORT.md: "Creativity v3" (does it beat the book?) and "Planted false advice" (does it stop
-# following a book that is wrong?). Matched compression: the KV press compresses everything before the
-# current decision, so the text budget does too (v0.1 compressed only book + history).
+# following a book that is wrong?).
+# Context setups (lead, 31 Dec 2026): memory pressure comes from genuinely long context, never from cutting a
+# short prompt (setup A, artificial budgets, dropped). B = the model's own notes kept across moves.
+# D = a library of complete annotated gmcts:1000 self-play games of the same game next to the book
+# (scbench/library.py); memory methods are compared on it at one stated compression level (50%).
+# Log: docs/v0.2/logs/creativity-setups.md.
 model: &model
   provider: hf
   model: Qwen/Qwen2.5-7B-Instruct
@@ -13,13 +17,21 @@ model: &model
   cache_dir: data/llm_cache
   ledger: data/spend_ledger.jsonl
 
+# Same model with YaRN: the library prompts (~35-40k tokens) pass Qwen2.5-7B's native 32,768 positions.
+# factor 2 covers 65,536 positions; Qwen's model card uses factor 4 for 128k. A KV press still reads every
+# position before it compresses, so the press condition needs YaRN too; all library conditions and the
+# book_yarn control use this one setting, so they are paired cleanly.
+model_long: &model_long
+  <<: *model
+  rope_scaling: {type: yarn, factor: 2.0, original_max_position_embeddings: 32768}
+
 judge_llm: {<<: *model, max_tokens: 400}
 
 experiment:
   name: v02_creativity
   games: [turning_point, lamplight_ledger, saros_seals]   # the games with measured false rules (books/traps.json)
   opponents: ["gmcts:50:w8:t0.08"]   # repaired search: 0.71 against greedy over 11 games (plain gmcts:50: 0.59)
-  n_games: 8
+  n_games: 8                         # deal seeds 0-7, 100000-100007, 200000-200007; library games use 9000-9031
   seed: 0
   processes: 1
   baseline_condition: book
@@ -29,7 +41,17 @@ experiment:
     - {label: no_book, agent: llm, llm: *model, book: false}
     - {label: book, agent: llm, llm: *model, book: true}
     - {label: misleading_book, agent: llm, llm: *model, book: true, book_variant: misleading}
-    - {label: kv_snapkv50, agent: llm, book: true, llm: {<<: *model, kv_press: {name: SnapKVPress, compression_ratio: 0.5}}}
-    - {label: text_budget50, agent: llm, llm: *model, book: true,
-       memory: {name: budget, ratio: 0.5, targets: [rules, book, history], policy: recent,
-                policies: {rules: spread, book: spread}}}
+    # setup B: the model's one-line reason for each earlier move of this game stays in context
+    - {label: book_notes, agent: llm, llm: *model, book: true, keep_notes: true}
+    # control for D: the book condition with the long-context (YaRN) model setting
+    - {label: book_yarn, agent: llm, llm: *model_long, book: true}
+    # setup D: book + library of annotated games, ~32k Qwen tokens (whole games; size in scbench/library.py)
+    - {label: library32k, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000}}
+    # D + KV method at 50%: SnapKV drops half of the KV pairs of everything before the current decision
+    - {label: library32k_snapkv50, agent: llm, book: true, library: {size_tokens: 32000},
+       llm: {<<: *model_long, kv_press: {name: SnapKVPress, compression_ratio: 0.5}}}
+    # D + text method at the same 50% of the compressible context: rules, book, this game's history kept
+    # whole; evenly spaced whole library games are dropped until the total is halved
+    - {label: library32k_text50, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000},
+       memory: {name: budget, ratio: 0.5, targets: [rules, book, library, history, notes],
+                policies: {rules: keep, book: keep, history: keep, notes: keep, library: games}}}

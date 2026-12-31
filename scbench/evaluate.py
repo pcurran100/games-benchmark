@@ -31,7 +31,8 @@ def _game_decisions(game):
 
 
 def _prompt_tokens(game, cond):
-    """Average prompt tokens per move: rules + book + half the final history (+ notes)."""
+    """Average prompt tokens per move: rules + book (+ library) + half the final history (+ notes).
+    A budget memory method with `ratio` over all these parts keeps that share of them (setup D)."""
     from scbench.play import load_game
     g = load_game(game)
     rules = len(g.RULES) / 4
@@ -39,13 +40,29 @@ def _prompt_tokens(game, cond):
     if cond.get("book"):
         bp = Path("books", game, f"{cond.get('book_variant', 'default')}.md")
         book = len(bp.read_text(encoding="utf-8")) / 4 if bp.exists() else 1300
+    library = 0
+    if cond.get("library"):
+        from scbench.library import build_library
+        library = build_library(game, g, cond["library"])["tokens"]     # calibrated to Qwen2.5 tokens
     hist = 25 * _game_decisions(game) / 2          # ~25 tokens of log per decision, half on average
     notes = (40 if cond.get("notes_mode") != "full" else 300) * _game_decisions(game) / 4 if cond.get("keep_notes") else 0
     mem = cond.get("memory") or {}
     keep = 1.0
     if isinstance(mem, dict) and mem.get("name") in ("budget", "truncate", "llm_summary"):
         keep = float(mem.get("ratio", 0.5)) if mem.get("ratio") else 0.6
-    return rules + book + (hist + notes) * keep + 300
+    if library and isinstance(mem, dict) and mem.get("name") == "budget" and "library" in (mem.get("targets") or []):
+        return (rules + book + library + hist + notes) * keep + 300
+    return rules + book + library + (hist + notes) * keep + 300
+
+
+def seconds_per_move_t4(prompt_tokens: float, output_tokens: float = 60) -> float:
+    """Rough time per move for a 7B model in fp16 split over 2x T4 (Kaggle), fresh prompt every move.
+    Prefill ~1,100 tokens/s at short length plus an attention term growing with length (attention FLOPs
+    equal the linear ones at ~75k tokens; assumed half as efficient on T4), decode ~17 tokens/s.
+    Calibrated to the 17 Dec 2026 shakedown (6-7 s per move at ~3.5k tokens). KV presses do not shorten
+    the prefill (the full prompt is read, then compressed), so they get the same time."""
+    n = float(prompt_tokens)
+    return n / 1100 * (1 + n / 37500) + output_tokens / 17
 
 
 def estimate_cost(cfg: dict, games: list) -> dict:
@@ -67,8 +84,14 @@ def estimate_cost(cfg: dict, games: list) -> dict:
             past = 25 * _game_decisions(g) * (K - 1) / 2 if cond.get("carry_games") else 0   # average over the match
             usd += m * ((_prompt_tokens(g, cond) + past) * pin + out_tok * pout) / 1e6
         press = (cond["llm"].get("kv_press") or {}).get("name", "")
+        ptok = sum(_prompt_tokens(g, cond) for g in games) / max(1, len(games))
+        hours = None
+        if cond["llm"].get("provider") == "hf":
+            hours = sum(len(ex["opponents"]) * int(ex.get("n_games", 10)) * int(ex.get("match_length", 1))
+                        * _game_decisions(g) / 2 * seconds_per_move_t4(_prompt_tokens(g, cond)) for g in games) / 3600
         out["rows"].append({"condition": cond["label"], "model": model + (f" + {press}" if press else ""),
-                            "moves": int(moves), "usd": round(usd, 2)})
+                            "moves": int(moves), "usd": round(usd, 2), "prompt_tokens": int(ptok),
+                            "t4_hours": None if hours is None else round(hours, 1)})
         out["total_usd"] += usd
         out["llm_moves"] += int(moves)
     out["total_usd"] = round(out["total_usd"] * 1.15, 2)   # +15% for retries, judge calls, summaries
@@ -163,10 +186,17 @@ def run_eval(cfg: dict, games: list, processes=None, yes=False, log=print):
                       if c.get("book") for g in games if not load_book(g, c.get("book_variant", "default"))})
     if missing:
         raise FileNotFoundError("strategy books missing: " + ", ".join(missing))
+    from scbench.experiment import check_libraries
+    check_libraries(cfg["experiment"], games)        # setup D: no library game may use an evaluation deal
     est = estimate_cost(cfg, games)
     log(f"Cost estimate for {len(games)} games, {est['llm_moves']} LLM moves: ${est['total_usd']:.2f} (incl. 15% margin)")
     for r in est["rows"]:
-        log(f"   {r['condition']:28s} {r['model']:20s} {r['moves']:6d} moves  ${r['usd']:.2f}")
+        t4 = f"  ~{r['t4_hours']:.1f} h on 2x T4" if r.get("t4_hours") is not None else ""
+        log(f"   {r['condition']:28s} {r['model']:20s} {r['moves']:6d} moves  ~{r['prompt_tokens']:6d} prompt tokens/move"
+            f"  ${r['usd']:.2f}{t4}")
+    hrs = [r["t4_hours"] for r in est["rows"] if r.get("t4_hours") is not None]
+    if hrs:
+        log(f"   local model time, all conditions: ~{sum(hrs):.1f} h on 2x T4 (rough model, see seconds_per_move_t4)")
     budget = max([float((c.get("llm") or {}).get("budget_usd", 0)) for c in cfg["experiment"]["conditions"]] + [0])
     if est["total_usd"] > budget > 0:
         log(f"WARNING: estimate exceeds budget_usd {budget:.2f}; the client stops at the budget.")
