@@ -1,0 +1,23 @@
+ALREADY DESIGNED FOR THIS BENCHMARK (do not repeat their core loop):
+- Turning Point: face-down flock bids on grounds; a jointly steered decaying pendulum decides which ground scores.
+- Mirror Locks: shared barges in a canal of mirror-coupled water levels; secret barge+direction charters.
+- Lamplight Ledger: shared rotating beam over a ring of face-down tiles; private peeks; swap into a secret ledger.
+- Gaffer's Frontier: 5x5 tile laying face-up or hidden; colour groups scored by majority.
+- Silt & Stargazers: fields flood in a hidden order; paid private surveys; timing harvests.
+- Slag Ledger: engine building; falling metal prices; shared slag heap feeds both players' furnaces; forced loans.
+- Ferryman's Assay: trading goods with price impact; hidden assay seals decide final values.
+- Meridian Ledger: sliding sky-card market; secretly file cards as income or points; budget inference.
+- Monsoon Ropewalk: players seed a shared draining hidden queue of clouds that rain on sheds.
+- Saros Seals: stake claims about face-down cards dawning one per round; back/challenge; scouting; secret swaps.
+- Tidepress: hidden number tiles set into a sliding window ahead of a reveal press; runs.
+- Homing Season: fishing/capturing cards that vanish face-down for several seasons and then return.
+- Lanternwalk: race with hidden hazard cards (Mille Bornes-like).
+- Tollwater Delta: programmed action cards from identical public decks; card counting.
+- Firn Line and Glacier March: claiming edges of a network over hidden terrain (firm/hollow), replayed over several rounds on the same hidden glacier; surveys and probes.
+- Waggle Toll: deduction race over a hidden row; the victim chooses whether a scout leaks a sum or a gap.
+- Index Fossil, Fogbound Peal, Switchyard Harvest, Cinder Stacks, Notch & Foil, Calving Season, Rumour Rose,
+  Shelfmark (polyomino packing), Brimful (asymmetric exact-fill), Hock & Thaw (shared bust budget per lane),
+  Ink and Interdict (open/blind drafting, plurality destroyed), Monsoon Forwards (public contracts, hidden fulfilment).
+- Unimplemented but designed: Barker's Quarry (shell game with swap-or-feint), Tincture Relay (peek-and-swap wall
+  with a chute), Wreck Almanac (pairwise-comparison deduction of a permutation), Tidewatch Manifest (two-way
+  manifests with priced challenges), Umbra Vintage (line surveys over a hidden grid).
