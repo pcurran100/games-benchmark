@@ -62,7 +62,11 @@ Glacier March), race with hazards, asymmetric roles, packing, contracts.
 | Batch 4, memory (24): pedigree deduction; late decoding; testimony and cross-examination; long delay lines; identity tracking through a sorting network; hidden-rule discovery by experiment; order-preserving recycling; evolving hidden ecology over seasons; time capsules; hidden logistics; commitments audited later; two-sided hidden movement; delayed settlement; chronology reconstruction; retroactive scoring; breaking a private code; rumour propagation; secret agendas from long behaviour; hidden pool contributions with noisy audits; many hidden timers; information brokerage; lexicon learning; hand reconstruction over passing cycles; escalating memory load | new in batch 4 |
 | Batch 4, creativity (4): multi-path tableau; positional play with hidden reserves; interlocking timing windows; flexible set building with hidden recipes | new in batch 4 |
 | Batch 4, learning (2): repeated risk/bluff confrontations with readable habits; escalating difficulty across a match | new in batch 4 |
-| **Still open (batch 5+)**: forced-reveal games (lead: second batch); progressive revelation as a tagged axis; negotiation/trade with face-down settlement; asymmetric long campaigns; games where early strategy pays off much later (multi-step plans, untested); escalating opponents across a match | planned |
+| Batch 5, forced reveal (12): show-and-keep, reveal as payment, attribute disclosure, board exposure with re-hiding, registry re-judged later, true self-testimony, delayed reveal queue, plan positions, exchange with forced unhooding, reveal-to-act, constrained reveal chain, return to a shared supply | new in batch 5 |
+| Batch 5, memory (14): negotiation with face-down settlement, asymmetric campaign, constraint observations over a hidden graph, blending, precedents (case law), tomography of a shared grid, late inspections of build quality, sequence echoes, circulating debts, remembering neutral actors, anonymous actions with later attribution, long-term projects, reruns of old rounds, prophecies | new in batch 5 |
+| Batch 5, learning (6) and creativity (4): match-persistent hidden world, counter-intuitive skill curve, tells, escalating opponents, conditional habits, graded difficulty; late-paying plans, influence on a graph, conversion chains, asymmetric hidden objectives | new in batch 5 |
+| **Still open (batch 6+)**: queries drawn at use time over raw logs; geometry of history; persistent hidden world across games (learning, more); progressive revelation as a tagged axis | planned |
+| ~~Still open (batch 5+)~~ covered in batch 5 (progressive revelation only partly): forced-reveal games (lead: second batch); progressive revelation as a tagged axis; negotiation/trade with face-down settlement; asymmetric long campaigns; games where early strategy pays off much later (multi-step plans, untested); escalating opponents across a match | done |
 
 ## 4. Pipeline
 
@@ -132,3 +136,34 @@ Designer and judge sessions run through the logged-in Claude Code (no API key, n
   implement 2 first (suggested: Spurious Hands and Seedline, no reference-player flag) to measure filter cost and the
   real pass rate, then the rest; batch 5 = forced-reveal games plus the open families, with the prompt changes listed
   in the log.
+
+## 9. Batch 5 result and batch 6 target
+
+36 designs (12 forced-reveal memory, 14 other memory, 6 learning, 4 creativity), one judge pass; log:
+[logs/design-batch5.md](logs/design-batch5.md), report: `designs/judged/judge_report_batch5.md`.
+
+| track | ACCEPT | REVISE | REJECT | batch 4 (same track) |
+|---|---|---|---|---|
+| forced reveal (12) | 0 | 8 | 4 | – |
+| other memory (14) | 3 | 8 | 3 | 0 / 14 / 10 of 24 |
+| learning (6) | 5 | 1 | 0 | 1 / 1 / 0 of 2 |
+| creativity (4) | 2 | 2 | 0 | 3 / 1 / 0 of 4 |
+
+- **Memory, recommended first:** other memory Scionwood Fair (24), Crossways Almanac (26), Moot Roll (17), Tallyrot (18),
+  then Touchbook, Stewards' Reel, Usance Fair; forced reveal Ransom Assize (09), Quill & Docket (05), Gatherline (11),
+  Stackroom Slips (12), Lampblack Bond (04). The judge thinks IS-MCTS can serve as reference for 11 of the 12
+  forced-reveal designs (their reveals have mechanical effects); only Hoardwrit needs a behaviour-aware sampler.
+- **Learning:** Brackwater Almanac (27, hidden world fixed across a match), Strikework (28), Hutbook Season (32) first;
+  three of the five accepted need a behaviour-aware sampler for their habit part. **Creativity:** Borrowed Guides (36),
+  then Wrecklight Watch (34) after revision.
+- **Pass statistics:** memory REJECT share fell from 42% (batch 4) to 27%, and 3 memory designs were accepted (none in
+  batch 4). But load-1 summary resistance is still the weak point: only 4 of 26 memory designs score ≥ 4 at load 1
+  (09, 18, 24, 26), and the judge's estimate of the decision-sufficient summary at load 1 is 600–3,500 tokens
+  (median ~2,000), i.e. only ~2× the 1,000-token note. Expect the HS filter to be the main memory failure.
+- **Batch 6 should target** (judge's proposals, Claude agrees): a bits-based estimate of the non-derivable record at
+  load 1 (≥ ~15 kbit); queries drawn at use time from a combinatorial space (not "a writ cites entry #n", which a
+  per-entry verdict table answers); chance-generated log lines ≤ ~50% of tokens; memory informing at least two
+  decision types; new families (queries over raw logs, geometry of history, persistent hidden world across games);
+  drop negotiation/trade and circulating debts. Before batch 6, implementing 2–3 batch-5 memory designs would give the
+  first measured HS results and tell whether the judge's load-1 doubts are right.
+
