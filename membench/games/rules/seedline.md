@@ -15,6 +15,7 @@ Each bed gets {FOUND} founders and the Exchange {FOUNDEX}. At each locus a found
 An order lists 2, 3 or 4 loci (value 3, 6 or 10; chance 50%, 35%, 15%), each with a requirement: pure (XX), split (Xx) or rec (xx; never on an exterior locus). An order expires after 6 seasons (the end season is shown). A filled or expired order is replaced at once.
 
 ## A season
+0. **Top-up.** If the Exchange holds fewer than 2 plants, new founders (drawn like setup founders, announced without parents, age 0) are added to it until it holds 2.
 1. **Sprouting.** Every cross declared in the previous season yields 4 seedlings, in declaration order. At each locus a seedling gets one random allele from each parent. Each seedling is announced with its parents, exterior phenotypes and 2 random debut latent phenotypes. It goes to the bed of the player who declared the cross; if that bed is full, to the Exchange; if the Exchange is full, its oldest plant is composted first.
 2. **Actions.** Player 0 acts first in odd seasons, Player 1 in even seasons. Players alternate single actions, 3 actions each:
    - **Cross:** choose a seed parent in your bed (age at least 1, not yet a seed parent this season), then a pollen parent in your bed or the Exchange (age at least 1, a different plant). A plant crossed with its own parent or offspring sets no seed (announced; the action is spent).

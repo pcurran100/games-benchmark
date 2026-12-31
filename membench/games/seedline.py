@@ -22,22 +22,27 @@ Other interpretation choices (simplest sound reading of the design):
     seasons and are replaced at once when filled or expired.
   * Ages: founders start at age 1; seedlings sprout at age 0; Cross needs age >= 1; plants leave when
     they would reach age 5 (at the end of the season).
+  * Extinction guard (not in the design): at the start of every season, if the Exchange holds fewer than
+    2 plants, new founders (drawn like setup founders, announced) are added until it holds 2. Without
+    it a game where nobody crosses can run out of plants, after which every decision is forced and the
+    log fills with empty seasons (filler).
   * Forced choices are applied automatically (no single-option decisions). Ties: fewer failed
     deliveries wins, then Player 1 (komi 1/2 to the second seat).
 
 Action ids: 0 Cross, 1 Test, 2 Deliver, 3 Buy, 4 Cull, 5 Pass (action type); 6-19 own bed slot i
 (plants sorted by id), 20-29 Exchange slot j; 30-45 locus; 46-48 open order k.
 
-Determinization (per locus, loci independent): single-site Gibbs on genotypes over the pedigree the
-player remembers, with exact Mendelian factors and evidence relaxed to EPS (so invalid states serve as
-stepping stones; only evidence-valid states are used as worlds, which makes the chain's stationary
-distribution restricted to valid states exactly the posterior). The chain is persistent per (player,
-memory mode) across decisions (warm start), started from a forward prior draw (never from the true
-world, except as a counted fallback). Per decision: a partial sweep (living and recent plants, their
-parents, a random share of the rest; full sweeps on a cold start), validity repair, then a pool of
-NPOOL worlds separated by sweeps of the living plants. Forgetting: a forgotten seedling line cuts the
-plant's link to its parents (population prior); forgotten phenotype, delivery and test lines drop their
-evidence; living plants' exterior phenotypes are always known (visible).
+Determinization (per locus, loci independent): Gibbs sampling on genotypes over the pedigree the player
+remembers, with exact conditionals (Mendel for parents and children, the plant's own evidence). The chain
+persists per (player, memory mode) across decisions (warm start; new plants drawn forward). Starts never
+use the true world (except as a counted last resort): a cold start draws genotypes forward in birth order
+restricted to the arc-consistent value sets (evidence propagated over parent/child triples), then
+repairs any loop dead ends locally. Per decision: a few full sweeps, then NPOOL worlds, each after a
+sweep of the plants near the living ones and a validity check. Checked against exact enumeration on a
+loopy pedigree, and against long chains (no pull towards the truth) in the tests and the report.
+Forgetting: a forgotten seedling line cuts the plant's link to its parents (population prior);
+forgotten phenotype, delivery and test lines drop their evidence; living plants' exterior phenotypes
+are always known (visible).
 """
 
 from __future__ import annotations
@@ -62,10 +67,10 @@ EXPIRE = 6
 GT = ("xx", "Xx", "XX")
 REQ = ("rec", "split", "pure")         # requirement code = genotype required
 TIERS = ((2, 3, 0.50), (3, 6, 0.35), (4, 10, 0.15))
-EPS = 0.002
 NPOOL = 8
+MINEX = 2                              # Exchange topped up with founders at season start
 # Qwen2.5 tokens per fact in the compact summary (aids text), measured on a load-1 game
-COST_LINE, COST_DLV, COST_TEST = 30.0, 16.0, 9.0
+COST_LINE, COST_DLV, COST_TEST = 26.0, 17.0, 10.0
 
 F = (0.25, 0.5, 0.25)
 
@@ -76,7 +81,8 @@ def _child(gs, gp):
 
 
 TT = tuple(_child(gs, gp) for gs in range(3) for gp in range(3))                 # TT[gs*3+gp][gc]
-CH = tuple(tuple(TT[g * 3 + gco][gc] for g in range(3)) for gco in range(3) for gc in range(3))  # CH[gco*3+gc][g]
+
+
 _BLOCK = {}
 
 
@@ -98,11 +104,100 @@ def lname(l):
 
 
 # ---------------------------------------------------------------------- sampler (module level, testable)
-STATS = {"views": 0, "cold": 0, "repair_sweeps": 0, "fallback": 0, "worlds": 0}
+STATS = {"views": 0, "cold": 0, "warm": 0, "ac_fail": 0, "repair_sweeps": 0, "fallback": 0, "worlds": 0,
+         "pool_retries": 0}
+BURN, COLD_BURN, REPAIR = 3, 30, 90
+CH = tuple(tuple(TT[g * 3 + gco][gc] for g in range(3)) for gco in range(3) for gc in range(3))  # CH[gco*3+gc][g]
 
 
-def sweep(G, E, P, C, nodes, rng, L):
+def _relaxed(eps):
+    tte = tuple(tuple(x if x > 0 else eps for x in row) for row in TT)
+    che = tuple(tuple(tte[g * 3 + gco][gc] for g in range(3)) for gco in range(3) for gc in range(3))
+    return tte, che, eps
+
+
+# Gibbs models. MIX_M: the exact model (zeros kept; a tiny eps only guards against division by zero, and
+# such moves are never recorded: worlds are checked for validity). REPAIR_M: zeros relaxed to 1e-3, used
+# only locally to repair a state that new evidence made invalid.
+MIX_M = _relaxed(1e-12)
+REPAIR_M = _relaxed(1e-3)
+MILD_M = _relaxed(1e-5)
+
+
+def _support_table():
+    """SUP[a*64 + b*8 + c] = (a', b', c'): the genotype sets of seed parent, pollen parent and child
+    (bitmasks) reduced to values that take part in some Mendel-possible triple."""
+    out = []
+    for a in range(8):
+        for b in range(8):
+            for c in range(8):
+                na = nb = nc = 0
+                for ga in range(3):
+                    if not (a >> ga) & 1:
+                        continue
+                    for gb in range(3):
+                        if not (b >> gb) & 1:
+                            continue
+                        for gc in range(3):
+                            if (c >> gc) & 1 and TT[ga * 3 + gb][gc] > 0:
+                                na |= 1 << ga
+                                nb |= 1 << gb
+                                nc |= 1 << gc
+                out.append((na, nb, nc))
+    return tuple(out)
+
+
+SUP = _support_table()
+
+
+def arc_consistent(P, E, n, L):
+    """Per locus, the evidence masks reduced by arc consistency over (seed, pollen, child) triples (to a
+    fixpoint): a value is dropped when no Mendel-possible triple of allowed values uses it. Exact on
+    loop-free pedigrees; on loopy ones a superset of the feasible values (used only to guide the start)."""
+    out = []
+    trip = [(i, P[i][0], P[i][1]) for i in range(n) if P[i] is not None]
+    for l in range(L):
+        A = list(E[l])
+        changed = True
+        while changed:
+            changed = False
+            for i, a, b in trip:
+                na, nb, nc = SUP[A[a] * 64 + A[b] * 8 + A[i]]
+                if na != A[a] or nb != A[b] or nc != A[i]:
+                    A[a], A[b], A[i] = na, nb, nc
+                    changed = True
+        out.append(A)
+    return out
+
+
+def forward_fill(G, AC, P, rng, L, n, keep=False):
+    """Draw genotypes in birth order from Mendel (prior for founders) restricted to the arc-consistent
+    sets; with keep, values already present and still possible are kept (warm start, new plants)."""
+    for l in range(L):
+        Gl, Al = G[l], AC[l]
+        for i in range(n):
+            par = P[i]
+            pr = F if par is None else TT[Gl[par[0]] * 3 + Gl[par[1]]]
+            g = Gl[i]
+            if keep and g >= 0 and pr[g] > 0 and (Al[i] >> g) & 1:
+                continue
+            a = Al[i]
+            w0 = pr[0] if a & 1 else 0.0
+            w1 = pr[1] if a & 2 else 0.0
+            w2 = pr[2] if a & 4 else 0.0
+            t = w0 + w1 + w2
+            if t <= 0:                                   # dead end (loop): prior, repaired later
+                w0, w1, w2 = pr
+                t = 1.0
+            r = rng.random() * t
+            Gl[i] = 0 if r < w0 else (1 if r < w0 + w1 else 2)
+
+
+def sweep(G, E, P, C, nodes, rng, L, model=MIX_M):
+    """One Gibbs pass over `nodes` at every locus (exact conditionals given parents, children and their
+    co-parents, and the node's own evidence)."""
     rnd = rng.random
+    TTE, CHE, eps = model
     for l in range(L):
         Gl, El = G[l], E[l]
         for i in nodes:
@@ -110,57 +205,42 @@ def sweep(G, E, P, C, nodes, rng, L):
             if par is None:
                 w0, w1, w2 = F
             else:
-                w0, w1, w2 = TT[Gl[par[0]] * 3 + Gl[par[1]]]
+                w0, w1, w2 = TTE[Gl[par[0]] * 3 + Gl[par[1]]]
             for c, co in C[i]:
-                a = CH[Gl[co] * 3 + Gl[c]]
+                a = CHE[Gl[co] * 3 + Gl[c]]
                 w0 *= a[0]
                 w1 *= a[1]
                 w2 *= a[2]
             e = El[i]
             if e != 7:
                 if not e & 1:
-                    w0 *= EPS
+                    w0 *= eps
                 if not e & 2:
-                    w1 *= EPS
+                    w1 *= eps
                 if not e & 4:
-                    w2 *= EPS
+                    w2 *= eps
             r = rnd() * (w0 + w1 + w2)
             Gl[i] = 0 if r < w0 else (1 if r < w0 + w1 else 2)
 
 
-def violations(G, E, nodes, L):
+def violations(G, E, nodes, L, P):
+    """Nodes whose genotype breaks their evidence or is impossible given their parents."""
     bad = []
     for l in range(L):
         Gl, El = G[l], E[l]
         for i in nodes:
-            if not (El[i] >> Gl[i]) & 1:
+            g = Gl[i]
+            if not (El[i] >> g) & 1:
+                bad.append(i)
+            elif P[i] is not None and TT[Gl[P[i][0]] * 3 + Gl[P[i][1]]][g] == 0.0:
                 bad.append(i)
     return bad
-
-
-def forward_fill(G, E, P, rng, L, n):
-    """Make G Mendelian-valid in birth order: keep valid values, redraw invalid or missing ones from
-    the prior given the parents (and the plant's own evidence when possible)."""
-    for l in range(L):
-        Gl, El = G[l], E[l]
-        for i in range(n):
-            par = P[i]
-            pr = F if par is None else TT[Gl[par[0]] * 3 + Gl[par[1]]]
-            g = Gl[i]
-            if g >= 0 and pr[g] > 0:
-                continue
-            e = El[i]
-            w = [pr[k] if (e >> k) & 1 else 0.0 for k in range(3)]
-            if sum(w) <= 0:
-                w = list(pr)
-            r = rng.random() * sum(w)
-            Gl[i] = 0 if r < w[0] else (1 if r < w[0] + w[1] else 2)
 
 
 class View:
     """What a player holds under a memory condition, plus the sampler's chain for this decision."""
 
-    __slots__ = ("mask", "cons", "key", "nodes", "idx", "P", "C", "E", "living", "recent", "full",
+    __slots__ = ("mask", "cons", "key", "nodes", "idx", "P", "C", "E", "living", "full", "born",
                  "pool", "k", "L", "opp_tests")
 
     def __init__(self):
@@ -324,7 +404,8 @@ class SeedlineState(LongState):
         ext = ", ".join(f"{lname(l)} {self._pheno(v, l)}" for l in range(ne))
         deb = ", ".join(f"{lname(ne + d)} {self._pheno(v, ne + d)}" for d in sorted((d1, d2)))
         if s == 0:
-            return f"Setup: founder #{v} to {where}: {ext}; debut {deb}."
+            tag = f"S{self.season}: new" if self.season else "Setup:"
+            return f"{tag} founder #{v} to {where}: {ext}; debut {deb}."
         return f"S{self.season}: seedling #{v} of #{s} x #{q} to {where}: {ext}; debut {deb}."
 
     # ------------------------------------------------------------ dynamics
@@ -452,6 +533,8 @@ class SeedlineState(LongState):
         for owner, s, q in todo:
             for _ in range(SEEDS):
                 cq += self._plant_tokens(s, q, owner)
+        for _ in range(max(0, MINEX - len(self.ex))):     # guard against extinction (see module doc)
+            cq += self._plant_tokens(0, 0, 2)
         self.cq = cq
         if not cq:
             self._begin_actions()
@@ -651,14 +734,15 @@ class SeedlineState(LongState):
         if not pe:
             return ""
         k = pe[0]
-        return {"cs": "Crossing: choose the seed parent.",
-                "cp": f"Crossing: seed parent #{pe[1]} chosen; choose the pollen parent.",
-                "tp": "Testing: choose the plant.",
-                "tl": f"Testing #{pe[1]}: choose the locus.",
-                "do": "Delivering: choose the order.",
-                "dp": "Delivering: choose the plant." if len(pe) < 2 else
-                      f"Delivering to order O{self.orders[pe[1]][0]}: choose the plant.",
-                "b": "Buying: choose the Exchange plant.", "c": "Culling: choose the plant."}[k]
+        if k == "cp":
+            return f"Crossing: seed parent #{pe[1]} chosen; choose the pollen parent."
+        if k == "tl":
+            return f"Testing #{pe[1]}: choose the locus."
+        if k == "dp":
+            return f"Delivering to order O{self.orders[pe[1]][0]}: choose the plant."
+        return {"cs": "Crossing: choose the seed parent.", "tp": "Testing: choose the plant.",
+                "do": "Delivering: choose the order.", "b": "Buying: choose the Exchange plant.",
+                "c": "Culling: choose the plant."}[k]
 
     def status_text(self, player):
         g = self.C
@@ -853,71 +937,105 @@ class SeedlineState(LongState):
         view.mask, view.key, view.nodes, view.idx = mask, key, nodes, idx
         view.P, view.C, view.E, view.L, view.full = P, C, E, L, full
         view.living = [idx[v] for v in liv]
-        s0 = self.season
-        rec = {i for i, v in enumerate(nodes) if pinfo[v][4] >= s0 - 5}
-        rec.update(view.living)
-        for i in list(rec):
-            if P[i]:
-                rec.update(P[i])
-        view.recent = sorted(rec)
+        view.born = [pinfo[v][4] for v in nodes]
         view.opp_tests = [(li, v, l, tag) for li, v, l, tag in self.priv[1 - p] if v in idx]
         STATS["views"] += 1
         return view
 
+    def _near(self, view, depth=2):
+        """Nodes within `depth` parent/child steps of a living plant, plus plants the opponent tested."""
+        P, C = view.P, view.C
+        seen = set(view.living)
+        fr = list(seen)
+        for _ in range(depth):
+            nx = []
+            for i in fr:
+                nb = list(P[i]) if P[i] else []
+                nb += [c for c, _ in C[i]]
+                for j in nb:
+                    if j not in seen:
+                        seen.add(j)
+                        nx.append(j)
+            fr = nx
+        seen.update(view.idx[v] for _, v, _, _ in view.opp_tests)
+        return sorted(seen)
+
+    def _cold_start(self, view, rng):
+        """A valid state drawn without the truth: forward fill guided by arc consistency, then local
+        repair; retried a few times; the true genotypes only as a counted last resort."""
+        nodes, n, L, P, C, E = view.nodes, len(view.nodes), view.L, view.P, view.C, view.E
+        AC = arc_consistent(P, E, n, L)
+        for _ in range(8):
+            G = [[-1] * n for _ in range(L)]
+            forward_fill(G, AC, P, rng, L, n)
+            if self._repair(G, view, rng):
+                return G
+            STATS["ac_fail"] += 1
+        STATS["fallback"] += 1
+        return [[self.geno[v][l] for v in nodes] for l in range(L)]
+
+    def _repair(self, G, view, rng):
+        """Sweeps on a relaxed model around broken nodes until nothing is broken: first the broken nodes'
+        parents, grandparents and children (zeros relaxed to 1e-3), then a region two steps wider with a
+        milder relaxation (1e-5), then exact sweeps of the region to clean up."""
+        n, L, P, C, E = len(view.nodes), view.L, view.P, view.C, view.E
+        allv = range(n)
+        bad = violations(G, E, allv, L, P)
+        tries = 0
+        while bad and tries < REPAIR:
+            tries += 1
+            STATS["repair_sweeps"] += 1
+            loc = set(bad)
+            for _ in range(2 if tries <= REPAIR // 3 else 4):
+                for i in list(loc):
+                    if P[i]:
+                        loc.update(P[i])
+                    loc.update(c for c, _ in C[i])
+            model = REPAIR_M if tries <= REPAIR // 3 else (MILD_M if tries <= 2 * REPAIR // 3 else MIX_M)
+            sweep(G, E, P, C, sorted(loc), rng, L, model)
+            bad = violations(G, E, allv, L, P)
+        return not bad
+
     def _build_pool(self, p, rng, view):
+        """NPOOL worlds from a Gibbs chain that persists per (player, memory mode) across decisions: warm
+        start from the previous decision's state (new plants drawn forward), repaired if new evidence broke
+        it, else a cold start (arc-consistent forward fill, never the truth except as a counted fallback);
+        BURN full sweeps (COLD_BURN after a cold start), then each world after a sweep of the plants near
+        the living ones (two full sweeps every NPOOL worlds overall) and a validity check."""
         nodes, n, L = view.nodes, len(view.nodes), view.L
         P, C, E = view.P, view.C, view.E
         cache = self._cache.get(view.key)
-        G = [[-1] * n for _ in range(L)]
-        cold = cache is None
-        if not cold:
+        G = None
+        if cache is not None:
+            G = [[-1] * n for _ in range(L)]
             for i, v in enumerate(nodes):
                 t = cache.get(v)
                 if t is not None:
                     for l in range(L):
                         G[l][i] = t[l]
-        forward_fill(G, E, P, rng, L, n)
-        allv = range(n)
+            AC = arc_consistent(P, E, n, L)
+            forward_fill(G, AC, P, rng, L, n, keep=True)
+            if self._repair(G, view, rng):
+                STATS["warm"] += 1
+            else:
+                G = None
+        cold = G is None
         if cold:
             STATS["cold"] += 1
-            for _ in range(4):
-                sweep(G, E, P, C, allv, rng, L)
-        else:
-            others = [i for i in range(n) if i not in set(view.recent)]
-            k = max(1, len(others) // 5)
-            part = view.recent + (rng.sample(others, k) if len(others) > k else others)
-            sweep(G, E, P, C, sorted(part), rng, L)
-        bad = violations(G, E, allv, L)
-        tries = 0
-        while bad and tries < 30:
-            tries += 1
-            STATS["repair_sweeps"] += 1
-            if tries <= 10:
-                loc = set(bad)
-                for i in bad:
-                    if P[i]:
-                        loc.update(P[i])
-                    loc.update(c for c, _ in C[i])
-                sweep(G, E, P, C, sorted(loc), rng, L)
-            else:
-                sweep(G, E, P, C, allv, rng, L)
-            bad = violations(G, E, allv, L)
-        if bad:                                         # never seen in tests; counted
-            STATS["fallback"] += 1
-            for i, v in enumerate(nodes):
-                for l in range(L):
-                    G[l][i] = self.geno[v][l]
+            G = self._cold_start(view, rng)
+        allv = range(n)
+        for _ in range(COLD_BURN if cold else BURN):
+            sweep(G, E, P, C, allv, rng, L)
         pool = []
-        liv = view.living
-        for _ in range(NPOOL):
-            for _r in range(5):
-                sweep(G, E, P, C, liv, rng, L)
-                if not violations(G, E, liv, L):
-                    break
-            else:
-                if pool:
-                    pool.append(pool[-1])
-                    continue
+        near = self._near(view)
+        last = None
+        for k in range(NPOOL):
+            sweep(G, E, P, C, allv if k in (0, NPOOL // 2) else near, rng, L)
+            if violations(G, E, allv, L, P):              # tiny-eps move taken (practically never)
+                STATS["pool_retries"] += 1
+                if not self._repair(G, view, rng):
+                    G = [row[:] for row in last] if last else self._cold_start(view, rng)
+            last = [row[:] for row in G]
             pool.append(self._snapshot(view, G))
         self._cache[view.key] = {v: tuple(G[l][i] for l in range(L)) for i, v in enumerate(nodes)}
         view.pool = pool
@@ -1038,7 +1156,7 @@ class SeedlineGame(SCGame):
     STATE_CLS = SeedlineState
     NUM_DISTINCT_ACTIONS = NACT
     MAX_CHANCE_OUTCOMES = 27
-    TOK_RATIO_G = 1.0
+    TOK_RATIO_G = 1.68        # Qwen2.5 tokens per chars/4 of the log (measured, load-1 search self-play)
 
     @classmethod
     def finish(cls):
@@ -1057,7 +1175,7 @@ def _level(lv, **kw):
 
 LEVELS = {
     0: _level(0, LOCI=5, EXT=2, SEASONS=8, BED=8, EXCH=5, FOUND=4, FOUND_EX=3),
-    1: _level(1, LOCI=8, EXT=3, SEASONS=32, BED=13, EXCH=8),
-    2: _level(2, LOCI=12, EXT=4, SEASONS=60, BED=14, EXCH=10),
-    3: _level(3, LOCI=16, EXT=5, SEASONS=120, BED=14, EXCH=10),
+    1: _level(1, LOCI=8, EXT=3, SEASONS=62, BED=13, EXCH=8),
+    2: _level(2, LOCI=12, EXT=4, SEASONS=150, BED=14, EXCH=10),
+    3: _level(3, LOCI=16, EXT=5, SEASONS=330, BED=14, EXCH=10),
 }
