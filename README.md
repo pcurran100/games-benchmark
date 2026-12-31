@@ -18,7 +18,7 @@ and creativity measured as beating the advice (`configs/v02_*.yaml`).
 
 ## Quick start
 
-Linux/macOS (OpenSpiel has no Windows wheels; on Windows use WSL or Docker). Python 3.10–3.12 recommended.
+Linux/macOS (OpenSpiel has no Windows wheels; on Windows use WSL or Docker). Python 3.10+.
 
 ```bash
 pip install -e ".[hf]"          # local open-weights models + KV-cache eviction (NVIDIA kvpress); GPU recommended

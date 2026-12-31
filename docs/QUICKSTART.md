@@ -18,8 +18,7 @@ pip install -e ".[api]"      # Claude / OpenAI-compatible APIs
 pip install -e ".[hf]"       # local open-weights models + KV-cache eviction (NVIDIA kvpress); GPU recommended
 scbench --help               # the `scbench` command is installed; `python -m scbench` also works
 ```
-Python 3.10–3.12 is recommended for `[hf]` (kvpress pins an old `fire` that breaks on 3.13+; on newer
-Pythons run `pip install "fire>=0.7"` afterwards).
+Python 3.10+ (kvpress pins an old `fire` that breaks on 3.13+; scbench patches around it).
 
 ## 2. Run the benchmark
 ```bash

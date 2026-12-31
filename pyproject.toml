@@ -19,8 +19,8 @@ dependencies = [
 # API models (Claude via the Anthropic SDK; OpenAI-compatible servers such as vLLM or Ollama)
 api = ["anthropic>=2.0", "openai>=1.0"]
 # Local open-weights models + KV-cache compression (NVIDIA kvpress). A GPU is recommended.
-# Note: kvpress pins fire<0.7, which fails on Python >= 3.13; use Python 3.10-3.12, or run
-# `pip install "fire>=0.7"` afterwards.
+# Note: kvpress pins fire<0.7, which imports `pipes` (removed in Python 3.13). scbench patches this at
+# import time, so any Python >= 3.10 works; `pip install "fire>=0.7"` afterwards also fixes it.
 hf = ["torch", "transformers", "accelerate", "kvpress"]
 dev = ["pytest"]
 

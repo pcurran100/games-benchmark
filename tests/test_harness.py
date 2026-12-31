@@ -154,3 +154,27 @@ def test_judge_uses_each_conditions_book_variant(tmp_path, monkeypatch):
     recs = {json.loads(l)["key"].split("|")[1]: json.loads(l) for l in open(J.judge_moves(str(tmp_path), {}, threads=1))}
     assert {k: r["book_variant"] for k, r in recs.items()} == {"a": "bad", "b": "default", "c": "default"}
     assert "BOOK-bad" in seen[0] and "BOOK-default" in seen[1]
+
+
+_ACTIVE = {"now": 0, "max": 0}
+
+
+def _slow_generate(context, question, max_new_tokens, **kw):
+    import json as _j
+    import time as _t
+    _ACTIVE["now"] += 1
+    _ACTIVE["max"] = max(_ACTIVE["max"], _ACTIVE["now"])
+    _t.sleep(0.02)
+    _ACTIVE["now"] -= 1
+    return _j.dumps({"book_moves": [], "follows_book": "no_rule", "rule": ""})
+
+
+def test_local_models_are_never_called_concurrently(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from scbench.llm.client import client_from_dict
+    c = client_from_dict({"provider": "python", "model": "x", "callable": "tests.test_harness:_slow_generate",
+                          "cache_dir": str(tmp_path / "c"), "ledger": str(tmp_path / "l.jsonl")})
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(lambda i: c.complete([{"role": "user", "content": f"q{i}"}]), range(16)))
+    import importlib
+    assert importlib.import_module("tests.test_harness")._ACTIVE["max"] == 1

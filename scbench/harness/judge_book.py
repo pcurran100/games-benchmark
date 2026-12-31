@@ -60,6 +60,8 @@ def judge_moves(exp_dir: str, llm_cfg: dict, variant: str = "default", threads: 
     if limit:
         todo = todo[:limit]
     client = client_from_dict(llm_cfg)
+    if client.cfg.provider in ("hf", "python"):
+        threads = 1                     # one local model on the GPU: no parallel requests
     books = {}
     # Judge each move against the book that condition actually read (book_variant), so weak or misleading
     # books are scored correctly. Conditions without a book are judged against `variant`.

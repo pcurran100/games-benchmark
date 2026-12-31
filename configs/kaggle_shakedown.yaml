@@ -1,0 +1,23 @@
+# Kaggle shakedown: Qwen2.5-7B-Instruct on 2x T4 (float16; T4 has no bfloat16). Pass criteria: configs/shakedown_open.yaml
+model: &model
+  provider: hf
+  model: Qwen/Qwen2.5-7B-Instruct
+  device: auto
+  dtype: float16
+  max_tokens: 300
+  cache_dir: data/llm_cache
+  ledger: data/spend_ledger.jsonl
+judge_llm: {<<: *model, max_tokens: 400}
+experiment:
+  name: kaggle_shakedown
+  games: [turning_point, lamplight_ledger, saros_seals]
+  opponents: ["gmcts:50"]
+  n_games: 8
+  seed: 0
+  processes: 1
+  baseline_condition: book_full
+  conditions:
+    - {label: random, agent: random}
+    - {label: no_book, agent: llm, llm: *model, book: false}
+    - {label: book_full, agent: llm, llm: *model, book: true}
+    - {label: kv_snapkv50, agent: llm, book: true, llm: {<<: *model, kv_press: {name: SnapKVPress, compression_ratio: 0.5}}}
