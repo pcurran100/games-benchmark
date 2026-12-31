@@ -1,6 +1,7 @@
 # membench: specification (draft v0, 15 Dec 2026)
 
-*Working name. Second benchmark next to scbench. Decision log: `docs/membench/DECISIONS.md`.
+*Since 31 Dec 2026: the memory track of v0.2 (see `docs/v0.2/PLAN.md`); targets 32k / 64k / 128k tokens of
+history. Originally planned as a second benchmark next to scbench. Decision log: `docs/membench/DECISIONS.md`.
 Code: `membench/`. Phase A (this document, the memory-dependence test, the game plan) is done;
 no membench games exist yet.*
 

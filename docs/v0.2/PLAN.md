@@ -1,6 +1,8 @@
 # v0.2 plan: what is missing, what was measured, what to do next
 
-*16 December 2026. Proposed by Claude; not yet approved by the project lead. Branch `worktree-v02`.*
+*16 December 2026. Proposed by Claude. Branch `worktree-v02`. Updated 31 December 2026 with the lead's
+decisions (see the end): membench is the memory track, targets 32k / 64k / 128k tokens, per-track scores plus
+one aggregate, repaired opponent as default.*
 
 ## Short answer
 
@@ -162,9 +164,30 @@ conclusions about memory methods should rest on the per-move measures.
 | 6 | Weak books; more exploitable opponents for learning | no GPU |
 | 7 | Freeze v0.2, then consider scaling | your decision |
 
-## Decisions for you
+## Decisions (31 December 2026)
 
-1. Do you accept three tracks with separate scores, instead of one combined score?
-2. Should the default opponent change? It makes new results not comparable with any v0.1 ones; none exist yet
-   for real models, so now is the cheapest time.
-3. Is memory of a long game part of v0.2, or a separate benchmark as first planned?
+1. **Scores:** one score per track, normalised between random (0) and the search reference (1), plus an
+   aggregate: the unweighted mean of the tracks with a bootstrap CI, always shown with the per-track scores.
+   Memory methods are reported relative to full context at a stated compression level. Accepted for now.
+2. **Default opponent:** the repaired search `gmcts:50:w8:t0.08`. The likely final form is an opponent ladder
+   with stronger (possibly trained) opponents at the top. The ladder, filters and creativity reference are
+   re-run with it.
+3. **Long-game memory is part of v0.2** as its memory track (the membench work: `membench/`,
+   `docs/membench/`). Targets: **32k / 64k / 128k tokens of real history**, relevant and hard to summarise,
+   no filler. Glacier March (up to 13.8k) is a first step, not the target; this replaces the 16k target above.
+
+## Not covered yet (integrate later)
+
+Recorded on 31 December 2026; v0.2 stays focused, these come back later.
+
+- **Weak books** (vague but true advice); only misleading books exist.
+- **Learning rate beyond two games:** opponents with findable weaknesses in more games; games that get
+  harder over time; escalating opponents across a match.
+- **KV eviction that accumulates over a game:** the streaming conversation protocol (needs a GPU).
+- **Interaction of memory methods with creativity and learning:** one shared set of memory methods run on
+  all three tracks, so trade-offs between tracks can be seen.
+- **Early strategy paying off later** (multi-step plans): only the cost of bad early play is measured.
+- **Progressive revelation** (as a design axis) and **forced-reveal games** (may need a solved or trained
+  reference player).
+- **ideabench** (research-idea search over Kaggle corpora, branch `worktree-ideabench-design`).
+- **Trained opponents** at the top of the ladder.
