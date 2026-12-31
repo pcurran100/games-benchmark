@@ -1,0 +1,6 @@
+{"game": "heartnote", "check": "ref_vs_random", "score": 1.0, "n": 8, "ci95": [0.6755843804891231, 1.0], "mean_decisions": 83.625, "seconds": 43.5}
+{"game": "heartnote", "check": "greedy_vs_ref", "score": 0.125, "n": 16, "ci95": [0.034976749337057134, 0.3602333143674828], "mean_decisions": 83.8125, "seconds": 84.8}
+{"game": "heartnote", "check": "random_vs_ref", "score": 0.0, "n": 6, "ci95": [0.0, 0.3903430336530645], "mean_decisions": 83.66666666666667, "seconds": 31.7}
+{"game": "heartnote", "check": "seat0_selfplay_gmcts50", "score": 0.26666666666666666, "n": 30, "ci95": [0.14182495553910618, 0.4444830204431169], "mean_decisions": 83.6, "seconds": 315.1}
+{"game": "heartnote", "check": "cheat_vs_honest_100", "score": 0.6666666666666666, "n": 12, "ci95": [0.3906175873976139, 0.8618821601026385], "mean_decisions": 82.33333333333333, "seconds": 231.9}
+{"game": "heartnote", "check": "seat0_selfplay_gmcts50_after_komi", "score": 0.5, "n": 30, "ci95": [0.33153851227173764, 0.6684614877282624], "seconds": 312}

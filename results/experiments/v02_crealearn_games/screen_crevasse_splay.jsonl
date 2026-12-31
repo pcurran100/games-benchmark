@@ -1,0 +1,6 @@
+{"game": "crevasse_splay", "check": "ref_vs_random", "score": 1.0, "n": 8, "ci95": [0.6755843804891231, 1.0], "mean_decisions": 68.75, "seconds": 61.8}
+{"game": "crevasse_splay", "check": "greedy_vs_ref", "score": 0.0, "n": 16, "ci95": [0.0, 0.19361341827271994], "mean_decisions": 73.125, "seconds": 138.5}
+{"game": "crevasse_splay", "check": "random_vs_ref", "score": 0.0, "n": 6, "ci95": [0.0, 0.3903430336530645], "mean_decisions": 69.33333333333333, "seconds": 55.9}
+{"game": "crevasse_splay", "check": "seat0_selfplay_gmcts50", "score": 0.3333333333333333, "n": 30, "ci95": [0.19230295526846194, 0.5122027418616973], "mean_decisions": 71.46666666666667, "seconds": 472.6}
+{"game": "crevasse_splay", "check": "cheat_vs_honest_100", "score": 0.5, "n": 12, "ci95": [0.2537781703934222, 0.7462218296065778], "mean_decisions": 73.25, "seconds": 301.2}
+{"game": "crevasse_splay", "check": "seat0_selfplay_gmcts50_after_komi", "score": 0.5666666666666667, "n": 30, "ci95": [0.3919700954540873, 0.7262276256938489], "seconds": 309}
