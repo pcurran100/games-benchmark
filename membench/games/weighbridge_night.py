@@ -6,8 +6,16 @@ must track them through a long sequence of junctions and crier rumours until the
 Rules as in the design, with these choices:
   * **Revision (judge, batch 4; the design's one documented revision):** one crier statement per action
     (kind by chance: seal comparison or weight comparison, 50/50, on two distinct random lanes), and a
-    longer street at load 1 (D = 20 rows), so the slip-to-exit delay of a row that crosses the whole
-    street is >= 20k Qwen tokens.
+    longer street at load 1 so the slip-to-exit delay of a row that crosses the whole street is >= 20k
+    Qwen tokens. The judge's "about 20 rows" gives only ~17.6k (D = 20, measured); D = 24 gives a median
+    of 20.9k for rows that cross the whole street (38% of all rows >= 20k; the first D rows start part
+    way up the street and the street empties at the end), at the 32k-token target.
+
+    load   D   E   decisions   history (exact Qwen2.5, greedy self-play)   full-street slip-to-exit
+      0    7  18     ~106        ~6.2k                                       ~2.7k
+      1   24  40     ~695        ~31.2k                                      ~20.9k (median)
+      2   30  63    ~1,480       ~63.9k                                      ~36.5k
+      3   40  94    ~3,016       ~127.1k                                     ~66.6k
   * **Porter on duty (interpretation):** the design says "for each occupied position, from 1 upward, the
     porter on duty takes one action on that row. Porters alternate, starting with the first porter", with
     the first porter alternating by night. Read literally (alternate per position, first porter flips
@@ -67,7 +75,7 @@ LANTERN = 24
 LANE0 = 25
 ACTS = list(range(25))
 LANES = list(range(25, 34))
-ROW_NOTE_COST = 45.0      # Qwen2.5 tokens of a compact exact per-row note (aids line), measured
+ROW_NOTE_COST = 57.0      # Qwen2.5 tokens of a compact per-row note (aids line), measured: median 56-59
 STATS = {"drops": 0, "reject_rows": 0, "exact_rows": 0, "uniform_rows": 0}
 
 
@@ -216,7 +224,7 @@ class WeighbridgeState(LongState):
     _DICT = ("arr", "wt", "init", "rmar", "jl", "hpos")
     _DICT2 = ("sl", "rv")
     _LOGS2 = ("nstart",)
-    TOK_RATIO = 1.55
+    TOK_RATIO = 1.75
 
     def clone(self):
         new = LongState.clone(self)
@@ -724,7 +732,7 @@ def _level(lv, **kw):
 
 LEVELS = {
     0: _level(0, D=7, E=18),
-    1: _level(1, D=22, E=42),
-    2: _level(2, D=30, E=61),
-    3: _level(3, D=40, E=89),
+    1: _level(1, D=24, E=40),
+    2: _level(2, D=30, E=63),
+    3: _level(3, D=40, E=94),
 }
