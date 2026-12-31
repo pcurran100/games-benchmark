@@ -23,6 +23,15 @@ vault lots + bounties, Player 1 adds 0.5.
 Revision (judge, batch 4; the design's one documented revision): purse 12 -> 18 per era (carry <= 3
 kept), lots per era cut by 20% (50/60/70/80 -> 40/48/56/64), registry past-lot share 2/3 -> 0.8.
 
+Load (same rules; more eras = longer year range, more families/cities, bigger archive and vaults):
+    load  eras  lots   families/cities  history (exact Qwen2.5 tokens, greedy self-play)  decisions
+      0     2     72        12 / 4        ~6k                                               ~100
+      1     6    336        20 / 6        ~33.5k                                            ~440
+      2    11    656        32 / 9        ~68k                                              ~830
+      3    19   1168        56 / 15       ~127k                                             ~1,380
+The design's table (4 / 7 / 13 eras) used chars/4; Qwen2.5 counts this log at ~1.8 x chars/4, and the
+cut lots per era of the revision were compensated by more eras at load 1 and fewer at loads 2-3.
+
 Interpretation choices (documented):
   * The registry names only archived lots whose verdict is not yet public (struck lots and lots it has
     already named are excluded), so every announcement is informative.
@@ -99,6 +108,17 @@ FAMILIES = ("Abel", "Aske", "Bard", "Bell", "Brey", "Cade", "Carr", "Cole", "Dal
             "Thorn", "Tull", "Vane", "Varga", "Wade", "Wren", "Yeo", "Zane")
 CITIES = ("Lyon", "Pisa", "Gent", "Bern", "Riga", "Oslo", "Ulm", "Bonn", "Metz", "Graz", "Turin", "Delft",
           "Siena", "Cadiz", "Porto")
+
+
+_UNI = {}
+
+
+def _uniform(n):
+    """Cached uniform outcome list over range(n) (rollouts visit ~20 chance nodes per lot)."""
+    u = _UNI.get(n)
+    if u is None:
+        u = _UNI[n] = [(i, 1.0 / n) for i in range(n)]
+    return u
 
 
 def chain_cost(n):
@@ -360,7 +380,7 @@ class SpuriousState(LongState):
             w = (1.0 - ws) / g.ERAS
             return [(0, ws)] + [(b, w) for b in range(1, g.ERAS + 1)]
         if kind == "to" or kind == "so":
-            return [(o, 1.0 / 6) for o in range(6)]
+            return _uniform(6)
         if kind == "dg":
             cnt = {}
             for f in range(g.NF):
@@ -375,12 +395,11 @@ class SpuriousState(LongState):
             return [(0, PAST_SHARE), (1, 1.0 - PAST_SHARE)] if self._n_elig() else [(1, 1.0)]
         n, gs = k[2], k[3]
         if n <= 30:
-            return [(i, 1.0 / n) for i in range(n)]
+            return _uniform(n)
         if self.hi < 0:
             ng = (n + gs - 1) // gs
             return [(i, min(gs, n - i * gs) / n) for i in range(ng)]
-        size = min(gs, n - self.hi * gs)
-        return [(i, 1.0 / size) for i in range(size)]
+        return _uniform(min(gs, n - self.hi * gs))
 
     def _visible(self, actor, action):
         if actor != CHANCE:
@@ -1259,9 +1278,9 @@ def _level(lv, **kw):
                 {"SHORT_NAME": f"spurious_hands_{lv}", "LONG_NAME": f"Spurious Hands (load {lv})", **kw}).finish()
 
 
-LEVELS = {
-    0: _level(0, ERAS=2, NE=(36, 36), NF=12, NC=4),
-    1: _level(1, ERAS=6, NE=(40, 48, 56) + (64,) * 3, NF=20, NC=6),
-    2: _level(2, ERAS=12, NE=(40, 48, 56) + (64,) * 9, NF=32, NC=9),
-    3: _level(3, ERAS=22, NE=(40, 48, 56) + (64,) * 19, NF=56, NC=15),
+LEVELS = {     # lengths: exact Qwen2.5 tokens of each player's log at the end, greedy self-play (seed 0)
+    0: _level(0, ERAS=2, NE=(36, 36), NF=12, NC=4, TOK_RATIO_G=1.67),                       # ~6k, ~100 decisions
+    1: _level(1, ERAS=6, NE=(40, 48, 56) + (64,) * 3, NF=20, NC=6, TOK_RATIO_G=1.78),        # ~33k, ~420
+    2: _level(2, ERAS=11, NE=(40, 48, 56) + (64,) * 8, NF=32, NC=9, TOK_RATIO_G=1.82),       # ~68k, ~800
+    3: _level(3, ERAS=19, NE=(40, 48, 56) + (64,) * 16, NF=56, NC=15, TOK_RATIO_G=1.86),     # ~128k, ~1,400
 }
