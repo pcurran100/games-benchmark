@@ -99,8 +99,8 @@ Glacier March), race with hazards, asymmetric roles, packing, contracts.
 
 | item | batch 4 (measured or estimated) |
 |---|---|
-| 30 designer sessions (≤ 6 at once) | see log: about COST_DESIGN and ~WALL_DESIGN wall time |
-| 1 judge session | see log |
+| 30 designer sessions (≤ 6 at once) | measured: ~8 min and ~$0.9 (list-price equivalent, logged-in Claude Code) per session; 32 sessions incl. a pilot and one accidental duplicate = $29.7, ~50 min wall time |
+| 1 judge session | measured: $2.2, ~6 min (all 30 designs inline, ~120k tokens) |
 | Implementation | ~1 implementer session per game (batch 3: about 1–2 hours each, run 3–6 in parallel) |
 | Filters, short games (v0.1) | ~15 games in about a day on 6–9 processes |
 | Filters, memory games | **unmeasured; the main cost**. At 300–500 decisions per load-1 game, each match is roughly 5–10× a v0.1 match, and (g)/(h) use the MCMC sampler. Estimate ~1–2 CPU-days per game with early stopping; measure on the first two games before committing to more |
@@ -119,3 +119,16 @@ Designer and judge sessions run through the logged-in Claude Code (no API key, n
   games need roughly 200–300 designs and 110–170 implementations; the filters would need server compute. This programme
   produces the numbers that decision needs (real memory-track pass rate and CPU cost per game) after the first 6–8
   batch-4 implementations.
+
+## 8. Batch 4 result and next steps
+
+30 designs (24 memory, 4 creativity, 2 learning); judge: `designs/judged/judge_report_batch4.md`.
+- **Memory:** no design accepted as is; 14 REVISE, 10 REJECT (mostly: the useful memory is a small current-state
+  table). Recommended first (one per core loop, each with the judge's named revision): Spurious Hands, Leat Assize,
+  Seedline, Turncoat Annals, Hagmoss, Harbour Cant, Weighbridge Night; alternate Chartwire. Four of the seven need a
+  better reference player in part.
+- **Creativity:** Catchnet, Night Dial (and Heartnote) accepted. **Learning:** Fogbar Pilots accepted.
+- **Next:** apply the judge's revision to each chosen memory design (one revision session each, or by the implementer),
+  implement 2 first (suggested: Spurious Hands and Seedline, no reference-player flag) to measure filter cost and the
+  real pass rate, then the rest; batch 5 = forced-reveal games plus the open families, with the prompt changes listed
+  in the log.
