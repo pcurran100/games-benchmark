@@ -57,7 +57,10 @@ novelty: &novelty
                  slag_ledger: 17.3, monsoon_forwards: 13.4, shelfmark: 10.2, brimful: 14.2, lanternwalk: 5.8,
                  # membench long games: the size of a typical good/bad move sequence, not the full-game spread.
                  # With 7-14 points the search priors were nearly flat and greedy beat gmcts:60 (16 Dec 2026).
-                 glacier_march_1: 3, glacier_march_2: 3, glacier_march_3: 3, glacier_march_4: 3}
+                 glacier_march_1: 3, glacier_march_2: 3, glacier_march_3: 3, glacier_march_4: 3,
+                 # v0.2 long games (used with :rel, i.e. the margin change since the root)
+                 firn_long_1: 3, firn_long_2: 3, firn_long_3: 3,
+                 waggle_long_1: 8, waggle_long_2: 8, waggle_long_3: 8}
 
 ladder:
   levels: [random, "gmcts:10", "gmcts:50", "gmcts:200", "gmcts:1000"]
