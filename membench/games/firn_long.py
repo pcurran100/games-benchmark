@@ -61,6 +61,7 @@ class FirnLongState(LongState):
         self.MASK = (1 << G.NP) - 1
         self.rnd = -1
         self.hol = 0                          # bit x*NP + k: pair k of section x is Hollow
+        self.pubk = 0                         # grades shown to both players (ropes)
         self.know = [0, 0]
         self.seen = [Log(), Log()]            # (log index, fact id)
         self.priv = [Log(), Log()]            # private lines: (li, hist idx tuple, kind, data)
@@ -248,6 +249,7 @@ class FirnLongState(LongState):
         if fid >= 0:
             self._learn(0, fid)
             self._learn(1, fid)
+            self.pubk |= 1 << fid
         if fid >= 0 and (self.hol >> fid) & 1:
             m = G.mirror[a]
             self._take(a, 2)
@@ -469,8 +471,14 @@ class FirnLongState(LongState):
         NP = self.NP
         return [(li, fid, FACT_COST, fid // NP) for li, fid in self.seen[p]]
 
-    def time_of(self, p, li):
-        return max(0, bisect.bisect_right(self.rstart[p].tolist(), li) - 1)
+    def fact_cost(self, fid):
+        return FACT_COST
+
+    def known_all(self, p):
+        return self.know[p]
+
+    def starts(self, p):
+        return self.rstart[p].tolist()
 
     def next_use(self, item, t):
         return t + (item - t) % self.C.SECTIONS
@@ -533,28 +541,44 @@ class FirnLongState(LongState):
         return self.memory_view(p, None if k is None else ("k", k))
 
     # ------------------------------------------------------------ determinization
-    def world(self, player, rng, known):
-        g = self.C
-        NP, S = self.NP, g.SECTIONS
-        w = self.clone()
-        hsub = {}
-        hol = 0
-        for x in range(S):
+    def _prepare(self, known):
+        """Per section: (base, known Hollow pairs, unknown pairs, Hollow pairs still to place)."""
+        c = self.__dict__.get("_prep")
+        if c is not None and c[0] == known:
+            return c[1]
+        NP, H = self.NP, self.C.HOLLOW
+        out = []
+        for x in range(self.C.SECTIONS):
             base = x * NP
             kb = (known >> base) & self.MASK
             hb = (self.hol >> base) & self.MASK
             fixed = [k for k in range(NP) if (kb & hb) >> k & 1]
             free = [k for k in range(NP) if not (kb >> k) & 1]
-            new = fixed + rng.sample(free, g.HOLLOW - len(fixed))
+            out.append((base, fixed, free, H - len(fixed)))
+        self.__dict__["_prep"] = (known, out)
+        return out
+
+    def world(self, player, rng, known):
+        """A world consistent with the current position and the grades in `known`. The opponent's
+        surveys are redrawn and its private observations rewritten (texts re-rendered lazily); its
+        fact list `seen` is left as it was (nothing in a search reads it; `know` is updated)."""
+        NP, S = self.NP, self.C.SECTIONS
+        w = self.clone()
+        hsub = {}
+        hol = 0
+        hpos = self.hpos
+        for x, (base, fixed, free, need) in enumerate(self._prepare(known)):
+            new = fixed + rng.sample(free, need)
             rng.shuffle(new)
-            h0 = self.hpos[x]
+            h0 = hpos[x]
             for i, k in enumerate(new):
                 hsub[h0 + i] = k
                 hol |= 1 << (base + k)
         w.hol = hol
         w._refresh_grades()
         o = 1 - player
-        pv, newd, newf = [], {}, {}
+        pv, newd = [], {}
+        kn = self.pubk
         for li, hidx, kind, data in self.priv[o]:
             if kind == "s":
                 label, x, pairs, rx = data
@@ -565,25 +589,15 @@ class FirnLongState(LongState):
                 for hh, k in zip(hidx[1:], pairs):
                     hsub[hh] = k
                 newd[li] = w._survey_data(label, x, pairs)
-                newf[li] = [x * NP + k for k in pairs]
+                for k in pairs:
+                    kn |= 1 << (x * NP + k)
                 pv.append((li, hidx, kind, (label, x, pairs, rx)))
             else:
                 tag, e, fid = data
                 newd[li] = w._probe_data(tag, e, fid)
+                kn |= 1 << fid
                 pv.append((li, hidx, kind, data))
         w.priv[o] = Log(tuple(pv))
-        seen, done = [], set()
-        for li, fid in self.seen[o]:
-            if li in newf:
-                if li not in done:
-                    done.add(li)
-                    seen += [(li, f) for f in newf[li]]
-            else:
-                seen.append((li, fid))
-        w.seen[o] = Log(tuple(seen))
-        kn = 0
-        for _, f in seen:
-            kn |= 1 << f
         w.know[o] = kn
         w._rewrite_private(o, [(li, newd.get(li, d)) for li, d in self._pd[o]], hsub)
         return w

@@ -23,6 +23,35 @@ from membench.forgetful import FMCTSAgent
 from membench.games.longbase import parse_mode
 
 
+def enable_fast_rollouts():
+    """Rollouts and one-ply evaluations of long-game states run on log-free clones
+    (LongState.nolog_clone). Decisions are unchanged (nothing in a rollout reads the logs); only the
+    cost of copying long logs goes away. Applies to every guided search player in the process."""
+    from scbench import agents as A
+    if getattr(A.GuidedEvaluator, "_long_fast", False):
+        return
+    ev, op = A.GuidedEvaluator.evaluate, A.GuidedEvaluator._one_ply
+
+    def evaluate(self, state):
+        nc = getattr(state, "nolog_clone", None)
+        return ev(self, nc() if nc is not None and not state._nolog else state)
+
+    def one_ply(self, state, legal):
+        nc = getattr(state, "nolog_clone", None)
+        return op(self, nc() if nc is not None and not state._nolog else state, legal)
+
+    A.GuidedEvaluator.evaluate = evaluate
+    A.GuidedEvaluator._one_ply = one_ply
+    A.GuidedEvaluator._long_fast = True
+
+
+def _size(view):
+    """Number of facts in a memory view (a bitmask, or an object with .mask and .cons)."""
+    if isinstance(view, int):
+        return view.bit_count()
+    return view.mask.bit_count() + len(view.cons)
+
+
 class ViewSampler:
     def __init__(self, mode, rng):
         self.mode, self.rng = mode, rng
@@ -34,9 +63,8 @@ class ViewSampler:
         self.s, self.p = state, player
         self.known = state.memory_view(player, self.mode)
         self.stats["moves"] += 1
-        self.stats["known_facts"] += bin(self.known).count("1") if isinstance(self.known, int) else len(self.known)
-        full = state.memory_view(player, None)
-        self.stats["full_facts"] += bin(full).count("1") if isinstance(full, int) else len(full)
+        self.stats["known_facts"] += _size(self.known)
+        self.stats["full_facts"] += len(getattr(state, "seen", [[], []])[player])
         self.stats["seconds"] += time.time() - t0
 
     def sample(self):

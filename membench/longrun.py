@@ -58,6 +58,8 @@ class _Timed:
 def _worker(job):
     game_name, specs, seed, agent_seed = job
     from membench.agents import make_agent
+    from membench.longmem import enable_fast_rollouts
+    enable_fast_rollouts()                      # same decisions, log-free rollout states
     game = load_game(game_name)
     agents = [_Timed(make_agent(specs[i], game, seed=agent_seed * 2 + 1 + i)) for i in (0, 1)]
     # errors[seat][kind][bin] = [opportunities, errors, chance level (share of such moves among legal)]

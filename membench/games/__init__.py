@@ -8,9 +8,10 @@ import pyspiel
 
 from membench.games.firn_long import LEVELS as _FL
 from membench.games.glacier_march import LEVELS as _GM
+from membench.games.waggle_long import LEVELS as _WL
 
 GAMES = {g.SHORT_NAME: g for g in _GM.values()}
-LONG_GAMES = {g.SHORT_NAME: g for g in _FL.values()}
+LONG_GAMES = {g.SHORT_NAME: g for g in list(_FL.values()) + list(_WL.values())}
 
 for _g in list(GAMES.values()) + list(LONG_GAMES.values()):
     try:

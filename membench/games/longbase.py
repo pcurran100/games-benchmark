@@ -90,6 +90,30 @@ class Log:
         return f"Log(n={len(self)})"
 
 
+class _Sink:
+    """Stand-in for every log of a rollout state (see LongState.nolog_clone): appends vanish."""
+
+    __slots__ = ()
+
+    def append(self, x):
+        pass
+
+    def copy(self):
+        return self
+
+    def __len__(self):
+        return 0
+
+    def __iter__(self):
+        return iter(())
+
+    def tolist(self):
+        return []
+
+
+SINK = _Sink()
+
+
 def parse_mode(s: str):
     """'all' -> None; 'k0' -> ('k', 0); 'r8000' -> ('r', 8000); 's1000' -> ('s', 1000)."""
     if s in ("all", "kall"):
@@ -115,6 +139,7 @@ class LongState(SCState):
     _LOGS: tuple = ()      # append-only Log fields
     _LOGS2: tuple = ()     # pairs of append-only Log fields (one per player)
     TOK_RATIO = 1.0        # Qwen2.5 tokens per chars/4 of this game's log (measured per game)
+    _nolog = False
 
     def __init__(self, game):
         pyspiel.State.__init__(self, game)
@@ -133,6 +158,15 @@ class LongState(SCState):
         pyspiel.State.__init__(new, self.get_game())
         nd = new.__dict__
         nd.update(self.__dict__)
+        if self._nolog:                      # rollout state: logs are sinks, nothing to copy
+            for k in self._MUT:
+                nd[k] = nd[k][:]
+            for k in self._NEST:
+                a, b = nd[k]
+                nd[k] = [a[:], b[:]]
+            for k in self._DICT:
+                nd[k] = dict(nd[k])
+            return new
         nd["_obs"] = [self._obs[0].copy(), self._obs[1].copy()]
         nd["_pd"] = [self._pd[0].copy(), self._pd[1].copy()]
         nd["_hist"] = self._hist.copy()
@@ -153,8 +187,25 @@ class LongState(SCState):
             nd[k] = [a.copy(), b.copy()]
         return new
 
+    def nolog_clone(self):
+        """A clone that keeps no logs, for search rollouts and one-ply evaluations: dynamics, legal
+        moves, returns and heuristic are unchanged (none of them reads the logs), only faster. Its
+        logs, history and fact lists are sinks; do not use it for keys, status texts or worlds."""
+        c = self.clone()
+        c._nolog = True
+        c._obs = [SINK, SINK]
+        c._pd = [SINK, SINK]
+        c._hist = SINK
+        for k in self._LOGS:
+            setattr(c, k, SINK)
+        for k in self._LOGS2:
+            setattr(c, k, [SINK, SINK])
+        return c
+
     # ------------------------------------------------------------ logging
     def emit(self, viewer: Optional[int], text: str, pdata=None):
+        if self._nolog:
+            return
         for v in ((0, 1) if viewer is None else (viewer,)):
             o = self._obs[v]
             if pdata is None:
@@ -232,8 +283,26 @@ class LongState(SCState):
         sooner. Public information only."""
         raise NotImplementedError
 
-    def time_of(self, p: int, li: int) -> int:
+    def starts(self, p: int):
+        """Log indices (player p's log) where each schedule step (round / season) began."""
         raise NotImplementedError
+
+    def time_of(self, p: int, li: int) -> int:
+        import bisect
+        return max(0, bisect.bisect_right(self.starts(p), li) - 1)
+
+    def _clock(self, p: int):
+        """Maps increasing log indices to schedule steps in O(1) amortised (facts come in log order)."""
+        st = self.starts(p)
+        state = [0]
+
+        def t_of(li):
+            i = state[0]
+            while i + 1 < len(st) and st[i + 1] <= li:
+                i += 1
+            state[0] = i
+            return i
+        return t_of
 
     def summary_facts(self, p: int, budget: float):
         """Fact ids held by a perfect streaming summary of at most `budget` tokens (see module doc)."""
@@ -241,10 +310,11 @@ class LongState(SCState):
         total = 0.0
         heap = []
         last_t = None
+        t_of = self._clock(p)
         for li, fid, cost, item in self.facts(p):
             if fid in held:
                 continue
-            t = self.time_of(p, li)
+            t = t_of(li)
             if t != last_t:            # schedule moved on: re-key everything held
                 last_t = t
                 heap = [(-self.next_use(it, t), l0, f) for f, (_, it, l0) in held.items()]

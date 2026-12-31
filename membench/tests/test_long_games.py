@@ -99,22 +99,29 @@ def test_status_reveals_nothing_and_worlds_match_present(name, mode):
     assert n >= 10
 
 
+def _sets(v):
+    """(known-value mask, remembered constraints) of a memory view (Firn: a mask only)."""
+    return (v, frozenset()) if isinstance(v, int) else (v.mask, v.cons)
+
+
 @pytest.mark.parametrize("name", LOAD1)
 def test_memory_views_nest(name):
     fewer = 0
     for s, _ in walk(name, every=53):
         p = s.current_player()
-        full = s.memory_view(p, None)
-        k0 = s.memory_view(p, ("k", 0))
-        r = s.memory_view(p, ("r", 3000))
-        sm = s.memory_view(p, ("s", 400))
-        assert k0 & ~full == 0 and r & ~full == 0 and sm & ~full == 0
-        assert k0 & ~r == 0
-        assert s.memory_view(p, ("k", 10 ** 7)) == full
-        assert s.memory_view(p, ("s", 10 ** 7)) == full
+        full = _sets(s.memory_view(p, None))
+        k0 = _sets(s.memory_view(p, ("k", 0)))
+        r = _sets(s.memory_view(p, ("r", 3000)))
+        sm = _sets(s.memory_view(p, ("s", 400)))
+        for a in (k0, r):
+            assert a[0] & ~full[0] == 0 and a[1] <= full[1]
+        assert k0[0] & ~r[0] == 0 and k0[1] <= r[1]
+        assert sm[0] & ~s.known_all(p) == 0 and sm[1] <= full[1]     # summaries may hold deductions
+        assert _sets(s.memory_view(p, ("k", 10 ** 7))) == full
         held = s.summary_facts(p, 400)
-        cost = {fid: c for _, fid, c, _ in s.facts(p)}
-        assert sum(cost[f] for f in held) <= 400
+        assert sum(s.fact_cost(f) for f in held) <= 400
+        big = _sets(s.memory_view(p, ("s", 10 ** 7)))
+        assert big[0] & ~s.known_all(p) == 0
         fewer += k0 != full
     assert fewer > 3
 
@@ -192,3 +199,60 @@ def test_agents_play(name, spec):
 
     with pytest.raises(_Stop):
         play_game(g, [make_agent(spec, g, 1), make_agent("random", g, 2)], 5, on_move=on_move)
+
+
+def _waggle_facts_from_text(s, p):
+    """Values and announcements an independent reader gets from the text log alone."""
+    vals, anns = {}, set()
+    for line in s.observation_log(p):
+        for name, v in (re.findall(r"([A-Z]+\d) = (\d+)", line) if ("private" in line or "You see" in line) else ()):
+            vals[name] = int(v)
+        m = re.search(r"claims ([A-Z]+\d), flipping (\d+)", line)
+        if m:
+            vals[m[1]] = int(m[2])
+        m = re.search(r"chooses (Sum|Gap): \|?([A-Z]+\d) [+-] ([A-Z]+\d)\|? = (\d+)", line)
+        if m:
+            anns.add((m[2], m[3], 0 if m[1] == "Sum" else 1, int(m[4])))
+    return vals, anns
+
+
+def test_waggle_text_log_contains_exactly_what_the_player_knows():
+    n = 0
+    for s, rng in walk("waggle_long_1", every=173):
+        for q in (0, 1):
+            vals, anns = _waggle_facts_from_text(s, q)
+            direct = {s.mname(f): s.val[f] for _, f in s.seen[q] if f < s.NM}
+            assert vals == direct and anns == {(s.mname(a), s.mname(b), op, k) for a, b, op, k in s.ann}
+            n += 1
+        # in a world, the opponent's rewritten private lines state the world's values, and it knows them
+        p = s.current_player()
+        w = s.resample(p, rng)
+        vals, _ = _waggle_facts_from_text(w, 1 - p)
+        name = {w.mname(m): m for m in range(w.NM)}
+        assert all(w.val[name[k]] == v and (w.kn[1 - p] >> name[k]) & 1 for k, v in vals.items())
+    assert n >= 6
+
+
+def test_fast_rollouts_change_no_decision():
+    """Log-free rollout clones (membench.longmem.enable_fast_rollouts) must not change any decision."""
+    def run(name):
+        g = load_game(name)
+        rng = random.Random(3)
+        ag = [make_agent("lfmcts:6:k0:w2:rel", g, seed=1), make_agent("gmcts:6:w2:rel", g, seed=2)]
+        s, acts = g.new_initial_state(), []
+        while len(acts) < 25:
+            if s.is_chance_node():
+                o, p = zip(*s.chance_outcomes())
+                s.apply_action(rng.choices(o, p)[0])
+                continue
+            a = ag[s.current_player()].step(s)
+            acts.append(a)
+            s.apply_action(a)
+        return acts
+    from scbench import agents as A
+    if getattr(A.GuidedEvaluator, "_long_fast", False):
+        pytest.skip("fast rollouts already enabled in this process")
+    slow = [run(n) for n in LOAD1]
+    from membench.longmem import enable_fast_rollouts
+    enable_fast_rollouts()
+    assert [run(n) for n in LOAD1] == slow
