@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import multiprocessing as mp
 import time
 from pathlib import Path
@@ -24,7 +25,7 @@ from pathlib import Path
 from scbench.play import load_game, play_game, wilson
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "results" / "experiments" / "v02_long_games" / "raw"
+OUT = Path(os.environ.get("LONGRUN_OUT", ROOT / "results" / "experiments" / "v02_long_games" / "raw"))
 BINS = ((0, 1000), (1000, 4000), (4000, 16000), (16000, 10 ** 9))      # Qwen tokens since the fact
 
 
