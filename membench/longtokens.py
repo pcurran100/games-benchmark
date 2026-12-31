@@ -24,7 +24,7 @@ TXT = EXP / "texts"
 def dump(per=3):
     from scbench.play import load_game
     TXT.mkdir(parents=True, exist_ok=True)
-    for p in sorted((EXP / "raw").glob("*__lfmcts-40-all-*__lfmcts-40-k0-*.jsonl")):
+    for p in sorted((EXP / "raw").glob("*__lfmcts-20-all-*__lfmcts-20-k0-*.jsonl")):
         game = p.name.split("__")[0]
         rows = [json.loads(l) for l in p.read_text().splitlines()][:per]
         g = load_game(game)

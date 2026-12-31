@@ -18,19 +18,20 @@ from scbench.play import wilson
 ROOT = Path(__file__).resolve().parent.parent
 EXP = ROOT / "results" / "experiments" / "v02_long_games"
 M = ":w8:t0.08:rel"
+JUMP = 20000   # seconds; the WSL clock jumped ~35,000 s once on 2026-12-31 (5 load-1 games affected)
 BIN_NAMES = ["<1k", "1-4k", "4-16k", ">16k"]
 
 
 def L(mode):
-    return f"lfmcts:40:{mode}{M}"
+    return f"lfmcts:20:{mode}{M}"
 
 
 TESTS = [  # (label, A, B, rule)
     ("(g) MD(0): full vs present only", L("all"), L("k0"), ("ge_ci", 0.65)),
     ("(h) full vs recent 8k tokens", L("all"), L("r8000"), ("ge", 0.60)),
     ("HS full vs 1k-token summary", L("all"), L("s1000"), ("ge", 0.60)),
-    ("sampler control gmcts vs lfmcts:all", "gmcts:40" + M, L("all"), ("range", 0.40, 0.60)),
-    ("(a) gmcts:200 vs gmcts:10", "gmcts:200" + M, "gmcts:10" + M, ("ge_ci", 0.65)),
+    ("sampler control gmcts vs lfmcts:all", "gmcts:20" + M, L("all"), ("range", 0.40, 0.60)),
+    ("(a) gmcts:100 vs gmcts:10", "gmcts:100" + M, "gmcts:10" + M, ("ge_ci", 0.65)),
     ("(b) greedy vs gmcts:50", "greedy", "gmcts:50" + M, ("le", 0.35)),
     ("(b) random vs gmcts:50", "random", "gmcts:50" + M, ("le", 0.35)),
 ]
@@ -99,13 +100,13 @@ def main(argv=None):
                 v = verdict(rule, p, lo, hi, n)
                 summ.setdefault(g, {})[label] = {"score": round(p, 3), "ci": [round(lo, 3), round(hi, 3)], "n": n,
                                                  "verdict": v}
-                rr = {"ge_ci": f">= {rule[1]}, CI > 0.5", "ge": f">= {rule[1]}", "le": f"<= {rule[1]}",
-                      "range": f"{rule[1]}-{rule[2]}"}[rule[0]]
+                rr = (f">= {rule[1]}, CI > 0.5" if rule[0] == "ge_ci" else f">= {rule[1]}" if rule[0] == "ge"
+                      else f"<= {rule[1]}" if rule[0] == "le" else f"{rule[1]}-{rule[2]}")
                 out.append(f"| {lv} | {label} | {p:.3f} | {lo:.2f}-{hi:.2f} | {n} | {rr} | {v} |")
         # length, runtime, seat balance, summary size
         out.append("")
         out.append("| load | games | decisions (median) | history tokens, Qwen est. (median, range) | complete summary, "
-                   "Qwen est. (median) | summary / history | first-player score (all games) | s/move (lfmcts:40) | min/game |")
+                   "Qwen est. (median) | summary / history | first-player score (all games) | s/move (lfmcts:20) | min/game |")
         out.append("|---|---|---|---|---|---|---|---|---|")
         for lv in (1, 2, 3):
             g = f"{fam}_{lv}"
@@ -122,11 +123,13 @@ def main(argv=None):
             secs = mv = 0.0
             mins = []
             for r in rows:
+                if r["wall"] > JUMP:       # host clock jumped during this game: timing invalid, outcome fine
+                    continue
                 for seat, sp in enumerate(r["specs"]):
-                    if sp.startswith("lfmcts:40"):
+                    if sp.startswith("lfmcts:20"):
                         secs += r["agent_seconds"][seat]
                         mv += r["agent_moves"][seat]
-                if all(sp.startswith("lfmcts:40") for sp in r["specs"]):
+                if all(sp.startswith("lfmcts:20") for sp in r["specs"]):
                     mins.append(r["wall"] / 60)
             med = lambda v: v[len(v) // 2]
             ratio = med(sm) / med(tok) if sm and tok else float("nan")
