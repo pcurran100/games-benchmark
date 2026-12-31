@@ -176,6 +176,13 @@ conclusions about memory methods should rest on the per-move measures.
    `docs/membench/`). Targets: **32k / 64k / 128k tokens of real history**, relevant and hard to summarise,
    no filler. Glacier March (up to 13.8k) is a first step, not the target; this replaces the 16k target above.
 
+## Learning track: scope (31 December 2026)
+
+Learning in general, not only learning about one opponent: how quickly the model improves over repeated games
+(score per game, games needed to reach a level, tokens spent), and whether memory methods help it learn with fewer
+games or fewer tokens. Opponent exploitation (match mode) is one part. Every compression or eviction method is
+compared with LLMLingua-2 and an LLM summary at the same compression level.
+
 ## Not covered yet (integrate later)
 
 Recorded on 31 December 2026; v0.2 stays focused, these come back later.
