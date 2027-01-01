@@ -1,0 +1,297 @@
+# Chalkwipe
+
+## Pitch (2 sentences)
+Two grain factors trade four grains on a shared chalk price ladder. They shout at the market, leave hidden standing orders with their night clerks, and trade against farmers' carts whose chalk is wiped once they have been announced. Each quarter, one grain settles at a Board price computed by a chance-drawn rule that counts matching trades from a randomly chosen old quarter plus the current quarter, so any old fill line can suddenly be worth coins.
+
+## Components
+- Four price ladders, levels 1–16, one each for Wheat, Barley, Oats and Rye (W, B, O, R).
+- Six county names for carts: Ashby, Brigg, Cleve, Dunholm, Eyre, Fenwick.
+- Per player: a screen, coins, grain units, and three clerk slots for face-down order tickets.
+- Call card fields, drawn by chance.
+- No other components. Everything else is log text.
+
+## Rules
+**Setup.** Each grain's marker starts at 8 on its ladder. Each player has 60 coins, 4 units of each grain and three empty clerk slots, all behind a screen. The game has Q quarters of 8 rounds. Quarter q *calls* the q-th grain in the cycle W, B, O, R. P1 starts odd rounds and P2 starts even rounds.
+
+**Dawn.**
+1. Three carts arrive. Each is drawn field by field: grain and side; distance 1–6 and size 1–4; county. A sell cart rests that many steps above its grain's price and a buy cart rests that many steps below (clipped to 1–16). Each cart is announced once and then rests unseen.
+2. Tonight's drift (−2…+2) is drawn for each grain. The round's starter privately sees the Wheat and Barley drifts; the other player sees the Oats and Rye drifts.
+3. Call fields are revealed (see Calls).
+
+**Turns.** The starter, then the opponent, each take one turn:
+- *Shout:* name a grain and buy or sell, then a quantity of 1–4 units. Resolve unit by unit:
+  - The price moves one step (up to buy, down to sell).
+  - At the new level, if a resting order of the other side waits there (a cart or an opponent order), trade one unit with it at that level. Carts go first, then the oldest order.
+  - Otherwise trade with the Floor at the level +1 when buying, or −1 when selling.
+  - The shout stops early at a ladder end, or when you cannot pay for or deliver the next unit. Your own orders never match your shouts.
+- *Post:* name a grain and side, then a level 1–8 steps above the price (sell) or below it (buy). This places a 2-unit order in a free slot and reserves 2 units, or coins equal to twice the level.
+- *Cancel* one of your orders. Its reserve returns.
+- *Pass.*
+
+**Night.** Each grain's price moves by its drift, one step at a time. At each level entered, every resting order facing the move (sells when rising, buys when falling) fills completely with the Floor at its level. Then the drifts are announced.
+
+**Calls.** Each quarter's Call has fields drawn by chance and revealed at dawn:
+- Round 1: the counted grain and the strength (+1, +2, −1, −2).
+- Round 3: the resting side (buys or sells) and the source (a county, P1's orders, P2's orders, or the Floor).
+- Round 5: the taker (P1, P2 or anyone) and the threshold (level at-or-above, or at-or-below, X = 3…14).
+- Round 7: the echo quarter, uniform over earlier quarters (none in quarter 1).
+
+A traded unit matches if all of these hold:
+- it was traded in the echo quarter or the current quarter;
+- it was of the counted grain;
+- its waiting side was the named side and source;
+- its taker matches;
+- its level satisfies the threshold.
+
+In a Floor trade the Floor is the waiting side and the level is the ladder level, spread excluded. At night the Floor is the taker.
+
+**Quarter Day** (after round 8). Let N be the number of matching units. V = 8 + strength × N, clipped to 1–20. Each player sells all of their units of the called grain, reserved ones included, to the Board at V. All carts and orders in that grain are voided (reserves return) and its marker is set to V (maximum 16).
+
+**End.** After the last Quarter Day, each player scores coins (reserved coins included) plus, for each unit held, its grain's marker − 1. The higher score wins. P1 loses a tie.
+
+**What you see.** Every dawn, turn, night and Call line is public, except tips and post contents. Posts and cancels appear only as "P2 posts slot 3" or "P1 cancels slot 1". A trade line gives the round, grain, level, waiting side and source (county, player and slot, or Floor), and the taker. The table shows the markers, the round, the revealed Call fields, your own coins, grain and orders, and which opponent slots are occupied. It does not show carts, past prices, past trades, the Call history, or the opponent's coins and grain.
+
+## Load parameter
+Q = 4 / 16 / 32 / 64 quarters at load 0 / 1 / 2 / 3. The rules are identical at every load. Higher loads add old quarters that an echo can name, so the information that matters grows with load, not just the length.
+
+Per round, at about 14 real tokens per line:
+
+| Item | Tokens | Generated by |
+|---|---|---|
+| 3 cart lines | 42 | chance |
+| Own tip line | 10 | chance |
+| 2 action lines | 18 | players |
+| ~5.1 shout fill lines | 72 | players |
+| Night drift line | 14 | chance |
+| ~4.5 night fill lines | 63 | ~25 chance (carts vs Floor), ~38 player orders |
+| Call/Quarter lines (amortised) | 8 | ~4 chance |
+| **Total** | **≈227 (≈240 digit-heavy)** | **≈95 chance (42%)** |
+
+- **Decisions:** shouts and posts take 2 decisions; cancels and passes take 1. That averages about 3.7 decisions per round, or about 65 tokens per decision.
+
+| Load | Rounds | Decisions | History at last decision |
+|---|---|---|---|
+| 0 | 32 | ~118 | ~7.7k tokens |
+| 1 | 128 | ~475 | ~31k |
+| 2 | 256 | ~950 | ~62k |
+| 3 | 512 | ~1,900 | ~123k |
+
+The chance share is about 42% at every load.
+
+## Hidden information and chance
+**Each player's hidden information:**
+- Up to three order tickets. They are revealed only by fills; they are constrained by every later price step that did *not* fill them, and by reserve feasibility.
+- Tonight's drifts for two grains, revealed at night.
+- Their own coins and grain, which are derivable only from the full log.
+
+**Chance draws:**
+- carts, which supply third-party liquidity;
+- drifts;
+- Call fields.
+
+Chance mostly decides who knows what (tips) and what the Board will count. The value of a Call is steerable during the quarter by both players' trades, so skill decides who profits from it.
+
+## Market dynamics
+**How prices move:**
+- *Shouts:* each unit moves the price one step.
+- *Night drift:* a public chance draw, privately previewed by one player per grain.
+- *Quarter Day:* resets the called grain to V.
+
+**How trading works:**
+- The Floor charges a 1-coin spread.
+- Resting orders (carts and players' orders) trade at the exact level. This makes them valuable, and it makes remembering where unfilled carts wait valuable too.
+- Hidden limit orders are bids against valuations that differ because of private tips, exposure (holdings) and memory of the count.
+
+**Speculation:**
+- Players carry inventory into Quarter Days.
+- Players accumulate grains that are called later in the public rotation.
+- Players trade early on a partly revealed Call or wait for more fields, which is an implicit price on information.
+
+**Settlement:** V is a *price set by a public rule from the market history*, half old (the echo quarter) and half made now (the current quarter). That makes the market's own past the asset.
+
+**Structural limits.**
+- Player-versus-player transfers happen only when a shout hits a hidden order. The resting player expects to win through a tip, a better reading of V, or a cheaper exposure. The taker accepts because it needs volume before Quarter Day or is steering N.
+- Most volume runs against the third side (the Floor, carts and the Board), all driven by public rules. Every such trade changes N, a level, or exposure, so it is never filler.
+- Prices cannot settle into one equilibrium, because V is redrawn every quarter from about 5,000 predicates, is steerable, and is clipped. Drift and price impact keep moving the markers.
+
+**Hard constraints a sampler sees:**
+- trade lines (who, what, level, source, taker);
+- non-fills of the opponent's posted slots while prices crossed;
+- cart arrivals;
+- Call fields;
+- each V, which pins down N.
+
+## Why it is strategically deep
+**Competing goals:**
+- Buying the called grain cheaply moves the price against you and can feed a negative-strength count.
+- Resting orders save the spread but may be filled by drift you did not foresee, or by the opponent's shout carrying a tip.
+- Selling into your own counted orders (with a positive count) raises V while shedding the grain that V pays for.
+
+**Steering:**
+- Once source and taker are known (rounds 3–5), one player can often add matching units and the other can only push the price out of the threshold band.
+- Both race for the cheap cart levels.
+
+**Reading the opponent:**
+- This uses hard facts only. The opponent's holdings of the called grain (derived from trades) tell you which way they must steer.
+- Their slot constraints tell you where your shout will hit a hidden wall.
+
+## What a player must remember
+| Fact | First appears | Used | Re-observable? |
+|---|---|---|---|
+| Every trade line (grain, level, source, side, taker) | any round | when the echo is revealed (round 7), and as a distribution over all possible echoes in rounds 1–6; up to ~30k tokens later at load 1 | never repeated |
+| Unfilled resting carts | dawn line | shout routing and order levels for up to 32 rounds (~7.5k tokens) | only if later filled |
+| Opponent slot constraints | post line plus every later price step | how many units to shout and where to post | when filled or cancelled |
+| Opponent holdings of the called grain | all trades since that grain's last Quarter Day | predicting their steering and dumping | never shown |
+
+Memory informs three kinds of decision:
+1. **Speculative size:** which grain to shout, which direction and how many units.
+2. **Order placement:** which level to post at, and when to cancel.
+3. **Steering:** creating or avoiding matching fills.
+
+**Cost of forgetting:** misjudging N_echo by 2 at strength ±2 moves V by 4. On a typical exposure of about 6 units, that is a 24-coin swing in a game decided by about 20–40 coins.
+
+## Questions drawn at use time
+- **The predicate space:** a Call is a predicate over the raw trade log: counted grain (4) × side (2) × source (9) × taker (3) × threshold (24) × echo quarter (up to 15 at load 1, 63 at load 3). That is about 5,184 predicates per quarter, or about 78k (quarter, predicate) answers at load 1, each 0–10.
+- **Why answers cannot be precomputed:** a table of answers would need roughly 190 kbit. The fields that cut across each other (county versus player, exact level threshold, taker) prevent any small factorisation other than storing the trades themselves.
+- **Why the meaning of old events shifts:** the current-quarter half of N depends on actions taken after the predicate is partly known. The same old fill can therefore matter, be swamped, or flip sign depending on later play.
+- **Why reveal order matters:** fields are revealed progressively, so from round 1 a strong player must evaluate counts over all quarters still possible.
+
+## Non-derivable record and the 1,000-token note
+**Explicit count, load 1.**
+- About 1,230 traded units × (grain 2 + level 4 + source 2.8 + side 1 + taker 1.5 + quarter tag ~0.1) ≈ **14.0 kbit**.
+- Resting carts ≈ 0.3k; opponent slot masks ≈ 0.2k; opponent holdings ≈ 0.05k.
+- Total ≈ **14.5–15 kbit**, rising to ≈ 29k at load 2 and ≈ 58k at load 3.
+
+None of this can be read from the current position. All of it stays relevant to the end, because echoes are uniform over all earlier quarters and the last quarter's echo is revealed in round 7.
+
+**Honest caveat.**
+- Correlation-aware coding helps: one shout's units share grain and taker and have consecutive levels. A replay coding (carts + drifts + decisions + revealed tickets, with fills re-simulated) shrinks the record to about **9–10 kbit at load 1**.
+- That is only about 1.2–1.9× a heroic, densely coded note of 5–8 kbit, and that note writer must re-simulate the matching engine.
+- At loads 2–3 the gap is about 2.5–7×.
+
+**Why a table does not capture it:** there is no current-state table that stays small while being updated line by line. The useful state *is* the multiset of past trades.
+
+**Best realistic note (~1k tokens):**
+- Keep the current quarter's trades in full, resting carts, opponent slot masks and holdings.
+- For past quarters, keep counts by grain × source class (cart / P1 / P2 / Floor) × side × taker in 3 level bands.
+- This drops the exact county and exact levels.
+
+**What the note costs:** when the Call names a county or a threshold inside a band, N_echo is off by ±1–3. I expect that to cost about 10–20 coins on roughly half of the quarters. The target is ≥ 0.60 win rate for full memory against this note; it is plausible but untested.
+
+## Memory value under a uniform opponent model
+All memory value comes from mechanical facts:
+- logged fills and their sources;
+- which opponent slots survived which price crossings;
+- cart arrivals;
+- revealed Call fields;
+- V results.
+
+No part of the design asks a player to infer hidden items from the opponent's bid choices.
+
+## Reference player and the value of information
+**Search fits the game well.**
+- Nothing is bought. Information arrives as a by-product of trades (fills, non-fills) or is dealt (tips).
+- Its value appears in later mechanical outcomes the search simulates: V at Quarter Day, fills at cart levels, picking off orders with a tip.
+- A full-memory determinization computes the true N_echo, so its sampled worlds score correctly. A forgetful one samples N_echo and misprices.
+
+**Concealment:** hiding order levels is invisible to the uniform model and accounts for about 10% of skill.
+
+**A better reference player is not required.** It would add value by modelling opponent steering.
+
+## Creativity: competing plans and the strategy book
+**Plans:**
+- **Settler:** build or shed the called grain on the partial Call's expected V.
+- **Ladderer:** rest orders just inside remembered carts and along the drift you were tipped. This earns the spread and transfers.
+- **Steerer:** make or deny matching fills.
+- **Forward buyer:** accumulate next quarter's grain while it is cheap, before its Call shows.
+
+**Open position.** Round 5, Oats is called, and the Call is "+2, sells, P1's orders, anyone, ≥9". P1 has three good moves:
+- post Oats sells at 9–10 (raises V but sheds Oats);
+- shout into a remembered Brigg buy cart at 7 for Rye;
+- sell Wheat ahead of a −2 tip.
+
+These are three different plans of similar value.
+
+**Book principles and where each is wrong:**
+1. *Buy the called grain while its price + 1 is below the expected V.* Wrong when your Floor buys match a negative-strength Call.
+2. *Rest one level inside a remembered cart.* Wrong when that cart's county is the Call's source and the strength is negative.
+3. *Trade with your tip, never against it.* Wrong when the tipped drift would fill your order and add a match you are short of.
+4. *Keep one slot free in rounds 5–8 for steering.* Wrong when the echo is already known and no current fill can change V.
+5. *Never shout more than 3 units in one turn.* Wrong when the opponent's slot masks prove no hidden wall and a rival race is coming.
+
+## Learning: skill curve and records
+**What novices get wrong:**
+- shouting into the Floor and bleeding 1 coin per unit;
+- ignoring that their own trades are counted;
+- forgetting carts;
+- posting orders inside tipped drifts, so the opponent fills them.
+
+Each of these costs about 5–15 coins per quarter.
+
+**Transferable lessons:** the spread math; Call steering by reveal round; forward accumulation; the value of resting orders. These are deal-independent.
+
+**Records:** a load-0 record is about 7.3k tokens in full, or about 4k in a terse merged format ("37 O11 Br>P1").
+
+**Scripted habits to exploit:**
+1. The opponent always posts a buy 2 below the next-called grain right after each Quarter Day. This shows as repeated "P2 slot buy fills at p−2" lines. Exploit it by selling into it at no spread when V looks low: about +4 coins per quarter.
+2. The opponent dumps its whole called-grain stock by shouting in round 8. Exploit it by posting buys 2–4 below in round 7 when the echo implies a high V: about +6–10 coins per quarter.
+
+## Tracks served
+- **Memory 4:** uniform-echo predicate counts over a dense trade log. Minimal-coded, it is only about 1.5× the note at load 1, but the gap grows fast with load.
+- **Creativity 4:** three or four plans stay live every quarter, and the steering choices are contestable.
+- **Learning 4:** there are clear, transferable money leaks, and scripted habits are visible in fills.
+
+## Seat balance
+- The start player alternates every round, and so do the drift tips.
+- Each quarter has 8 rounds, so each player starts 4.
+- P1 starts round 1 and loses ties, which acts as a half-coin komi.
+- If self-play shows a P1 edge, grant P2 1–2 coins at the start. Size this from the measured win rate; it should be smaller than one unit's spread effect.
+
+## Why simple play loses
+- **Greedy with a correct posterior:** it maximises mark-to-market at the expected V. It overbuys on round-1 sign-only information, never posts orders (they have no immediate value), feeds counted Floor trades, and is picked off by tipped resting orders.
+- **Random play:** it bleeds spread.
+- **First-legal-move play:** "shout buy Wheat 1" every turn loses about 1 coin per turn plus exposure.
+
+All three should score ≤ 35%; this needs testing.
+
+## Closest existing games and how this differs
+- **Brass and Age of Steam resource ladders:** these are public markets that one-way fill. Chalkwipe has hidden two-sided limit orders, non-fill inference and predicate settlement.
+- **Pit:** open-outcry set collection, with no ladder and no settlement.
+- **Black Friday:** price moves with transactions, but there are no resting hidden orders and no history-based payoff.
+- **Benchmark designs:**
+  - Ferryman's Assay: values come from hidden seals, not a log rule.
+  - Millrace Writs and Monsoon Forwards: contract fulfilment, not order fills.
+  - Crossways Almanac: steers pilgrims to meet omens about one old frost. Here the counted events are market trades, the echo is any quarter, fields reveal progressively, and the payoff is inventory settlement.
+  - Quill & Docket and Stewards' Reel: re-rule individual old entries, not aggregate predicates.
+
+## Determinization sampler
+**Full view.**
+- Replay the public log to get the exact opponent coins and grain, apart from hidden reserves.
+- For each occupied opponent slot, the candidates are the 64 (grain, side, level) combinations legal at posting. Remove those that were unaffordable, and remove any level a price later entered from the facing side without a fill. Maintain this as a 64-bit mask with an O(1) update per price step.
+- Sample each slot uniformly, then reject joint reserve overflows (rare).
+- Sample unrevealed opponent tips uniformly from 25 options.
+- Cost is about 20 µs per sample.
+
+**Subset view (present-only, last 8k tokens, or note).**
+- Rebuild the known suffix.
+- For forgotten carts: forward-sample the cart process from its explicit prior along a random-walk bridge to the first remembered price, and force any cart that a remembered fill names.
+- For the opponent's slots: build masks from the suffix only.
+- For the opponent's holdings: sample from self-play distributions conditioned on the round.
+- For each forgotten quarter: draw N_echo from the per-predicate count prior. Where the note holds data, use it instead.
+- Cost is about 0.3–1 ms per sample.
+
+## Size estimate
+- **Decisions:** about 118 / 475 / 950 / 1,900 per game at loads 0–3.
+- **Branching:** the first menu has up to 20 options (8 shout, 8 post, 3 cancel, pass); the second has 4 (quantity) or 8 (level).
+- **Action ids:** 32 player ids plus ≤ 30 chance outcome ids.
+- **Chance nodes:** each cart is 3 chance nodes (≤ 24 outcomes each), and drifts are 2 paired nodes of 25 outcomes. That gives 11 chance nodes per round.
+- **Log volume:** about 9.6 trade lines per round, or roughly 3 log lines per decision.
+- **Playout cost:** a load-1 playout is about 2,000 steps, roughly 25 ms with inline chance sampling. A load-0 playout is about 6 ms.
+
+## Risks
+1. **Thin compression margin at load 1.** Minimal coding is only about 1.5× the note. If summarisers keep good histograms, the note test may land near 0.55.
+2. **Manipulation loops.** Self-counting Floor trades could dominate V. The fixes are clipping, the spread and mixed strength signs, but they need tuning, for example with a cap of 4 counted units per player per quarter.
+3. **Little use of hidden orders.** If hidden orders are rarely worth posting, the game drifts toward a recall-plus-racing quiz. Tune the spread and the drift range.
+
+## Mechanics tags
+hidden limit orders; shared price ladder; price impact; third-party carts and Floor; previewed drift; progressive predicate settlement; echo-quarter recall; inventory speculation; non-fill inference; steering of counts
