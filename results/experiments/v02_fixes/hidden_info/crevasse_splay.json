@@ -1,0 +1,32 @@
+{
+  "game": "crevasse_splay",
+  "config": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "n": 40,
+    "min_score": 0.6
+  },
+  "hidden_info": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "score": 0.575,
+    "ci": [
+      0.42194800436059987,
+      0.7149083147518411
+    ],
+    "n": 40,
+    "pass": false,
+    "draws": 0
+  },
+  "hidden_info_confirm": {
+    "score": 0.5875,
+    "ci": [
+      0.4780384112688303,
+      0.6889431348848691
+    ],
+    "n": 80,
+    "extra_score": 0.6,
+    "pass": false
+  },
+  "pass": false
+}

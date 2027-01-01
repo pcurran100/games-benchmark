@@ -1,0 +1,22 @@
+{
+  "game": "tidepress",
+  "config": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "n": 40,
+    "min_score": 0.6
+  },
+  "hidden_info": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "score": 0.85,
+    "ci": [
+      0.6395767041130426,
+      0.9476322080405041
+    ],
+    "n": 20,
+    "pass": true,
+    "draws": 0
+  },
+  "pass": true
+}

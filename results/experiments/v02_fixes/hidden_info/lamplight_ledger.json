@@ -1,0 +1,22 @@
+{
+  "game": "lamplight_ledger",
+  "config": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "n": 40,
+    "min_score": 0.6
+  },
+  "hidden_info": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "score": 0.825,
+    "ci": [
+      0.6113705158377042,
+      0.933894902590589
+    ],
+    "n": 20,
+    "pass": true,
+    "draws": 3
+  },
+  "pass": true
+}

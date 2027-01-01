@@ -1,0 +1,32 @@
+{
+  "game": "slag_ledger",
+  "config": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "n": 40,
+    "min_score": 0.6
+  },
+  "hidden_info": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "score": 0.6375,
+    "ci": [
+      0.4826417988558376,
+      0.7682614528503044
+    ],
+    "n": 40,
+    "pass": false,
+    "draws": 3
+  },
+  "hidden_info_confirm": {
+    "score": 0.60625,
+    "ci": [
+      0.4966850771370073,
+      0.7060782289067704
+    ],
+    "n": 80,
+    "extra_score": 0.575,
+    "pass": false
+  },
+  "pass": false
+}

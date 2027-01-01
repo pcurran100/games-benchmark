@@ -1,0 +1,22 @@
+{
+  "game": "monsoon_ropewalk",
+  "config": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "n": 40,
+    "min_score": 0.6
+  },
+  "hidden_info": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "score": 0.85,
+    "ci": [
+      0.6835726089011924,
+      0.936965427125473
+    ],
+    "n": 30,
+    "pass": true,
+    "draws": 1
+  },
+  "pass": true
+}
