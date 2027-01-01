@@ -1,0 +1,120 @@
+{
+  "game": "saros_seals",
+  "config": {
+    "skill": {
+      "strong": "gmcts:1000:w8:t0.08",
+      "weak": "gmcts:10:w8:t0.08",
+      "n": 40,
+      "min_score": 0.65
+    },
+    "heuristic": {
+      "opponent": "gmcts:1000:w8:t0.08",
+      "players": [
+        "random",
+        "first",
+        "greedy"
+      ],
+      "n": 30,
+      "max_score": 0.35
+    },
+    "balance": {
+      "agent": "gmcts:200:w8:t0.08",
+      "n": 80,
+      "lo": 0.4,
+      "hi": 0.6
+    },
+    "random_games": 200,
+    "creativity": {
+      "agent": "gmcts:200:w8:t0.08",
+      "n_games": 6,
+      "every": 3,
+      "min_open_rate": 0.2
+    },
+    "hidden_info": {
+      "cheat": "gcheat:200:w8:t0.08",
+      "honest": "gmcts:200:w8:t0.08",
+      "n": 40,
+      "min_score": 0.6
+    },
+    "depth": {
+      "min_elo_gap": 400
+    },
+    "keep_with_flags": {
+      "tidepress": "(f) skill depth 306 Elo (gmcts ladder) vs 400 bar: compressed skill range; 16% draws"
+    }
+  },
+  "checks": {
+    "random": {
+      "n": 200,
+      "mean_decisions": 68.085,
+      "max_decisions": 76,
+      "p0_wins": 106,
+      "draws": 1,
+      "p1_wins": 93
+    },
+    "balance": {
+      "agent": "gmcts:200:w8:t0.08",
+      "p0_score": 0.525,
+      "ci": [
+        0.41695451180328746,
+        0.6307545013834838
+      ],
+      "n": 80,
+      "draw_rate": 0.05,
+      "pass": true,
+      "mean_moves": 68.05,
+      "mean_seconds": 24.532375
+    },
+    "heuristic": {
+      "greedy": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      },
+      "random": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      },
+      "first": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      }
+    },
+    "skill": {
+      "strong": "gmcts:1000:w8:t0.08",
+      "weak": "gmcts:10:w8:t0.08",
+      "score": 0.8333333333333334,
+      "ci": [
+        0.6643529481431982,
+        0.9266356575964831
+      ],
+      "n": 30,
+      "pass": true
+    }
+  },
+  "reasons": [
+    "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.83 [0.66,0.93] -> PASS (need >= 0.65 and CI above .5; n=30)",
+    "(c) first-player score 0.53 [0.42,0.63] in self-play (gmcts:200:w8:t0.08), draws 4/80 -> PASS (need 0.4-0.6)",
+    "(b) greedy vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+    "(b) random vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+    "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)"
+  ],
+  "mode": "fast (early stopping)",
+  "pass": true,
+  "seconds": 4888.3,
+  "rerun_done": true
+}

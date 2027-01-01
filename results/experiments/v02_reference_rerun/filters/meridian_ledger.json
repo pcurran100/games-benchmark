@@ -1,0 +1,175 @@
+{
+  "game": "meridian_ledger",
+  "config": {
+    "skill": {
+      "strong": "gmcts:1000:w8:t0.08",
+      "weak": "gmcts:10:w8:t0.08",
+      "n": 40,
+      "min_score": 0.65
+    },
+    "heuristic": {
+      "opponent": "gmcts:1000:w8:t0.08",
+      "players": [
+        "random",
+        "first",
+        "greedy"
+      ],
+      "n": 30,
+      "max_score": 0.35
+    },
+    "balance": {
+      "agent": "gmcts:200:w8:t0.08",
+      "n": 80,
+      "lo": 0.4,
+      "hi": 0.6
+    },
+    "random_games": 200,
+    "creativity": {
+      "agent": "gmcts:200:w8:t0.08",
+      "n_games": 6,
+      "every": 3,
+      "min_open_rate": 0.2
+    },
+    "hidden_info": {
+      "cheat": "gcheat:200:w8:t0.08",
+      "honest": "gmcts:200:w8:t0.08",
+      "n": 40,
+      "min_score": 0.6
+    },
+    "depth": {
+      "min_elo_gap": 400
+    },
+    "keep_with_flags": {
+      "tidepress": "(f) skill depth 306 Elo (gmcts ladder) vs 400 bar: compressed skill range; 16% draws"
+    }
+  },
+  "checks": {
+    "random": {
+      "n": 200,
+      "mean_decisions": 37.475,
+      "max_decisions": 41,
+      "p0_wins": 100,
+      "draws": 0,
+      "p1_wins": 100
+    },
+    "balance": {
+      "agent": "gmcts:200:w8:t0.08",
+      "p0_score": 0.56875,
+      "ci": [
+        0.4595419495715247,
+        0.6716578366920962
+      ],
+      "n": 80,
+      "draw_rate": 0.0125,
+      "pass": true,
+      "mean_moves": 34.5125,
+      "mean_seconds": 13.8653625
+    },
+    "heuristic": {
+      "greedy": {
+        "score": 0.36666666666666664,
+        "ci": [
+          0.21873702204017678,
+          0.5448675356639506
+        ],
+        "n": 30,
+        "pass": false
+      },
+      "random": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      },
+      "first": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      }
+    },
+    "skill": {
+      "strong": "gmcts:1000:w8:t0.08",
+      "weak": "gmcts:10:w8:t0.08",
+      "score": 0.675,
+      "ci": [
+        0.52017458088898,
+        0.7991568303733828
+      ],
+      "n": 40,
+      "pass": false
+    },
+    "heuristic_confirm": {
+      "random": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.08762453925039232
+        ],
+        "n": 40,
+        "pass": true,
+        "extra_score": 0.0
+      },
+      "first": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.08762453925039232
+        ],
+        "n": 40,
+        "pass": true,
+        "extra_score": 0.0
+      },
+      "greedy": {
+        "score": 0.26666666666666666,
+        "ci": [
+          0.17132496487078852,
+          0.3900895360189135
+        ],
+        "n": 60,
+        "pass": true,
+        "extra_score": 0.16666666666666666
+      }
+    },
+    "skill_confirm": {
+      "score": 0.6375,
+      "ci": [
+        0.5281059097698362,
+        0.7342936627574055
+      ],
+      "n": 80,
+      "pass": false
+    },
+    "balance_confirm": {
+      "p0_score": 0.521875,
+      "ci": [
+        0.44487155770709286,
+        0.5978526344394682
+      ],
+      "n": 160,
+      "pass": true
+    }
+  },
+  "reasons": [
+    "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.68 [0.52,0.80] -> PASS (need >= 0.65 and CI above .5; n=40)",
+    "(c) first-player score 0.57 [0.46,0.67] in self-play (gmcts:200:w8:t0.08), draws 1/80 -> PASS (need 0.4-0.6)",
+    "(b) greedy vs gmcts:1000:w8:t0.08: score 0.37 [0.22,0.54] -> FAIL (need <= 0.35; n=30)",
+    "(b) random vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+    "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+    "(b-confirm) random vs gmcts:1000:w8:t0.08 pooled n=40: score 0.00 [0.00,0.09] -> PASS",
+    "(b-confirm) first vs gmcts:1000:w8:t0.08 pooled n=40: score 0.00 [0.00,0.09] -> PASS",
+    "(b-confirm) greedy vs gmcts:1000:w8:t0.08 pooled n=60: score 0.27 [0.17,0.39] -> PASS",
+    "(a-confirm) pooled n=80: score 0.64 [0.53,0.73] -> FAIL",
+    "(c-confirm) pooled n=160: first-player score 0.52 [0.44,0.60] -> PASS"
+  ],
+  "mode": "fast (early stopping)",
+  "pass": false,
+  "seconds": 4904.9,
+  "rerun_done": true
+}
