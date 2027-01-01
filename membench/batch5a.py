@@ -34,6 +34,56 @@ def screen_entries(base):
     ]
 
 
+# Filter programme (pre-registered in docs/v0.2/logs/batch5-impl-a.md before any filter game).
+L1N = {"g": 12, "h": 14, "hs": 20, "ctl": 8, "a": 24, "bg": 12, "br": 8}
+LN = {2: {"g": 8, "h": 10, "hs": 16}, 3: {"g": 8, "h": 10, "hs": 12}}
+SEED = {"g": 1000, "h": 2000, "hs": 3000, "ctl": 4000, "a": 5000, "bg": 6000, "br": 7000}
+LF = "lfmcts:20:{}" + S
+
+
+def filter_entries(base):
+    """Order = priority: load-1 core and controls, (b), (a), load-3 core, load-2 core. HS entries are added
+    by hs_entries once the budget is fixed from the load's (g) games."""
+    g1 = f"{base}_1"
+    out = [
+        {"game": g1, "a": LF.format("all"), "b": LF.format("k0"), "n": L1N["g"], "seed": SEED["g"], "block": 10},
+        {"game": g1, "a": LF.format("all"), "b": LF.format("r8000"), "n": L1N["h"], "seed": SEED["h"], "block": 10},
+        {"game": g1, "a": "greedy", "b": "gmcts:50" + S, "n": L1N["bg"], "seed": SEED["bg"], "block": 11},
+        {"game": g1, "a": "random", "b": "gmcts:50" + S, "n": L1N["br"], "seed": SEED["br"], "block": 11},
+        {"game": g1, "a": "gmcts:20" + S, "b": LF.format("all"), "n": L1N["ctl"], "seed": SEED["ctl"], "block": 11},
+        {"game": g1, "a": "gmcts:100" + S, "b": "gmcts:10" + S, "n": L1N["a"], "seed": SEED["a"], "block": 13},
+    ]
+    for lv, blk in ((3, 14), (2, 16)):
+        g = f"{base}_{lv}"
+        out += [
+            {"game": g, "a": LF.format("all"), "b": LF.format("k0"), "n": LN[lv]["g"], "seed": SEED["g"] + 10000 * lv,
+             "block": blk},
+            {"game": g, "a": LF.format("all"), "b": LF.format("r8000"), "n": LN[lv]["h"], "seed": SEED["h"] + 10000 * lv,
+             "block": blk},
+        ]
+    return out
+
+
+def hs_budget(game, raw=None):
+    """B = round(0.25 x L), L = median end-of-game summary_qwen_est (both seats) over the load's (g) games."""
+    import statistics
+    stem = f"{game}__{LF.format('all')}__{LF.format('k0')}".replace(":", "-")
+    f = (raw or EXP / "raw") / f"{stem}.jsonl"
+    vals = [v for line in f.read_text().splitlines() if line.strip() for v in json.loads(line)["summary_qwen_est"]]
+    L = statistics.median(vals)
+    return round(0.25 * L), L, len(vals)
+
+
+def hs_entries(game):
+    base, lv = game.rsplit("_", 1)
+    lv = int(lv)
+    B, L, nrec = hs_budget(game)
+    n = L1N["hs"] if lv == 1 else LN[lv]["hs"]
+    blk = {1: 12, 3: 15, 2: 17}[lv]
+    return {"game": game, "a": LF.format("all"), "b": LF.format(f"s{B}"), "n": n, "seed": SEED["hs"] + 10000 * (lv if lv > 1 else 0),
+            "block": blk}, (B, L, nrec)
+
+
 def add_entries(path, entries):
     EXP.mkdir(parents=True, exist_ok=True)
     old = json.loads(path.read_text()) if path.exists() else []
@@ -110,6 +160,14 @@ if __name__ == "__main__":
     if cmd == "plan-screen":
         ents = [e for b in sys.argv[2:] for e in screen_entries(b)]
         print(add_entries(EXP / "plan_screen.json", ents))
+    elif cmd == "plan-filters":
+        ents = [e for b in sys.argv[2:] for e in filter_entries(b)]
+        print(add_entries(EXP / "plan_filters.json", ents))
+    elif cmd == "plan-hs":
+        for g in sys.argv[2:]:
+            e, info = hs_entries(g)
+            add_entries(EXP / "plan_filters.json", [e])
+            print(g, "B, L, records =", info, e)
     elif cmd == "summary":
         summary()
     else:

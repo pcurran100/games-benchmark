@@ -1,0 +1,214 @@
+{
+ "pairs": [
+  {
+   "game": "ransom_assize_0",
+   "A": "greedy",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 8,
+   "score_A": 0.375,
+   "ci": [
+    0.137,
+    0.694
+   ],
+   "first_player": 0.125,
+   "median_decisions": 80,
+   "median_tok_qwen_est": 6242,
+   "median_summary_qwen_est": 1005,
+   "sec_per_move": {
+    "greedy": 0.002,
+    "gmcts:50:w8:t0.08:rel": 0.319
+   },
+   "mean_game_min": 0.21,
+   "process_min": 1.7
+  },
+  {
+   "game": "ransom_assize_0",
+   "A": "lfmcts-20-all-w8-t0.08-rel",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 12,
+   "score_A": 1.0,
+   "ci": [
+    0.757,
+    1.0
+   ],
+   "first_player": 0.5,
+   "median_decisions": 80,
+   "median_tok_qwen_est": 6309,
+   "median_summary_qwen_est": 1010,
+   "sec_per_move": {
+    "lfmcts:20:all:w8:t0.08:rel": 0.133,
+    "lfmcts:20:k0:w8:t0.08:rel": 0.136
+   },
+   "mean_game_min": 0.18,
+   "process_min": 2.1
+  },
+  {
+   "game": "ransom_assize_0",
+   "A": "random",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 4,
+   "score_A": 0.0,
+   "ci": [
+    0.0,
+    0.49
+   ],
+   "first_player": 0.5,
+   "median_decisions": 80,
+   "median_tok_qwen_est": 6757,
+   "median_summary_qwen_est": 972,
+   "sec_per_move": {
+    "random": 0.0,
+    "gmcts:50:w8:t0.08:rel": 0.364
+   },
+   "mean_game_min": 0.24,
+   "process_min": 1.0
+  },
+  {
+   "game": "ransom_assize_1",
+   "A": "lfmcts-20-all-w8-t0.08-rel",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 2,
+   "score_A": 1.0,
+   "ci": [
+    0.342,
+    1.0
+   ],
+   "first_player": 0.5,
+   "median_decisions": 380,
+   "median_tok_qwen_est": 32844,
+   "median_summary_qwen_est": 7055,
+   "sec_per_move": {
+    "lfmcts:20:all:w8:t0.08:rel": 0.388,
+    "lfmcts:20:k0:w8:t0.08:rel": 0.421
+   },
+   "mean_game_min": 2.56,
+   "process_min": 5.1
+  },
+  {
+   "game": "scionwood_fair_0",
+   "A": "greedy",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 8,
+   "score_A": 0.0,
+   "ci": [
+    0.0,
+    0.324
+   ],
+   "first_player": 0.5,
+   "median_decisions": 131,
+   "median_tok_qwen_est": 4023,
+   "median_summary_qwen_est": 1488,
+   "sec_per_move": {
+    "greedy": 0.002,
+    "gmcts:50:w8:t0.08:rel": 0.159
+   },
+   "mean_game_min": 0.18,
+   "process_min": 1.4
+  },
+  {
+   "game": "scionwood_fair_0",
+   "A": "lfmcts-20-all-w8-t0.08-rel",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 12,
+   "score_A": 1.0,
+   "ci": [
+    0.757,
+    1.0
+   ],
+   "first_player": 0.5,
+   "median_decisions": 133,
+   "median_tok_qwen_est": 4057,
+   "median_summary_qwen_est": 1511,
+   "sec_per_move": {
+    "lfmcts:20:all:w8:t0.08:rel": 0.065,
+    "lfmcts:20:k0:w8:t0.08:rel": 0.067
+   },
+   "mean_game_min": 0.15,
+   "process_min": 1.8
+  },
+  {
+   "game": "scionwood_fair_0",
+   "A": "random",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 4,
+   "score_A": 0.0,
+   "ci": [
+    0.0,
+    0.49
+   ],
+   "first_player": 0.5,
+   "median_decisions": 134,
+   "median_tok_qwen_est": 4111,
+   "median_summary_qwen_est": 1509,
+   "sec_per_move": {
+    "random": 0.0,
+    "gmcts:50:w8:t0.08:rel": 0.171
+   },
+   "mean_game_min": 0.19,
+   "process_min": 0.8
+  },
+  {
+   "game": "scionwood_fair_1",
+   "A": "lfmcts-20-all-w8-t0.08-rel",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 1,
+   "score_A": 1.0,
+   "ci": [
+    0.207,
+    1.0
+   ],
+   "first_player": 1.0,
+   "median_decisions": 449,
+   "median_tok_qwen_est": 33532,
+   "median_summary_qwen_est": 14944,
+   "sec_per_move": {
+    "lfmcts:20:all:w8:t0.08:rel": 0.222,
+    "lfmcts:20:k0:w8:t0.08:rel": 0.227
+   },
+   "mean_game_min": 1.68,
+   "process_min": 1.7
+  }
+ ],
+ "seats": [
+  {
+   "game": "ransom_assize",
+   "load": "0",
+   "n": 24,
+   "first_player": 0.375,
+   "ci": [
+    0.212,
+    0.573
+   ]
+  },
+  {
+   "game": "ransom_assize",
+   "load": "1",
+   "n": 2,
+   "first_player": 0.5,
+   "ci": [
+    0.095,
+    0.905
+   ]
+  },
+  {
+   "game": "scionwood_fair",
+   "load": "0",
+   "n": 24,
+   "first_player": 0.5,
+   "ci": [
+    0.314,
+    0.686
+   ]
+  },
+  {
+   "game": "scionwood_fair",
+   "load": "1",
+   "n": 1,
+   "first_player": 1.0,
+   "ci": [
+    0.207,
+    1.0
+   ]
+  }
+ ]
+}
