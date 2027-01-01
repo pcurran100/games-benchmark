@@ -13,6 +13,8 @@ hf          local open-weights model (Hugging Face transformers) run through NVI
             rope_scaling (passed to the model config, e.g. YaRN for prompts past the native window)
             Needs the [hf] extra. The prompt is split at QUESTION_MARKER: everything before it is the
             context the press compresses, everything after it (current decision) is never compressed.
+            Prefix caching (no press only): complete(..., prefix_cache=mode, prefix_chars=n) reuses the
+            model's KV state for the unchanged start of the prompt; see scbench/llm/prefix_cache.py.
 openai      OpenAI Chat Completions; also any OpenAI-compatible server via base_url
             (vLLM, OpenRouter, Together, local llama.cpp ...)
 claude_cli  shells out to `claude -p` (uses a logged-in Claude Code; no key)
@@ -107,6 +109,30 @@ def _import_target(target: str):
     return getattr(importlib.import_module(mod), attr)
 
 
+def split_prompt(messages: List[dict], system: str = "", prefix_chars: Optional[int] = None):
+    """(context, question, stable_chars) as the local providers see a prompt: the first user message is split
+    at QUESTION_MARKER (context before, protected current decision after); the system text is prepended to
+    the context; later turns (retries, tool results) are appended to the question. `prefix_chars` (characters
+    of the first message that are unchanged during a game, e.g. rules + book + library) becomes
+    `stable_chars`, the matching length in `context`; None if not given or not inside the context."""
+    first = messages[0]["content"]
+    if QUESTION_MARKER in first:
+        context, question = first.split(QUESTION_MARKER, 1)
+        question = QUESTION_MARKER + question
+    else:
+        context, question = "", first
+    offset = 0
+    if system:
+        context = system + "\n\n" + context
+        offset = len(system) + 2
+    for m in messages[1:]:
+        question += f"\n\n[{m['role']}]\n{m['content']}"
+    stable = None
+    if prefix_chars is not None and 0 <= prefix_chars and offset + prefix_chars <= len(context):
+        stable = offset + int(prefix_chars)
+    return context, question, stable
+
+
 class BudgetExceeded(RuntimeError):
     pass
 
@@ -122,6 +148,7 @@ class LLMResponse:
     provider: str = ""
     stop_reason: str = ""
     raw: Optional[dict] = None
+    prefix_cache: Optional[dict] = None   # hf prefix caching: mode, tokens reused / computed (None = not used)
 
 
 @dataclass
@@ -192,12 +219,19 @@ class LLMClient:
 
     # ---------------- public -----------------
     def complete(self, messages: List[dict], system: str = "", tag: str = "",
-                 max_tokens: Optional[int] = None, seed: int = 0) -> LLMResponse:
+                 max_tokens: Optional[int] = None, seed: int = 0, prefix_cache: Optional[str] = None,
+                 prefix_chars: Optional[int] = None) -> LLMResponse:
+        """prefix_cache ("stable"/"incremental") + prefix_chars: reuse the model's KV state for the unchanged
+        start of the prompt (hf provider only, see scbench/llm/prefix_cache.py); other providers ignore it.
+        The mode is part of the disk-cache key, so cached and uncached answers are never mixed."""
         cfg = self.cfg
         params = {"max_tokens": max_tokens or cfg.max_tokens, "effort": cfg.effort,
                   "temperature": cfg.temperature, "seed": seed, "salt": cfg.cache_salt}
         if cfg.extra:
             params["extra"] = cfg.extra          # e.g. kv_press settings, device: part of the cache key
+        use_pc = bool(prefix_cache) and cfg.provider == "hf" and prefix_chars is not None
+        if use_pc:
+            params["prefix_cache"] = prefix_cache
         key = hashlib.sha256(json.dumps(
             [cfg.provider, cfg.model, system, messages, params], sort_keys=True).encode()).hexdigest()
         path = self.cache_dir / key[:2] / f"{key}.json"
@@ -210,6 +244,8 @@ class LLMClient:
             return r
         self.spend.check(cfg.provider, cfg.model)
         fn = getattr(self, f"_call_{cfg.provider}")
+        if use_pc:
+            params = {**params, "prefix_chars": prefix_chars}     # not in the key: fixed by the prompt itself
         if cfg.provider in ("hf", "python"):
             with _LOCAL_LOCK:
                 resp = self._with_retries(lambda: fn(messages, system, params))
@@ -273,8 +309,8 @@ class LLMClient:
                            model=self.cfg.model, provider="openai",
                            stop_reason=r.choices[0].finish_reason or "")
 
-    def _call_hf(self, messages, system, params):
-        """Local open-weights model through kvpress. Greedy decoding (deterministic)."""
+    def _hf_pipe(self):
+        """The kvpress pipeline for this config, loaded once per process (cached in _HF_PIPES)."""
         _ensure_pipes_module()
         import kvpress  # noqa: F401  (registers the "kv-press-text-generation" pipeline)
         import torch
@@ -302,49 +338,48 @@ class LLMClient:
                     model = model.to(device)
                 kw = {"model": model, "tokenizer": AutoTokenizer.from_pretrained(self.cfg.model)}
             _HF_PIPES[key] = pipeline("kv-press-text-generation", **kw)
-        pipe = _HF_PIPES[key]
-        # first user message holds context + marker + question; later turns (retries, tool results) are
-        # appended to the uncompressed question
-        first = messages[0]["content"]
-        if QUESTION_MARKER in first:
-            context, question = first.split(QUESTION_MARKER, 1)
-            question = QUESTION_MARKER + question
+        return _HF_PIPES[key]
+
+    def _make_press(self):
+        """The configured kvpress press instance, or None."""
+        spec = self.cfg.extra.get("kv_press")
+        if not spec:
+            return None
+        import kvpress
+        spec = dict(spec)
+        name = spec.pop("name")
+        if ":" in name:                       # your own press: "my_package.my_module:MyPress"
+            return _import_target(name)(**spec)
+        return getattr(kvpress, name)(**spec)  # any press shipped with kvpress
+
+    def _call_hf(self, messages, system, params):
+        """Local open-weights model through kvpress. Greedy decoding (deterministic).
+
+        Prefix caching (scbench/llm/prefix_cache.py) is used only when the caller passed `prefix_chars`
+        (LLMAgent does so for an eligible condition with `prefix_cache` set) and no KV press is configured;
+        otherwise the kvpress pipeline runs exactly as before."""
+        pipe = self._hf_pipe()
+        context, question, stable_chars = split_prompt(messages, system, params.get("prefix_chars"))
+        press = self._make_press()
+        pc = params.get("prefix_cache")
+        info = None
+        if pc and press is None and stable_chars is not None:
+            from scbench.llm import prefix_cache
+            text, info = prefix_cache.run_cached(pipe, context, question, params["max_tokens"],
+                                                 stable_chars=stable_chars, mode=pc)
         else:
-            context, question = "", first
-        if system:
-            context = system + "\n\n" + context
-        for m in messages[1:]:
-            question += f"\n\n[{m['role']}]\n{m['content']}"
-        press = None
-        spec = ex.get("kv_press")
-        if spec:
-            spec = dict(spec)
-            name = spec.pop("name")
-            if ":" in name:                       # your own press: "my_package.my_module:MyPress"
-                press = _import_target(name)(**spec)
-            else:                                 # any press shipped with kvpress
-                press = getattr(kvpress, name)(**spec)
-        out = pipe(context, question=question, press=press, max_new_tokens=params["max_tokens"])
-        text = out["answer"]
+            out = pipe(context, question=question, press=press, max_new_tokens=params["max_tokens"])
+            text = out["answer"]
         tok = pipe.tokenizer
         return LLMResponse(text=text, input_tokens=len(tok.encode(context + question)),
                            output_tokens=len(tok.encode(text)), model=self.cfg.model, provider="hf",
-                           stop_reason="end_turn")
+                           stop_reason="end_turn", prefix_cache=info)
 
     def _call_python(self, messages, system, params):
         """Bring-your-own-model adapter (see module docstring)."""
         ex = dict(self.cfg.extra)
         gen = _import_target(ex.pop("callable"))
-        first = messages[0]["content"]
-        if QUESTION_MARKER in first:
-            context, question = first.split(QUESTION_MARKER, 1)
-            question = QUESTION_MARKER + question
-        else:
-            context, question = "", first
-        if system:
-            context = system + "\n\n" + context
-        for m in messages[1:]:
-            question += f"\n\n[{m['role']}]\n{m['content']}"
+        context, question, _ = split_prompt(messages, system)
         text = gen(context, question, params["max_tokens"], **ex)
         return LLMResponse(text=str(text), input_tokens=len(context + question) // 4,
                            output_tokens=len(str(text)) // 4, model=self.cfg.model, provider="python",

@@ -30,6 +30,9 @@ keep the rotation spec as `opponent` (pairing key) and the actual one as `game_o
 Every game record sums the subject's model tokens (prompt, output, memory-method overhead, own-notes calls
 between games), so scbench/learning.py can report tokens needed to reach a level.
 Analysis: scbench/learning.py.
+Prefix caching (condition flag `prefix_cache`, hf provider): resolved here before any game; a condition that
+is not eligible or has no passing equivalence check runs uncached, and config.json records the status of
+every condition that asked for it (scbench/llm/prefix_cache.py).
 """
 
 from __future__ import annotations
@@ -146,7 +149,14 @@ def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments"
     check_libraries(cfg, games)
     out = Path(out_root) / name
     out.mkdir(parents=True, exist_ok=True)
-    (out / "config.json").write_text(json.dumps({**cfg, "games_resolved": games}, indent=2, default=str))
+    # prefix caching (scbench/llm/prefix_cache.py): refused conditions run uncached; the status is recorded
+    from scbench.llm.prefix_cache import resolve_conditions
+    conds, pc_status = resolve_conditions(cfg["conditions"])
+    for label, st in pc_status.items():
+        print(f"  [{name}] prefix cache {label}: {'ON' if st['enabled'] else 'off'} ({st['reason']})", flush=True)
+    cfg = {**cfg, "conditions": conds}
+    (out / "config.json").write_text(json.dumps({**cfg, "games_resolved": games, "prefix_cache": pc_status},
+                                                indent=2, default=str))
     jobs = []
     K = int(cfg.get("match_length", 1))
     if int(cfg.get("n_games", 10)) * K > 1000:

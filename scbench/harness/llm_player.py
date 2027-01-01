@@ -23,6 +23,10 @@ Config (dict, usually from YAML):
                   (gmcts:1000 self-play) placed after the book and before the current game's history,
                   in the compressible context (part name "library"); see scbench/library.py.
                   e.g. {size_tokens: 32000, alternatives: 3}
+    prefix_cache: bool or {mode: stable|incremental, require_check: true, tolerance: ...}: hf provider only,
+                  reuse the model's KV state for the part of the prompt that is unchanged during a game
+                  (system, rules, book, carried records/notebook, library); refused (runs as before) with a KV
+                  press or a text memory method; see scbench/llm/prefix_cache.py
 
 The engine analysis (values of all legal moves, strongest agent's policy) and
 book-adherence labels are NOT computed here; the experiment runner computes
@@ -127,6 +131,10 @@ class LLMAgent(Agent):
         self.games_played = 0
         self.between_game_tokens = (0, 0)    # (in, out) of the last end_game call (own notes)
         self._mem_spent = (0, 0)
+        from scbench.llm import prefix_cache
+        ok, self.prefix_cache_reason = prefix_cache.eligibility(cfg)
+        self.prefix_cache = prefix_cache.settings(cfg)["mode"] if ok else None
+        self._stable_chars = None
         self.library = None
         if cfg.get("library"):
             from scbench.library import build_library
@@ -237,6 +245,8 @@ class LLMAgent(Agent):
                        f"this opponent plays and what works.\n{parts['past_games']}")
         if parts.get("library"):
             sec.append(f"# Library of annotated games ({self.library['n_games']} games)\n{parts['library']}")
+        # everything so far is unchanged during a game (prefix caching boundary, in characters)
+        self._stable_chars = len("\n\n".join(sec)) + 2
         sec.append(f"# You are Player {player}\n## Everything you have observed so far (oldest first)\n"
                    f"{parts['history'] or '(nothing yet)'}")
         if self.cfg.get("keep_notes"):
@@ -259,12 +269,16 @@ class LLMAgent(Agent):
         legal = state.legal_actions()
         prompt = self.build_prompt(state, player)
         messages = [{"role": "user", "content": prompt}]
-        cost, tin, tout, tool_calls = 0.0, 0, 0, []
+        cost, tin, tout, tool_calls, pc_info = 0.0, 0, 0, [], []
         move, reason, raw, parse_ok = None, "", "", False
         max_tools = self.cfg.get("max_tool_calls", 2) if self.cfg.get("tools") else 0
         seed = hash((self.seed, self.move_index)) % (2**31)
         for attempt in range(max_tools + 2):
-            r = self.client.complete(messages, system=SYSTEM, tag=f"move:{self.game_name}", seed=seed)
+            r = self.client.complete(messages, system=SYSTEM, tag=f"move:{self.game_name}", seed=seed,
+                                     prefix_cache=self.prefix_cache,
+                                     prefix_chars=self._stable_chars if self.prefix_cache else None)
+            if r.prefix_cache and not r.cached:
+                pc_info.append({k: r.prefix_cache.get(k) for k in ("mode", "hit", "reused", "computed")})
             cost += r.cost_usd
             tin += r.input_tokens
             tout += r.output_tokens
@@ -298,6 +312,8 @@ class LLMAgent(Agent):
                       "raw": raw[-1500:], "context_tokens_before_memory": self._sizes["before"],
                       "context_tokens_after_memory": self._sizes["after"], "compression": self._compression,
                       "memory_in_tokens": mem_in, "memory_out_tokens": mem_out}
+        if self.prefix_cache:
+            self._info["prefix_cache"] = pc_info      # per model call; empty when served from the disk cache
         return move
 
     def info(self):

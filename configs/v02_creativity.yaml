@@ -8,6 +8,9 @@
 # D = a library of complete annotated gmcts:1000 self-play games of the same game next to the book
 # (scbench/library.py); memory methods are compared on it at one stated compression level (50%).
 # Log: docs/v0.2/logs/creativity-setups.md.
+# Prefix caching (31 Dec 2026, docs/v0.2/logs/prefix-cache.md): library32k reuses the model's state for rules + book
+# + library; the press and text-method conditions cannot (they change or compress that part) and run as before.
+# Before the run: python scripts/prefix_cache_check.py --config configs/v02_creativity.yaml
 # Compression level (31 Dec 2026): one keep ratio over everything before the current decision, in the tested
 # model's tokens; every method on the library (SnapKV, text50, LLMLingua-2, LLM summary) is at 50%, and the
 # achieved ratio is logged per move (`compression` in moves.jsonl). Log: docs/v0.2/logs/baselines.md.
@@ -49,7 +52,9 @@ experiment:
     # control for D: the book condition with the long-context (YaRN) model setting
     - {label: book_yarn, agent: llm, llm: *model_long, book: true}
     # setup D: book + library of annotated games, ~32k Qwen tokens (whole games; size in scbench/library.py)
-    - {label: library32k, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000}}
+    # prefix caching (docs/QUICKSTART.md): rules + book + library are reused from move to move; on only after
+    # scripts/prefix_cache_check.py passes for this condition on the run's GPU, otherwise it runs uncached
+    - {label: library32k, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000}, prefix_cache: true}
     # D + KV method at 50%: SnapKV drops half of the KV pairs of everything before the current decision
     - {label: library32k_snapkv50, agent: llm, book: true, library: {size_tokens: 32000},
        llm: {<<: *model_long, kv_press: {name: SnapKVPress, compression_ratio: 0.5}}}

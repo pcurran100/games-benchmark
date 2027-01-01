@@ -51,6 +51,40 @@ To add your own KV method, write a kvpress press (subclass `kvpress.BasePress` o
 as `kv_press: {name: "my_package.my_module:MyPress", ...}`. Supported architectures: Llama, Mistral, Phi-3, Qwen2/3, Gemma 3.
 Rough cost: a 7B model on one modern GPU needs a few seconds per move; the full v0.1 config is ~7,800 moves.
 
+### Prefix caching (local models, long fixed context)
+When the start of the prompt does not change during a game (system text, rules, book, library, carried
+records or notebook), `prefix_cache: true` on a condition keeps the model's KV state for that part in memory
+and processes only the rest (this game's history, the current decision) on each move. By the estimator
+(Kaggle 2× T4): learning `carry` ~38.9 h → ~8.2 h, creativity `library32k` ~8.8 h → ~1.2 h; the dry run
+shows both numbers for every condition.
+```yaml
+- {label: library32k, agent: llm, llm: *model_long, book: true, library: {size_tokens: 32000}, prefix_cache: true}
+# or prefix_cache: {mode: incremental}   (also reuse the game's own history as it grows; see below)
+```
+Rules (enforced in `scbench/llm/prefix_cache.py`, reported by the dry run and in `config.json`):
+* `hf` provider only; **never with a `kv_press`** (presses compress during prefill and question-aware ones
+  such as SnapKV use the current decision) and **never with a text memory method** other than identity
+  (they change the prefix from move to move). Those conditions run exactly as before.
+* **Equivalence check required.** The runner turns caching on for a condition only if a passing check record
+  exists for that condition label and model setting (model, dtype, `rope_scaling`, mode). Run it on the
+  machine of the real run, before the run:
+  ```bash
+  python scripts/prefix_cache_check.py --config configs/v02_learning.yaml        # all cached conditions
+  python scripts/prefix_cache_check.py --config configs/v02_creativity.yaml --condition library32k
+  ```
+  It plays whole games with the condition's own prompts (greedy picks the moves; 2 games in match mode, so a
+  carried record is included), answers 4 moves per game with and without the cache, and requires identical
+  tokens and logits within a tolerance (fp16 default 0.1; `--tolerance`). Records go to
+  `results/prefix_cache_checks/`; a failing record makes the runner refuse caching. `prefix_cache:
+  {require_check: false}` runs without a check, marked UNVERIFIED.
+* Modes: `stable` (default) caches exactly the game-stable part, so every move is computed with the same
+  chunk boundaries whatever ran before (resumes give the same numbers). `incremental` also reuses the game's
+  history as it grows (faster when the history is long), but the numerics then depend on earlier chunks.
+* One cached prefix per process; Qwen2.5-7B fp16 needs ~56 KiB per token (32k tokens ≈ 1.8 GB, 49k ≈ 2.8 GB)
+  in addition to the usual per-move memory.
+* Cached answers have their own disk-cache keys (they are never mixed with uncached ones); each move logs
+  `prefix_cache: [{mode, hit, reused, computed}]` in `moves.jsonl`.
+
 ## 3. Add your memory method
 A memory method transforms the prompt's parts before every move. Parts: `rules`, `book`, `state` (current
 situation), `history` (everything observed so far), `notes` (the model's own earlier reasoning, if
@@ -95,6 +129,7 @@ Override `apply(parts)` instead of `transform` if your method needs to see sever
 | `memory_aids: true` | the current-situation text also lists remembered facts (upper-bound control) |
 | `cot: true` | ask for step-by-step reasoning before the answer |
 | `tools: true` | allow book / rules lookups |
+| `prefix_cache: true` | local hf models: reuse the KV state of the unchanged start of the prompt (see "Prefix caching") |
 
 ## 4. Read the report card
 

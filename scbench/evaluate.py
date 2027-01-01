@@ -175,14 +175,34 @@ def match_prompt_tokens(game: str, cond: dict, K: int) -> list:
     return out
 
 
-def seconds_per_move_t4(prompt_tokens: float, output_tokens: float = 60) -> float:
+def seconds_per_move_t4(prompt_tokens: float, output_tokens: float = 60, reused_tokens: float = 0) -> float:
     """Rough time per move for a 7B model in fp16 split over 2x T4 (Kaggle), fresh prompt every move.
     Prefill ~1,100 tokens/s at short length plus an attention term growing with length (attention FLOPs
     equal the linear ones at ~75k tokens; assumed half as efficient on T4), decode ~17 tokens/s.
     Calibrated to the 17 Dec 2026 shakedown (6-7 s per move at ~3.5k tokens). KV presses do not shorten
-    the prefill (the full prompt is read, then compressed), so they get the same time."""
+    the prefill (the full prompt is read, then compressed), so they get the same time.
+
+    reused_tokens (prefix caching): that many leading tokens come from the cache; only the other m tokens are
+    prefilled, each attending to the reused ones: m/1100 + m*(reused + m/2)/(1100*37500/2), which equals the
+    fresh formula when reused_tokens = 0. Decode is assumed unchanged (it reads the same cache either way).
+    The one-off prefill of the cached part is not included (see prefix_rebuild_seconds_t4)."""
     n = float(prompt_tokens)
-    return n / 1100 * (1 + n / 37500) + output_tokens / 17
+    p = min(max(0.0, float(reused_tokens)), n)
+    m = n - p
+    return m / 1100 + m * (p + m / 2) / (1100 * 37500 / 2) + output_tokens / 17
+
+
+def prefix_rebuild_seconds_t4(stable_tokens: float) -> float:
+    """Prefilling the cached part once (stable mode: once per game, when rules/book/library/records change)."""
+    p = float(stable_tokens)
+    return p / 1100 * (1 + p / 37500)
+
+
+def stable_tokens(game: str, cond: dict, k: int = 0) -> float:
+    """Tokens of the game-stable start of the prompt (what prefix caching reuses in stable mode): system text
+    and headers (~60), rules, book, library, and the records or notebook carried into game k of a match."""
+    parts = _part_tokens(game, cond)
+    return 60 + parts["rules"] + parts["book"] + parts["library"] + carried_tokens(game, cond, k)
 
 
 def estimate_cost(cfg: dict, games: list) -> dict:
@@ -209,6 +229,9 @@ def estimate_cost(cfg: dict, games: list) -> dict:
         ptok = sum(sum(v) / len(v) for v in per_game.values()) / max(1, len(games))
         hours = None
         mem_hours = None
+        hours_cached = None
+        from scbench.llm.prefix_cache import eligibility
+        pc_ok, pc_why = eligibility(cond)
         if cond["llm"].get("provider") == "hf":
             # per match: every game index with its own prompt size; own notes add one call per game
             notes_s = (seconds_per_move_t4(record_tokens(games[0]) + 2000, float(cond.get("notes_tokens", 1000)))
@@ -219,12 +242,22 @@ def estimate_cost(cfg: dict, games: list) -> dict:
             n_played = lambda g: len(ex["opponents"]) * int(ex.get("n_games", 10)) * K
             mem_hours = sum(memory_seconds_t4(g, cond, n_played(g), n_played(g) * _game_decisions(g) / 2) for g in games) / 3600
             hours += mem_hours
+            if pc_ok:
+                # same model calls with the stable part reused; one rebuild of it per game played
+                hours_cached = mem_hours + sum(
+                    len(ex["opponents"]) * int(ex.get("n_games", 10))
+                    * sum(_game_decisions(g) / 2 * seconds_per_move_t4(t, reused_tokens=stable_tokens(g, cond, k))
+                          + prefix_rebuild_seconds_t4(stable_tokens(g, cond, k)) + notes_s
+                          for k, t in enumerate(per_game[g]))
+                    for g in games) / 3600
         mname = (cond.get("memory") or {}).get("name", "") if isinstance(cond.get("memory"), dict) else ""
         row = {"condition": cond["label"], "model": model + (f" + {press}" if press else "")
                + (f" + {mname}" if mname in ("llmlingua2", "llm_summary") else ""),
                "moves": int(moves), "usd": round(usd, 2), "prompt_tokens": int(ptok),
                "t4_hours": None if hours is None else round(hours, 1),
-               "memory_method_hours": None if not mem_hours else round(mem_hours, 1)}
+               "memory_method_hours": None if not mem_hours else round(mem_hours, 1),
+               "t4_hours_prefix_cache": None if hours_cached is None else round(hours_cached, 1),
+               "prefix_cache": None if not cond.get("prefix_cache") else ("eligible" if pc_ok else pc_why)}
         if K > 1:
             row["max_prompt_tokens"] = int(max(max(v) for v in per_game.values()))
         out["rows"].append(row)
@@ -329,16 +362,26 @@ def run_eval(cfg: dict, games: list, processes=None, yes=False, log=print):
     check_libraries(cfg["experiment"], games)        # setup D: no library game may use an evaluation deal
     est = estimate_cost(cfg, games)
     log(f"Cost estimate for {len(games)} games, {est['llm_moves']} LLM moves: ${est['total_usd']:.2f} (incl. 15% margin)")
+    from scbench.llm.prefix_cache import resolve_conditions
+    _, pc_status = resolve_conditions(cfg["experiment"]["conditions"])
     for r in est["rows"]:
         t4 = f"  ~{r['t4_hours']:.1f} h on 2x T4" if r.get("t4_hours") is not None else ""
         if r.get("memory_method_hours"):
             t4 += f" (of which memory method ~{r['memory_method_hours']:.1f} h)"
+        if r.get("t4_hours_prefix_cache") is not None:
+            t4 += f"; ~{r['t4_hours_prefix_cache']:.1f} h with prefix cache"
         mx = f" (max ~{r['max_prompt_tokens']})" if r.get("max_prompt_tokens") else ""
         log(f"   {r['condition']:28s} {r['model']:20s} {r['moves']:6d} moves  ~{r['prompt_tokens']:6d} prompt tokens/move{mx}"
             f"  ${r['usd']:.2f}{t4}")
     hrs = [r["t4_hours"] for r in est["rows"] if r.get("t4_hours") is not None]
     if hrs:
         log(f"   local model time, all conditions: ~{sum(hrs):.1f} h on 2x T4 (rough model, see seconds_per_move_t4)")
+        if any(r.get("t4_hours_prefix_cache") is not None for r in est["rows"]):
+            hc = sum(r["t4_hours_prefix_cache"] if r.get("t4_hours_prefix_cache") is not None else (r["t4_hours"] or 0)
+                     for r in est["rows"] if r.get("t4_hours") is not None)
+            log(f"   ... with prefix caching where eligible: ~{hc:.1f} h (only if each condition's equivalence check passes)")
+    for label, st in pc_status.items():
+        log(f"   prefix cache {label}: {'ON' if st['enabled'] else 'off'} ({st['reason']})")
     budget = max([float((c.get("llm") or {}).get("budget_usd", 0)) for c in cfg["experiment"]["conditions"]] + [0])
     if est["total_usd"] > budget > 0:
         log(f"WARNING: estimate exceeds budget_usd {budget:.2f}; the client stops at the budget.")
