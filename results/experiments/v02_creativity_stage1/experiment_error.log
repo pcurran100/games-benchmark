@@ -1,0 +1,133 @@
+  [v02_creativity] resume: 0/168 games already done
+  [v02_creativity] 10/168 games
+  [v02_creativity] 20/168 games
+  [v02_creativity] 30/168 games
+  [v02_creativity] 40/168 games
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  [v02_creativity] 50/168 games
+  [v02_creativity] 60/168 games
+  [v02_creativity] 70/168 games
+  [v02_creativity] 80/168 games
+  [v02_creativity] 90/168 games
+  [v02_creativity] 100/168 games
+  [v02_creativity] 110/168 games
+  [v02_creativity] 120/168 games
+  [v02_creativity] 130/168 games
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/tmp/scbench/scbench/experiment.py", line 68, in _job
+    out.append(_play_one(game, game_name, cond, subject, opp, opp_spec, seed, (first_seat + k) % 2, extra))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/scbench/scbench/experiment.py", line 104, in _play_one
+    r = play_game(game, agents, seed, on_move=on_move, on_end=on_end)
+  File "/tmp/scbench/scbench/play.py", line 46, in play_game
+    action = agents[p].step(state)
+  File "/tmp/scbench/scbench/harness/llm_player.py", line 267, in step
+    r = self.client.complete(messages, system=SYSTEM, tag=f"move:{self.game_name}", seed=seed)
+  File "/tmp/scbench/scbench/llm/client.py", line 231, in complete
+    resp = self._with_retries(lambda: fn(messages, system, params))
+  File "/tmp/scbench/scbench/llm/client.py", line 244, in _with_retries
+    return f()
+  File "/tmp/scbench/scbench/llm/client.py", line 231, in <lambda>
+    resp = self._with_retries(lambda: fn(messages, system, params))
+                                      ~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/scbench/scbench/llm/client.py", line 344, in _call_hf
+    out = pipe(context, question=question, press=press, max_new_tokens=params["max_tokens"])
+  File "/usr/local/lib/python3.13/dist-packages/transformers/pipelines/base.py", line 1274, in __call__
+    return self.run_single(inputs, preprocess_params, forward_params, postprocess_params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/pipelines/base.py", line 1281, in run_single
+    model_outputs = self.forward(model_inputs, **forward_params)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/pipelines/base.py", line 1173, in forward
+    model_outputs = self._forward(model_inputs, **forward_params)
+  File "/usr/local/lib/python3.13/dist-packages/kvpress/pipeline.py", line 218, in _forward
+    self.model.model(
+    ~~~~~~~~~~~~~~~~^
+        input_ids=context_ids,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        past_key_values=cache,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 915, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py", line 253, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 411, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<6 lines>...
+        **kwargs,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 298, in forward
+    hidden_states, _ = self.self_attn(
+                       ~~~~~~~~~~~~~~^
+        hidden_states=hidden_states,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 234, in forward
+    attn_output, attn_weights = attention_interface(
+                                ~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<7 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/kvpress/attention_patch.py", line 93, in wrapper
+    return func(module, query, key, value, attention_mask, dropout, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py", line 92, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+        query,
+    ...<6 lines>...
+        **sdpa_kwargs,
+    )
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 660.00 MiB. GPU 1 has a total capacity of 14.56 GiB of which 602.81 MiB is free. Process 23 has 152.00 MiB memory in use. Including non-PyTorch memory, this process has 13.82 GiB memory in use. Of the allocated memory 13.60 GiB is allocated by PyTorch, and 93.48 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/scbench/scbench/__main__.py", line 250, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/scbench/scbench/__main__.py", line 226, in main
+    out = run_experiment(ec, games, processes=a.processes, resume=a.resume, stop_at=a.stop_at)
+  File "/tmp/scbench/scbench/experiment.py", line 327, in run_experiment
+    played = it.next(timeout=20)
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 660.00 MiB. GPU 1 has a total capacity of 14.56 GiB of which 602.81 MiB is free. Process 23 has 152.00 MiB memory in use. Including non-PyTorch memory, this process has 13.82 GiB memory in use. Of the allocated memory 13.60 GiB is allocated by PyTorch, and 93.48 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
