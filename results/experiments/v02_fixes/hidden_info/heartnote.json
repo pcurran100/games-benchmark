@@ -1,0 +1,22 @@
+{
+  "game": "heartnote",
+  "config": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "n": 40,
+    "min_score": 0.6
+  },
+  "hidden_info": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "score": 0.475,
+    "ci": [
+      0.32935229550181694,
+      0.6250289314607027
+    ],
+    "n": 40,
+    "pass": false,
+    "draws": 0
+  },
+  "pass": false
+}

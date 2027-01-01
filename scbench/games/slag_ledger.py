@@ -30,6 +30,20 @@ Interpretation choices (see rules/slag_ledger.md):
     furnaces on that metal, in proportion to their remaining production turns), plus a small value per
     remaining turn.
 
+Revision v2 (1 Jan 2027)
+  * What changed: Player 0 starts the game with KOMI = 2 points; Player 1 starts with 0. Both players
+    are told at setup and it shows in the scores. Nothing else changed (Player 1 is still dealt 5 cards).
+  * Why: under the repaired search filter (c) failed: in gmcts:200:w8:t0.08 self-play Player 0 scored
+    0.36 [0.29, 0.44] over 160 games (0.43 under the old search). Diagnosis (80 instrumented self-play
+    games, docs/v0.2/logs/fixes.md): the last turn (Player 1's) is not the edge (both seats cast on
+    their final turn in >= 95% of games; Player 1 scores ~4 points on turn 44, no more than a normal
+    turn); furnaces (3 each) and debts are equal by seat. The one seat asymmetry with a measured effect
+    is the design's compensation for moving first, Player 1's fifth card: dealing Player 1 only 4 moves
+    the mean margin by +4.3 points to Player 0 (seat 0 0.56 -> 0.64). Pooling all measurements, Player 0
+    is ~2 points short (seat 0 ~0.40), i.e. the extra card over-compensates by about half its value
+    under the stronger search. A 2-point komi for Player 0 returns that half; removing the card would
+    overshoot (0.64).
+
 Action ids (players):
   0      Mine: 2 blind cards
   1-3    Mine: market slot i (0-2) + 1 blind card (slot i alone if the deck is empty and it is the
@@ -57,6 +71,7 @@ METALS = ["Iron", "Copper", "Tin", "Silver"]
 N_PER = 10
 TURNS = 44
 HAND_LIMIT = 8
+KOMI = 2  # Revision v2: Player 0's starting points (the extra card for Player 1 over-compensates)
 MAX_FURN = 3
 MAX_DEBTS = 2
 DEBT_COST = 3
@@ -94,7 +109,7 @@ class SlagState(SCState):
         self.price = [5] * 4
         self.furn = [[0] * 4, [0] * 4]
         self.debt = [[0] * 4, [0] * 4]
-        self.score = [0, 0]
+        self.score = [KOMI, 0]             # Revision v2: komi for Player 0
         self.turn = 0
         self.phase = MAIN
         self.main_done = False
@@ -301,7 +316,8 @@ class SlagState(SCState):
             if self.setup:
                 self.setup = False
                 self.emit(None, "Setup complete: Player 0 holds 4 hidden cards, Player 1 holds 5. "
-                                "All prices are 5. Player 0 moves first.")
+                                f"All prices are 5. Player 0 starts with {KOMI} points (komi), Player 1 "
+                                "with 0. Player 0 moves first.")
                 self._start_turn()
             else:
                 self._after_main()

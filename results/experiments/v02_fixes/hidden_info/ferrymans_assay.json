@@ -1,0 +1,22 @@
+{
+  "game": "ferrymans_assay",
+  "config": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "n": 40,
+    "min_score": 0.6
+  },
+  "hidden_info": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "score": 1.0,
+    "ci": [
+      0.7224598312333834,
+      1.0
+    ],
+    "n": 10,
+    "pass": true,
+    "draws": 0
+  },
+  "pass": true
+}

@@ -1,0 +1,22 @@
+{
+  "game": "mirror_locks",
+  "config": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "n": 40,
+    "min_score": 0.6
+  },
+  "hidden_info": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "score": 0.7,
+    "ci": [
+      0.545696893456796,
+      0.8192532908430471
+    ],
+    "n": 40,
+    "pass": true,
+    "draws": 18
+  },
+  "pass": true
+}

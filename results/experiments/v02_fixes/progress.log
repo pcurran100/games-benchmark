@@ -1,0 +1,41 @@
+19:50:56 start nd_b
+23:26:00 done  nd_b in 12904s: (b) greedy vs gmcts:1000:w8:t0.08: 0.20 [0.10,0.37] n=30 -> PASS; (b) random vs gmcts:1000:w8:t0.08: 0.00 [0.00,0.28] n=10 -> PASS; (b) first vs gmcts:1000:w8:t0.08: 0.00 [0.00,0.28] n=10 -> PASS
+23:26:00 batch done: nd_b
+03:11:15 start check:slag_ledger:72000:30
+03:11:15 start check:slag_ledger:72030:30
+03:37:42 done  check:slag_ledger:72030:30 in 1587s: seat0 0.667 [0.49,0.81] n=30 draws=2
+03:37:58 done  check:slag_ledger:72000:30 in 1603s: seat0 0.533 [0.36,0.70] n=30 draws=0
+03:37:58 batch done: check:slag_ledger:72000:30 check:slag_ledger:72030:30
+03:38:17 start ac:slag_ledger
+03:38:17 start e:turning_point
+03:40:23 done  e:turning_point in 126s: (e) 0.83 [0.66,0.93] n=30 PASS
+03:40:23 start e:tidepress
+03:41:31 done  e:tidepress in 68s: (e) 0.85 [0.64,0.95] n=20 PASS
+03:41:31 start e:silt_stargazers
+03:43:56 done  e:silt_stargazers in 145s: (e) 0.90 [0.70,0.97] n=20 PASS
+03:43:56 start e:mirror_locks
+03:47:41 done  e:mirror_locks in 225s: (e) 0.70 [0.55,0.82] n=40 PASS
+03:47:41 start e:lamplight_ledger
+03:51:34 done  e:lamplight_ledger in 233s: (e) 0.82 [0.61,0.93] n=20 PASS
+03:51:34 start e:heartnote
+04:27:30 done  e:heartnote in 2156s: (e) 0.47 [0.33,0.63] n=40 FAIL
+04:27:30 start e:crevasse_splay
+05:45:42 done  e:crevasse_splay in 4692s: (e) 0.59 [0.48,0.69] n=80 FAIL
+05:45:42 start e:meridian_ledger
+06:04:29 done  e:meridian_ledger in 1127s: (e) 0.68 [0.57,0.77] n=80 PASS
+06:04:29 start e:saros_seals
+06:07:08 done  e:saros_seals in 159s: (e) 1.00 [0.72,1.00] n=10 PASS
+06:07:08 start e:ferrymans_assay
+06:10:13 done  e:ferrymans_assay in 185s: (e) 1.00 [0.72,1.00] n=10 PASS
+06:10:13 start e:gaffers_frontier
+06:10:28 done  ac:slag_ledger in 9132s: (a-c) PASS
+06:10:28 start e:monsoon_ropewalk
+06:27:10 done  e:gaffers_frontier in 1018s: (e) 0.70 [0.55,0.82] n=40 PASS
+06:27:10 start ladder:slag_ledger
+06:32:02 done  e:monsoon_ropewalk in 1293s: (e) 0.85 [0.68,0.94] n=30 PASS
+06:32:02 start e:slag_ledger
+07:19:33 done  e:slag_ledger in 2851s: (e) 0.61 [0.50,0.71] n=80 FAIL
+07:19:33 start ac:night_dial
+07:45:34 done  ladder:slag_ledger in 4703s: Elo gap 778
+09:57:17 done  ac:night_dial in 9464s: (a-c) PASS
+09:57:17 batch done: ac:slag_ledger e:turning_point e:tidepress e:silt_stargazers e:mirror_locks e:lamplight_ledger e:heartnote e:crevasse_splay e:meridian_ledger e:saros_seals e:ferrymans_assay e:gaffers_frontier e:monsoon_ropewalk ladder:slag_ledger e:slag_ledger ac:night_dial

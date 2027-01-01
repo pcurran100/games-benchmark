@@ -1,0 +1,22 @@
+{
+  "game": "turning_point",
+  "config": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "n": 40,
+    "min_score": 0.6
+  },
+  "hidden_info": {
+    "cheat": "gcheat:200:w8:t0.08",
+    "honest": "gmcts:200:w8:t0.08",
+    "score": 0.8333333333333334,
+    "ci": [
+      0.6643529481431982,
+      0.9266356575964831
+    ],
+    "n": 30,
+    "pass": true,
+    "draws": 0
+  },
+  "pass": true
+}

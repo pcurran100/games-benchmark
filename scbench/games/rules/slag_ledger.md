@@ -12,7 +12,7 @@ Two rival foundries cast ingots of four metals at falling prices. Every cast car
 - Debt markers labelled by metal.
 
 ## Setup
-Shuffle the deck. Deal 4 hidden cards to Player 0 and 5 to Player 1. Turn 3 cards face up into market slots 0, 1, 2. The game lasts exactly 44 turns (22 each), alternating, Player 0 first.
+Shuffle the deck. Deal 4 hidden cards to Player 0 and 5 to Player 1. Turn 3 cards face up into market slots 0, 1, 2. **Player 0 starts with 2 points (komi), Player 1 with 0.** The game lasts exactly 44 turns (22 each), alternating, Player 0 first.
 
 ## A turn
 1. **Produce (automatic, public):** each of your furnaces takes one card of its metal from that metal's slag heap into your hand, if the heap has one.
@@ -29,7 +29,7 @@ Shuffle the deck. Deal 4 hidden cards to Player 0 and 5 to Player 1. Turn 3 card
 Public: hand sizes, market, deck size, slag heaps, prices, furnaces, debts, scores, every action, market take, production, loan and repayment, and every built, cast or discarded card. Hidden from the opponent: your dealt cards and blind draws. The board shows only the current position; what entered and left the opponent's hand earlier (market takes, productions, loans, casts, "none" answers) is only in your history log, so remember it. There are exactly 10 cards of each metal.
 
 ## End and scoring
-After 44 turns, each open debt costs its holder 3 points. Higher score wins; cards in hand and furnaces score nothing. An exact tie is a draw.
+After 44 turns, each open debt costs its holder 3 points. Higher score (including Player 0's 2-point komi) wins; cards in hand and furnaces score nothing. An exact tie is a draw.
 
 ## Tips
 Every cast or build of X feeds every X furnace, including the rival's. Each cast lowers the price for both players. A missed borrow wastes your turn.
