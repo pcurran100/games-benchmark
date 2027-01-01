@@ -1,0 +1,3601 @@
+{
+ "games": {
+  "turning_point": {
+   "old": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 378,
+      "gmcts:50": 441,
+      "gmcts:200": 402,
+      "gmcts:1000": 433
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       254.90695267299682,
+       561.3417619924122
+      ],
+      "gmcts:50": [
+       321.27625778598554,
+       646.9014084443949
+      ],
+      "gmcts:200": [
+       294.2583006278721,
+       578.6465981666755
+      ],
+      "gmcts:1000": [
+       329.68931256679286,
+       602.5506689080282
+      ]
+     },
+     "gap": 433.26889950330735,
+     "gap_ci": [
+      329.68931256679286,
+      602.5506689080282
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.1,
+       20
+      ],
+      "random vs gmcts:50": [
+       0.15,
+       20
+      ],
+      "random vs gmcts:200": [
+       0.05,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.3,
+       20
+      ],
+      "gmcts:10 vs gmcts:200": [
+       0.55,
+       20
+      ],
+      "gmcts:10 vs gmcts:1000": [
+       0.45,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.55,
+       20
+      ],
+      "gmcts:50 vs gmcts:1000": [
+       0.5,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.5,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "all"
+    },
+    "filters": {
+     "a": {
+      "score": 0.725,
+      "ci": [
+       0.5716474916687543,
+       0.8389214656685692
+      ],
+      "n": 40,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "random": {
+       "score": 0.06666666666666667,
+       "ci": [
+        0.01847663532769335,
+        0.21323817721072091
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.113517091390478
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "greedy": {
+       "score": 0.2,
+       "ci": [
+        0.09504978102401235,
+        0.37306047381027446
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.525,
+      "ci": [
+       0.41695451180328746,
+       0.6307545013834838
+      ],
+      "n": 80,
+      "pass": true,
+      "draws": 0.0
+     },
+     "pass_abc": true,
+     "d_pass": true,
+     "e_pass": true,
+     "reasons": [
+      "(a) gmcts:1000 vs gmcts:10: score 0.72 [0.57,0.84] -> PASS (need >= 0.65 and CI above .5)",
+      "(b) random vs gmcts:1000: score 0.07 [0.02,0.21] -> PASS (need <= 0.35)",
+      "(b) first vs gmcts:1000: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)",
+      "(b) greedy vs gmcts:1000: score 0.20 [0.10,0.37] -> PASS (need <= 0.35)",
+      "(c) first-player score 0.53 [0.42,0.63] in self-play (gmcts:200), draws 0/80 -> PASS (need 0.4-0.6)",
+      "(d) open positions 0.19 of 47 (choice matters 0.47; sound moves when open 3.7) -> FAIL (need >= 0.2)",
+      "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 0.97 [0.87,1.00] -> PASS (need >= 0.6 and CI above .5)",
+      "(d-confirm) pooled 93 positions: open 0.28 -> PASS"
+     ]
+    },
+    "ladder_adjacent_refit": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 385,
+      "gmcts:50": 531,
+      "gmcts:200": 507,
+      "gmcts:1000": 527
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       227.23629737477435,
+       644.0137158884982
+      ],
+      "gmcts:50": [
+       356.2423695267194,
+       793.8235401000483
+      ],
+      "gmcts:200": [
+       356.77031189895234,
+       777.9699093467273
+      ],
+      "gmcts:1000": [
+       403.81144461696675,
+       788.6148401381117
+      ]
+     },
+     "gap": 527.0784014563171,
+     "gap_ci": [
+      403.81144461696675,
+      788.6148401381117
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.1,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.3,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.55,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.5,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent (refit of all-pairs run)"
+    }
+   },
+   "new": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10:w8:t0.08",
+      "gmcts:50:w8:t0.08",
+      "gmcts:200:w8:t0.08",
+      "gmcts:1000:w8:t0.08"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10:w8:t0.08": 478,
+      "gmcts:50:w8:t0.08": 508,
+      "gmcts:200:w8:t0.08": 562,
+      "gmcts:1000:w8:t0.08": 574
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10:w8:t0.08": [
+       301.94651867129465,
+       707.1661599598854
+      ],
+      "gmcts:50:w8:t0.08": [
+       339.9148602160415,
+       741.1283647473982
+      ],
+      "gmcts:200:w8:t0.08": [
+       399.1065152110021,
+       766.3954896432406
+      ],
+      "gmcts:1000:w8:t0.08": [
+       444.28251831999125,
+       801.422181662172
+      ]
+     },
+     "gap": 574.20821457318,
+     "gap_ci": [
+      444.28251831999125,
+      801.422181662172
+     ],
+     "pass_f": true,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10:w8:t0.08": [
+       0.05,
+       20
+      ],
+      "random vs gmcts:1000:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "gmcts:10:w8:t0.08 vs gmcts:50:w8:t0.08": [
+       0.45,
+       20
+      ],
+      "gmcts:50:w8:t0.08 vs gmcts:200:w8:t0.08": [
+       0.42,
+       20
+      ],
+      "gmcts:200:w8:t0.08 vs gmcts:1000:w8:t0.08": [
+       0.5,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.7125,
+      "ci": [
+       0.6053944721715182,
+       0.8001321399160374
+      ],
+      "n": 80,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.23333333333333334,
+       "ci": [
+        0.11792239210501232,
+        0.40928672330324267
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.05,
+       "ci": [
+        0.008881219432873136,
+        0.23613589351256675
+       ],
+       "n": 20,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.475,
+      "ci": [
+       0.3692454986165162,
+       0.5830454881967124
+      ],
+      "n": 80,
+      "pass": true,
+      "draws": 0.0
+     },
+     "pass_abc": true,
+     "d_pass": null,
+     "e_pass": null,
+     "reasons": [
+      "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.65 [0.50,0.78] -> FAIL (need >= 0.65 and CI above .5; n=40)",
+      "(c) first-player score 0.47 [0.37,0.58] in self-play (gmcts:200:w8:t0.08), draws 0/80 -> PASS (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000:w8:t0.08: score 0.23 [0.12,0.41] -> PASS (need <= 0.35; n=30)",
+      "(b) random vs gmcts:1000:w8:t0.08: score 0.05 [0.01,0.24] -> PASS (need <= 0.35; n=20)",
+      "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(a-confirm) pooled n=80: score 0.71 [0.61,0.80] -> PASS"
+     ]
+    }
+   }
+  },
+  "mirror_locks": {
+   "old": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 404,
+      "gmcts:50": 438,
+      "gmcts:200": 505,
+      "gmcts:1000": 612
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       277.03331583146627,
+       573.4004431402402
+      ],
+      "gmcts:50": [
+       322.334442190538,
+       616.7516005033388
+      ],
+      "gmcts:200": [
+       386.10172908764616,
+       683.174090755137
+      ],
+      "gmcts:1000": [
+       471.5333362412935,
+       830.665438485091
+      ]
+     },
+     "gap": 612.4937600714957,
+     "gap_ci": [
+      471.5333362412935,
+      830.665438485091
+     ],
+     "pass_f": true,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.07,
+       20
+      ],
+      "random vs gmcts:50": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:200": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.12,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.42,
+       20
+      ],
+      "gmcts:10 vs gmcts:200": [
+       0.38,
+       20
+      ],
+      "gmcts:10 vs gmcts:1000": [
+       0.23,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.35,
+       20
+      ],
+      "gmcts:50 vs gmcts:1000": [
+       0.23,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.28,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "all"
+    },
+    "filters": {
+     "a": {
+      "score": 0.875,
+      "ci": [
+       0.7388757932976187,
+       0.9454058022645873
+      ],
+      "n": 40,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "random": {
+       "score": 0.016666666666666666,
+       "ci": [
+        0.0017424150648732845,
+        0.14132410661258876
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.05,
+       "ci": [
+        0.011631569424011903,
+        0.19053381282741827
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "greedy": {
+       "score": 0.25,
+       "ci": [
+        0.12975276860603324,
+        0.42700577708920573
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.434375,
+      "ci": [
+       0.35999830599267885,
+       0.5118291175676379
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.4
+     },
+     "pass_abc": true,
+     "d_pass": true,
+     "e_pass": true,
+     "reasons": [
+      "(a) gmcts:1000 vs gmcts:10: score 0.88 [0.74,0.95] -> PASS (need >= 0.65 and CI above .5)",
+      "(b) random vs gmcts:1000: score 0.02 [0.00,0.14] -> PASS (need <= 0.35)",
+      "(b) first vs gmcts:1000: score 0.05 [0.01,0.19] -> PASS (need <= 0.35)",
+      "(b) greedy vs gmcts:1000: score 0.25 [0.13,0.43] -> PASS (need <= 0.35)",
+      "(c) first-player score 0.40 [0.30,0.51] in self-play (gmcts:200), draws 32/80 -> PASS (need 0.4-0.6)",
+      "(d) open positions 0.46 of 48 (choice matters 0.67; sound moves when open 4.1) -> PASS (need >= 0.2)",
+      "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 0.72 [0.57,0.84] -> PASS (need >= 0.6 and CI above .5)",
+      "(c-confirm) pooled n=160: first-player score 0.43 [0.36,0.51] -> PASS"
+     ]
+    },
+    "ladder_adjacent_refit": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 287,
+      "gmcts:50": 280,
+      "gmcts:200": 327,
+      "gmcts:1000": 435
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       182.82569725416027,
+       484.6858510834253
+      ],
+      "gmcts:50": [
+       138.93872622067883,
+       513.1792771588936
+      ],
+      "gmcts:200": [
+       160.34137137206923,
+       619.5962454930177
+      ],
+      "gmcts:1000": [
+       266.06626234728776,
+       766.7370518300349
+      ]
+     },
+     "gap": 435.35187351325965,
+     "gap_ci": [
+      266.06626234728776,
+      766.7370518300349
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.07,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.12,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.42,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.35,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.28,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent (refit of all-pairs run)"
+    }
+   },
+   "new": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10:w8:t0.08",
+      "gmcts:50:w8:t0.08",
+      "gmcts:200:w8:t0.08",
+      "gmcts:1000:w8:t0.08"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10:w8:t0.08": 371,
+      "gmcts:50:w8:t0.08": 384,
+      "gmcts:200:w8:t0.08": 488,
+      "gmcts:1000:w8:t0.08": 566
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10:w8:t0.08": [
+       221.28636384641177,
+       622.1309663364381
+      ],
+      "gmcts:50:w8:t0.08": [
+       216.72437271475303,
+       651.4521655702265
+      ],
+      "gmcts:200:w8:t0.08": [
+       318.81839828527217,
+       760.2553434660658
+      ],
+      "gmcts:1000:w8:t0.08": [
+       427.76925085481435,
+       823.9665976865631
+      ]
+     },
+     "gap": 565.692692099862,
+     "gap_ci": [
+      427.76925085481435,
+      823.9665976865631
+     ],
+     "pass_f": true,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10:w8:t0.08": [
+       0.1,
+       20
+      ],
+      "random vs gmcts:1000:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "gmcts:10:w8:t0.08 vs gmcts:50:w8:t0.08": [
+       0.47,
+       20
+      ],
+      "gmcts:50:w8:t0.08 vs gmcts:200:w8:t0.08": [
+       0.35,
+       20
+      ],
+      "gmcts:200:w8:t0.08 vs gmcts:1000:w8:t0.08": [
+       0.4,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.75,
+      "ci": [
+       0.598057409330299,
+       0.8581303210445048
+      ],
+      "n": 40,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.25,
+       "ci": [
+        0.12975276860603324,
+        0.42700577708920573
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.05,
+       "ci": [
+        0.005242144808681598,
+        0.3445440070812732
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.3875,
+      "ci": [
+       0.31549219195675016,
+       0.4647833912895072
+      ],
+      "n": 160,
+      "pass": false,
+      "draws": 0.4375
+     },
+     "pass_abc": false,
+     "d_pass": null,
+     "e_pass": null,
+     "reasons": [
+      "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.75 [0.60,0.86] -> PASS (need >= 0.65 and CI above .5; n=40)",
+      "(c) first-player score 0.38 [0.28,0.49] in self-play (gmcts:200:w8:t0.08), draws 35/80 -> FAIL (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000:w8:t0.08: score 0.25 [0.13,0.43] -> PASS (need <= 0.35; n=30)",
+      "(b) random vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000:w8:t0.08: score 0.05 [0.01,0.34] -> PASS (need <= 0.35; n=10)",
+      "(c-confirm) pooled n=160: first-player score 0.39 [0.32,0.46] -> FAIL"
+     ]
+    }
+   }
+  },
+  "lamplight_ledger": {
+   "old": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 637,
+      "gmcts:50": 754,
+      "gmcts:200": 840,
+      "gmcts:1000": 1003
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       588.6690271403168,
+       690.055352638173
+      ],
+      "gmcts:50": [
+       685.5254076375569,
+       836.8418738168564
+      ],
+      "gmcts:200": [
+       767.071718429032,
+       936.6376931226112
+      ],
+      "gmcts:1000": [
+       919.6363344579288,
+       1151.746966648663
+      ]
+     },
+     "gap": 1002.9562503158472,
+     "gap_ci": [
+      919.6363344579288,
+      1151.746966648663
+     ],
+     "pass_f": true,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:50": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:200": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.35,
+       20
+      ],
+      "gmcts:10 vs gmcts:200": [
+       0.15,
+       20
+      ],
+      "gmcts:10 vs gmcts:1000": [
+       0.15,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.45,
+       20
+      ],
+      "gmcts:50 vs gmcts:1000": [
+       0.12,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.28,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "all"
+    },
+    "filters": {
+     "a": {
+      "score": 0.9375,
+      "ci": [
+       0.8179000099720577,
+       0.980428518183849
+      ],
+      "n": 40,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.113517091390478
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.113517091390478
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "greedy": {
+       "score": 0.08333333333333333,
+       "ci": [
+        0.026187782959177272,
+        0.235076459866221
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.51875,
+      "ci": [
+       0.44180083048790497,
+       0.5948199056377189
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.15
+     },
+     "pass_abc": true,
+     "d_pass": true,
+     "e_pass": true,
+     "reasons": [
+      "(a) gmcts:1000 vs gmcts:10: score 0.94 [0.82,0.98] -> PASS (need >= 0.65 and CI above .5)",
+      "(b) random vs gmcts:1000: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)",
+      "(b) first vs gmcts:1000: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)",
+      "(b) greedy vs gmcts:1000: score 0.08 [0.03,0.24] -> PASS (need <= 0.35)",
+      "(c) first-player score 0.57 [0.47,0.68] in self-play (gmcts:200), draws 12/80 -> PASS (need 0.4-0.6)",
+      "(d) open positions 0.28 of 80 (choice matters 0.50; sound moves when open 2.5) -> PASS (need >= 0.2)",
+      "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 0.79 [0.64,0.89] -> PASS (need >= 0.6 and CI above .5)",
+      "(c-confirm) pooled n=160: first-player score 0.52 [0.44,0.59] -> PASS"
+     ]
+    },
+    "ladder_adjacent_refit": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 562,
+      "gmcts:50": 640,
+      "gmcts:200": 653,
+      "gmcts:1000": 803
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       528.7867512148243,
+       630.2480814094592
+      ],
+      "gmcts:50": [
+       525.1599519348991,
+       784.7571532110306
+      ],
+      "gmcts:200": [
+       520.7686750303023,
+       841.1769000660038
+      ],
+      "gmcts:1000": [
+       665.9888062805616,
+       1027.7582696234053
+      ]
+     },
+     "gap": 803.4567257334738,
+     "gap_ci": [
+      665.9888062805616,
+      1027.7582696234053
+     ],
+     "pass_f": true,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.35,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.45,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.28,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent (refit of all-pairs run)"
+    }
+   },
+   "new": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10:w8:t0.08",
+      "gmcts:50:w8:t0.08",
+      "gmcts:200:w8:t0.08",
+      "gmcts:1000:w8:t0.08"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10:w8:t0.08": 421,
+      "gmcts:50:w8:t0.08": 518,
+      "gmcts:200:w8:t0.08": 566,
+      "gmcts:1000:w8:t0.08": 739
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10:w8:t0.08": [
+       266.7959993932383,
+       589.5697003179334
+      ],
+      "gmcts:50:w8:t0.08": [
+       349.2591332356393,
+       746.4483850522062
+      ],
+      "gmcts:200:w8:t0.08": [
+       375.51102041560745,
+       808.0467100821513
+      ],
+      "gmcts:1000:w8:t0.08": [
+       576.9275925082193,
+       1050.6847516572561
+      ]
+     },
+     "gap": 738.5232599250267,
+     "gap_ci": [
+      576.9275925082193,
+      1050.6847516572561
+     ],
+     "pass_f": true,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10:w8:t0.08": [
+       0.05,
+       20
+      ],
+      "random vs gmcts:1000:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "gmcts:10:w8:t0.08 vs gmcts:50:w8:t0.08": [
+       0.33,
+       20
+      ],
+      "gmcts:50:w8:t0.08 vs gmcts:200:w8:t0.08": [
+       0.4,
+       20
+      ],
+      "gmcts:200:w8:t0.08 vs gmcts:1000:w8:t0.08": [
+       0.25,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.925,
+      "ci": [
+       0.730551627690361,
+       0.9824877656389457
+      ],
+      "n": 20,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.16666666666666666,
+       "ci": [
+        0.07336434240351683,
+        0.33564705185680177
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.45,
+      "ci": [
+       0.3749849776836161,
+       0.5273597259813871
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.1
+     },
+     "pass_abc": true,
+     "d_pass": null,
+     "e_pass": null,
+     "reasons": [
+      "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.93 [0.73,0.98] -> PASS (need >= 0.65 and CI above .5; n=20)",
+      "(c) first-player score 0.38 [0.28,0.48] in self-play (gmcts:200:w8:t0.08), draws 8/80 -> FAIL (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000:w8:t0.08: score 0.17 [0.07,0.34] -> PASS (need <= 0.35; n=30)",
+      "(b) random vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(c-confirm) pooled n=160: first-player score 0.45 [0.37,0.53] -> PASS"
+     ]
+    }
+   }
+  },
+  "gaffers_frontier": {
+   "old": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 699,
+      "gmcts:50": 680,
+      "gmcts:200": 862,
+      "gmcts:1000": 931
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       640.0438766682174,
+       764.5605914438527
+      ],
+      "gmcts:50": [
+       628.0196844004453,
+       741.7493685548993
+      ],
+      "gmcts:200": [
+       793.8696989328951,
+       963.4016061021864
+      ],
+      "gmcts:1000": [
+       854.8198322728441,
+       1044.3448740424387
+      ]
+     },
+     "gap": 931.1824918582948,
+     "gap_ci": [
+      854.8198322728441,
+      1044.3448740424387
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:50": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:200": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.45,
+       20
+      ],
+      "gmcts:10 vs gmcts:200": [
+       0.3,
+       20
+      ],
+      "gmcts:10 vs gmcts:1000": [
+       0.25,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.28,
+       20
+      ],
+      "gmcts:50 vs gmcts:1000": [
+       0.07,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.45,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "all"
+    },
+    "filters": {
+     "a": {
+      "score": 0.825,
+      "ci": [
+       0.6804970794560755,
+       0.9125469700311694
+      ],
+      "n": 40,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.113517091390478
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.06666666666666667,
+       "ci": [
+        0.01847663532769335,
+        0.21323817721072091
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "greedy": {
+       "score": 0.06666666666666667,
+       "ci": [
+        0.01847663532769335,
+        0.21323817721072091
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "first",
+     "c": {
+      "p0": 0.534375,
+      "ci": [
+       0.45718378170071644,
+       0.609954234529594
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.125
+     },
+     "pass_abc": true,
+     "d_pass": true,
+     "e_pass": true,
+     "reasons": [
+      "(a) gmcts:1000 vs gmcts:10: score 0.82 [0.68,0.91] -> PASS (need >= 0.65 and CI above .5)",
+      "(b) random vs gmcts:1000: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)",
+      "(b) first vs gmcts:1000: score 0.07 [0.02,0.21] -> PASS (need <= 0.35)",
+      "(b) greedy vs gmcts:1000: score 0.07 [0.02,0.21] -> PASS (need <= 0.35)",
+      "(c) first-player score 0.55 [0.44,0.65] in self-play (gmcts:200), draws 10/80 -> PASS (need 0.4-0.6)",
+      "(d) open positions 0.45 of 80 (choice matters 0.54; sound moves when open 4.4) -> PASS (need >= 0.2)",
+      "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 0.66 [0.51,0.79] -> PASS (need >= 0.6 and CI above .5)",
+      "(c-confirm) pooled n=160: first-player score 0.53 [0.46,0.61] -> PASS"
+     ]
+    },
+    "ladder_adjacent_refit": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 577,
+      "gmcts:50": 588,
+      "gmcts:200": 728,
+      "gmcts:1000": 755
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       533.9450045330666,
+       657.5670257797101
+      ],
+      "gmcts:50": [
+       473.1195010263065,
+       722.2503984424571
+      ],
+      "gmcts:200": [
+       597.2177828284873,
+       920.6511727489597
+      ],
+      "gmcts:1000": [
+       632.0179031632608,
+       962.7307222093874
+      ]
+     },
+     "gap": 755.0217565774308,
+     "gap_ci": [
+      632.0179031632608,
+      962.7307222093874
+     ],
+     "pass_f": true,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.45,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.28,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.45,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent (refit of all-pairs run)"
+    }
+   },
+   "new": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10:w8:t0.08",
+      "gmcts:50:w8:t0.08",
+      "gmcts:200:w8:t0.08",
+      "gmcts:1000:w8:t0.08"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10:w8:t0.08": 604,
+      "gmcts:50:w8:t0.08": 623,
+      "gmcts:200:w8:t0.08": 631,
+      "gmcts:1000:w8:t0.08": 699
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10:w8:t0.08": [
+       545.0135530961076,
+       709.5387669379562
+      ],
+      "gmcts:50:w8:t0.08": [
+       513.1840498486754,
+       763.56475548296
+      ],
+      "gmcts:200:w8:t0.08": [
+       501.3376304123009,
+       788.0282773534038
+      ],
+      "gmcts:1000:w8:t0.08": [
+       599.0838609383935,
+       880.2484193504646
+      ]
+     },
+     "gap": 699.1301004823866,
+     "gap_ci": [
+      599.0838609383935,
+      880.2484193504646
+     ],
+     "pass_f": true,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "gmcts:10:w8:t0.08 vs gmcts:50:w8:t0.08": [
+       0.45,
+       20
+      ],
+      "gmcts:50:w8:t0.08 vs gmcts:200:w8:t0.08": [
+       0.47,
+       20
+      ],
+      "gmcts:200:w8:t0.08 vs gmcts:1000:w8:t0.08": [
+       0.4,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.8,
+      "ci": [
+       0.6524239261814333,
+       0.8950013502683314
+      ],
+      "n": 40,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.125,
+       "ci": [
+        0.03956550032287959,
+        0.3312820937983203
+       ],
+       "n": 20,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.4625,
+      "ci": [
+       0.3574781238878701,
+       0.5709583563319731
+      ],
+      "n": 80,
+      "pass": true,
+      "draws": 0.3
+     },
+     "pass_abc": true,
+     "d_pass": null,
+     "e_pass": null,
+     "reasons": [
+      "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.80 [0.65,0.90] -> PASS (need >= 0.65 and CI above .5; n=40)",
+      "(c) first-player score 0.46 [0.36,0.57] in self-play (gmcts:200:w8:t0.08), draws 24/80 -> PASS (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000:w8:t0.08: score 0.12 [0.04,0.33] -> PASS (need <= 0.35; n=20)",
+      "(b) random vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)"
+     ]
+    }
+   }
+  },
+  "silt_stargazers": {
+   "old": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 781,
+      "gmcts:50": 726,
+      "gmcts:200": 730,
+      "gmcts:1000": 838
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       722.2059651503489,
+       853.6980676588732
+      ],
+      "gmcts:50": [
+       672.0754932143161,
+       793.9793939357485
+      ],
+      "gmcts:200": [
+       672.8971153318377,
+       800.2787898571717
+      ],
+      "gmcts:1000": [
+       777.3468843810227,
+       929.0101291613953
+      ]
+     },
+     "gap": 837.8335548942446,
+     "gap_ci": [
+      777.3468843810227,
+      929.0101291613953
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:50": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:200": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.65,
+       20
+      ],
+      "gmcts:10 vs gmcts:200": [
+       0.57,
+       20
+      ],
+      "gmcts:10 vs gmcts:1000": [
+       0.35,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.62,
+       20
+      ],
+      "gmcts:50 vs gmcts:1000": [
+       0.28,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.47,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "all"
+    },
+    "filters": {
+     "a": {
+      "score": 0.6625,
+      "ci": [
+       0.5535631838362329,
+       0.7565454018777802
+      ],
+      "n": 80,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.113517091390478
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.113517091390478
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "greedy": {
+       "score": 0.2,
+       "ci": [
+        0.09504978102401235,
+        0.37306047381027446
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.5625,
+      "ci": [
+       0.48505879638054433,
+       0.6370103240382016
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.0625
+     },
+     "pass_abc": true,
+     "d_pass": true,
+     "e_pass": true,
+     "reasons": [
+      "(a) gmcts:1000 vs gmcts:10: score 0.62 [0.47,0.76] -> FAIL (need >= 0.65 and CI above .5)",
+      "(b) random vs gmcts:1000: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)",
+      "(b) first vs gmcts:1000: score 0.00 [0.00,0.11] -> PASS (need <= 0.35)",
+      "(b) greedy vs gmcts:1000: score 0.20 [0.10,0.37] -> PASS (need <= 0.35)",
+      "(c) first-player score 0.56 [0.45,0.66] in self-play (gmcts:200), draws 5/80 -> PASS (need 0.4-0.6)",
+      "(a-confirm) pooled n=80: score 0.66 [0.55,0.76] -> PASS",
+      "(c-confirm) pooled n=160: first-player score 0.56 [0.49,0.64] -> PASS",
+      "(d) open positions 0.21 of 56 (choice matters 0.54; sound moves when open 3.2) -> PASS (need >= 0.2)",
+      "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 0.84 [0.69,0.92] -> PASS (need >= 0.6 and CI above .5)",
+      "(d-confirm) pooled 112 positions: open 0.29 -> PASS"
+     ]
+    },
+    "ladder_adjacent_refit": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 727,
+      "gmcts:50": 628,
+      "gmcts:200": 556,
+      "gmcts:1000": 591
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       618.9673885707439,
+       922.927144647964
+      ],
+      "gmcts:50": [
+       483.4261900933827,
+       791.9334715820213
+      ],
+      "gmcts:200": [
+       437.3595093889573,
+       683.9997496083132
+      ],
+      "gmcts:1000": [
+       539.7681284609109,
+       682.1691322817353
+      ]
+     },
+     "gap": 591.1641544760272,
+     "gap_ci": [
+      539.7681284609109,
+      682.1691322817353
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.65,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.62,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.47,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent (refit of all-pairs run)"
+    }
+   },
+   "new": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10:w8:t0.08",
+      "gmcts:50:w8:t0.08",
+      "gmcts:200:w8:t0.08",
+      "gmcts:1000:w8:t0.08"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10:w8:t0.08": 657,
+      "gmcts:50:w8:t0.08": 735,
+      "gmcts:200:w8:t0.08": 688,
+      "gmcts:1000:w8:t0.08": 632
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10:w8:t0.08": [
+       571.058587417289,
+       793.4383586707713
+      ],
+      "gmcts:50:w8:t0.08": [
+       620.7386233287169,
+       885.2011357129863
+      ],
+      "gmcts:200:w8:t0.08": [
+       568.7003045653835,
+       845.2556678444529
+      ],
+      "gmcts:1000:w8:t0.08": [
+       561.9968277394497,
+       765.0638303587183
+      ]
+     },
+     "gap": 631.8752397118293,
+     "gap_ci": [
+      561.9968277394497,
+      765.0638303587183
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "gmcts:10:w8:t0.08 vs gmcts:50:w8:t0.08": [
+       0.38,
+       20
+      ],
+      "gmcts:50:w8:t0.08 vs gmcts:200:w8:t0.08": [
+       0.57,
+       20
+      ],
+      "gmcts:200:w8:t0.08 vs gmcts:1000:w8:t0.08": [
+       0.6,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.575,
+      "ci": [
+       0.42194800436059987,
+       0.7149083147518411
+      ],
+      "n": 40,
+      "pass": false,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.16666666666666666,
+       "ci": [
+        0.07336434240351683,
+        0.33564705185680177
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.54375,
+      "ci": [
+       0.466448820297763,
+       0.6189995639953589
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.0625
+     },
+     "pass_abc": false,
+     "d_pass": null,
+     "e_pass": null,
+     "reasons": [
+      "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.57 [0.42,0.71] -> FAIL (need >= 0.65 and CI above .5; n=40)",
+      "(c) first-player score 0.57 [0.46,0.67] in self-play (gmcts:200:w8:t0.08), draws 5/80 -> PASS (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000:w8:t0.08: score 0.17 [0.07,0.34] -> PASS (need <= 0.35; n=30)",
+      "(b) random vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(c-confirm) pooled n=160: first-player score 0.54 [0.47,0.62] -> PASS"
+     ]
+    }
+   }
+  },
+  "slag_ledger": {
+   "old": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 537,
+      "gmcts:50": 794,
+      "gmcts:200": 984,
+      "gmcts:1000": 918
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       521.4217222563766,
+       578.4105688950807
+      ],
+      "gmcts:50": [
+       671.7124007198506,
+       980.5696591288702
+      ],
+      "gmcts:200": [
+       836.010158367913,
+       1202.6496382239109
+      ],
+      "gmcts:1000": [
+       745.3813824370218,
+       1166.4008341890599
+      ]
+     },
+     "gap": 917.9404136168403,
+     "gap_ci": [
+      745.3813824370218,
+      1166.4008341890599
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.12,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.2,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.57,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 1.0,
+      "ci": [
+       0.7224598312333834,
+       1.0
+      ],
+      "n": 10,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.428125,
+      "ci": [
+       0.35402456125301396,
+       0.5055959502654281
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.0875
+     },
+     "pass_abc": true,
+     "d_pass": true,
+     "e_pass": true,
+     "reasons": [
+      "(a) gmcts:1000 vs gmcts:10: score 1.00 [0.72,1.00] -> PASS (need >= 0.65 and CI above .5; n=10; run after confirmation)",
+      "(c) first-player score 0.36 [0.26,0.47] in self-play (gmcts:200), draws 7/80 -> FAIL (need 0.4-0.6)",
+      "(c-confirm) pooled n=160: first-player score 0.43 [0.35,0.51] -> PASS",
+      "(b) greedy vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10; run after confirmation)",
+      "(b) random vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10; run after confirmation)",
+      "(b) first vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10; run after confirmation)",
+      "(d) open positions 0.44 of 104 (choice matters 0.87; sound moves when open 2.8) -> PASS (need >= 0.2)",
+      "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 0.69 [0.53,0.81] -> PASS (need >= 0.6 and CI above .5)"
+     ]
+    }
+   },
+   "new": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10:w8:t0.08",
+      "gmcts:50:w8:t0.08",
+      "gmcts:200:w8:t0.08",
+      "gmcts:1000:w8:t0.08"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10:w8:t0.08": 536,
+      "gmcts:50:w8:t0.08": 893,
+      "gmcts:200:w8:t0.08": 1043,
+      "gmcts:1000:w8:t0.08": 924
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10:w8:t0.08": [
+       521.3500316173013,
+       574.0287241340382
+      ],
+      "gmcts:50:w8:t0.08": [
+       771.7947786060191,
+       1015.9668819894216
+      ],
+      "gmcts:200:w8:t0.08": [
+       896.1079163387249,
+       1242.6975393702799
+      ],
+      "gmcts:1000:w8:t0.08": [
+       750.2365232952727,
+       1158.0265641833714
+      ]
+     },
+     "gap": 924.0621967520308,
+     "gap_ci": [
+      750.2365232952727,
+      1158.0265641833714
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "gmcts:10:w8:t0.08 vs gmcts:50:w8:t0.08": [
+       0.05,
+       20
+      ],
+      "gmcts:50:w8:t0.08 vs gmcts:200:w8:t0.08": [
+       0.25,
+       20
+      ],
+      "gmcts:200:w8:t0.08 vs gmcts:1000:w8:t0.08": [
+       0.65,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 1.0,
+      "ci": [
+       0.7224598312333834,
+       1.0
+      ],
+      "n": 10,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.3625,
+      "ci": [
+       0.2920431858352033,
+       0.43940474924355566
+      ],
+      "n": 160,
+      "pass": false,
+      "draws": 0.025
+     },
+     "pass_abc": false,
+     "d_pass": null,
+     "e_pass": null,
+     "reasons": [
+      "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 1.00 [0.72,1.00] -> PASS (need >= 0.65 and CI above .5; n=10)",
+      "(c) first-player score 0.36 [0.27,0.47] in self-play (gmcts:200:w8:t0.08), draws 2/80 -> FAIL (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) random vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(c-confirm) pooled n=160: first-player score 0.36 [0.29,0.44] -> FAIL"
+     ]
+    }
+   }
+  },
+  "ferrymans_assay": {
+   "old": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 656,
+      "gmcts:50": 464,
+      "gmcts:200": 604,
+      "gmcts:1000": 643
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       571.8116047884566,
+       819.8499446038477
+      ],
+      "gmcts:50": [
+       317.4486848083458,
+       598.5676129039556
+      ],
+      "gmcts:200": [
+       466.27723096006054,
+       748.8194978418511
+      ],
+      "gmcts:1000": [
+       562.6560499077932,
+       788.767325180193
+      ]
+     },
+     "gap": 642.9600930190119,
+     "gap_ci": [
+      562.6560499077932,
+      788.767325180193
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.75,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.3,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.45,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.9,
+      "ci": [
+       0.6989617935882066,
+       0.9721341060158468
+      ],
+      "n": 20,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.16666666666666666,
+       "ci": [
+        0.07336434240351683,
+        0.33564705185680177
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.13333333333333333,
+       "ci": [
+        0.05309569424218104,
+        0.2968168394441695
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.50625,
+      "ci": [
+       0.39894387967428335,
+       0.6129833736224094
+      ],
+      "n": 80,
+      "pass": true,
+      "draws": 0.0125
+     },
+     "pass_abc": true,
+     "d_pass": true,
+     "e_pass": true,
+     "reasons": [
+      "(a) gmcts:1000 vs gmcts:10: score 0.90 [0.70,0.97] -> PASS (need >= 0.65 and CI above .5; n=20)",
+      "(c) first-player score 0.51 [0.40,0.61] in self-play (gmcts:200), draws 1/80 -> PASS (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000: score 0.17 [0.07,0.34] -> PASS (need <= 0.35; n=30)",
+      "(b) random vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000: score 0.13 [0.05,0.30] -> PASS (need <= 0.35; n=30)",
+      "(d) open positions 0.36 of 116 (choice matters 0.57; sound moves when open 3.4) -> PASS (need >= 0.2)",
+      "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 1.00 [0.72,1.00] -> PASS (need >= 0.6 and CI above .5)"
+     ]
+    }
+   },
+   "new": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10:w8:t0.08",
+      "gmcts:50:w8:t0.08",
+      "gmcts:200:w8:t0.08",
+      "gmcts:1000:w8:t0.08"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10:w8:t0.08": 673,
+      "gmcts:50:w8:t0.08": 670,
+      "gmcts:200:w8:t0.08": 608,
+      "gmcts:1000:w8:t0.08": 621
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10:w8:t0.08": [
+       580.1922800532017,
+       835.6001377646187
+      ],
+      "gmcts:50:w8:t0.08": [
+       555.7864615950925,
+       821.7073143052958
+      ],
+      "gmcts:200:w8:t0.08": [
+       486.1851496438564,
+       745.4349990109143
+      ],
+      "gmcts:1000:w8:t0.08": [
+       554.0242069643176,
+       748.0211783288959
+      ]
+     },
+     "gap": 621.210612885104,
+     "gap_ci": [
+      554.0242069643176,
+      748.0211783288959
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "gmcts:10:w8:t0.08 vs gmcts:50:w8:t0.08": [
+       0.5,
+       20
+      ],
+      "gmcts:50:w8:t0.08 vs gmcts:200:w8:t0.08": [
+       0.6,
+       20
+      ],
+      "gmcts:200:w8:t0.08 vs gmcts:1000:w8:t0.08": [
+       0.5,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.675,
+      "ci": [
+       0.5664032172496735,
+       0.7675598750577254
+      ],
+      "n": 80,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.26666666666666666,
+       "ci": [
+        0.14182495553910618,
+        0.4444830204431169
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.525,
+      "ci": [
+       0.4479452137471758,
+       0.6008824344203225
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.0
+     },
+     "pass_abc": true,
+     "d_pass": null,
+     "e_pass": null,
+     "reasons": [
+      "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.65 [0.50,0.78] -> FAIL (need >= 0.65 and CI above .5; n=40)",
+      "(c) first-player score 0.57 [0.47,0.68] in self-play (gmcts:200:w8:t0.08), draws 0/80 -> PASS (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000:w8:t0.08: score 0.27 [0.14,0.44] -> PASS (need <= 0.35; n=30)",
+      "(b) random vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(a-confirm) pooled n=80: score 0.68 [0.57,0.77] -> PASS",
+      "(c-confirm) pooled n=160: first-player score 0.53 [0.45,0.60] -> PASS"
+     ]
+    }
+   }
+  },
+  "meridian_ledger": {
+   "old": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 532,
+      "gmcts:50": 636,
+      "gmcts:200": 742,
+      "gmcts:1000": 997
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       519.8885615941806,
+       562.727678529081
+      ],
+      "gmcts:50": [
+       508.8544185994192,
+       802.1495729867622
+      ],
+      "gmcts:200": [
+       589.1207342974592,
+       974.2803014196879
+      ],
+      "gmcts:1000": [
+       808.9740731155246,
+       1288.2483559612087
+      ]
+     },
+     "gap": 996.6714321771599,
+     "gap_ci": [
+      808.9740731155246,
+      1288.2483559612087
+     ],
+     "pass_f": true,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.3,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.3,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.15,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.8333333333333334,
+      "ci": [
+       0.6643529481431982,
+       0.9266356575964831
+      ],
+      "n": 30,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.08762453925039232
+       ],
+       "n": 40,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.08762453925039232
+       ],
+       "n": 40,
+       "pass": true,
+       "skipped": false
+      },
+      "greedy": {
+       "score": 0.35,
+       "ci": [
+        0.24167601723815488,
+        0.4763761619052249
+       ],
+       "n": 60,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.45,
+      "ci": [
+       0.3749849776836161,
+       0.5273597259813871
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.0
+     },
+     "pass_abc": true,
+     "d_pass": true,
+     "e_pass": true,
+     "reasons": [
+      "(a) gmcts:1000 vs gmcts:10: score 0.83 [0.66,0.93] -> PASS (need >= 0.65 and CI above .5; n=30)",
+      "(c) first-player score 0.44 [0.33,0.55] in self-play (gmcts:200), draws 0/80 -> PASS (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000: score 0.37 [0.22,0.54] -> FAIL (need <= 0.35; n=30)",
+      "(b) random vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b-confirm) random vs gmcts:1000 pooled n=40: score 0.00 [0.00,0.09] -> PASS",
+      "(b-confirm) first vs gmcts:1000 pooled n=40: score 0.00 [0.00,0.09] -> PASS",
+      "(b-confirm) greedy vs gmcts:1000 pooled n=60: score 0.35 [0.24,0.48] -> PASS",
+      "(c-confirm) pooled n=160: first-player score 0.45 [0.37,0.53] -> PASS",
+      "(d) open positions 0.31 of 71 (choice matters 0.77; sound moves when open 2.2) -> PASS (need >= 0.2)",
+      "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 0.70 [0.55,0.82] -> PASS (need >= 0.6 and CI above .5)"
+     ]
+    }
+   },
+   "new": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10:w8:t0.08",
+      "gmcts:50:w8:t0.08",
+      "gmcts:200:w8:t0.08",
+      "gmcts:1000:w8:t0.08"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10:w8:t0.08": 621,
+      "gmcts:50:w8:t0.08": 609,
+      "gmcts:200:w8:t0.08": 604,
+      "gmcts:1000:w8:t0.08": 676
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10:w8:t0.08": [
+       554.0578026970755,
+       739.702703723657
+      ],
+      "gmcts:50:w8:t0.08": [
+       492.80475928174855,
+       747.9398005681421
+      ],
+      "gmcts:200:w8:t0.08": [
+       482.1365435532194,
+       753.7759830906313
+      ],
+      "gmcts:1000:w8:t0.08": [
+       587.7253954281418,
+       840.9132993935448
+      ]
+     },
+     "gap": 675.6396067306832,
+     "gap_ci": [
+      587.7253954281418,
+      840.9132993935448
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "gmcts:10:w8:t0.08 vs gmcts:50:w8:t0.08": [
+       0.5,
+       20
+      ],
+      "gmcts:50:w8:t0.08 vs gmcts:200:w8:t0.08": [
+       0.5,
+       20
+      ],
+      "gmcts:200:w8:t0.08 vs gmcts:1000:w8:t0.08": [
+       0.4,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.6375,
+      "ci": [
+       0.5281059097698362,
+       0.7342936627574055
+      ],
+      "n": 80,
+      "pass": false,
+      "skipped": false
+     },
+     "b": {
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.08762453925039232
+       ],
+       "n": 40,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.08762453925039232
+       ],
+       "n": 40,
+       "pass": true,
+       "skipped": false
+      },
+      "greedy": {
+       "score": 0.26666666666666666,
+       "ci": [
+        0.17132496487078852,
+        0.3900895360189135
+       ],
+       "n": 60,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.521875,
+      "ci": [
+       0.44487155770709286,
+       0.5978526344394682
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.0125
+     },
+     "pass_abc": false,
+     "d_pass": null,
+     "e_pass": null,
+     "reasons": [
+      "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.68 [0.52,0.80] -> PASS (need >= 0.65 and CI above .5; n=40)",
+      "(c) first-player score 0.57 [0.46,0.67] in self-play (gmcts:200:w8:t0.08), draws 1/80 -> PASS (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000:w8:t0.08: score 0.37 [0.22,0.54] -> FAIL (need <= 0.35; n=30)",
+      "(b) random vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b-confirm) random vs gmcts:1000:w8:t0.08 pooled n=40: score 0.00 [0.00,0.09] -> PASS",
+      "(b-confirm) first vs gmcts:1000:w8:t0.08 pooled n=40: score 0.00 [0.00,0.09] -> PASS",
+      "(b-confirm) greedy vs gmcts:1000:w8:t0.08 pooled n=60: score 0.27 [0.17,0.39] -> PASS",
+      "(a-confirm) pooled n=80: score 0.64 [0.53,0.73] -> FAIL",
+      "(c-confirm) pooled n=160: first-player score 0.52 [0.44,0.60] -> PASS"
+     ]
+    }
+   }
+  },
+  "monsoon_ropewalk": {
+   "old": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 554,
+      "gmcts:50": 628,
+      "gmcts:200": 707,
+      "gmcts:1000": 835
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       525.3557839649726,
+       610.7385899941837
+      ],
+      "gmcts:50": [
+       514.9624005701411,
+       773.362548684099
+      ],
+      "gmcts:200": [
+       569.5165705175584,
+       903.6390263277456
+      ],
+      "gmcts:1000": [
+       688.6125048635348,
+       1075.3328439821937
+      ]
+     },
+     "gap": 834.781104937598,
+     "gap_ci": [
+      688.6125048635348,
+      1075.3328439821937
+     ],
+     "pass_f": true,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.35,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.35,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.3,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 1.0,
+      "ci": [
+       0.7224598312333834,
+       1.0
+      ],
+      "n": 10,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.49375,
+      "ci": [
+       0.3870166263775906,
+       0.6010561203257166
+      ],
+      "n": 80,
+      "pass": true,
+      "draws": 0.0125
+     },
+     "pass_abc": true,
+     "d_pass": true,
+     "e_pass": true,
+     "reasons": [
+      "(a) gmcts:1000 vs gmcts:10: score 1.00 [0.72,1.00] -> PASS (need >= 0.65 and CI above .5; n=10)",
+      "(c) first-player score 0.49 [0.39,0.60] in self-play (gmcts:200), draws 1/80 -> PASS (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) random vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(d) open positions 0.27 of 181 (choice matters 0.46; sound moves when open 2.9) -> PASS (need >= 0.2)",
+      "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 0.95 [0.76,0.99] -> PASS (need >= 0.6 and CI above .5)"
+     ]
+    }
+   },
+   "new": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10:w8:t0.08",
+      "gmcts:50:w8:t0.08",
+      "gmcts:200:w8:t0.08",
+      "gmcts:1000:w8:t0.08"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10:w8:t0.08": 626,
+      "gmcts:50:w8:t0.08": 633,
+      "gmcts:200:w8:t0.08": 596,
+      "gmcts:1000:w8:t0.08": 668
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10:w8:t0.08": [
+       553.261625938212,
+       751.3219723226987
+      ],
+      "gmcts:50:w8:t0.08": [
+       516.6305395106594,
+       774.0469831017684
+      ],
+      "gmcts:200:w8:t0.08": [
+       481.83442249566065,
+       736.6297880730073
+      ],
+      "gmcts:1000:w8:t0.08": [
+       578.4423408400776,
+       838.4947393771139
+      ]
+     },
+     "gap": 668.4896208035225,
+     "gap_ci": [
+      578.4423408400776,
+      838.4947393771139
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "gmcts:10:w8:t0.08 vs gmcts:50:w8:t0.08": [
+       0.47,
+       20
+      ],
+      "gmcts:50:w8:t0.08 vs gmcts:200:w8:t0.08": [
+       0.55,
+       20
+      ],
+      "gmcts:200:w8:t0.08 vs gmcts:1000:w8:t0.08": [
+       0.4,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.8333333333333334,
+      "ci": [
+       0.6643529481431982,
+       0.9266356575964831
+      ],
+      "n": 30,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.13333333333333333,
+       "ci": [
+        0.05309569424218104,
+        0.2968168394441695
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.48125,
+      "ci": [
+       0.3751532242269043,
+       0.5890650158830175
+      ],
+      "n": 80,
+      "pass": true,
+      "draws": 0.0125
+     },
+     "pass_abc": true,
+     "d_pass": null,
+     "e_pass": null,
+     "reasons": [
+      "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.83 [0.66,0.93] -> PASS (need >= 0.65 and CI above .5; n=30)",
+      "(c) first-player score 0.48 [0.38,0.59] in self-play (gmcts:200:w8:t0.08), draws 1/80 -> PASS (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000:w8:t0.08: score 0.13 [0.05,0.30] -> PASS (need <= 0.35; n=30)",
+      "(b) random vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)"
+     ]
+    }
+   }
+  },
+  "saros_seals": {
+   "old": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 400,
+      "gmcts:50": 543,
+      "gmcts:200": 687,
+      "gmcts:1000": 916
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       253.68867125171317,
+       548.4609269109156
+      ],
+      "gmcts:50": [
+       368.5220543307483,
+       797.8426721012029
+      ],
+      "gmcts:200": [
+       470.9626547170792,
+       967.8727382874525
+      ],
+      "gmcts:1000": [
+       719.5128425186398,
+       1288.7270035749052
+      ]
+     },
+     "gap": 916.1000208162623,
+     "gap_ci": [
+      719.5128425186398,
+      1288.7270035749052
+     ],
+     "pass_f": true,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.05,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.0,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.25,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.25,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.17,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 1.0,
+      "ci": [
+       0.7224598312333834,
+       1.0
+      ],
+      "n": 10,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.4625,
+      "ci": [
+       0.38702770939000536,
+       0.539730818358747
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.025
+     },
+     "pass_abc": true,
+     "d_pass": true,
+     "e_pass": true,
+     "reasons": [
+      "(a) gmcts:1000 vs gmcts:10: score 1.00 [0.72,1.00] -> PASS (need >= 0.65 and CI above .5; n=10)",
+      "(c) first-player score 0.38 [0.28,0.48] in self-play (gmcts:200), draws 2/80 -> FAIL (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) random vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(c-confirm) pooled n=160: first-player score 0.46 [0.39,0.54] -> PASS",
+      "(d) open positions 0.30 of 103 (choice matters 0.60; sound moves when open 3.4) -> PASS (need >= 0.2)",
+      "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 1.00 [0.72,1.00] -> PASS (need >= 0.6 and CI above .5)"
+     ]
+    }
+   },
+   "new": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10:w8:t0.08",
+      "gmcts:50:w8:t0.08",
+      "gmcts:200:w8:t0.08",
+      "gmcts:1000:w8:t0.08"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10:w8:t0.08": 614,
+      "gmcts:50:w8:t0.08": 568,
+      "gmcts:200:w8:t0.08": 528,
+      "gmcts:1000:w8:t0.08": 691
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10:w8:t0.08": [
+       551.8195661365114,
+       732.9906238066555
+      ],
+      "gmcts:50:w8:t0.08": [
+       437.3517895935159,
+       703.5551565418909
+      ],
+      "gmcts:200:w8:t0.08": [
+       396.68141622464475,
+       672.2348094089701
+      ],
+      "gmcts:1000:w8:t0.08": [
+       591.5942863305276,
+       863.9488058772646
+      ]
+     },
+     "gap": 691.2261150681156,
+     "gap_ci": [
+      591.5942863305276,
+      863.9488058772646
+     ],
+     "pass_f": true,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "random vs gmcts:1000:w8:t0.08": [
+       0.0,
+       20
+      ],
+      "gmcts:10:w8:t0.08 vs gmcts:50:w8:t0.08": [
+       0.55,
+       20
+      ],
+      "gmcts:50:w8:t0.08 vs gmcts:200:w8:t0.08": [
+       0.55,
+       20
+      ],
+      "gmcts:200:w8:t0.08 vs gmcts:1000:w8:t0.08": [
+       0.28,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.8333333333333334,
+      "ci": [
+       0.6643529481431982,
+       0.9266356575964831
+      ],
+      "n": 30,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "greedy",
+     "c": {
+      "p0": 0.525,
+      "ci": [
+       0.41695451180328746,
+       0.6307545013834838
+      ],
+      "n": 80,
+      "pass": true,
+      "draws": 0.05
+     },
+     "pass_abc": true,
+     "d_pass": null,
+     "e_pass": null,
+     "reasons": [
+      "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.83 [0.66,0.93] -> PASS (need >= 0.65 and CI above .5; n=30)",
+      "(c) first-player score 0.53 [0.42,0.63] in self-play (gmcts:200:w8:t0.08), draws 4/80 -> PASS (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) random vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)"
+     ]
+    }
+   }
+  },
+  "tidepress": {
+   "old": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 74,
+      "gmcts:50": 191,
+      "gmcts:200": 323,
+      "gmcts:1000": 306
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       -20.78373597935882,
+       177.34665924391894
+      ],
+      "gmcts:50": [
+       96.85990011196662,
+       313.29166180454695
+      ],
+      "gmcts:200": [
+       216.3855119874851,
+       459.17672414381065
+      ],
+      "gmcts:1000": [
+       195.32989994762866,
+       455.2987315297618
+      ]
+     },
+     "gap": 305.9372442115791,
+     "gap_ci": [
+      195.32989994762866,
+      455.2987315297618
+     ],
+     "pass_f": false,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.25,
+       20
+      ],
+      "random vs gmcts:50": [
+       0.28,
+       20
+      ],
+      "random vs gmcts:200": [
+       0.12,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.25,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.3,
+       20
+      ],
+      "gmcts:10 vs gmcts:200": [
+       0.12,
+       20
+      ],
+      "gmcts:10 vs gmcts:1000": [
+       0.15,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.3,
+       20
+      ],
+      "gmcts:50 vs gmcts:1000": [
+       0.35,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.45,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "all"
+    },
+    "filters": {
+     "a": {
+      "score": 0.9,
+      "ci": [
+       0.7694792561952611,
+       0.9604211124044252
+      ],
+      "n": 40,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "random": {
+       "score": 0.2,
+       "ci": [
+        0.09504978102401235,
+        0.37306047381027446
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.03333333333333333,
+       "ci": [
+        0.0059084379948573795,
+        0.16670751396958874
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "greedy": {
+       "score": 0.05,
+       "ci": [
+        0.011631569424011903,
+        0.19053381282741827
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "random",
+     "c": {
+      "p0": 0.49375,
+      "ci": [
+       0.3870166263775906,
+       0.6010561203257166
+      ],
+      "n": 80,
+      "pass": true,
+      "draws": 0.1625
+     },
+     "pass_abc": true,
+     "d_pass": true,
+     "e_pass": true,
+     "reasons": [
+      "(a) gmcts:1000 vs gmcts:10: score 0.90 [0.77,0.96] -> PASS (need >= 0.65 and CI above .5)",
+      "(b) random vs gmcts:1000: score 0.20 [0.10,0.37] -> PASS (need <= 0.35)",
+      "(b) first vs gmcts:1000: score 0.03 [0.01,0.17] -> PASS (need <= 0.35)",
+      "(b) greedy vs gmcts:1000: score 0.05 [0.01,0.19] -> PASS (need <= 0.35)",
+      "(c) first-player score 0.49 [0.39,0.60] in self-play (gmcts:200), draws 13/80 -> PASS (need 0.4-0.6)",
+      "(d) open positions 0.38 of 37 (choice matters 0.76; sound moves when open 3.7) -> PASS (need >= 0.2)",
+      "(e) gcheat:200 (sees hidden info) vs gmcts:200: score 0.78 [0.62,0.88] -> PASS (need >= 0.6 and CI above .5)"
+     ]
+    },
+    "ladder_adjacent_refit": {
+     "levels": [
+      "random",
+      "gmcts:10",
+      "gmcts:50",
+      "gmcts:200",
+      "gmcts:1000"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10": 118,
+      "gmcts:50": 192,
+      "gmcts:200": 269,
+      "gmcts:1000": 252
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10": [
+       4.0784665244401275,
+       263.8103800764554
+      ],
+      "gmcts:50": [
+       62.16317657478824,
+       368.4424127641913
+      ],
+      "gmcts:200": [
+       122.42266549121995,
+       484.85245032250845
+      ],
+      "gmcts:1000": [
+       117.99519881918366,
+       488.789235240171
+      ]
+     },
+     "gap": 252.27848431194275,
+     "gap_ci": [
+      117.99519881918366,
+      488.789235240171
+     ],
+     "pass_f": false,
+     "monotone": false,
+     "pairs": {
+      "random vs gmcts:10": [
+       0.25,
+       20
+      ],
+      "random vs gmcts:1000": [
+       0.25,
+       20
+      ],
+      "gmcts:10 vs gmcts:50": [
+       0.3,
+       20
+      ],
+      "gmcts:50 vs gmcts:200": [
+       0.3,
+       20
+      ],
+      "gmcts:200 vs gmcts:1000": [
+       0.45,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent (refit of all-pairs run)"
+    }
+   },
+   "new": {
+    "ladder": {
+     "levels": [
+      "random",
+      "gmcts:10:w8:t0.08",
+      "gmcts:50:w8:t0.08",
+      "gmcts:200:w8:t0.08",
+      "gmcts:1000:w8:t0.08"
+     ],
+     "elo": {
+      "random": 0,
+      "gmcts:10:w8:t0.08": 90,
+      "gmcts:50:w8:t0.08": 174,
+      "gmcts:200:w8:t0.08": 192,
+      "gmcts:1000:w8:t0.08": 216
+     },
+     "elo_ci": {
+      "random": [
+       0.0,
+       0.0
+      ],
+      "gmcts:10:w8:t0.08": [
+       -17.718670927923647,
+       240.60861164983834
+      ],
+      "gmcts:50:w8:t0.08": [
+       41.9617918389527,
+       348.469861590533
+      ],
+      "gmcts:200:w8:t0.08": [
+       43.110474338746805,
+       389.27558661783604
+      ],
+      "gmcts:1000:w8:t0.08": [
+       95.06719829587507,
+       413.8729755467832
+      ]
+     },
+     "gap": 216.15899024324898,
+     "gap_ci": [
+      95.06719829587507,
+      413.8729755467832
+     ],
+     "pass_f": false,
+     "monotone": true,
+     "pairs": {
+      "random vs gmcts:10:w8:t0.08": [
+       0.3,
+       20
+      ],
+      "random vs gmcts:1000:w8:t0.08": [
+       0.28,
+       20
+      ],
+      "gmcts:10:w8:t0.08 vs gmcts:50:w8:t0.08": [
+       0.3,
+       20
+      ],
+      "gmcts:50:w8:t0.08 vs gmcts:200:w8:t0.08": [
+       0.4,
+       20
+      ],
+      "gmcts:200:w8:t0.08 vs gmcts:1000:w8:t0.08": [
+       0.4,
+       20
+      ]
+     },
+     "n_per_pair": 20,
+     "pair_design": "adjacent"
+    },
+    "filters": {
+     "a": {
+      "score": 0.85,
+      "ci": [
+       0.6835726089011924,
+       0.936965427125473
+      ],
+      "n": 30,
+      "pass": true,
+      "skipped": false
+     },
+     "b": {
+      "greedy": {
+       "score": 0.1,
+       "ci": [
+        0.027865893984153206,
+        0.30103820641179335
+       ],
+       "n": 20,
+       "pass": true,
+       "skipped": false
+      },
+      "random": {
+       "score": 0.16666666666666666,
+       "ci": [
+        0.07336434240351683,
+        0.33564705185680177
+       ],
+       "n": 30,
+       "pass": true,
+       "skipped": false
+      },
+      "first": {
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.2775401687666166
+       ],
+       "n": 10,
+       "pass": true,
+       "skipped": false
+      }
+     },
+     "b_worst": "random",
+     "c": {
+      "p0": 0.425,
+      "ci": [
+       0.35104220189233704,
+       0.5024748536051677
+      ],
+      "n": 160,
+      "pass": true,
+      "draws": 0.15
+     },
+     "pass_abc": true,
+     "d_pass": null,
+     "e_pass": null,
+     "reasons": [
+      "(a) gmcts:1000:w8:t0.08 vs gmcts:10:w8:t0.08: score 0.85 [0.68,0.94] -> PASS (need >= 0.65 and CI above .5; n=30)",
+      "(c) first-player score 0.40 [0.30,0.51] in self-play (gmcts:200:w8:t0.08), draws 12/80 -> PASS (need 0.4-0.6)",
+      "(b) greedy vs gmcts:1000:w8:t0.08: score 0.10 [0.03,0.30] -> PASS (need <= 0.35; n=20)",
+      "(b) random vs gmcts:1000:w8:t0.08: score 0.17 [0.07,0.34] -> PASS (need <= 0.35; n=30)",
+      "(b) first vs gmcts:1000:w8:t0.08: score 0.00 [0.00,0.28] -> PASS (need <= 0.35; n=10)",
+      "(c-confirm) pooled n=160: first-player score 0.42 [0.35,0.50] -> PASS"
+     ]
+    }
+   }
+  }
+ },
+ "creativity": null
+}

@@ -1,0 +1,198 @@
+03:45:00 start filters monsoon_ropewalk
+03:45:00 start filters slag_ledger
+03:45:00 start filters gaffers_frontier
+03:45:00 start ladder monsoon_ropewalk
+16:02:14 done  ladder monsoon_ropewalk in 44234s: Elo gap 668
+16:02:14 start ladder slag_ledger
+16:06:47 done  filters gaffers_frontier in 44507s: (a-c) PASS
+16:06:47 start filters ferrymans_assay
+17:15:14 [slag_ledger] (a)/(c) near miss -> confirmation
+17:15:14 done  filters slag_ledger in 48614s: (a-c) FAIL
+17:15:14 start filters saros_seals
+17:49:49 done  ladder slag_ledger in 6455s: Elo gap 924
+17:49:49 start ladder gaffers_frontier
+18:36:42 done  filters saros_seals in 4888s: (a-c) PASS
+18:36:42 start filters meridian_ledger
+18:44:54 done  ladder gaffers_frontier in 3305s: Elo gap 699
+18:44:54 start ladder ferrymans_assay
+18:48:37 done  filters monsoon_ropewalk in 54217s: (a-c) PASS
+18:48:37 start ladder saros_seals
+19:04:10 [ferrymans_assay] (a)/(c) near miss -> confirmation
+19:04:10 done  filters ferrymans_assay in 10643s: (a-c) PASS
+19:04:10 start ladder meridian_ledger
+19:21:37 done  ladder ferrymans_assay in 2203s: Elo gap 621
+19:21:37 start filters lamplight_ledger
+19:25:03 done  ladder saros_seals in 2187s: Elo gap 691
+19:25:03 start filters silt_stargazers
+19:33:33 done  ladder meridian_ledger in 1763s: Elo gap 676
+19:33:33 start ladder lamplight_ledger
+19:58:27 [meridian_ledger] (b) near miss -> confirmation
+20:05:35 done  ladder lamplight_ledger in 1922s: Elo gap 739
+20:05:35 start filters mirror_locks
+20:33:40 [silt_stargazers] (a)/(c) near miss -> confirmation
+20:33:40 done  filters silt_stargazers in 4117s: (a-c) FAIL
+20:33:40 start ladder silt_stargazers
+20:36:58 [lamplight_ledger] (a)/(c) near miss -> confirmation
+20:36:58 done  filters lamplight_ledger in 4521s: (a-c) PASS
+20:36:58 start filters turning_point
+20:51:50 done  ladder silt_stargazers in 1090s: Elo gap 632
+20:51:50 start filters tidepress
+20:54:30 [mirror_locks] (a)/(c) near miss -> confirmation
+20:54:30 done  filters mirror_locks in 2935s: (a-c) FAIL
+20:54:30 start ladder mirror_locks
+21:07:01 done  ladder mirror_locks in 751s: Elo gap 566
+21:07:01 start ladder tidepress
+21:11:19 [turning_point] (a)/(c) near miss -> confirmation
+21:11:19 done  filters turning_point in 2061s: (a-c) PASS
+21:11:19 start ladder turning_point
+21:16:37 done  ladder tidepress in 576s: Elo gap 216
+21:16:37 start creativity slag_ledger
+21:16:37 FAILED creativity slag_ledger
+Traceback (most recent call last):
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 169, in run_one
+    res = TASKS[kind](g)
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 119, in task_creativity
+    d.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_rerun/creativity/slag_ledger'
+
+21:16:37 start creativity gaffers_frontier
+21:16:37 FAILED creativity gaffers_frontier
+Traceback (most recent call last):
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 169, in run_one
+    res = TASKS[kind](g)
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 119, in task_creativity
+    d.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_rerun/creativity/gaffers_frontier'
+
+21:16:37 start creativity monsoon_ropewalk
+21:16:37 FAILED creativity monsoon_ropewalk
+Traceback (most recent call last):
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 169, in run_one
+    res = TASKS[kind](g)
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 119, in task_creativity
+    d.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_rerun/creativity/monsoon_ropewalk'
+
+21:16:37 start creativity mirror_locks
+21:16:37 FAILED creativity mirror_locks
+Traceback (most recent call last):
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 169, in run_one
+    res = TASKS[kind](g)
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 119, in task_creativity
+    d.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_rerun/creativity/mirror_locks'
+
+21:16:37 start creativity ferrymans_assay
+21:16:37 FAILED creativity ferrymans_assay
+Traceback (most recent call last):
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 169, in run_one
+    res = TASKS[kind](g)
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 119, in task_creativity
+    d.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_rerun/creativity/ferrymans_assay'
+
+21:16:37 start creativity saros_seals
+21:16:37 FAILED creativity saros_seals
+Traceback (most recent call last):
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 169, in run_one
+    res = TASKS[kind](g)
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 119, in task_creativity
+    d.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_rerun/creativity/saros_seals'
+
+21:16:37 start creativity meridian_ledger
+21:16:37 FAILED creativity meridian_ledger
+Traceback (most recent call last):
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 169, in run_one
+    res = TASKS[kind](g)
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 119, in task_creativity
+    d.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_rerun/creativity/meridian_ledger'
+
+21:16:37 start creativity tidepress
+21:16:37 FAILED creativity tidepress
+Traceback (most recent call last):
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 169, in run_one
+    res = TASKS[kind](g)
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 119, in task_creativity
+    d.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_rerun/creativity/tidepress'
+
+21:16:37 start creativity lamplight_ledger
+21:16:37 FAILED creativity lamplight_ledger
+Traceback (most recent call last):
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 169, in run_one
+    res = TASKS[kind](g)
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 119, in task_creativity
+    d.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_rerun/creativity/lamplight_ledger'
+
+21:16:37 start creativity turning_point
+21:16:37 FAILED creativity turning_point
+Traceback (most recent call last):
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 169, in run_one
+    res = TASKS[kind](g)
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 119, in task_creativity
+    d.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_rerun/creativity/turning_point'
+
+21:16:37 start creativity silt_stargazers
+21:16:37 FAILED creativity silt_stargazers
+Traceback (most recent call last):
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 169, in run_one
+    res = TASKS[kind](g)
+  File "/mnt/c/Users/Patrick/Documents/Patrick/gresearch/.claude/worktrees/v02-reference-rerun/results/experiments/v02_reference_rerun/run_rerun.py", line 119, in task_creativity
+    d.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_rerun/creativity/silt_stargazers'
+
+21:20:21 done  ladder turning_point in 541s: Elo gap 574
+21:21:25 [tidepress] (a)/(c) near miss -> confirmation
+21:21:25 done  filters tidepress in 1776s: (a-c) PASS
+22:00:07 [meridian_ledger] (a)/(c) near miss -> confirmation
+22:00:07 done  filters meridian_ledger in 12205s: (a-c) FAIL
+22:00:11 all done
+03:12:31 start creativity slag_ledger
