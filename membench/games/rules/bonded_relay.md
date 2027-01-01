@@ -14,7 +14,7 @@ There are {T} turns; Player 0 moves in odd turns, Player 1 in even turns. Both c
 1. **Refill.** You draw from your bag until you hold 4 tiles (or the bag is empty). Only you see what you draw.
 2. **Act.** Choose one action ("here" = your courier's station):
    - **Walk** 1 to 3 stations forward or back (the Yard counts as station {Y}).
-   - **Dispatch:** put 2 of your hand tiles into a new crate at station 1. The higher tile goes in slot a. Not allowed if station 1 holds 3 crates. Only you see the values.
+   - **Dispatch** (only with your courier at station 1): put 2 of your hand tiles into a new crate at station 1. The higher tile goes in slot a. Not allowed if station 1 holds 3 crates. Only you see the values.
    - **Haul:** move one crate from here (a road station) to the next station if it has room. From station {S} the crate goes into the Yard (which opens first, see below).
    - **Inspect** (road only, costs a warrant): privately see both slots of one crate here.
    - **Exchange:** pick two crates here (road or Yard), each with fewer than 2 notches; then secretly pick one slot of each. Those two tiles swap and both crates gain a notch. Everyone sees which crates; only you know which slots. You do not see the values you move.

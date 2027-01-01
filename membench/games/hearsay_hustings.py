@@ -20,8 +20,13 @@ Changes needed for the long form / the framework (not the core):
   once more (the design: earliest per matter). With this rule an election depends on the current
   season's tales only through their weights, so the votes (announced while those tales stay hidden)
   constrain only a weight vector, which the full-memory sampler enumerates exactly (<= 3^6 vectors).
-* Start squares: Red at the first villager, Blue at the middle one (on the published map villager V
-  and villager 1 are neighbours). One published map per load (generated with a fixed seed).
+* Start square (design-stage seat-balance change, 1 Jan 2027): both agents start on the same villager,
+  the first villager of highest degree (a hub). The design put Red on villager 1 and Blue on villager V;
+  the first build used villager 1 and the middle villager; with those the first player scored 0.75 at
+  load 0 in the screen. A shared start leaves move order (alternating by season) and komi as the only
+  asymmetries. Self-play with the shared start (seat 0 score): load 0, gmcts:50, 0.43 (n 70, two seed
+  blocks 0.30 and 0.60); load 1, lfmcts:20:all, 0.50 (n 12). Komi left at 1 (season margins swing by
+  tens of votes at load 0 and ~150 at load 1, so komi is not the lever). One published map per load (generated with a fixed seed).
 * Seasons, turns, villagers and matters recalibrated per load to 32k / 64k / 128k Qwen tokens.
 
 Memory model (coordinator's options; option (b) chosen)
@@ -1315,13 +1320,14 @@ class HearsayGame(SCGame):
                     E[(u, w)] = len(E)
         cls.E = E
         cls.NE = len(E)
-        cls.START = (0, V // 2)
+        hub = max(range(V), key=lambda u: (len(cls.NB[u]), -u))
+        cls.START = (hub, hub)
         cls.MAXID = cls.S * 2 * (TALES + SLURS)
         cls.MAX_CHANCE_OUTCOMES = max(V, cls.M, 9, 3)
         cls.MAX_GAME_LENGTH = cls.S * cls.T
         mp = "\n".join(f"- {cls.VN[u]}: " + ", ".join(cls.VN[w] for w in cls.NB[u]) for u in range(V))
         cls.RULES = _RULES.format(S=cls.S, T=cls.T, V=V, M=cls.M, KOMI=cls.KOMI, MAP=mp,
-                                  MATTERS=", ".join(MNAMES[:cls.M]), RED=cls.VN[0], BLUE=cls.VN[V // 2],
+                                  MATTERS=", ".join(MNAMES[:cls.M]), RED=cls.VN[cls.START[0]], BLUE=cls.VN[cls.START[1]],
                                   NE=cls.NE)
         return cls
 

@@ -317,16 +317,21 @@ def test_sampler_matches_enumeration_tiny(seed):
     the plain sequential draw is off by TV 0.11-0.16; the importance-weight resampling fixes it)."""
     g = TINY()
     best = None
-    for s, rng in walk(None, every=1, seed=seed, game=g):
-        if s.phase:
-            continue
-        p = s.current_player()
-        o = 1 - p
-        if any(x[2] == o and s.xch[e] >= 0 for e, x in enumerate(s.exl)) and sum(s.loc[c] > 0 for c in range(len(s.loc))) >= 3:
-            ex = _exact_posterior(s, p)
-            if len(ex) >= 3:
-                best = (s.clone(), p, ex)
-                break
+    # walk seeds seed, seed + 1000, ... until a position with an opponent exchange and >= 3 live crates
+    # appears (dispatch only at station 1 makes such positions rarer in random play)
+    for ws in range(seed, seed + 10000, 1000):
+        for s, rng in walk(None, every=1, seed=ws, game=g):
+            if s.phase:
+                continue
+            p = s.current_player()
+            o = 1 - p
+            if any(x[2] == o and s.xch[e] >= 0 for e, x in enumerate(s.exl)) and sum(s.loc[c] > 0 for c in range(len(s.loc))) >= 3:
+                ex = _exact_posterior(s, p)
+                if len(ex) >= 3:
+                    best = (s.clone(), p, ex)
+                    break
+        if best is not None:
+            break
     assert best is not None
     s, p, ex = best
     rng = random.Random(7)

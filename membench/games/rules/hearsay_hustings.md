@@ -6,7 +6,7 @@ Two candidates for mayor, **Red** (Player 0) and **Blue** (Player 1), plant secr
 Each villager has a household of 1-3 votes (drawn at the start and shown in the position) and these neighbours:
 {MAP}
 
-Village matters: {MATTERS}. Red's agent starts at {RED}, Blue's at {BLUE}. Agents stay where they are between seasons.
+Village matters: {MATTERS}. Both agents start at {RED}. Agents stay where they are between seasons.
 
 ## Cards
 - A **tale** has one matter and a weight 1-3 and always favours its owner. A **slur** names one villager.

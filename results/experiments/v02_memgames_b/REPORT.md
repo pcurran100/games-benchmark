@@ -1,3 +1,86 @@
+# Update, 1 January 2027: design-stage fixes and the pre-registered full filters
+
+## Short answer
+
+The pre-registered filter plan is now complete. **No game in batch B passes all filters.**
+
+| game | status | main reason |
+|---|---|---|
+| **Canker & Comb** | dropped at the pre-registered load-3 gate | all vs r8000 = 0.30 (3 of 10) |
+| **Harbour Cant** | fails | (h) = 0.50 at every load; sampler control fails (0.12) |
+| **Bonded Relay** | fails | (h) 0.50 / 0.80 / 0.40 at loads 1 / 2 / 3; MD(0) at load 3 = 0.75 (CI reaches 0.41); sampler control fails (0.25) |
+| **Hearsay Hustings** | fails, closest to passing | (h) at load 1 = 0.43; HS at load 2 = 0.50 |
+
+Hearsay Hustings passes (h) at loads 2 and 3 (0.90, 0.90) and HS at load 3 (0.80). It also passes (g), (a) and (b).
+
+**Design-stage changes made before the filters** (coordinator's decisions):
+- Canker & Comb: drier weather kept.
+- Hearsay Hustings: both agents start on the same villager (the first hub). Seat 0 in self-play scored 0.43 at load 0 (n 70) and 0.50 at load 1 (n 12).
+- Bonded Relay: dispatch only with the courier at station 1.
+  - Yard share of courier time fell from 0.62 to 0.20.
+  - Side effect: history is about 26k Qwen tokens at load 1 (−19% against 32k, within the ±25% rule) and 112k at load 3.
+
+## Full filter results
+
+Setup:
+- Players: `lfmcts:20:<mode>:w8:t0.08:rel`; fresh deals (seed base 1000).
+- The plan was committed before any result (docs/v0.2/logs/memgames-b.md).
+- Tables come from `membench.filters_b report`: [filters/tables.md](filters/tables.md), [filters/summary.json](filters/summary.json).
+- Score of the first-named player, 95% Wilson CI.
+
+| test (threshold) | load | Harbour Cant | Bonded Relay | Hearsay Hustings |
+|---|---|---|---|---|
+| (g) MD(0) all vs k0 (≥ 0.65, CI > 0.5) | 1 | 1.00 (0.76–1.00) | 1.00 (0.76–1.00) | 1.00 (0.76–1.00) |
+| | 2 | 1.00 (0.68–1.00) | 1.00 (0.68–1.00) | 0.88 (0.53–0.98) |
+| | 3 | 1.00 (0.68–1.00) | **0.75 (0.41–0.93) FAIL** | 1.00 (0.68–1.00) |
+| (h) all vs r8000 (≥ 0.60) | 1 | **0.50 FAIL** | **0.50 FAIL** | **0.43 FAIL** |
+| | 2 | **0.50 FAIL** | 0.80 | 0.90 |
+| | 3 | **0.50 FAIL** | **0.40 FAIL** | 0.90 |
+| HS all vs s1000 (≥ 0.60) | 1 | **0.36 FAIL** | 0.57 (near) | 0.43 (not judged: summary fits 1k) |
+| | 2 | 0.80 | 0.90 | **0.50 FAIL** |
+| | 3 | 1.00 | 0.60 (near pass) | 0.80 |
+| sampler control gmcts:20 vs lfmcts:20:all (0.40–0.60) | 1 | **0.12 FAIL** | **0.25 FAIL** | 0.62 (near) |
+| (a) gmcts:100 vs gmcts:10 (≥ 0.65, CI > 0.5) | 1 | 1.00 (n 7*) | 1.00 | 1.00 |
+| (b) greedy vs gmcts:50 (≤ 0.35) | 1 | 0.33 (near pass) | 0.00 | 0.08 |
+| (b) random vs gmcts:50 (≤ 0.35) | 1 | 0.00 | 0.00 | 0.00 |
+| (c) first player (0.40–0.60), loads 1 / 2 / 3 | | 0.57 / 0.46 / 0.39 (near) | 0.46 / 0.54 / 0.43 | 0.39 (near) / 0.61 (near) / 0.54 |
+| (j) MD(0) load 3 ≥ load 1 | | yes (1.00 = 1.00) | reversal 0.75 < 1.00 (CIs overlap) | yes |
+| median history (Qwen est.), loads 1 / 2 / 3 | | 33k / 66k / 131k | 26k / 54k / 112k | 33k / 58k / 109k |
+
+\* One Harbour Cant (a) game crashed (see below), so (a) has n = 7.
+
+Sample sizes: load 1 (g) 12, (h) 14, HS 14; loads 2–3 (g) 8, (h) 10, HS 10; control 8; (a) 8; (b) 12 / 8.
+
+**Near-miss reruns were not run.** Every game already fails at least one test by more than 0.05 (the (h) failures at load 1), so doubling n on the near misses cannot change any verdict. The near misses were:
+- Harbour Cant: (b) greedy, (c) at load 3.
+- Bonded Relay: HS at loads 1 and 3.
+- Hearsay Hustings: control; (c) at loads 1 and 2.
+
+## What this means
+
+- **Memory of the present round always matters.** Memory of old events often does not. A player that keeps the last 8k tokens does as well as full memory in Harbour Cant (all loads) and in Bonded Relay (loads 1 and 3).
+  - Harbour Cant: sound-outs are about half of all turns, so the lexicon is re-learnt from recent play.
+  - Bonded Relay: recent checks cover the crates that matter at the Yard.
+- **Hearsay Hustings has the right load response.** Old memory matters more as the game grows: (h) 0.43 → 0.90 → 0.90, HS 0.43 → 0.50 → 0.80. Two caveats:
+  - Its memory dependence is a lower bound, because worlds keep the public telling structure.
+  - It fails at load 1 and, for HS, at load 2.
+  - Judged on loads 2–3 alone, it would miss only HS at load 2.
+- **Sampler control fails in Harbour Cant and Bonded Relay.** gmcts (the game's own `_fast_resample`) loses clearly to `lfmcts:all` at the same simulation count. For Firn Line and Waggle Toll this control passed (0.50, 0.54).
+  - Both agents draw worlds from the same full-memory view, so the difference is in the search. gmcts keys opponent tree nodes by the opponent's full (per-world) information state; lfmcts keys them by the log since the root.
+  - In these two games the opponent's hidden hand changes its legal moves between worlds. That likely hurts gmcts more than in Firn or Waggle.
+  - This is a hypothesis, not yet checked.
+  - It means gmcts, the reference opponent in (a) and (b), is weaker here than lfmcts. (a) and (b) still passed.
+- **Open bugs in Harbour Cant:**
+  - One more rare sampler failure: "no consistent world found" after 60 fallback tries, in a gmcts:100 game. It is not fixed; the (a) game was not replaced.
+  - The fix earlier today (clause groups without solutions) did not cover it.
+- **Reference search:** worktree-v02 gained an optional belief-leaf flag for gmcts/lfmcts (`:b`, commit 454abde) while this ran. Specs without `:b` are unchanged, and this run used none.
+
+## CPU used
+
+The full plan used about 20.3 CPU-hours across the three games (sum of game wall times, 395 games), below the earlier estimate of 31 CPU-hours for them; the machine was less loaded than during the screen. The Canker & Comb gate took 0.8 CPU-hours.
+
+---
+
 # Batch-4 memory games B: build, cheap screen, filter plan
 
 *1 January 2027. Branch `v02-memgames-b`. Proposed by Claude; not yet approved by the lead. Decisions and their reasons

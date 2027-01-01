@@ -19,6 +19,11 @@ load for 32k / 64k / 128k Qwen tokens; the hand is kept sorted and a dispatch na
 there is no Pass (Walk always has >= 3 legal moves); clock moves are not logged (they follow from the
 public clock and the status shows where every crate is).
 
+Design-stage change (1 Jan 2027, coordinator's decision 3): Dispatch is legal only with the courier at
+station 1 (the design allowed it anywhere). In gmcts:50 self-play at load 0 (16 games each) couriers sat
+in the Yard 62% of the time with dispatch anywhere and 20% with this rule; walks 21 -> 56 and hauls 2 -> 6
+per game, seals 23 -> 9; seat 0 scored 0.56 and 0.38 (both within noise of 0.5). Flag DISPATCH_AT_1.
+
 Hidden values and facts
 -----------------------
 Tiles get their identity when they are packed: crate c's slot-a tile is tile 2c, its slot-b tile 2c+1
@@ -316,7 +321,7 @@ class BondedState(LongState):
         x = self.pos[p]
         acts = [WALK + i for i, d in enumerate(DELTAS) if 1 <= x + d <= S + 1]
         h = self.hand[p]
-        if len(h) >= 2 and len(self.stn[1]) < 3:
+        if len(h) >= 2 and len(self.stn[1]) < 3 and (x == 1 or not self.C.DISPATCH_AT_1):
             acts += [DISP + k for k, _, _ in canon_pairs(h)]
         here = self.stn[x]
         if x <= S:
@@ -1403,6 +1408,7 @@ class BondedGame(SCGame):
     STATE_CLS = BondedState
     NUM_DISTINCT_ACTIONS = NACT
     TOK_RATIO_G = 1.64       # Qwen2.5 tokens per chars/4 of the log (measured, load 1)
+    DISPATCH_AT_1 = True     # design-stage change (1 Jan 2027): dispatch only with the courier at station 1
     S, T, K, W = 7, 120, 10, 2
 
     @classmethod
