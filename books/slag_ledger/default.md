@@ -13,7 +13,7 @@
 - Build with any pair you were dealt. Prefer a metal the opponent doesn't furnace: you get both slag cards back over your next two Produce steps, so the furnace is nearly free. If they furnace it, they take the first card.
 - With no pair, Mine to make one. Take two market cards of one metal, or a market card that completes a pair. Draw blind when the market doesn't fit or you want to hide your plan.
 - Aim for three different metals so you draw from three heaps. Overlapping the opponent is unavoidable, since any two 3-of-4 sets share two metals.
-- Start casting around turns 9–12 with your largest set, in the metal whose price you most fear losing. Player 1 is dealt 5 cards and moves last. Player 0 should cast slightly earlier to claim the first price drops.
+- Start casting around turns 9–12 with your largest set, in the metal whose price you most fear losing. Player 1 is dealt 5 cards and moves last; Player 0 starts with a 2-point komi to balance this. Player 0 should cast slightly earlier to claim the first price drops.
 
 ## Key situations
 
