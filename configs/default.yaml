@@ -68,8 +68,11 @@ novelty: &novelty
                  spurious_hands_0: 6, spurious_hands_1: 25, spurious_hands_2: 50, spurious_hands_3: 90,
                  turncoat_annals_0: 4, turncoat_annals_1: 12, turncoat_annals_2: 12, turncoat_annals_3: 12,
                  seedline_0: 10, seedline_1: 10, seedline_2: 10, seedline_3: 10,
-                 ransom_assize_0: 10, ransom_assize_1: 20, ransom_assize_2: 20, ransom_assize_3: 20,
-                 scionwood_fair_0: 6, scionwood_fair_1: 10, scionwood_fair_2: 10, scionwood_fair_3: 10}
+                 # batch-5 set A (v02-batch5-impl-a): median |final margin| of equal-strength search games at loads 0-1
+                 # (screen + gmcts:10 pairs), loads 2-3 extrapolated by sqrt(game length), fixed before any filter game
+                 ransom_assize_0: 60, ransom_assize_1: 300, ransom_assize_2: 415, ransom_assize_3: 585,
+                 scionwood_fair_0: 6, scionwood_fair_1: 7, scionwood_fair_2: 8, scionwood_fair_3: 11,
+                 crossways_almanac_0: 6, crossways_almanac_1: 18, crossways_almanac_2: 25, crossways_almanac_3: 34}
 
 ladder:
   levels: [random, "gmcts:10", "gmcts:50", "gmcts:200", "gmcts:1000"]

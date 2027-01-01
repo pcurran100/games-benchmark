@@ -1,0 +1,5 @@
+[
+ {"game": "ransom_assize_1", "a": "gmcts:10:w8:t0.08:rel", "b": "gmcts:10:w8:t0.08:rel:c1.4", "n": 4, "seed": 800, "block": 0},
+ {"game": "crossways_almanac_1", "a": "gmcts:10:w8:t0.08:rel", "b": "gmcts:10:w8:t0.08:rel:c1.4", "n": 4, "seed": 800, "block": 0},
+ {"game": "scionwood_fair_1", "a": "gmcts:10:w8:t0.08:rel", "b": "gmcts:10:w8:t0.08:rel:c1.4", "n": 4, "seed": 800, "block": 0}
+]
