@@ -17,7 +17,8 @@ GAMES = {g.SHORT_NAME: g for g in _GM.values()}
 LONG_GAMES = {g.SHORT_NAME: g for g in list(_FL.values()) + list(_WL.values())}
 
 # Batch-4 memory games (branch v02-memgames-a), one module each with LEVELS = {0: .., 1: .., 2: .., 3: ..}.
-NEW_MODULES = ("spurious_hands", "seedline", "turncoat_annals", "weighbridge_night")
+NEW_MODULES = ("spurious_hands", "seedline", "turncoat_annals", "weighbridge_night",
+               "ransom_assize", "scionwood_fair", "crossways_almanac")   # + batch-5 (v02-batch5-impl-a)
 NEW_GAMES = {}
 for _m in NEW_MODULES:
     try:
