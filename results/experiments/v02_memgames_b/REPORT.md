@@ -77,7 +77,7 @@ Sample sizes: load 1 (g) 12, (h) 14, HS 14; loads 2–3 (g) 8, (h) 10, HS 10; co
 
 ## CPU used
 
-About 30 CPU-hours for the full plan across the three games. This is in line with the earlier estimate of 31 CPU-hours for these three (37 with Canker & Comb). The Canker & Comb gate took about 0.9 CPU-hours.
+The full plan used about 20.3 CPU-hours across the three games (sum of game wall times, 395 games), below the earlier estimate of 31 CPU-hours for them; the machine was less loaded than during the screen. The Canker & Comb gate took 0.8 CPU-hours.
 
 ---
 
