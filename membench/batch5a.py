@@ -4,6 +4,11 @@ Plans (screen and filters) and summaries, played by membench.longrun --plan (unc
     ./run.sh python -m membench.batch5a plan-screen ransom_assize scionwood_fair       # append to plan_screen.json
     LONGRUN_OUT=results/experiments/v02_batch5_impl_a/raw ./run.sh python -m membench.longrun \
         --plan results/experiments/v02_batch5_impl_a/plan_screen.json --processes 2
+    ./run.sh python -m membench.batch5a plan-filters ransom_assize scionwood_fair crossways_almanac
+    LONGRUN_OUT=results/experiments/v02_batch5_impl_a/raw_filters ./run.sh python -m membench.longrun \
+        --plan results/experiments/v02_batch5_impl_a/plan_filters.json --processes 2
+    ./run.sh python -m membench.batch5a plan-hs ransom_assize_1 ...      # after the load's (g) games
+    ./run.sh python -m membench.batch5a filters                          # filter table (raw_filters)
     ./run.sh python -m membench.batch5a summary                                         # tables (all raw files)
 
 Screen (memory games A's screen, unchanged): load 0: greedy vs gmcts:50 (8), lfmcts:20 all vs k0 (12),
@@ -21,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXP = ROOT / "results" / "experiments" / "v02_batch5_impl_a"
 S = ":w8:t0.08:rel"
+RAWF = EXP / "raw_filters"      # filter games (a separate directory: longrun's job ids are per pair file)
 
 
 def screen_entries(base):
@@ -68,8 +74,9 @@ def hs_budget(game, raw=None):
     """B = round(0.25 x L), L = median end-of-game summary_qwen_est (both seats) over the load's (g) games."""
     import statistics
     stem = f"{game}__{LF.format('all')}__{LF.format('k0')}".replace(":", "-")
-    f = (raw or EXP / "raw") / f"{stem}.jsonl"
-    vals = [v for line in f.read_text().splitlines() if line.strip() for v in json.loads(line)["summary_qwen_est"]]
+    f = (raw or RAWF) / f"{stem}.jsonl"
+    recs = [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
+    vals = [v for r in recs if r["seed"] >= 1000 for v in r["summary_qwen_est"]]   # (g) games only, not the screen
     L = statistics.median(vals)
     return round(0.25 * L), L, len(vals)
 
@@ -82,6 +89,73 @@ def hs_entries(game):
     blk = {1: 12, 3: 15, 2: 17}[lv]
     return {"game": game, "a": LF.format("all"), "b": LF.format(f"s{B}"), "n": n, "seed": SEED["hs"] + 10000 * (lv if lv > 1 else 0),
             "block": blk}, (B, L, nrec)
+
+
+FILTERS = {  # key -> (A, B-pattern, rule)
+    "g": ("lfmcts:20:all" + S, "lfmcts:20:k0" + S, "ge65ci"),
+    "h": ("lfmcts:20:all" + S, "lfmcts:20:r8000" + S, "ge60"),
+    "hs": ("lfmcts:20:all" + S, "lfmcts:20:s*" + S, "ge60"),
+    "ctl": ("gmcts:20" + S, "lfmcts:20:all" + S, "band"),
+    "a": ("gmcts:100" + S, "gmcts:10" + S, "ge65ci"),
+    "bg": ("greedy", "gmcts:50" + S, "le35"),
+    "br": ("random", "gmcts:50" + S, "le35"),
+}
+
+
+def _verdict(rule, p, lo):
+    if rule == "ge65ci":
+        ok, near = p >= 0.65 and lo > 0.5, abs(p - 0.65) <= 0.05
+    elif rule == "ge60":
+        ok, near = p >= 0.60, abs(p - 0.60) <= 0.05
+    elif rule == "le35":
+        ok, near = p <= 0.35, abs(p - 0.35) <= 0.05
+    else:
+        ok, near = 0.40 <= p <= 0.60, min(abs(p - 0.40), abs(p - 0.60)) <= 0.05
+    return ok, near
+
+
+def filter_table(bases=("ransom_assize", "scionwood_fair", "crossways_almanac"), seed_min=1000):
+    """Filter results from the raw files (games with seeds >= seed_min: the screen used seeds < 1000)."""
+    import fnmatch
+    rows = rows_by_pair(RAWF)
+    out, seat = [], defaultdict(lambda: [0.0, 0])
+    for (game, stem), rs in sorted(rows.items()):
+        base, lv = game.rsplit("_", 1)
+        if base not in bases:
+            continue
+        a, b = stem.split("__")[1:]
+        rs = [r for r in rs if r["seed"] >= seed_min]
+        if not rs:
+            continue
+        key = None
+        for k, (fa, fb, rule) in FILTERS.items():
+            if a == fa.replace(":", "-") and fnmatch.fnmatch(b, fb.replace(":", "-")):
+                key = k
+        sA = n = 0.0
+        for r in rs:
+            ret = r["returns"]
+            seat[base, lv][0] += 1.0 if ret[0] > 0 else 0.0
+            seat[base, lv][1] += 1
+            for i, sp in enumerate(r["specs"]):
+                if sp.replace(":", "-") == a:
+                    sA += 1.0 if ret[i] > 0 else (0.5 if ret[i] == 0 else 0.0)
+                    n += 1
+        p, lo, hi = wilson(sA, n)
+        ok, near = _verdict(FILTERS[key][2], p, lo) if key else (None, None)
+        out.append({"game": base, "load": int(lv), "filter": key, "B": b, "n": int(n), "score": round(p, 3),
+                    "ci": [round(lo, 3), round(hi, 3)], "pass": ok, "near_miss": near,
+                    "process_h": round(sum(r["wall"] for r in rs) / 3600, 2)})
+    seats = []
+    for (base, lv), (s_, n) in sorted(seat.items()):
+        p, lo, hi = wilson(s_, n)
+        ok, near = _verdict("band", p, lo)
+        seats.append({"game": base, "load": int(lv), "filter": "c", "n": n, "score": round(p, 3),
+                      "ci": [round(lo, 3), round(hi, 3)], "pass": ok, "near_miss": near})
+    (EXP / "filters.json").write_text(json.dumps({"filters": out, "seats": seats}, indent=1))
+    for o in out + seats:
+        print(f"{o['game']:18s} L{o['load']} {str(o['filter']):4s} n={o['n']:3d} {o['score']:.3f} {o['ci']} "
+              f"pass={o['pass']} near={o['near_miss']} {o.get('B', '')}")
+    return out, seats
 
 
 def add_entries(path, entries):
@@ -111,7 +185,9 @@ def rows_by_pair(raw=None):
 
 
 def summary(raw=None, out_name="summary.json"):
-    rows = rows_by_pair(raw)
+    """Screen games only (seeds < 1000)."""
+    rows = {k: [r for r in v if r["seed"] < 1000] for k, v in rows_by_pair(raw).items()}
+    rows = {k: v for k, v in rows.items() if v}
     out, seat = [], defaultdict(lambda: [0.0, 0])
     for (game, stem), rs in sorted(rows.items()):
         a, b = stem.split("__")[1:]
@@ -170,5 +246,7 @@ if __name__ == "__main__":
             print(g, "B, L, records =", info, e)
     elif cmd == "summary":
         summary()
+    elif cmd == "filters":
+        filter_table()
     else:
         raise SystemExit(f"unknown command {cmd}")
