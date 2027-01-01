@@ -1,0 +1,287 @@
+{
+ "lossless_size": {
+  "firn_long_1": 1208.0,
+  "firn_long_2": 2066.0,
+  "firn_long_3": 3938.0,
+  "waggle_long_1": 1248.0,
+  "waggle_long_2": 2400.0,
+  "waggle_long_3": 4800.0
+ },
+ "budget": {
+  "firn_long_1": 302,
+  "firn_long_2": 516,
+  "firn_long_3": 984,
+  "waggle_long_1": 312,
+  "waggle_long_2": 600,
+  "waggle_long_3": 1200
+ },
+ "tests": [
+  {
+   "game": "firn_long_1",
+   "test": "(a) gmcts:100 vs gmcts:10",
+   "A": "gmcts:100:w8:t0.08:rel",
+   "B": "gmcts:10:w8:t0.08:rel",
+   "score": 0.667,
+   "ci": [
+    0.467,
+    0.82
+   ],
+   "n": 24,
+   "verdict": "FAIL (near)",
+   "seeds": [
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611
+   ],
+   "earlier": {
+    "score": 0.5,
+    "ci": [
+     0.215,
+     0.785
+    ],
+    "n": 8
+   },
+   "pooled_info_only": {
+    "score": 0.625,
+    "ci": [
+     0.453,
+     0.771
+    ],
+    "n": 32
+   }
+  },
+  {
+   "game": "waggle_long_1",
+   "test": "(a) gmcts:100 vs gmcts:10",
+   "A": "gmcts:100:w8:t0.08:rel",
+   "B": "gmcts:10:w8:t0.08:rel",
+   "score": 0.583,
+   "ci": [
+    0.388,
+    0.755
+   ],
+   "n": 24,
+   "verdict": "FAIL",
+   "seeds": [
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611
+   ],
+   "earlier": {
+    "score": 0.625,
+    "ci": [
+     0.306,
+     0.863
+    ],
+    "n": 8
+   },
+   "pooled_info_only": {
+    "score": 0.594,
+    "ci": [
+     0.423,
+     0.745
+    ],
+    "n": 32
+   }
+  },
+  {
+   "game": "waggle_long_1",
+   "test": "sampler control gmcts vs lfmcts:all",
+   "A": "gmcts:20:w8:t0.08:rel",
+   "B": "lfmcts:20:all:w8:t0.08:rel",
+   "score": 0.542,
+   "ci": [
+    0.351,
+    0.721
+   ],
+   "n": 24,
+   "verdict": "pass",
+   "seeds": [
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661
+   ],
+   "earlier": {
+    "score": 0.625,
+    "ci": [
+     0.306,
+     0.863
+    ],
+    "n": 8
+   },
+   "pooled_info_only": {
+    "score": 0.562,
+    "ci": [
+     0.393,
+     0.718
+    ],
+    "n": 32
+   }
+  },
+  {
+   "game": "firn_long_3",
+   "test": "HS full vs 25% summary (s984)",
+   "A": "lfmcts:20:all:w8:t0.08:rel",
+   "B": "lfmcts:20:s984:w8:t0.08:rel",
+   "score": 1.0,
+   "ci": [
+    0.757,
+    1.0
+   ],
+   "n": 12,
+   "verdict": "pass",
+   "seeds": [
+    700,
+    701,
+    702,
+    703,
+    704,
+    705
+   ]
+  },
+  {
+   "game": "waggle_long_3",
+   "test": "HS full vs 25% summary (s1200)",
+   "A": "lfmcts:20:all:w8:t0.08:rel",
+   "B": "lfmcts:20:s1200:w8:t0.08:rel",
+   "score": 0.917,
+   "ci": [
+    0.646,
+    0.985
+   ],
+   "n": 12,
+   "verdict": "pass",
+   "seeds": [
+    700,
+    701,
+    702,
+    703,
+    704,
+    705
+   ]
+  },
+  {
+   "game": "firn_long_2",
+   "test": "HS full vs 25% summary (s516)",
+   "A": "lfmcts:20:all:w8:t0.08:rel",
+   "B": "lfmcts:20:s516:w8:t0.08:rel",
+   "score": 1.0,
+   "ci": [
+    0.806,
+    1.0
+   ],
+   "n": 16,
+   "verdict": "pass",
+   "seeds": [
+    700,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707
+   ]
+  },
+  {
+   "game": "waggle_long_2",
+   "test": "HS full vs 25% summary (s600)",
+   "A": "lfmcts:20:all:w8:t0.08:rel",
+   "B": "lfmcts:20:s600:w8:t0.08:rel",
+   "score": 1.0,
+   "ci": [
+    0.806,
+    1.0
+   ],
+   "n": 16,
+   "verdict": "pass",
+   "seeds": [
+    700,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707
+   ]
+  },
+  {
+   "game": "firn_long_1",
+   "test": "HS full vs 25% summary (s302)",
+   "A": "lfmcts:20:all:w8:t0.08:rel",
+   "B": "lfmcts:20:s302:w8:t0.08:rel",
+   "score": 1.0,
+   "ci": [
+    0.839,
+    1.0
+   ],
+   "n": 20,
+   "verdict": "pass",
+   "seeds": [
+    700,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709
+   ]
+  },
+  {
+   "game": "waggle_long_1",
+   "test": "HS full vs 25% summary (s312)",
+   "A": "lfmcts:20:all:w8:t0.08:rel",
+   "B": "lfmcts:20:s312:w8:t0.08:rel",
+   "score": 1.0,
+   "ci": [
+    0.839,
+    1.0
+   ],
+   "n": 20,
+   "verdict": "pass",
+   "seeds": [
+    700,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709
+   ]
+  }
+ ]
+}

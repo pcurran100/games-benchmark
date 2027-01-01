@@ -1,0 +1,74 @@
+[
+ {
+  "game": "firn_long_1",
+  "a": "gmcts:100:w8:t0.08:rel",
+  "b": "gmcts:10:w8:t0.08:rel",
+  "n": 24,
+  "seed": 600,
+  "block": 0
+ },
+ {
+  "game": "waggle_long_1",
+  "a": "gmcts:100:w8:t0.08:rel",
+  "b": "gmcts:10:w8:t0.08:rel",
+  "n": 24,
+  "seed": 600,
+  "block": 0
+ },
+ {
+  "game": "waggle_long_1",
+  "a": "gmcts:20:w8:t0.08:rel",
+  "b": "lfmcts:20:all:w8:t0.08:rel",
+  "n": 24,
+  "seed": 650,
+  "block": 0
+ },
+ {
+  "game": "firn_long_3",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s984:w8:t0.08:rel",
+  "n": 12,
+  "seed": 700,
+  "block": 1
+ },
+ {
+  "game": "waggle_long_3",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s1200:w8:t0.08:rel",
+  "n": 12,
+  "seed": 700,
+  "block": 1
+ },
+ {
+  "game": "firn_long_2",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s516:w8:t0.08:rel",
+  "n": 16,
+  "seed": 700,
+  "block": 1
+ },
+ {
+  "game": "waggle_long_2",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s600:w8:t0.08:rel",
+  "n": 16,
+  "seed": 700,
+  "block": 1
+ },
+ {
+  "game": "firn_long_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s302:w8:t0.08:rel",
+  "n": 20,
+  "seed": 700,
+  "block": 1
+ },
+ {
+  "game": "waggle_long_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s312:w8:t0.08:rel",
+  "n": 20,
+  "seed": 700,
+  "block": 1
+ }
+]
