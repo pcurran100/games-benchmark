@@ -23,6 +23,12 @@ and rebuilt inside worker processes:
                       d0 = heuristic only). Also :c<x> (PUCT constant, 1.5) and
                       :t<x> (prior temperature in margin units, 0.25).
     gcheat:<sims>     gmcts that sees the true hidden information (filter e).
+    gmcts:<sims>:b    belief leaves (v0.2, info-search): at each leaf every player gets a world drawn
+                      from that player's own information there; the expansion prior and that player's
+                      rollout moves are chosen in it, outcomes come from the search's world. Without
+                      it, rollouts and priors read the sampled world's hidden facts (clairvoyant), so
+                      deferring a decision past an information move looks free and future play
+                      looks perfect. See GuidedEvaluator.belief.
 """
 
 from __future__ import annotations
@@ -263,13 +269,34 @@ class GuidedEvaluator(HeuristicRolloutEvaluator):
     then scored by the heuristic alone). Prior = softmax of one-ply heuristic values with
     temperature tau * S, mixed with 25% uniform."""
 
-    def __init__(self, rng, scale, eps=0.15, max_candidates=6, depth=None, tau=0.25, mix=0.25):
+    def __init__(self, rng, scale, eps=0.15, max_candidates=6, depth=None, tau=0.25, mix=0.25, belief=False):
         super().__init__(rng, eps=eps, max_candidates=max_candidates)
         self.S = scale
         self.depth = depth
         self.tau = tau
         self.mix = mix
         self.base = 0.0      # score margin (Player 0) at the root; see GuidedISMCTSAgent(relative=True)
+        # belief leaves (gmcts:...:b). Inside a sampled world W the hidden facts are fixed, so a rollout
+        # policy or prior that looks one ply ahead *in W* plays as if it knew them: a decision put off
+        # behind an enquiry is then taken with perfect knowledge (information looks free or better),
+        # and every future decision of both players looks perfect (values of the current move are
+        # flattened). With belief=True each player q gets, at every leaf, a world B_q drawn from q's own
+        # information at that leaf (which includes answers obtained inside the tree); q's moves in the
+        # rollout, and the prior of a node where q moves, are chosen by the same one-ply rule in B_q.
+        # Actions and chance outcomes of W are replayed in B_q, so B_q follows the public course of the
+        # game; B_q does not learn W's answers obtained during the rollout (rollout information has no
+        # value, tree information does). A chance outcome of W that is impossible in B_q is replaced by
+        # B_q's own draw; if B_q then cannot follow W (a player action illegal in B_q, or different
+        # legal moves when q is to move) q falls back to choosing in W for the rest of that rollout.
+        # All of this is counted in bstats. Known residual: a hidden chance outcome drawn *during* the
+        # rollout that is also possible in B_q is copied into B_q (the evaluator cannot tell hidden
+        # outcomes from public ones), so rollouts still see such draws; information that exists at
+        # the leaf is handled exactly as the game's own sampler handles it.
+        self.belief = belief
+        self.belief_draw = None   # optional callable (state, player) -> world, e.g. a memory condition
+        self._leaf = None
+        self.bstats = {"leaves": 0, "draw_fail": 0, "desync": 0, "chance_redraw": 0, "belief_moves": 0,
+                       "world_moves": 0}
 
     def value(self, s):
         """Margin-aware value vector [v0, v1] of a (terminal or truncated) state."""
@@ -283,6 +310,8 @@ class GuidedEvaluator(HeuristicRolloutEvaluator):
         return np.array([v0, -v0])
 
     def evaluate(self, state):
+        if self.belief:
+            return self._belief_evaluate(state)
         s = state.clone()
         k = 0
         while not s.is_terminal():
@@ -299,7 +328,97 @@ class GuidedEvaluator(HeuristicRolloutEvaluator):
     def prior(self, state):
         if state.is_chance_node():
             return state.chance_outcomes()
+        if self.belief:
+            b = self._beliefs(state)[state.current_player()]
+            if b is not None and b.legal_actions() == state.legal_actions():
+                return self.prior_over([b])
         return self.prior_over([state])
+
+    # ---- belief leaves
+    @staticmethod
+    def _light(s):
+        nc = getattr(s, "nolog_clone", None)
+        return nc() if nc is not None and not getattr(s, "_nolog", False) else s.clone()
+
+    def _draw(self, s, q):
+        try:
+            if self.belief_draw is not None:
+                w = self.belief_draw(s, q)
+            else:
+                f = getattr(s, "_fast_resample", None)
+                w = f(q, self.rng) if f is not None else None
+                if w is None and not hasattr(s, "nolog_clone"):   # short scbench games: generic sampler
+                    w = s.resample(q, self.rng)
+        except Exception:
+            w = None
+        if w is None:
+            self.bstats["draw_fail"] += 1
+            return None
+        return self._light(w)
+
+    def _beliefs(self, state):
+        """[B_0, B_1] for this leaf (drawn once per leaf; prior and rollout share them)."""
+        if self._leaf is not None and self._leaf[0] is state:
+            return self._leaf[1]
+        self.bstats["leaves"] += 1
+        bs = [self._draw(state, q) for q in (0, 1)]
+        self._leaf = (state, bs)
+        return bs
+
+    def _follow(self, b, a):
+        """Replay W's action a in belief world b; None if b cannot follow. A chance outcome that is
+        impossible in b (e.g. a card that b's hidden deck does not hold) is replaced by b's own draw."""
+        if b is None:
+            return None
+        if b.is_terminal():
+            self.bstats["desync"] += 1
+            return None
+        if b.is_chance_node():
+            outs = b.chance_outcomes()
+            if not any(o == a for o, _ in outs):
+                o, pr = zip(*outs)
+                a = self.rng.choices(o, pr)[0]
+                self.bstats["chance_redraw"] += 1
+        elif a not in b.legal_actions():
+            self.bstats["desync"] += 1
+            return None
+        b.apply_action(a)
+        return b
+
+    def _belief_evaluate(self, state):
+        bs = list(self._beliefs(state))
+        self._leaf = None
+        s = self._light(state)
+        k = 0
+        while not s.is_terminal():
+            if s.is_chance_node():
+                o, pr = zip(*s.chance_outcomes())
+                a = self.rng.choices(o, pr)[0]
+            else:
+                if self.depth is not None and k >= self.depth:
+                    break
+                p = s.current_player()
+                b = bs[p]
+                if b is not None and not b.is_chance_node() and b.current_player() == p:
+                    legal = s.legal_actions()
+                    if b.legal_actions() == legal:
+                        a = self._pick(b)
+                        self.bstats["belief_moves"] += 1
+                    else:
+                        self.bstats["desync"] += 1
+                        bs[p] = None
+                        a = self._pick(s)
+                        self.bstats["world_moves"] += 1
+                else:
+                    if b is not None:
+                        self.bstats["desync"] += 1
+                        bs[p] = None
+                    a = self._pick(s)
+                    self.bstats["world_moves"] += 1
+                k += 1
+            s.apply_action(a)
+            bs = [self._follow(b, a) for b in bs]
+        return self.value(s)
 
     def prior_over(self, worlds):
         """Prior from one-ply values averaged over several worlds with the same legal moves."""
@@ -392,7 +511,7 @@ class _GuidedISMCTSBot(_StatsISMCTSBot):
 
 class GuidedISMCTSAgent(ISMCTSAgent):
     def __init__(self, game, sims, seed=0, c=1.5, depth=20, tau=0.25, cheat=False, name=None,
-                 root_worlds=1, scale=None, relative=False):
+                 root_worlds=1, scale=None, relative=False, belief=False):
         """relative: value = change of the margin since the root, not the absolute margin. In long games
         the accumulated lead otherwise saturates the [-1, 1] value range and hides the current move.
         scale: overrides the game's margin scale (points)."""
@@ -402,7 +521,8 @@ class GuidedISMCTSAgent(ISMCTSAgent):
         self.rng = random.Random(seed)
         self.np_rng = np.random.RandomState(seed)
         gname = game.get_type().short_name
-        ev = GuidedEvaluator(random.Random(seed + 1), scale or margin_scale(gname), depth=depth, tau=tau)
+        ev = GuidedEvaluator(random.Random(seed + 1), scale or margin_scale(gname), depth=depth, tau=tau,
+                             belief=belief)
         self.bot = _GuidedISMCTSBot(
             game, ev, c, sims, random_state=self.np_rng,
             final_policy_type=os_ismcts.ISMCTSFinalPolicyType.MAX_VISIT_COUNT,
@@ -450,6 +570,8 @@ def make_agent(spec: str, game, seed: int = 0, **kw) -> Agent:
                 opts["scale"] = float(o[1:])
             elif o == "rel":
                 opts["relative"] = True
+            elif o == "b":
+                opts["belief"] = True
             else:
                 raise ValueError(f"unknown gmcts option {o!r} in {spec!r}")
         return GuidedISMCTSAgent(game, int(parts[1]), seed=seed, cheat=parts[0] == "gcheat", name=spec, **opts, **kw)

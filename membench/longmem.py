@@ -1,6 +1,6 @@
 """Search players with a memory condition, for the v0.2 long games (membench/games/longbase.py).
 
-    lfmcts:<sims>:<mode>[:w<worlds>][:t<tau>][:c<x>][:d<depth>][:rel]
+    lfmcts:<sims>:<mode>[:w<worlds>][:t<tau>][:c<x>][:d<depth>][:rel][:b]
 
 <mode> (see longbase.parse_mode):
     all      full memory (same determinization as the game's own sampler, i.e. gmcts)
@@ -33,6 +33,8 @@ def enable_fast_rollouts():
     ev, op = A.GuidedEvaluator.evaluate, A.GuidedEvaluator._one_ply
 
     def evaluate(self, state):
+        if getattr(self, "belief", False):       # belief leaves draw worlds from the logged state first
+            return ev(self, state)
         nc = getattr(state, "nolog_clone", None)
         return ev(self, nc() if nc is not None and not state._nolog else state)
 
@@ -79,6 +81,28 @@ class LongFMCTSAgent(FMCTSAgent):
     def __init__(self, game, sims, mode, seed=0, name=None, **opts):
         super().__init__(game, sims, 0, seed=seed, name=name, **opts)
         self.sampler = ViewSampler(mode, random.Random(seed + 2))
+        self.mode = mode
+        ev = self.bot._evaluator
+        if ev.belief and mode is not None:
+            # belief leaves (:b): the searching player's own belief world respects its memory condition
+            # (what it holds at the leaf under the same mode). The opponent is modelled with full memory of
+            # its log in the world; a forgetful world need not be consistent with the whole public log (the
+            # forgotten part was redrawn), so if that draw fails the opponent's log is read under the same
+            # memory condition as the searcher's (the searcher can only model what it remembers).
+            ev.bstats["opp_mode_draws"] = 0
+
+            def draw(s, q, _ev=ev):
+                if q == self.bot.me:
+                    return s.world(q, _ev.rng, s.memory_view(q, mode))
+                try:
+                    w = s._fast_resample(q, _ev.rng)
+                except Exception:
+                    w = None
+                if w is None:
+                    _ev.bstats["opp_mode_draws"] += 1
+                    w = s.world(q, _ev.rng, s.memory_view(q, mode))
+                return w
+            ev.belief_draw = draw
 
 
 def parse_lfmcts(spec: str):
@@ -97,6 +121,8 @@ def parse_lfmcts(spec: str):
             opts["depth"] = int(o[1:])
         elif o == "rel":
             opts["relative"] = True
+        elif o == "b":
+            opts["belief"] = True
         else:
             raise ValueError(f"bad lfmcts option {o!r} in {spec!r}")
     return sims, mode, opts

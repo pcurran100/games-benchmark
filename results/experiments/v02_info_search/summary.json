@@ -1,0 +1,342 @@
+[
+ {
+  "game": "ferrymans_assay",
+  "A": "gmcts:50:w8:t0.08:b",
+  "B": "gmcts:50:w8:t0.08",
+  "n": 24,
+  "score_A": 0.542,
+  "ci": [
+   0.351,
+   0.721
+  ],
+  "first_player_score": 0.542,
+  "draws": 0,
+  "median_decisions": 58,
+  "median_tok_qwen_est": null,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:b": 0.138,
+   "gmcts:50:w8:t0.08": 0.105
+  },
+  "mean_game_minutes": 0.1,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:b": {
+    "leaves": 33497,
+    "draw_fail": 0,
+    "desync": 47314,
+    "chance_redraw": 0,
+    "belief_moves": 288713,
+    "world_moves": 271302
+   }
+  }
+ },
+ {
+  "game": "lamplight_ledger",
+  "A": "gmcts:50:w8:t0.08:b",
+  "B": "gmcts:50:w8:t0.08",
+  "n": 24,
+  "score_A": 0.5,
+  "ci": [
+   0.314,
+   0.686
+  ],
+  "first_player_score": 0.5,
+  "draws": 2,
+  "median_decisions": 40,
+  "median_tok_qwen_est": null,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:b": 0.098,
+   "gmcts:50:w8:t0.08": 0.069
+  },
+  "mean_game_minutes": 0.1,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:b": {
+    "leaves": 22722,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 343508,
+    "world_moves": 0
+   }
+  }
+ },
+ {
+  "game": "meridian_ledger",
+  "A": "gmcts:50:w8:t0.08:b",
+  "B": "gmcts:50:w8:t0.08",
+  "n": 24,
+  "score_A": 0.5,
+  "ci": [
+   0.314,
+   0.686
+  ],
+  "first_player_score": 0.667,
+  "draws": 0,
+  "median_decisions": 34,
+  "median_tok_qwen_est": null,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:b": 0.165,
+   "gmcts:50:w8:t0.08": 0.13
+  },
+  "mean_game_minutes": 0.1,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:b": {
+    "leaves": 20109,
+    "draw_fail": 0,
+    "desync": 31858,
+    "chance_redraw": 0,
+    "belief_moves": 122616,
+    "world_moves": 165217
+   }
+  }
+ },
+ {
+  "game": "saros_seals",
+  "A": "gmcts:50:w8:t0.08:b",
+  "B": "gmcts:50:w8:t0.08",
+  "n": 24,
+  "score_A": 0.375,
+  "ci": [
+   0.212,
+   0.573
+  ],
+  "first_player_score": 0.625,
+  "draws": 0,
+  "median_decisions": 66,
+  "median_tok_qwen_est": null,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:b": 0.117,
+   "gmcts:50:w8:t0.08": 0.075
+  },
+  "mean_game_minutes": 0.1,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:b": {
+    "leaves": 24698,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 484921,
+    "world_moves": 0
+   }
+  }
+ },
+ {
+  "game": "spurious_hands_1",
+  "A": "gmcts:50:w8:t0.08:rel:b",
+  "B": "gmcts:50:w8:t0.08:rel",
+  "n": 8,
+  "score_A": 0.5,
+  "ci": [
+   0.215,
+   0.785
+  ],
+  "first_player_score": 0.75,
+  "draws": 0,
+  "median_decisions": 423,
+  "median_tok_qwen_est": 34481,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:rel:b": 0.952,
+   "gmcts:50:w8:t0.08:rel": 0.552
+  },
+  "mean_game_minutes": 5.4,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:rel:b": {
+    "leaves": 86354,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 1689080,
+    "world_moves": 0
+   }
+  }
+ },
+ {
+  "game": "spurious_hands_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel:b",
+  "n": 16,
+  "score_A": 1.0,
+  "ci": [
+   0.806,
+   1.0
+  ],
+  "first_player_score": 0.5,
+  "draws": 0,
+  "median_decisions": 453,
+  "median_tok_qwen_est": 34173,
+  "sec_per_move": {
+   "greedy": 0.005,
+   "gmcts:50:w8:t0.08:rel:b": 0.835
+  },
+  "mean_game_minutes": 3.2,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:rel:b": {
+    "leaves": 183603,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 3620369,
+    "world_moves": 0
+   }
+  }
+ },
+ {
+  "game": "spurious_hands_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel:d0",
+  "n": 8,
+  "score_A": 1.0,
+  "ci": [
+   0.676,
+   1.0
+  ],
+  "first_player_score": 0.5,
+  "draws": 0,
+  "median_decisions": 470,
+  "median_tok_qwen_est": 34427,
+  "sec_per_move": {
+   "greedy": 0.005,
+   "gmcts:50:w8:t0.08:rel:d0": 0.068
+  },
+  "mean_game_minutes": 0.3
+ },
+ {
+  "game": "spurious_hands_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel",
+  "n": 16,
+  "score_A": 1.0,
+  "ci": [
+   0.806,
+   1.0
+  ],
+  "first_player_score": 0.5,
+  "draws": 0,
+  "median_decisions": 453,
+  "median_tok_qwen_est": 34280,
+  "sec_per_move": {
+   "greedy": 0.005,
+   "gmcts:50:w8:t0.08:rel": 0.513
+  },
+  "mean_game_minutes": 2.0
+ },
+ {
+  "game": "turncoat_annals_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel",
+  "n": 32,
+  "score_A": 0.25,
+  "ci": [
+   0.133,
+   0.421
+  ],
+  "first_player_score": 0.625,
+  "draws": 0,
+  "median_decisions": 401,
+  "median_tok_qwen_est": 35948,
+  "sec_per_move": {
+   "greedy": 0.021,
+   "gmcts:50:w8:t0.08:rel": 1.022
+  },
+  "mean_game_minutes": 3.5
+ },
+ {
+  "game": "weighbridge_night_1",
+  "A": "gmcts:50:w8:t0.08:rel:b",
+  "B": "gmcts:50:w8:t0.08:rel",
+  "n": 8,
+  "score_A": 0.375,
+  "ci": [
+   0.137,
+   0.694
+  ],
+  "first_player_score": 0.125,
+  "draws": 0,
+  "median_decisions": 700,
+  "median_tok_qwen_est": 31331,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:rel:b": 1.508,
+   "gmcts:50:w8:t0.08:rel": 0.351
+  },
+  "mean_game_minutes": 10.8,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:rel:b": {
+    "leaves": 139655,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 2755134,
+    "world_moves": 0
+   }
+  }
+ },
+ {
+  "game": "weighbridge_night_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel:b",
+  "n": 16,
+  "score_A": 0.5,
+  "ci": [
+   0.28,
+   0.72
+  ],
+  "first_player_score": 0.5,
+  "draws": 0,
+  "median_decisions": 701,
+  "median_tok_qwen_est": 31276,
+  "sec_per_move": {
+   "greedy": 0.008,
+   "gmcts:50:w8:t0.08:rel:b": 1.412
+  },
+  "mean_game_minutes": 8.3,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:rel:b": {
+    "leaves": 279815,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 5522734,
+    "world_moves": 0
+   }
+  }
+ },
+ {
+  "game": "weighbridge_night_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel:d0",
+  "n": 8,
+  "score_A": 0.625,
+  "ci": [
+   0.306,
+   0.863
+  ],
+  "first_player_score": 0.375,
+  "draws": 0,
+  "median_decisions": 698,
+  "median_tok_qwen_est": 31266,
+  "sec_per_move": {
+   "greedy": 0.008,
+   "gmcts:50:w8:t0.08:rel:d0": 0.108
+  },
+  "mean_game_minutes": 0.7
+ },
+ {
+  "game": "weighbridge_night_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel",
+  "n": 16,
+  "score_A": 0.438,
+  "ci": [
+   0.231,
+   0.668
+  ],
+  "first_player_score": 0.562,
+  "draws": 0,
+  "median_decisions": 697,
+  "median_tok_qwen_est": 31293,
+  "sec_per_move": {
+   "greedy": 0.007,
+   "gmcts:50:w8:t0.08:rel": 0.327
+  },
+  "mean_game_minutes": 1.9
+ }
+]

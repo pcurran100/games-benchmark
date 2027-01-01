@@ -95,10 +95,11 @@ def _worker(job):
             cell[2] += len(lst) / n_legal
 
     def on_end(s):
-        fin["tok_chars4"] = [round(s.history_tokens(q)) for q in (0, 1)]
-        ratio = getattr(s, "TOK_RATIO", 1.0)
-        fin["tok_qwen_est"] = [round(s.history_tokens(q) * ratio) for q in (0, 1)]
-        fin["entries"] = [len(s._obs[q]) for q in (0, 1)]
+        if hasattr(s, "history_tokens"):        # long games (short scbench games can be played too)
+            fin["tok_chars4"] = [round(s.history_tokens(q)) for q in (0, 1)]
+            ratio = getattr(s, "TOK_RATIO", 1.0)
+            fin["tok_qwen_est"] = [round(s.history_tokens(q) * ratio) for q in (0, 1)]
+            fin["entries"] = [len(s._obs[q]) for q in (0, 1)]
         if hasattr(s, "summary_size"):
             fin["summary_qwen_est"] = [round(s.summary_size(q)) for q in (0, 1)]
         fin["actions"] = s.history_actions()
@@ -115,6 +116,9 @@ def _worker(job):
     r["agent_seconds"] = [round(a.seconds, 1) for a in agents]
     r["agent_moves"] = [a.moves for a in agents]
     r["sampler"] = [getattr(a.agent, "stats", None) for a in agents]
+    evs = [getattr(getattr(a.agent, "bot", None), "_evaluator", None) for a in agents]
+    if any(getattr(e, "belief", False) for e in evs):       # belief leaves (:b): sync statistics
+        r["belief"] = [dict(e.bstats) if getattr(e, "belief", False) else None for e in evs]
     r["errors"] = errs
     r["wall"] = round(time.time() - t0, 1)
     return r
