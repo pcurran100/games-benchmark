@@ -1,0 +1,52 @@
+{
+  "game": "night_dial",
+  "config": {
+    "heuristic": {
+      "opponent": "gmcts:1000:w8:t0.08",
+      "players": [
+        "random",
+        "first",
+        "greedy"
+      ],
+      "n": 30,
+      "max_score": 0.35
+    }
+  },
+  "checks": {
+    "heuristic": {
+      "greedy": {
+        "score": 0.2,
+        "ci": [
+          0.09504978102401235,
+          0.37306047381027446
+        ],
+        "n": 30,
+        "pass": true
+      },
+      "random": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      },
+      "first": {
+        "score": 0.0,
+        "ci": [
+          0.0,
+          0.2775401687666166
+        ],
+        "n": 10,
+        "pass": true
+      }
+    }
+  },
+  "reasons": [
+    "(b) greedy vs gmcts:1000:w8:t0.08: 0.20 [0.10,0.37] n=30 -> PASS",
+    "(b) random vs gmcts:1000:w8:t0.08: 0.00 [0.00,0.28] n=10 -> PASS",
+    "(b) first vs gmcts:1000:w8:t0.08: 0.00 [0.00,0.28] n=10 -> PASS"
+  ],
+  "pass": true
+}

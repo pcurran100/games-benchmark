@@ -1,0 +1,5 @@
+19:50:56 start nd_b
+23:26:00 done  nd_b in 12904s: (b) greedy vs gmcts:1000:w8:t0.08: 0.20 [0.10,0.37] n=30 -> PASS; (b) random vs gmcts:1000:w8:t0.08: 0.00 [0.00,0.28] n=10 -> PASS; (b) first vs gmcts:1000:w8:t0.08: 0.00 [0.00,0.28] n=10 -> PASS
+23:26:00 batch done: nd_b
+03:11:15 start check:slag_ledger:72000:30
+03:11:15 start check:slag_ledger:72030:30
