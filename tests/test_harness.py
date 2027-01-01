@@ -172,9 +172,9 @@ def _slow_generate(context, question, max_new_tokens, **kw):
 def test_local_models_are_never_called_concurrently(tmp_path):
     from concurrent.futures import ThreadPoolExecutor
     from scbench.llm.client import client_from_dict
-    c = client_from_dict({"provider": "python", "model": "x", "callable": "tests.test_harness:_slow_generate",
+    c = client_from_dict({"provider": "python", "model": "x", "callable": f"{__name__}:_slow_generate",
                           "cache_dir": str(tmp_path / "c"), "ledger": str(tmp_path / "l.jsonl")})
     with ThreadPoolExecutor(8) as ex:
         list(ex.map(lambda i: c.complete([{"role": "user", "content": f"q{i}"}]), range(16)))
     import importlib
-    assert importlib.import_module("tests.test_harness")._ACTIVE["max"] == 1
+    assert importlib.import_module(__name__)._ACTIVE["max"] == 1

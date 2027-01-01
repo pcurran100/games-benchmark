@@ -93,7 +93,7 @@ def _summ_generate(context, question, max_new_tokens, **kw):
 
 
 def _summ_llm(tmp_path):
-    return {"provider": "python", "model": "fake-summariser", "callable": "tests.test_baselines:_summ_generate",
+    return {"provider": "python", "model": "fake-summariser", "callable": f"{__name__}:_summ_generate",
             "cache_dir": str(tmp_path / "c"), "ledger": str(tmp_path / "l.jsonl")}
 
 
@@ -103,7 +103,7 @@ def test_llm_summary_chunks_long_input_within_budget_and_caches(tmp_path):
     spec = {"name": "llm_summary", "ratio": 0.25, "targets": ["library"], "llm": _summ_llm(tmp_path),
             "chunk_tokens": 4000, "max_chunk_output": 1000}
     import importlib
-    calls = importlib.import_module("tests.test_baselines").CALLS   # the module the python provider imports
+    calls = importlib.import_module(__name__).CALLS   # the module the python provider imports
     calls.clear()
     m = make_memory(spec).bind("approx")
     out = m.apply(parts)
