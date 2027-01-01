@@ -167,3 +167,35 @@ Designer and judge sessions run through the logged-in Claude Code (no API key, n
   drop negotiation/trade and circulating debts. Before batch 6, implementing 2–3 batch-5 memory designs would give the
   first measured HS results and tell whether the judge's load-1 doubts are right.
 
+
+## 10. Batch 6 result (multi-track designs with markets)
+
+36 designs (24 multi-track memory-led, 12 of them with markets; 6 learning-led, 3 with markets; 6 creativity-led,
+3 with markets), one judge pass; log: [logs/design-batch6.md](logs/design-batch6.md), report:
+`designs/judged/judge_report_batch6.md` (+ `.json`), prompts `designs/prompts_batch6/`.
+
+| track | ACCEPT | REVISE | REJECT | batch 5 (same track) |
+|---|---|---|---|---|
+| multi-track, memory-led (24) | 1 | 19 | 4 | memory 3 / 16 / 7 of 26 |
+| learning (6) | 4 | 2 | 0 | 5 / 1 / 0 |
+| creativity (6) | 4 | 2 | 0 | 2 / 2 / 0 |
+| of which market designs (18) | 4 | 10 | 4 | – |
+
+- **Memory, recommended (judge, one per core loop):** Nunc Pro Tunc (23, retroactively rewritable dated statutes),
+  Balefire Moor (19, ACCEPT; fog-of-war chronicle tallied by chance ballads), Glisten Glebe (14), Fairprice Almanac
+  (03, market), Frostheave Passes (21), Palimpsest Nave (17), Tally Gates (13), Bauta Post (16); all but Bauta Post
+  can be filtered with plain IS-MCTS (14 needs a survey-expectation evaluation).
+- **Learning:** Clovewharf (25, market), Drover's Patter (26, market), Heft & Vane (30), Quenchmark (29), all ACCEPT.
+  **Creativity:** Haysel Fair (36), Mummers' Charter (35), Peltwire (31, market), Cullet Tender (32, market), all ACCEPT.
+- **Markets worked** when they produce hard constraints (hidden limit orders with logged non-fills, a Dealer with a
+  hidden limit, glut bands over hidden combined stock); **they collapsed** when memory lived in currently held items
+  (a per-item table) or when symmetric auctions on ledger quantities went to zero-profit common value. All 4 rejects
+  are market memory designs (02, 05, 06, 08).
+- **Main risk is still HS at load 1.** The judge's own estimate of the non-derivable record at load 1 is 3–13 kbit
+  (median 7.5) against the ≥ 15 kbit target; only Bauta Post reaches summary resistance 4. Designers met 15 kbit
+  only by counting low-value chance tokens; readable logs cap load 1 near 10–12 kbit. The judge suggests considering
+  the HS test at load 2 if load 1 stays out of reach (a lead decision), and for batch 7: value-weighted record
+  estimates with an explicit best-note attack, reveals of a dealt world counted as chance, ≥ 50% player-generated
+  record, at least one retroactive mechanism; retire census/predicate counts over chance traffic.
+- **Cost:** designers $43.17 list-price equivalent (36 valid + 17 network-failed sessions, the failed ones $3.43),
+  judge $3.21; total ~$46.4 via the logged-in Claude Code.
