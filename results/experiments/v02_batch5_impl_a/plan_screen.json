@@ -1,0 +1,72 @@
+[
+ {
+  "game": "ransom_assize_0",
+  "a": "greedy",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 8,
+  "block": 0
+ },
+ {
+  "game": "ransom_assize_0",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 12,
+  "block": 0
+ },
+ {
+  "game": "ransom_assize_0",
+  "a": "random",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 4,
+  "block": 1
+ },
+ {
+  "game": "ransom_assize_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 4,
+  "block": 2
+ },
+ {
+  "game": "ransom_assize_0",
+  "a": "gmcts:100:w8:t0.08:rel",
+  "b": "gmcts:10:w8:t0.08:rel",
+  "n": 8,
+  "block": 3
+ },
+ {
+  "game": "scionwood_fair_0",
+  "a": "greedy",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 8,
+  "block": 0
+ },
+ {
+  "game": "scionwood_fair_0",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 12,
+  "block": 0
+ },
+ {
+  "game": "scionwood_fair_0",
+  "a": "random",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 4,
+  "block": 1
+ },
+ {
+  "game": "scionwood_fair_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 4,
+  "block": 2
+ },
+ {
+  "game": "scionwood_fair_0",
+  "a": "gmcts:100:w8:t0.08:rel",
+  "b": "gmcts:10:w8:t0.08:rel",
+  "n": 8,
+  "block": 3
+ }
+]
