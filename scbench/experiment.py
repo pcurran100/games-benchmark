@@ -30,6 +30,9 @@ keep the rotation spec as `opponent` (pairing key) and the actual one as `game_o
 Every game record sums the subject's model tokens (prompt, output, memory-method overhead, own-notes calls
 between games), so scbench/learning.py can report tokens needed to reach a level.
 Analysis: scbench/learning.py.
+Prefix caching (condition flag `prefix_cache`, hf provider): resolved here before any game; a condition that
+is not eligible or has no passing equivalence check runs uncached, and config.json records the status of
+every condition that asked for it (scbench/llm/prefix_cache.py).
 """
 
 from __future__ import annotations
@@ -143,7 +146,7 @@ def check_libraries(cfg: dict, games: list) -> None:
 
 # Fields that do not change what a condition plays (paths, devices, budgets): ignored when a resumed run checks
 # that a condition with the same label is still the same condition.
-_NEUTRAL_KEYS = {"cache_dir", "ledger", "budget_usd", "device"}
+_NEUTRAL_KEYS = {"cache_dir", "ledger", "budget_usd", "device", "prefix_cache"}   # caching is only enabled where verified identical
 
 
 def _canon(x):
@@ -289,6 +292,12 @@ def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments"
     check_libraries(cfg, games)
     out = Path(out_root) / name
     out.mkdir(parents=True, exist_ok=True)
+    # prefix caching (scbench/llm/prefix_cache.py): refused conditions run uncached; the status is recorded
+    from scbench.llm.prefix_cache import resolve_conditions
+    conds, pc_status = resolve_conditions(cfg["conditions"])
+    for label, st in pc_status.items():
+        print(f"  [{name}] prefix cache {label}: {'ON' if st['enabled'] else 'off'} ({st['reason']})", flush=True)
+    cfg = {**cfg, "conditions": conds}
     jobs = build_jobs(cfg, games)
     K = int(cfg.get("match_length", 1))
     old = {}
@@ -303,7 +312,8 @@ def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments"
         mode = "a"
     else:
         todo, mode = jobs, "w"
-    (out / "config.json").write_text(json.dumps(_merged_config(old, cfg, games), indent=2, default=str))
+    (out / "config.json").write_text(json.dumps({**_merged_config(old, cfg, games), "prefix_cache": pc_status},
+                                                indent=2, default=str))
     processes = processes or int(cfg.get("processes", max(1, (os.cpu_count() or 2) - 1)))
     done, stopped = len(jobs) - len(todo), False
 
