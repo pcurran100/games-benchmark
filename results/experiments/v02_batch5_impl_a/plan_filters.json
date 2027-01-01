@@ -35,7 +35,7 @@
   "game": "ransom_assize_1",
   "a": "gmcts:20:w8:t0.08:rel",
   "b": "lfmcts:20:all:w8:t0.08:rel",
-  "n": 8,
+  "n": 16,
   "seed": 4000,
   "block": 11
  },
@@ -262,5 +262,41 @@
   "n": 20,
   "seed": 3000,
   "block": 12
+ },
+ {
+  "game": "ransom_assize_0",
+  "a": "greedy",
+  "b": "gcheat:50:w8:t0.08:rel",
+  "n": 8,
+  "seed": 8000,
+  "block": 12,
+  "diag": true
+ },
+ {
+  "game": "ransom_assize_0",
+  "a": "greedy",
+  "b": "gmcts:200:w8:t0.08:rel",
+  "n": 8,
+  "seed": 8100,
+  "block": 12,
+  "diag": true
+ },
+ {
+  "game": "crossways_almanac_0",
+  "a": "greedy",
+  "b": "gcheat:50:w8:t0.08:rel",
+  "n": 8,
+  "seed": 8000,
+  "block": 12,
+  "diag": true
+ },
+ {
+  "game": "crossways_almanac_0",
+  "a": "greedy",
+  "b": "gmcts:200:w8:t0.08:rel",
+  "n": 8,
+  "seed": 8100,
+  "block": 12,
+  "diag": true
  }
 ]

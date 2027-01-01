@@ -3,92 +3,362 @@
   {
    "game": "crossways_almanac",
    "load": 1,
+   "filter": "a",
+   "B": "gmcts-10-w8-t0.08-rel",
+   "n": 24,
+   "score": 0.417,
+   "ci": [
+    0.245,
+    0.612
+   ],
+   "pass": false,
+   "near_miss": false,
+   "process_h": 2.63
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 1,
+   "filter": "ctl",
+   "B": "lfmcts-20-all-w8-t0.08-rel",
+   "n": 8,
+   "score": 0.5,
+   "ci": [
+    0.215,
+    0.785
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.35
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 1,
+   "filter": "bg",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 12,
+   "score": 0.75,
+   "ci": [
+    0.468,
+    0.911
+   ],
+   "pass": false,
+   "near_miss": false,
+   "process_h": 0.65
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 1,
    "filter": "g",
    "B": "lfmcts-20-k0-w8-t0.08-rel",
-   "n": 10,
+   "n": 12,
    "score": 1.0,
    "ci": [
-    0.722,
+    0.757,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 0.61
+   "process_h": 0.7
   },
   {
    "game": "crossways_almanac",
    "load": 1,
    "filter": "h",
    "B": "lfmcts-20-r8000-w8-t0.08-rel",
-   "n": 10,
+   "n": 14,
+   "score": 0.929,
+   "ci": [
+    0.685,
+    0.987
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.78
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 1,
+   "filter": "br",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 8,
+   "score": 0.0,
+   "ci": [
+    0.0,
+    0.324
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.42
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 3,
+   "filter": "g",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 6,
    "score": 1.0,
    "ci": [
-    0.722,
+    0.61,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 0.61
+   "process_h": 2.12
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 3,
+   "filter": "h",
+   "B": "lfmcts-20-r8000-w8-t0.08-rel",
+   "n": 5,
+   "score": 1.0,
+   "ci": [
+    0.566,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 1.74
+  },
+  {
+   "game": "ransom_assize",
+   "load": 1,
+   "filter": "a",
+   "B": "gmcts-10-w8-t0.08-rel",
+   "n": 24,
+   "score": 0.958,
+   "ci": [
+    0.798,
+    0.993
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 1.68
+  },
+  {
+   "game": "ransom_assize",
+   "load": 1,
+   "filter": "ctl",
+   "B": "lfmcts-20-all-w8-t0.08-rel",
+   "n": 8,
+   "score": 0.625,
+   "ci": [
+    0.306,
+    0.863
+   ],
+   "pass": false,
+   "near_miss": true,
+   "process_h": 0.22
+  },
+  {
+   "game": "ransom_assize",
+   "load": 1,
+   "filter": "bg",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 12,
+   "score": 0.917,
+   "ci": [
+    0.646,
+    0.985
+   ],
+   "pass": false,
+   "near_miss": false,
+   "process_h": 0.41
   },
   {
    "game": "ransom_assize",
    "load": 1,
    "filter": "g",
    "B": "lfmcts-20-k0-w8-t0.08-rel",
-   "n": 11,
+   "n": 12,
    "score": 1.0,
    "ci": [
-    0.741,
+    0.757,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 0.43
+   "process_h": 0.46
   },
   {
    "game": "ransom_assize",
    "load": 1,
    "filter": "h",
    "B": "lfmcts-20-r8000-w8-t0.08-rel",
-   "n": 11,
+   "n": 14,
    "score": 1.0,
    "ci": [
-    0.741,
+    0.785,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 0.43
+   "process_h": 0.51
+  },
+  {
+   "game": "ransom_assize",
+   "load": 1,
+   "filter": "br",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 8,
+   "score": 0.0,
+   "ci": [
+    0.0,
+    0.324
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.28
+  },
+  {
+   "game": "ransom_assize",
+   "load": 3,
+   "filter": "g",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 6,
+   "score": 1.0,
+   "ci": [
+    0.61,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 1.26
+  },
+  {
+   "game": "ransom_assize",
+   "load": 3,
+   "filter": "h",
+   "B": "lfmcts-20-r8000-w8-t0.08-rel",
+   "n": 6,
+   "score": 1.0,
+   "ci": [
+    0.61,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 1.25
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 1,
+   "filter": "a",
+   "B": "gmcts-10-w8-t0.08-rel",
+   "n": 24,
+   "score": 1.0,
+   "ci": [
+    0.862,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 1.17
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 1,
+   "filter": "ctl",
+   "B": "lfmcts-20-all-w8-t0.08-rel",
+   "n": 8,
+   "score": 0.5,
+   "ci": [
+    0.215,
+    0.785
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.16
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 1,
+   "filter": "bg",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 12,
+   "score": 0.0,
+   "ci": [
+    0.0,
+    0.243
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.28
   },
   {
    "game": "scionwood_fair",
    "load": 1,
    "filter": "g",
    "B": "lfmcts-20-k0-w8-t0.08-rel",
-   "n": 11,
+   "n": 12,
    "score": 1.0,
    "ci": [
-    0.741,
+    0.757,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 0.32
+   "process_h": 0.34
   },
   {
    "game": "scionwood_fair",
    "load": 1,
    "filter": "h",
    "B": "lfmcts-20-r8000-w8-t0.08-rel",
-   "n": 11,
-   "score": 0.909,
+   "n": 14,
+   "score": 0.786,
    "ci": [
-    0.623,
-    0.984
+    0.524,
+    0.924
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 0.3
+   "process_h": 0.36
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 1,
+   "filter": "br",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 8,
+   "score": 0.0,
+   "ci": [
+    0.0,
+    0.324
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.18
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 3,
+   "filter": "g",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 6,
+   "score": 1.0,
+   "ci": [
+    0.61,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.42
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 3,
+   "filter": "h",
+   "B": "lfmcts-20-r8000-w8-t0.08-rel",
+   "n": 6,
+   "score": 1.0,
+   "ci": [
+    0.61,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.41
   }
  ],
  "seats": [
@@ -96,11 +366,24 @@
    "game": "crossways_almanac",
    "load": 1,
    "filter": "c",
-   "n": 20,
-   "score": 0.5,
+   "n": 78,
+   "score": 0.423,
    "ci": [
-    0.299,
-    0.701
+    0.32,
+    0.534
+   ],
+   "pass": true,
+   "near_miss": true
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 3,
+   "filter": "c",
+   "n": 11,
+   "score": 0.545,
+   "ci": [
+    0.28,
+    0.787
    ],
    "pass": true,
    "near_miss": false
@@ -109,11 +392,24 @@
    "game": "ransom_assize",
    "load": 1,
    "filter": "c",
-   "n": 22,
-   "score": 0.545,
+   "n": 78,
+   "score": 0.513,
    "ci": [
-    0.347,
-    0.731
+    0.404,
+    0.621
+   ],
+   "pass": true,
+   "near_miss": false
+  },
+  {
+   "game": "ransom_assize",
+   "load": 3,
+   "filter": "c",
+   "n": 12,
+   "score": 0.5,
+   "ci": [
+    0.254,
+    0.746
    ],
    "pass": true,
    "near_miss": false
@@ -122,11 +418,24 @@
    "game": "scionwood_fair",
    "load": 1,
    "filter": "c",
-   "n": 22,
+   "n": 78,
+   "score": 0.487,
+   "ci": [
+    0.379,
+    0.596
+   ],
+   "pass": true,
+   "near_miss": false
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 3,
+   "filter": "c",
+   "n": 12,
    "score": 0.5,
    "ci": [
-    0.307,
-    0.693
+    0.254,
+    0.746
    ],
    "pass": true,
    "near_miss": false
