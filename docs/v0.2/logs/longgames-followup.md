@@ -18,3 +18,11 @@ follow-up agent within the lead's decisions. Newest last.
 | 2026-12-31 | **Runtime estimate (before running):** from the first run's median wall time per game on this shared machine: (a) Firn 4.0 min, Waggle 2.3; control Waggle 0.9; HS pairs Firn 1.7 / 5.3 / 8.4, Waggle 0.8 / 3.2 / 5.3 at loads 1/2/3. Total ≈ 96 + 55 + 22 + 220 + 131 ≈ **525 process-minutes ≈ 8.8 process-hours ≈ 3 h wall on 3 worker processes** (up to ~4 h if the machine is busier); near-miss extensions for HS could add up to ~6 process-hours in the worst case (all six HS cells near). Order: (a) and control first, then HS from load 3 down (no long tail). Driver: `membench.longrun --plan … --processes 3` (one idle parent plus 3 workers), raw output in `results/experiments/v02_longgames_followup/raw/` (resumable: finished games are skipped on restart). | Target ≤ ~6 h wall; at most 3 processes on the shared CPU. | Claude |
 
 ## Results and later entries
+
+| date | decision / finding | why | status |
+|---|---|---|---|
+| 2026-12-31 | **Run:** all 168 planned games played 19:35–22:33 (8.7 process-hours, 3 workers), none failed. The machine was oversubscribed early on (load ~14), but the total matched the estimate. The network dropped afterwards; nothing was lost (raw files complete, job ids 0..n-1 in every file), so nothing was re-run. | Record. | done |
+| 2027-01-01 | **(a) fails for both at n = 24:** Firn 0.667 (0.47–0.82) — point above 0.65, CI not above 0.5, near miss; Waggle 0.583 (0.39–0.76). Earlier n = 8 and pooled n = 32 reported for information only (Firn pooled 0.625, Waggle 0.594); no verdict would change. No further near-miss extension, as pre-registered. | Pre-registered rule. | open, for lead |
+| 2027-01-01 | **Waggle sampler control passes:** 0.542 (0.35–0.72), n = 24. | | done |
+| 2027-01-01 | **HS at 25% of the lossless size passes at every load for both games:** Firn 1.00 / 1.00 / 1.00, Waggle 1.00 / 1.00 / 0.92 (n = 20 / 16 / 12); no near miss, so no extension. The old 1k result (Waggle load 1 0.57) is kept in the report for comparison. | Pre-registered rule. | done |
+| 2027-01-01 | **Status:** both games pass every memory filter and the control; (a) is the only failing filter. | | open, for lead |
