@@ -193,6 +193,7 @@ class ScionState(LongState):
     def _setup(self):
         g = type(self.get_game())
         self.R, self.P, self.N, self.M, self.FS, self.FE = g.R, g.P, g.N, g.M, g.FS, g.FE
+        self.TOK_RATIO = g.TOKR
         self.SEG = segments(self.P)
         self.NF = 2 * len(self.SEG)
         self.FAIRS = tuple(range(self.FS, self.N + 1, self.FE))
@@ -931,7 +932,7 @@ _RULES = (Path(__file__).parent / "rules" / "scionwood_fair.md").read_text(encod
 
 
 class ScionGame(SCGame):
-    R, P, N, M, FS, FE = 14, 8, 110, 12, 40, 10
+    R, P, N, M, FS, FE, TOKR = 14, 8, 110, 12, 40, 10, 2.11
     STATE_CLS = ScionState
     NUM_DISTINCT_ACTIONS = STOP + 1
 
@@ -952,8 +953,8 @@ def _level(lv, **kw):
 
 
 LEVELS = {
-    0: _level(0, R=4, P=6, N=30, M=6, FS=12, FE=6),
-    1: _level(1, R=12, P=8, N=110, M=12, FS=40, FE=10),
-    2: _level(2, R=18, P=8, N=150, M=12, FS=40, FE=10),
-    3: _level(3, R=20, P=8, N=250, M=12, FS=40, FE=10),
+    0: _level(0, R=4, P=6, N=30, M=6, FS=12, FE=6, TOKR=2.0),
+    1: _level(1, R=12, P=8, N=110, M=12, FS=40, FE=10, TOKR=2.09),
+    2: _level(2, R=18, P=8, N=150, M=12, FS=40, FE=10, TOKR=2.14),
+    3: _level(3, R=20, P=8, N=250, M=12, FS=40, FE=10, TOKR=2.15),
 }

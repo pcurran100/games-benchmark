@@ -97,6 +97,7 @@ class RansomState(LongState):
     def _setup(self):
         g = type(self.get_game())
         self.N, self.B, self.T, self.A, self.D = g.N, g.B, g.T, g.A, g.D
+        self.TOK_RATIO = g.TOKR
         self.CAP = g.N // 2 + 6
         self.MINR = -(-g.B // 3)
         self.HALF = g.B // 2 + 1
@@ -674,7 +675,7 @@ _RULES = (Path(__file__).parent / "rules" / "ransom_assize.md").read_text(encodi
 
 
 class RansomGame(SCGame):
-    N, B, T, A, D = 48, 9, 250, 24, 12
+    N, B, T, A, D, TOKR = 48, 9, 250, 24, 12, 2.03
     STATE_CLS = RansomState
     NUM_DISTINCT_ACTIONS = SEND0 + MAXSTART
 
@@ -693,8 +694,8 @@ def _level(lv, **kw):
 
 
 LEVELS = {
-    0: _level(0, N=32, B=5, T=40, A=6, D=5),
-    1: _level(1, N=48, B=9, T=190, A=18, D=12),
-    2: _level(2, N=56, B=9, T=366, A=36, D=16),
-    3: _level(3, N=64, B=9, T=730, A=70, D=20),
+    0: _level(0, N=32, B=5, T=40, A=6, D=5, TOKR=1.88),
+    1: _level(1, N=48, B=9, T=190, A=18, D=12, TOKR=2.02),
+    2: _level(2, N=56, B=9, T=366, A=36, D=16, TOKR=2.04),
+    3: _level(3, N=64, B=9, T=730, A=70, D=20, TOKR=2.06),
 }
