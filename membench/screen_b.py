@@ -10,7 +10,7 @@ history tokens, forgetting errors), so every game is replayable and the long-gam
 Screen per game (small n, a first look, not a filter):
   load 0: greedy vs gmcts:50 (b), random vs gmcts:50 (b), gmcts:100 vs gmcts:10 (a, rough),
           lfmcts:20:all vs lfmcts:20:k0 (memory dependence at load 0)
-  load 1: lfmcts:20:all vs k0 (n 10); first looks at (h) all vs r8000 and HS all vs s1000 (n 6 each)
+  load 1: lfmcts:20:all vs k0 (n 10); first looks at (h) all vs r8000 and HS all vs s1000 (n 10 each)
 Seat balance: first-player score pooled over all load-0 games of the game.
 """
 
@@ -42,8 +42,8 @@ def screen_entries(game, n0=None, n1=10):
         {"block": 0, "game": g0, "a": L("all"), "b": L("k0"), "n": n0["md0"], "label": "MD load 0: all vs k0"},
         {"block": 1, "game": g0, "a": "gmcts:100" + M, "b": "gmcts:10" + M, "n": n0["a"], "label": "(a) gmcts:100 vs gmcts:10"},
         {"block": 2, "game": g1, "a": L("all"), "b": L("k0"), "n": n1, "label": "MD load 1: all vs k0"},
-        {"block": 3, "game": g1, "a": L("all"), "b": L("r8000"), "n": 6, "label": "(h) look, load 1: all vs r8000"},
-        {"block": 3, "game": g1, "a": L("all"), "b": L("s1000"), "n": 6, "label": "HS look, load 1: all vs s1000"},
+        {"block": 3, "game": g1, "a": L("all"), "b": L("r8000"), "n": 10, "label": "(h) look, load 1: all vs r8000"},
+        {"block": 3, "game": g1, "a": L("all"), "b": L("s1000"), "n": 10, "label": "HS look, load 1: all vs s1000"},
     ]
 
 

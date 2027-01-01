@@ -238,6 +238,10 @@ def _dfs_draw(vs, cls, dom, rng):
     return [cur[v] for v in vs], vs
 
 
+class Unsat(Exception):
+    """A clause group has no solution under the given domains (unit propagation cannot see this)."""
+
+
 def draw_lexicon(dom, rest, rng, cache, stats=None):
     """Values for every variable: uniform over the assignments satisfying the propagated domains `dom`
     and the unresolved clauses `rest` (exact unless a group exceeds CAP solutions)."""
@@ -252,6 +256,8 @@ def draw_lexicon(dom, rest, rng, cache, stats=None):
             cache[key] = hit
         vs, sols = hit
         if sols is not None:
+            if not sols:
+                raise Unsat()
             for v, x in zip(vs, rng.choice(sols)):
                 vals[v] = x
             continue
@@ -1203,6 +1209,7 @@ class HarbourState(LongState):
         free = set(range(len(cards))) - {c for c, _ in ch}
         nd = len(dl)
         for _ in range(sweeps):
+            ch0, free0 = ch[:], set(free)
             al = [self._allowed(o, view, ev[i], vals) for i in dl]
             j = 0
             while j < nd:
@@ -1216,6 +1223,9 @@ class HarbourState(LongState):
                     ot = self._opts(cards, [c for c in pool if ent[c] < t], al[j])
                     ou = self._opts(cards, [c for c in pool if ent[c] < u], al[j + 1])
                     combos = [(x, y, x[2] * y[2]) for x in ot for y in ou if x[0] != y[0]]
+                    if not combos:          # keep the current pair (never leave a stale choice)
+                        j += 2
+                        continue
                     r = rng.random() * sum(cw for _, _, cw in combos)
                     for x, y, cw in combos:
                         r -= cw
@@ -1227,6 +1237,9 @@ class HarbourState(LongState):
                     j += 2
                     continue
                 oo = self._opts(cards, [c for c in ({ct} | free) if ent[c] < t], al[j])
+                if not oo:
+                    j += 1
+                    continue
                 r = rng.random() * sum(x[2] for x in oo)
                 for x in oo:
                     r -= x[2]
@@ -1243,7 +1256,15 @@ class HarbourState(LongState):
                     xc.append((e[4], e[5], v))
             dom = view.dom[:]
             rest = propagate(dom, view.rest + xc)
-            vals = draw_lexicon(dom, rest, rng, view.cache, view.stats)
+            try:
+                if rest is None:
+                    raise Unsat()
+                vals = draw_lexicon(dom, rest, rng, view.cache, view.stats)
+            except Unsat:
+                # the new card choices admit no lexicon: reject this sweep's card update (the previous
+                # cards and lexicon are consistent), as a Metropolis step would
+                ch, free = ch0, free0
+                view.stats["unsat"] = view.stats.get("unsat", 0) + 1
         return ch, vals
 
     def world(self, player, rng, view):
@@ -1274,11 +1295,14 @@ class HarbourState(LongState):
                     dom = view.dom[:]
                     rest = propagate(dom, view.rest + xc) if xc else view.rest
                     if rest is not None:
-                        break
+                        try:
+                            vals = draw_lexicon(dom, rest, rng, view.cache, stats)
+                            break
+                        except Unsat:     # unit propagation missed a contradiction: try another pass
+                            pass
                     stats["retry"] = stats.get("retry", 0) + 1
                 else:
                     raise RuntimeError("Harbour Cant sampler: no consistent world found")
-                vals = draw_lexicon(dom, rest, rng, view.cache, stats)
                 dl, ch = [], []
                 for i, c, typ in uses:
                     kg = cards[c][0]
