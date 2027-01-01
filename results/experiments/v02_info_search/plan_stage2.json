@@ -78,5 +78,13 @@
   "n": 8,
   "seed": 100,
   "block": 3
+ },
+ {
+  "game": "spurious_hands_1",
+  "a": "greedy",
+  "b": "gmcts:50:w8:t0.08:rel:d0",
+  "n": 8,
+  "seed": 100,
+  "block": 4
  }
 ]

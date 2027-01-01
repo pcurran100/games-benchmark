@@ -121,6 +121,36 @@
  },
  {
   "game": "spurious_hands_1",
+  "A": "gmcts:50:w8:t0.08:rel:b",
+  "B": "gmcts:50:w8:t0.08:rel",
+  "n": 8,
+  "score_A": 0.5,
+  "ci": [
+   0.215,
+   0.785
+  ],
+  "first_player_score": 0.75,
+  "draws": 0,
+  "median_decisions": 423,
+  "median_tok_qwen_est": 34481,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:rel:b": 0.952,
+   "gmcts:50:w8:t0.08:rel": 0.552
+  },
+  "mean_game_minutes": 5.4,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:rel:b": {
+    "leaves": 86354,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 1689080,
+    "world_moves": 0
+   }
+  }
+ },
+ {
+  "game": "spurious_hands_1",
   "A": "greedy",
   "B": "gmcts:50:w8:t0.08:rel:b",
   "n": 16,
@@ -148,6 +178,26 @@
     "world_moves": 0
    }
   }
+ },
+ {
+  "game": "spurious_hands_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel:d0",
+  "n": 8,
+  "score_A": 1.0,
+  "ci": [
+   0.676,
+   1.0
+  ],
+  "first_player_score": 0.5,
+  "draws": 0,
+  "median_decisions": 470,
+  "median_tok_qwen_est": 34427,
+  "sec_per_move": {
+   "greedy": 0.005,
+   "gmcts:50:w8:t0.08:rel:d0": 0.068
+  },
+  "mean_game_minutes": 0.3
  },
  {
   "game": "spurious_hands_1",
@@ -191,6 +241,36 @@
  },
  {
   "game": "weighbridge_night_1",
+  "A": "gmcts:50:w8:t0.08:rel:b",
+  "B": "gmcts:50:w8:t0.08:rel",
+  "n": 8,
+  "score_A": 0.375,
+  "ci": [
+   0.137,
+   0.694
+  ],
+  "first_player_score": 0.125,
+  "draws": 0,
+  "median_decisions": 700,
+  "median_tok_qwen_est": 31331,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:rel:b": 1.508,
+   "gmcts:50:w8:t0.08:rel": 0.351
+  },
+  "mean_game_minutes": 10.8,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:rel:b": {
+    "leaves": 139655,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 2755134,
+    "world_moves": 0
+   }
+  }
+ },
+ {
+  "game": "weighbridge_night_1",
   "A": "greedy",
   "B": "gmcts:50:w8:t0.08:rel:b",
   "n": 16,
@@ -218,6 +298,26 @@
     "world_moves": 0
    }
   }
+ },
+ {
+  "game": "weighbridge_night_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel:d0",
+  "n": 8,
+  "score_A": 0.625,
+  "ci": [
+   0.306,
+   0.863
+  ],
+  "first_player_score": 0.375,
+  "draws": 0,
+  "median_decisions": 698,
+  "median_tok_qwen_est": 31266,
+  "sec_per_move": {
+   "greedy": 0.008,
+   "gmcts:50:w8:t0.08:rel:d0": 0.108
+  },
+  "mean_game_minutes": 0.7
  },
  {
   "game": "weighbridge_night_1",
