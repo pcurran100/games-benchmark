@@ -30,8 +30,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
+
+# CUDA allocator: grow segments instead of reserving fixed blocks (less fragmentation with long, varying prompts).
+# Must be set before torch initialises CUDA; allocator behaviour only, results unchanged. Set it yourself to override.
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 import yaml
 
@@ -225,6 +230,9 @@ def main(argv=None):
         games = resolve_games(a.games or ec.get("games", ["passed"]))
         out = run_experiment(ec, games, processes=a.processes, resume=a.resume, stop_at=a.stop_at)
         print(f"== results in {out}")
+        from scbench.experiment import failed_conditions
+        if failed_conditions(out):
+            sys.exit(3)             # the other conditions ran; the session records which ones failed
 
     elif a.stage == "judge":
         from scbench.harness.judge_book import judge_moves

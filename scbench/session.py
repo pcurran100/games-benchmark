@@ -18,7 +18,10 @@ in stages, each in one or more sessions. A session:
      directory.
 
 Every step is resumable, so the next session (same or next stage config, same experiment name) continues
-where this one stopped. Exit status 0 only if the experiment and judge subprocesses succeeded.
+where this one stopped. Exit status 0 only if the experiment and judge subprocesses succeeded. A condition
+that crashes (e.g. CUDA out of memory) does not stop the experiment: its remaining games are skipped, the next
+condition runs, and the failure is in failures.jsonl, progress.json and this session's SESSIONS.jsonl line
+(`failed_conditions`; experiment exit status 3).
 """
 
 from __future__ import annotations
@@ -149,10 +152,15 @@ def run_session(config: str, hours: float, conditions=None, judge_hours: float =
     except Exception as e:                      # e.g. no games yet: the session summary is still written
         card_ok = False
         log(f"report card not written: {type(e).__name__}: {e}")
+    from scbench.experiment import failed_conditions
+    failed = failed_conditions(exp) if rc_exp != 0 else {}
+    if failed:
+        log("!! FAILED conditions in this session (the others ran; the next session retries them): "
+            + "; ".join(f"{k}: {v.get('error', '')[:200]}" for k, v in failed.items()))
     summary = {"config": config, "conditions": [c["label"] for c in ex["conditions"]], "started": t0,
                "ended": time.time(), "hours": round((time.time() - t0) / 3600, 2), "experiment_exit": rc_exp,
                "judge_exit": rc_judge, "novelty_exit": p_nov.returncode, "report_card": card_ok,
-               "coverage": cov}
+               "failed_conditions": failed, "coverage": cov}
     hist = exp / "SESSIONS.jsonl"
     with open(hist, "a") as f:
         f.write(json.dumps(summary) + "\n")

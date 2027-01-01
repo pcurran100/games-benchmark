@@ -15,6 +15,8 @@ hf          local open-weights model (Hugging Face transformers) run through NVI
             context the press compresses, everything after it (current decision) is never compressed.
             Prefix caching (no press only): complete(..., prefix_cache=mode, prefix_chars=n) reuses the
             model's KV state for the unchanged start of the prompt; see scbench/llm/prefix_cache.py.
+            GPU memory (2x T4): the prefill uses SDPA's memory-efficient kernel and the MLP runs in row
+            chunks past 8k tokens; same computation, see scbench/llm/gpu_memory.py.
 openai      OpenAI Chat Completions; also any OpenAI-compatible server via base_url
             (vLLM, OpenRouter, Together, local llama.cpp ...)
 claude_cli  shells out to `claude -p` (uses a logged-in Claude Code; no key)
@@ -276,14 +278,21 @@ class LLMClient:
     # ---------------- providers -----------------
     def _with_retries(self, f, tries=4):
         for i in range(tries):
+            oom = False
             try:
                 return f()
             except BudgetExceeded:
                 raise
-            except Exception as e:  # network / rate limit
+            except Exception as e:  # network / rate limit; CUDA out of memory (local models)
                 if i == tries - 1:
                     raise
-                time.sleep(2 ** i + random.random())
+                from scbench.llm.gpu_memory import is_oom
+                oom = is_oom(e)
+            if oom:                 # outside the except block: the traceback no longer holds the tensors
+                from scbench.llm import gpu_memory, prefix_cache
+                prefix_cache.clear()
+                gpu_memory.free()
+            time.sleep(2 ** i + random.random())
 
     def _call_anthropic(self, messages, system, params):
         import anthropic
@@ -355,6 +364,10 @@ class LLMClient:
                     model = model.to(device)
                 kw = {"model": model, "tokenizer": AutoTokenizer.from_pretrained(self.cfg.model)}
             _HF_PIPES[key] = pipeline("kv-press-text-generation", **kw)
+            # memory-efficient prefill attention on T4s + row-chunked MLP past 8k tokens (same computation;
+            # scbench/llm/gpu_memory.py)
+            from scbench.llm import gpu_memory
+            gpu_memory.prepare_model(_HF_PIPES[key].model)
         return _HF_PIPES[key]
 
     def _make_press(self):

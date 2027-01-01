@@ -47,7 +47,36 @@ from pathlib import Path
 from scbench.play import load_game, play_game
 
 
+_FAILED_IN_WORKER: dict = {}    # condition label -> first failure, in this worker process
+
+
 def _job(job):
+    """One match, with failures contained: returns the list of (game record, moves), or a failure record
+    {"failed": True, ...} if the match raised (the condition's later matches in this worker are then skipped
+    with {"skipped": True, ...}, so a session moves on to the next condition instead of dying)."""
+    label = job[1]["label"]
+    if label in _FAILED_IN_WORKER:
+        return {"skipped": True, "condition": label, "keys": _job_keys(job)}
+    failure = None
+    try:
+        return _run_job(job)
+    except Exception as e:                  # not KeyboardInterrupt / SystemExit
+        import traceback
+        from scbench.llm.gpu_memory import is_oom
+        failure = {"failed": True, "condition": label, "keys": _job_keys(job), "error": f"{type(e).__name__}: {e}",
+                   "oom": is_oom(e), "traceback": traceback.format_exc()[-4000:], "time": time.time()}
+    # outside the except block, so the traceback no longer holds GPU tensors: free them for the next condition
+    _FAILED_IN_WORKER[label] = failure
+    try:
+        from scbench.llm import gpu_memory, prefix_cache
+        prefix_cache.clear()
+        gpu_memory.free()
+    except Exception:
+        pass
+    return failure
+
+
+def _run_job(job):
     """One match (a single game unless match_length > 1). Returns a list of (game record, moves)."""
     (game_name, cond, opp_spec, seeds, first_seat) = job
     from scbench.harness.llm_player import LLMAgent
@@ -316,11 +345,30 @@ def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments"
                                                 indent=2, default=str))
     processes = processes or int(cfg.get("processes", max(1, (os.cpu_count() or 2) - 1)))
     done, stopped = len(jobs) - len(todo), False
+    failed = {}                 # condition label -> {error, oom, first failed game, skipped jobs}
 
     def progress(finished):
         (out / "progress.json").write_text(json.dumps({
             "jobs_total": len(jobs), "jobs_done": done, "finished": finished, "stopped_at_deadline": stopped,
-            "remaining_by_condition": _remaining(jobs, out), "time": time.time()}, indent=2))
+            "remaining_by_condition": _remaining(jobs, out), "failed_conditions": failed,
+            "time": time.time()}, indent=2))
+
+    def record_failure(r):
+        lab = r["condition"]
+        if r.get("skipped"):
+            if lab in failed:
+                failed[lab]["skipped_jobs"] += 1
+            return
+        if lab in failed:               # another worker (processes > 1) failed on the same condition
+            failed[lab]["failed_jobs"] += 1
+        else:
+            failed[lab] = {"error": r["error"], "oom": r["oom"], "game": list(r["keys"][0]), "failed_jobs": 1,
+                           "skipped_jobs": 0, "time": r["time"]}
+        with open(out / "failures.jsonl", "a", encoding="utf-8") as ff:
+            ff.write(json.dumps({k: v for k, v in r.items() if k != "failed"}, default=str) + "\n")
+        print(f"  [{name}] CONDITION FAILED: {lab} at {r['keys'][0]}: {r['error']}\n"
+              f"  [{name}] its remaining games are skipped in this run (resume retries them); continuing with "
+              f"the next condition. Traceback tail:\n" + "\n".join(r["traceback"].splitlines()[-8:]), flush=True)
 
     if stop_at is not None and time.time() >= stop_at:
         stopped = True
@@ -341,6 +389,10 @@ def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments"
                             break
                         continue
                     n += 1
+                    if isinstance(played, dict):        # failed or skipped match: nothing is written
+                        record_failure(played)
+                        progress(False)
+                        continue
                     for g, moves in played:
                         for m in moves:
                             fm.write(json.dumps(m) + "\n")
@@ -356,8 +408,20 @@ def run_experiment(cfg: dict, games: list, out_root: str = "results/experiments"
                 # leaving the with-block terminates the pool: a job in progress is abandoned
     if stopped:
         print(f"  [{name}] stopped at the deadline: {done}/{len(jobs)} done; resume to continue", flush=True)
+    if failed:
+        print(f"  [{name}] FAILED conditions (see failures.jsonl; resume retries them): "
+              + ", ".join(f"{k} ({v['error'][:120]})" for k, v in failed.items()), flush=True)
     progress(done == len(jobs))
     return out
+
+
+def failed_conditions(out) -> dict:
+    """Conditions that failed in the last run of the experiment in `out` (from progress.json)."""
+    p = Path(out) / "progress.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8")).get("failed_conditions") or {}
+    except (OSError, ValueError):
+        return {}
 
 
 def _remaining(jobs, out):
