@@ -1,0 +1,198 @@
+[
+ {
+  "block": 0,
+  "game": "harbour_cant_0",
+  "a": "greedy",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 0,
+  "game": "harbour_cant_0",
+  "a": "random",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 6
+ },
+ {
+  "block": 0,
+  "game": "harbour_cant_0",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 12
+ },
+ {
+  "block": 1,
+  "game": "harbour_cant_0",
+  "a": "gmcts:100:w8:t0.08:rel",
+  "b": "gmcts:10:w8:t0.08:rel",
+  "n": 8
+ },
+ {
+  "block": 2,
+  "game": "harbour_cant_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 0,
+  "game": "bonded_relay_0",
+  "a": "greedy",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 0,
+  "game": "bonded_relay_0",
+  "a": "random",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 6
+ },
+ {
+  "block": 0,
+  "game": "bonded_relay_0",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 12
+ },
+ {
+  "block": 1,
+  "game": "bonded_relay_0",
+  "a": "gmcts:100:w8:t0.08:rel",
+  "b": "gmcts:10:w8:t0.08:rel",
+  "n": 8
+ },
+ {
+  "block": 2,
+  "game": "bonded_relay_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 0,
+  "game": "hearsay_hustings_0",
+  "a": "greedy",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 0,
+  "game": "hearsay_hustings_0",
+  "a": "random",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 6
+ },
+ {
+  "block": 0,
+  "game": "hearsay_hustings_0",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 12
+ },
+ {
+  "block": 1,
+  "game": "hearsay_hustings_0",
+  "a": "gmcts:100:w8:t0.08:rel",
+  "b": "gmcts:10:w8:t0.08:rel",
+  "n": 8
+ },
+ {
+  "block": 2,
+  "game": "hearsay_hustings_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 0,
+  "game": "canker_comb_0",
+  "a": "greedy",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 0,
+  "game": "canker_comb_0",
+  "a": "random",
+  "b": "gmcts:50:w8:t0.08:rel",
+  "n": 6
+ },
+ {
+  "block": 0,
+  "game": "canker_comb_0",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 12
+ },
+ {
+  "block": 1,
+  "game": "canker_comb_0",
+  "a": "gmcts:100:w8:t0.08:rel",
+  "b": "gmcts:10:w8:t0.08:rel",
+  "n": 8
+ },
+ {
+  "block": 2,
+  "game": "canker_comb_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:k0:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 3,
+  "game": "harbour_cant_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:r8000:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 3,
+  "game": "harbour_cant_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s1000:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 3,
+  "game": "canker_comb_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:r8000:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 3,
+  "game": "canker_comb_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s1000:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 3,
+  "game": "bonded_relay_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:r8000:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 3,
+  "game": "bonded_relay_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s1000:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 3,
+  "game": "hearsay_hustings_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:r8000:w8:t0.08:rel",
+  "n": 10
+ },
+ {
+  "block": 3,
+  "game": "hearsay_hustings_1",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s1000:w8:t0.08:rel",
+  "n": 10
+ }
+]

@@ -67,7 +67,12 @@ novelty: &novelty
                  weighbridge_night_0: 8, weighbridge_night_1: 8, weighbridge_night_2: 8, weighbridge_night_3: 8,
                  spurious_hands_0: 6, spurious_hands_1: 25, spurious_hands_2: 50, spurious_hands_3: 90,
                  turncoat_annals_0: 4, turncoat_annals_1: 12, turncoat_annals_2: 12, turncoat_annals_3: 12,
-                 seedline_0: 10, seedline_1: 10, seedline_2: 10, seedline_3: 10}
+                 seedline_0: 10, seedline_1: 10, seedline_2: 10, seedline_3: 10,
+                 # batch-4 memory games B (branch v02-memgames-b)
+                 harbour_cant_0: 4, harbour_cant_1: 4, harbour_cant_2: 4, harbour_cant_3: 4,
+                 bonded_relay_0: 5, bonded_relay_1: 5, bonded_relay_2: 5, bonded_relay_3: 5,
+                 hearsay_hustings_0: 8, hearsay_hustings_1: 8, hearsay_hustings_2: 8, hearsay_hustings_3: 8,
+                 canker_comb_0: 6, canker_comb_1: 6, canker_comb_2: 6, canker_comb_3: 6}
 
 ladder:
   levels: [random, "gmcts:10", "gmcts:50", "gmcts:200", "gmcts:1000"]
