@@ -1,0 +1,6 @@
+[
+ {"game": "lamplight_ledger", "a": "gmcts:50:w8:t0.08:b", "b": "gmcts:50:w8:t0.08", "n": 24, "seed": 200, "block": 0},
+ {"game": "saros_seals", "a": "gmcts:50:w8:t0.08:b", "b": "gmcts:50:w8:t0.08", "n": 24, "seed": 200, "block": 0},
+ {"game": "ferrymans_assay", "a": "gmcts:50:w8:t0.08:b", "b": "gmcts:50:w8:t0.08", "n": 24, "seed": 200, "block": 0},
+ {"game": "meridian_ledger", "a": "gmcts:50:w8:t0.08:b", "b": "gmcts:50:w8:t0.08", "n": 24, "seed": 200, "block": 0}
+]

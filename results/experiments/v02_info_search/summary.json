@@ -1,0 +1,62 @@
+[
+ {
+  "game": "spurious_hands_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel",
+  "n": 16,
+  "score_A": 1.0,
+  "ci": [
+   0.806,
+   1.0
+  ],
+  "first_player_score": 0.5,
+  "draws": 0,
+  "median_decisions": 453,
+  "median_tok_qwen_est": 34280,
+  "sec_per_move": {
+   "greedy": 0.005,
+   "gmcts:50:w8:t0.08:rel": 0.513
+  },
+  "mean_game_minutes": 2.0
+ },
+ {
+  "game": "turncoat_annals_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel",
+  "n": 16,
+  "score_A": 0.312,
+  "ci": [
+   0.142,
+   0.556
+  ],
+  "first_player_score": 0.688,
+  "draws": 0,
+  "median_decisions": 402,
+  "median_tok_qwen_est": 35972,
+  "sec_per_move": {
+   "greedy": 0.021,
+   "gmcts:50:w8:t0.08:rel": 1.032
+  },
+  "mean_game_minutes": 3.5
+ },
+ {
+  "game": "weighbridge_night_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel",
+  "n": 16,
+  "score_A": 0.438,
+  "ci": [
+   0.231,
+   0.668
+  ],
+  "first_player_score": 0.562,
+  "draws": 0,
+  "median_decisions": 697,
+  "median_tok_qwen_est": 31293,
+  "sec_per_move": {
+   "greedy": 0.007,
+   "gmcts:50:w8:t0.08:rel": 0.327
+  },
+  "mean_game_minutes": 1.9
+ }
+]

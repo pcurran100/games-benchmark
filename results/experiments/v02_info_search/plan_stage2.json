@@ -1,0 +1,11 @@
+[
+ {"game": "turncoat_annals_1", "a": "greedy", "b": "gmcts:50:w8:t0.08:rel", "n": 32, "seed": 100, "block": 0},
+ {"game": "spurious_hands_1", "a": "greedy", "b": "gmcts:50:w8:t0.08:rel:b", "n": 16, "seed": 100, "block": 0},
+ {"game": "weighbridge_night_1", "a": "greedy", "b": "gmcts:50:w8:t0.08:rel:b", "n": 16, "seed": 100, "block": 0},
+ {"game": "lamplight_ledger", "a": "gmcts:50:w8:t0.08:b", "b": "gmcts:50:w8:t0.08", "n": 24, "seed": 200, "block": 1},
+ {"game": "saros_seals", "a": "gmcts:50:w8:t0.08:b", "b": "gmcts:50:w8:t0.08", "n": 24, "seed": 200, "block": 1},
+ {"game": "ferrymans_assay", "a": "gmcts:50:w8:t0.08:b", "b": "gmcts:50:w8:t0.08", "n": 24, "seed": 200, "block": 1},
+ {"game": "meridian_ledger", "a": "gmcts:50:w8:t0.08:b", "b": "gmcts:50:w8:t0.08", "n": 24, "seed": 200, "block": 1},
+ {"game": "spurious_hands_1", "a": "gmcts:50:w8:t0.08:rel:b", "b": "gmcts:50:w8:t0.08:rel", "n": 8, "seed": 300, "block": 2},
+ {"game": "weighbridge_night_1", "a": "gmcts:50:w8:t0.08:rel:b", "b": "gmcts:50:w8:t0.08:rel", "n": 8, "seed": 300, "block": 2}
+]
