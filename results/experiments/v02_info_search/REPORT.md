@@ -153,7 +153,7 @@ instead of about 10. Affordable, but not for no gain.
 | Weighbridge, greedy vs `gmcts:50:…:rel:d0` (no rollouts), n = 8 | 0.625 [0.31, 0.86] |
 | Spurious, greedy vs `gmcts:50:…:rel:d0`, n = 8 | 1.00 [0.68, 1.00] |
 | Spurious, heuristic coin value 0.25 → 1.0 (both players, old search), n = 4 | 1.00 (search still made 35 enquiries and 0 audits per game) |
-| Spurious, coin value 0.25 → 3.0, n = 4 | COIN3_RESULT |
+| Spurious, coin value 0.25 → 3.0, n = 4 | **0.50** [0.15, 0.85]. Search enquiries fell from 43 to 22 per game and it now audits (about 2 per game); greedy's buys fell from 43 to 28. The seat-1 player won all 4 games, so this small sample also hints at a seat effect under that heuristic. |
 
 The coin-value runs patch a constant in a scratch script (`diag/diag_coin.py`, raw games in `diag/`). They test an
 explanation. They are not a proposed change.
@@ -163,7 +163,7 @@ explanation. They are not a proposed change.
 1. **Spurious Hands: a heuristic that values coins by what they buy.** For example, a coin's expected lot value this
    era, so that a coin kept for buying or auditing is worth points. This is a change to game code (the heuristic),
    not the rules. It would also change greedy. It needs the lead's approval because each game has used its one
-   documented revision; strictly, the heuristic is not a rule. COIN3_NOTE
+   documented revision; strictly, the heuristic is not a rule. The n = 4 diagnostic with coin value 3.0 took greedy from 1.00 to 0.50, which supports this explanation. A real fix would need its own pre-registered test, including seat balance.
    - The general search-side alternatives are both too expensive:
      - rollouts to the end of each era (about 150 decisions at load 1), which would be ~5–10× the cost;
      - a learned value function.
@@ -178,7 +178,7 @@ explanation. They are not a proposed change.
 
 ## Tests
 
-`./run.sh pytest -q`: TESTS_RESULT. New tests (`membench/tests/test_belief_search.py`, 11) cover:
+`./run.sh pytest -q`: 474 passed, 2 skipped. New tests (`membench/tests/test_belief_search.py`, 11) cover:
 - spec parsing;
 - no belief work happens without `:b`;
 - belief worlds match the mover's status and legal moves while hidden facts are redrawn;
