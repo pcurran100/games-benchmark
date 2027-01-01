@@ -1,5 +1,155 @@
 [
  {
+  "game": "ferrymans_assay",
+  "A": "gmcts:50:w8:t0.08:b",
+  "B": "gmcts:50:w8:t0.08",
+  "n": 24,
+  "score_A": 0.542,
+  "ci": [
+   0.351,
+   0.721
+  ],
+  "first_player_score": 0.542,
+  "draws": 0,
+  "median_decisions": 58,
+  "median_tok_qwen_est": null,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:b": 0.138,
+   "gmcts:50:w8:t0.08": 0.105
+  },
+  "mean_game_minutes": 0.1,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:b": {
+    "leaves": 33497,
+    "draw_fail": 0,
+    "desync": 47314,
+    "chance_redraw": 0,
+    "belief_moves": 288713,
+    "world_moves": 271302
+   }
+  }
+ },
+ {
+  "game": "lamplight_ledger",
+  "A": "gmcts:50:w8:t0.08:b",
+  "B": "gmcts:50:w8:t0.08",
+  "n": 24,
+  "score_A": 0.5,
+  "ci": [
+   0.314,
+   0.686
+  ],
+  "first_player_score": 0.5,
+  "draws": 2,
+  "median_decisions": 40,
+  "median_tok_qwen_est": null,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:b": 0.098,
+   "gmcts:50:w8:t0.08": 0.069
+  },
+  "mean_game_minutes": 0.1,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:b": {
+    "leaves": 22722,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 343508,
+    "world_moves": 0
+   }
+  }
+ },
+ {
+  "game": "meridian_ledger",
+  "A": "gmcts:50:w8:t0.08:b",
+  "B": "gmcts:50:w8:t0.08",
+  "n": 24,
+  "score_A": 0.5,
+  "ci": [
+   0.314,
+   0.686
+  ],
+  "first_player_score": 0.667,
+  "draws": 0,
+  "median_decisions": 34,
+  "median_tok_qwen_est": null,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:b": 0.165,
+   "gmcts:50:w8:t0.08": 0.13
+  },
+  "mean_game_minutes": 0.1,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:b": {
+    "leaves": 20109,
+    "draw_fail": 0,
+    "desync": 31858,
+    "chance_redraw": 0,
+    "belief_moves": 122616,
+    "world_moves": 165217
+   }
+  }
+ },
+ {
+  "game": "saros_seals",
+  "A": "gmcts:50:w8:t0.08:b",
+  "B": "gmcts:50:w8:t0.08",
+  "n": 24,
+  "score_A": 0.375,
+  "ci": [
+   0.212,
+   0.573
+  ],
+  "first_player_score": 0.625,
+  "draws": 0,
+  "median_decisions": 66,
+  "median_tok_qwen_est": null,
+  "sec_per_move": {
+   "gmcts:50:w8:t0.08:b": 0.117,
+   "gmcts:50:w8:t0.08": 0.075
+  },
+  "mean_game_minutes": 0.1,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:b": {
+    "leaves": 24698,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 484921,
+    "world_moves": 0
+   }
+  }
+ },
+ {
+  "game": "spurious_hands_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel:b",
+  "n": 16,
+  "score_A": 1.0,
+  "ci": [
+   0.806,
+   1.0
+  ],
+  "first_player_score": 0.5,
+  "draws": 0,
+  "median_decisions": 453,
+  "median_tok_qwen_est": 34173,
+  "sec_per_move": {
+   "greedy": 0.005,
+   "gmcts:50:w8:t0.08:rel:b": 0.835
+  },
+  "mean_game_minutes": 3.2,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:rel:b": {
+    "leaves": 183603,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 3620369,
+    "world_moves": 0
+   }
+  }
+ },
+ {
   "game": "spurious_hands_1",
   "A": "greedy",
   "B": "gmcts:50:w8:t0.08:rel",
@@ -23,21 +173,51 @@
   "game": "turncoat_annals_1",
   "A": "greedy",
   "B": "gmcts:50:w8:t0.08:rel",
-  "n": 16,
-  "score_A": 0.312,
+  "n": 32,
+  "score_A": 0.25,
   "ci": [
-   0.142,
-   0.556
+   0.133,
+   0.421
   ],
-  "first_player_score": 0.688,
+  "first_player_score": 0.625,
   "draws": 0,
-  "median_decisions": 402,
-  "median_tok_qwen_est": 35972,
+  "median_decisions": 401,
+  "median_tok_qwen_est": 35948,
   "sec_per_move": {
    "greedy": 0.021,
-   "gmcts:50:w8:t0.08:rel": 1.032
+   "gmcts:50:w8:t0.08:rel": 1.022
   },
   "mean_game_minutes": 3.5
+ },
+ {
+  "game": "weighbridge_night_1",
+  "A": "greedy",
+  "B": "gmcts:50:w8:t0.08:rel:b",
+  "n": 16,
+  "score_A": 0.5,
+  "ci": [
+   0.28,
+   0.72
+  ],
+  "first_player_score": 0.5,
+  "draws": 0,
+  "median_decisions": 701,
+  "median_tok_qwen_est": 31276,
+  "sec_per_move": {
+   "greedy": 0.008,
+   "gmcts:50:w8:t0.08:rel:b": 1.412
+  },
+  "mean_game_minutes": 8.3,
+  "belief_stats": {
+   "gmcts:50:w8:t0.08:rel:b": {
+    "leaves": 279815,
+    "draw_fail": 0,
+    "desync": 0,
+    "chance_redraw": 0,
+    "belief_moves": 5522734,
+    "world_moves": 0
+   }
+  }
  },
  {
   "game": "weighbridge_night_1",
