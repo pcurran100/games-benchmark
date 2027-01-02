@@ -104,6 +104,39 @@ Rules (enforced in `scbench/llm/prefix_cache.py`, reported by the dry run and in
 * Cached answers have their own disk-cache keys (they are never mixed with uncached ones); each move logs
   `prefix_cache: [{mode, hit, reused, computed}]` in `moves.jsonl`.
 
+### GPU memory on 2× T4 (local models)
+The `hf` provider applies three memory fixes automatically (`scbench/llm/gpu_memory.py`; they compute the same
+thing, so results do not change beyond last-bit rounding, see below):
+* **Prefill attention on SDPA's memory-efficient kernel.** On GPUs without flash attention (T4, compute
+  capability 7.5) transformers' prefill call (`enable_gqa=True`, no mask) fell back to the math kernel, which
+  builds the full score matrix in float32: 130.9 GiB at the 35k-token library prompt, ~5 GB of temporaries at
+  book_notes' ~4k tokens. The prefill now repeats the KV heads itself and calls SDPA with `is_causal=True`;
+  decoding, the question pass, CPU runs and newer GPUs are untouched.
+* **MLP in row chunks past 8,192 tokens** (4,096 rows at a time): ~0.5 GB instead of ~4 GB of activations at
+  35k tokens. Shorter prompts run exactly as before.
+* **No chunked prefill.** KV presses compress inside the single prefill pass (SnapKV scores with its last 64
+  queries), so the prefill stays one pass and a press keeps the same tokens as before.
+* After a CUDA out-of-memory error the client frees cached memory before its retry, and `scbench` sets
+  `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` unless you set it.
+
+`SCBENCH_GPU_MEMORY=0` turns all of it off. A condition that still crashes no longer ends the experiment: its
+remaining games are skipped, the next condition runs, the failure goes to `failures.jsonl`, `progress.json` and
+the session's `SESSIONS.jsonl` line (`failed_conditions`), the experiment exits with status 3, and the next
+resumed session retries the condition.
+
+**GPU check (one ~30 min Kaggle session, before stage 2):** `notebooks/kaggle_v02.ipynb` with `STAGE = "check"`
+(CLI: `python notebooks/kaggle_v02/make_session.py --session 0 --stage check --ref <commit> --user <user>`,
+then `kaggle kernels push -p notebooks/kaggle_v02/check`), or anywhere with a GPU:
+```bash
+python scripts/gpu_memory_check.py --out results/gpu_memory_check      # exit 0 = every part passed
+```
+It measures peak memory per GPU for one library32k move with YaRN at 38k tokens without (a) and with SnapKV 0.5
+(b); runs 50 book_notes moves at ~6k tokens through the real client and checks allocated memory does not grow
+(c); compares the fixes with the old path at real 2–3k-token prompts (d: greedy tokens, logits, and for SnapKV the
+kept tokens per layer and head) and the chunked MLP with the unchunked one at 12k tokens (e); and runs the
+library32k prefix-cache check (f; its record lands in `<out>/prefix_cache_checks/`, copy it to
+`results/prefix_cache_checks/` to let the runner cache that condition). Report: `<out>/gpu_memory_check.json`.
+
 ## 3. Add your memory method
 A memory method transforms the prompt's parts before every move. Parts: `rules`, `book`, `state` (current
 situation), `history` (everything observed so far), `notes` (the model's own earlier reasoning, if
