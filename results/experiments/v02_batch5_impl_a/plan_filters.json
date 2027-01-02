@@ -322,5 +322,29 @@
   "n": 12,
   "seed": 33000,
   "block": 15
+ },
+ {
+  "game": "ransom_assize_2",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s3382:w8:t0.08:rel",
+  "n": 16,
+  "seed": 23000,
+  "block": 17
+ },
+ {
+  "game": "scionwood_fair_2",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s7802:w8:t0.08:rel",
+  "n": 16,
+  "seed": 23000,
+  "block": 17
+ },
+ {
+  "game": "crossways_almanac_2",
+  "a": "lfmcts:20:all:w8:t0.08:rel",
+  "b": "lfmcts:20:s6459:w8:t0.08:rel",
+  "n": 16,
+  "seed": 23000,
+  "block": 17
  }
 ]
