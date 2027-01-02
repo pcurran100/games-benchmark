@@ -78,9 +78,16 @@ Kaggle version) shadowed via PYTHONPATH (kvpress 0.5.5 presses crash on transfor
   in every layer and head and tokens identical; the patch fires once per layer in the prefill only; row-chunked
   MLP (forced: chunks of 37 rows) identical with and without SnapKV; prefix-cache path (stable part + masked rest)
   still matches the uncached run; OOM retry frees memory; a crashing condition is contained (resume retries it),
-  CLI exit 3, SESSIONS.jsonl records it; `make_session.py --stage check`. 14/14 pass with transformers 5.2.0;
-  full suite with 5.27: see commit.
-* CPU smoke of the GPU check (Qwen2.5-0.5B-Instruct fp32, parts d/e/c, patch forced): SMOKE_RESULT
+  CLI exit 3, SESSIONS.jsonl records it; `make_session.py --stage check`. 14/14 pass with transformers 5.2.0
+  (run before the make_session test was added). Full suite with the venv's 5.27.1: 630 passed, 5 skipped (3
+  of them: the press tests of this file, which need transformers 5.2.0).
+* CPU smoke of the GPU check with a real Qwen2 model (Qwen2.5-0.5B-Instruct fp32, 14 query / 2 KV heads,
+  transformers 5.2.0, patch forced, `--quick`): part d on real benchmark prompts (turning_point ply 0, 2,152
+  tokens; lamplight_ledger ply 8, 2,250; saros_seals ply 16, 2,767), each without a press and with SnapKV 0.5:
+  6/6 identical, max |Δlogit| **0.0** (bit-identical on the CPU), SnapKV kept tokens identical in 24/24 layers;
+  part e (MLP chunked above 1,000 tokens, 2,549-token prompt, ± SnapKV): identical, max |Δlogit| 0.0, 24 chunked
+  MLP calls; part c (4 book_notes moves through the real client, 2,271-2,490 tokens): ran, 4/4 parsed (no CUDA
+  memory numbers on the CPU). Parts a, b, f (35-38k-token prompts) were not run on the CPU.
 
 ## GPU check (for the coordinator; not run here)
 `notebooks/kaggle_v02.ipynb` with `STAGE = "check"` (or `make_session.py --session 0 --stage check`), ~25–30 min:
