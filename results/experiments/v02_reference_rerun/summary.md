@@ -31,3 +31,24 @@
 | monsoon_ropewalk | 1.00 [0.72, 1.00] n=10 | 0.83 [0.66, 0.93] n=30 | greedy 0.00 n=10 | greedy 0.13 n=30 | 0.49 [0.39, 0.60] n=80 | 0.48 [0.38, 0.59] n=80 | PASS → PASS |
 | saros_seals | 1.00 [0.72, 1.00] n=10 | 0.83 [0.66, 0.93] n=30 | greedy 0.00 n=10 | greedy 0.00 n=10 | 0.46 [0.39, 0.54] n=160 | 0.53 [0.42, 0.63] n=80 | PASS → PASS |
 | tidepress | 0.90 [0.77, 0.96] n=40 | 0.85 [0.68, 0.94] n=30 | random 0.20 n=30 | random 0.17 n=30 | 0.49 [0.39, 0.60] n=80 | 0.42 [0.35, 0.50] n=160 | PASS → PASS |
+
+## Creativity v3 reference (352 positions, games: 11)
+
+Advisor `greedy`:
+
+| subject | score vs gmcts:50:w8:t0.08 | opportunity rate | finds better move (insight / opportunity) | mean gain of deviation | mean regret |
+|---|---|---|---|---|---|
+| greedy | 0.34 (n=44) | 0.30 | 0.27 [0.14, 0.46] (n=26) | +0.005 | 0.072 |
+| random | 0.05 (n=44) | 0.28 | 0.36 [0.20, 0.55] (n=25) | -0.048 | 0.094 |
+| search_ref | 0.59 (n=44) | 0.32 | 0.61 [0.42, 0.76] (n=28) | +0.061 | 0.029 |
+| search_ref_old | 0.51 (n=44) | 0.30 | 0.69 [0.50, 0.83] (n=26) | +0.060 | 0.023 |
+
+Advisor `search`:
+
+| subject | score vs gmcts:50:w8:t0.08 | opportunity rate | finds better move (insight / opportunity) | mean gain of deviation | mean regret |
+|---|---|---|---|---|---|
+| greedy | 0.34 (n=44) | 0.10 | 0.11 [0.02, 0.44] (n=9) | -0.104 | 0.072 |
+| random | 0.05 (n=44) | 0.09 | 0.00 [0.00, 0.32] (n=8) | -0.096 | 0.094 |
+| search_ref | 0.59 (n=44) | 0.12 | 0.45 [0.21, 0.72] (n=11) | -0.019 | 0.029 |
+| search_ref_old | 0.51 (n=44) | 0.07 | 0.17 [0.03, 0.56] (n=6) | -0.023 | 0.023 |
+
