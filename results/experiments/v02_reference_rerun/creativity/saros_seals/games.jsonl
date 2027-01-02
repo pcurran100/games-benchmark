@@ -1,0 +1,16 @@
+{"game": "saros_seals", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 900000, "subject_seat": 0, "subject_return": -1.0, "num_moves": 71, "seconds": 4.88, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 900001, "subject_seat": 1, "subject_return": -1.0, "num_moves": 72, "seconds": 3.05, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 900002, "subject_seat": 0, "subject_return": -1.0, "num_moves": 69, "seconds": 3.35, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 900003, "subject_seat": 1, "subject_return": -1.0, "num_moves": 68, "seconds": 4.06, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 900000, "subject_seat": 0, "subject_return": -1.0, "num_moves": 72, "seconds": 3.86, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 900001, "subject_seat": 1, "subject_return": -1.0, "num_moves": 70, "seconds": 4.42, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 900002, "subject_seat": 0, "subject_return": 1.0, "num_moves": 71, "seconds": 4.19, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 900003, "subject_seat": 1, "subject_return": -1.0, "num_moves": 64, "seconds": 3.1, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 900000, "subject_seat": 0, "subject_return": 1.0, "num_moves": 63, "seconds": 13.1, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 900001, "subject_seat": 1, "subject_return": -1.0, "num_moves": 64, "seconds": 19.05, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 900002, "subject_seat": 0, "subject_return": 1.0, "num_moves": 73, "seconds": 23.9, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 900003, "subject_seat": 1, "subject_return": -1.0, "num_moves": 76, "seconds": 24.08, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 900000, "subject_seat": 0, "subject_return": -1.0, "num_moves": 71, "seconds": 20.08, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 900001, "subject_seat": 1, "subject_return": 1.0, "num_moves": 72, "seconds": 22.55, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 900002, "subject_seat": 0, "subject_return": -1.0, "num_moves": 66, "seconds": 20.08, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "saros_seals", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 900003, "subject_seat": 1, "subject_return": 1.0, "num_moves": 66, "seconds": 17.53, "cost_usd": 0.0, "fallbacks": 0}
