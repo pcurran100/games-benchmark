@@ -2,6 +2,36 @@
  "filters": [
   {
    "game": "crossways_almanac",
+   "load": 0,
+   "filter": null,
+   "B": "gcheat-50-w8-t0.08-rel",
+   "n": 8,
+   "score": 0.125,
+   "ci": [
+    0.022,
+    0.471
+   ],
+   "pass": null,
+   "near_miss": null,
+   "process_h": 0.06
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 0,
+   "filter": null,
+   "B": "gmcts-200-w8-t0.08-rel",
+   "n": 8,
+   "score": 0.25,
+   "ci": [
+    0.071,
+    0.591
+   ],
+   "pass": null,
+   "near_miss": null,
+   "process_h": 0.32
+  },
+  {
+   "game": "crossways_almanac",
    "load": 1,
    "filter": "a",
    "B": "gmcts-10-w8-t0.08-rel",
@@ -78,6 +108,21 @@
   {
    "game": "crossways_almanac",
    "load": 1,
+   "filter": "hs",
+   "B": "lfmcts-20-s3156-w8-t0.08-rel",
+   "n": 20,
+   "score": 1.0,
+   "ci": [
+    0.839,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.96
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 1,
    "filter": "br",
    "B": "gmcts-50-w8-t0.08-rel",
    "n": 8,
@@ -110,15 +155,45 @@
    "load": 3,
    "filter": "h",
    "B": "lfmcts-20-r8000-w8-t0.08-rel",
-   "n": 5,
+   "n": 6,
    "score": 1.0,
    "ci": [
-    0.566,
+    0.61,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 1.74
+   "process_h": 2.12
+  },
+  {
+   "game": "ransom_assize",
+   "load": 0,
+   "filter": null,
+   "B": "gcheat-50-w8-t0.08-rel",
+   "n": 8,
+   "score": 0.625,
+   "ci": [
+    0.306,
+    0.863
+   ],
+   "pass": null,
+   "near_miss": null,
+   "process_h": 0.03
+  },
+  {
+   "game": "ransom_assize",
+   "load": 0,
+   "filter": null,
+   "B": "gmcts-200-w8-t0.08-rel",
+   "n": 8,
+   "score": 0.25,
+   "ci": [
+    0.071,
+    0.591
+   ],
+   "pass": null,
+   "near_miss": null,
+   "process_h": 0.1
   },
   {
    "game": "ransom_assize",
@@ -140,15 +215,15 @@
    "load": 1,
    "filter": "ctl",
    "B": "lfmcts-20-all-w8-t0.08-rel",
-   "n": 8,
-   "score": 0.625,
+   "n": 16,
+   "score": 0.5,
    "ci": [
-    0.306,
-    0.863
+    0.28,
+    0.72
    ],
-   "pass": false,
-   "near_miss": true,
-   "process_h": 0.22
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.45
   },
   {
    "game": "ransom_assize",
@@ -198,6 +273,21 @@
   {
    "game": "ransom_assize",
    "load": 1,
+   "filter": "hs",
+   "B": "lfmcts-20-s1732-w8-t0.08-rel",
+   "n": 20,
+   "score": 0.75,
+   "ci": [
+    0.531,
+    0.888
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.58
+  },
+  {
+   "game": "ransom_assize",
+   "load": 1,
    "filter": "br",
    "B": "gmcts-50-w8-t0.08-rel",
    "n": 8,
@@ -215,15 +305,15 @@
    "load": 3,
    "filter": "g",
    "B": "lfmcts-20-k0-w8-t0.08-rel",
-   "n": 6,
+   "n": 7,
    "score": 1.0,
    "ci": [
-    0.61,
+    0.646,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 1.26
+   "process_h": 1.51
   },
   {
    "game": "ransom_assize",
@@ -318,6 +408,21 @@
   {
    "game": "scionwood_fair",
    "load": 1,
+   "filter": "hs",
+   "B": "lfmcts-20-s3749-w8-t0.08-rel",
+   "n": 20,
+   "score": 0.9,
+   "ci": [
+    0.699,
+    0.972
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.41
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 1,
    "filter": "br",
    "B": "gmcts-50-w8-t0.08-rel",
    "n": 8,
@@ -364,45 +469,32 @@
  "seats": [
   {
    "game": "crossways_almanac",
+   "load": 0,
+   "filter": "c",
+   "n": 16,
+   "score": 0.312,
+   "ci": [
+    0.142,
+    0.556
+   ],
+   "pass": false,
+   "near_miss": false
+  },
+  {
+   "game": "crossways_almanac",
    "load": 1,
    "filter": "c",
-   "n": 78,
-   "score": 0.423,
+   "n": 98,
+   "score": 0.439,
    "ci": [
-    0.32,
-    0.534
+    0.345,
+    0.537
    ],
    "pass": true,
    "near_miss": true
   },
   {
    "game": "crossways_almanac",
-   "load": 3,
-   "filter": "c",
-   "n": 11,
-   "score": 0.545,
-   "ci": [
-    0.28,
-    0.787
-   ],
-   "pass": true,
-   "near_miss": false
-  },
-  {
-   "game": "ransom_assize",
-   "load": 1,
-   "filter": "c",
-   "n": 78,
-   "score": 0.513,
-   "ci": [
-    0.404,
-    0.621
-   ],
-   "pass": true,
-   "near_miss": false
-  },
-  {
-   "game": "ransom_assize",
    "load": 3,
    "filter": "c",
    "n": 12,
@@ -415,14 +507,53 @@
    "near_miss": false
   },
   {
+   "game": "ransom_assize",
+   "load": 0,
+   "filter": "c",
+   "n": 16,
+   "score": 0.188,
+   "ci": [
+    0.066,
+    0.43
+   ],
+   "pass": false,
+   "near_miss": false
+  },
+  {
+   "game": "ransom_assize",
+   "load": 1,
+   "filter": "c",
+   "n": 106,
+   "score": 0.509,
+   "ci": [
+    0.416,
+    0.603
+   ],
+   "pass": true,
+   "near_miss": false
+  },
+  {
+   "game": "ransom_assize",
+   "load": 3,
+   "filter": "c",
+   "n": 13,
+   "score": 0.538,
+   "ci": [
+    0.291,
+    0.768
+   ],
+   "pass": true,
+   "near_miss": false
+  },
+  {
    "game": "scionwood_fair",
    "load": 1,
    "filter": "c",
-   "n": 78,
-   "score": 0.487,
+   "n": 98,
+   "score": 0.51,
    "ci": [
-    0.379,
-    0.596
+    0.413,
+    0.607
    ],
    "pass": true,
    "near_miss": false
