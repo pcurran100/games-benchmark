@@ -1,0 +1,16 @@
+{"game": "tidepress", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 1000000, "subject_seat": 0, "subject_return": -1.0, "num_moves": 20, "seconds": 0.5, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 1000001, "subject_seat": 1, "subject_return": -1.0, "num_moves": 20, "seconds": 0.55, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 1000002, "subject_seat": 0, "subject_return": 1.0, "num_moves": 20, "seconds": 0.55, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 1000003, "subject_seat": 1, "subject_return": -1.0, "num_moves": 20, "seconds": 0.66, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 1000000, "subject_seat": 0, "subject_return": -1.0, "num_moves": 20, "seconds": 0.65, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 1000001, "subject_seat": 1, "subject_return": -1.0, "num_moves": 20, "seconds": 0.67, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 1000002, "subject_seat": 0, "subject_return": -1.0, "num_moves": 20, "seconds": 0.71, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 1000003, "subject_seat": 1, "subject_return": 0.0, "num_moves": 20, "seconds": 0.72, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 1000000, "subject_seat": 0, "subject_return": -1.0, "num_moves": 20, "seconds": 3.09, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 1000001, "subject_seat": 1, "subject_return": 1.0, "num_moves": 20, "seconds": 3.12, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 1000002, "subject_seat": 0, "subject_return": 1.0, "num_moves": 20, "seconds": 2.97, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 1000003, "subject_seat": 1, "subject_return": 1.0, "num_moves": 20, "seconds": 3.21, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 1000000, "subject_seat": 0, "subject_return": 1.0, "num_moves": 20, "seconds": 3.22, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 1000001, "subject_seat": 1, "subject_return": 1.0, "num_moves": 20, "seconds": 3.11, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 1000002, "subject_seat": 0, "subject_return": 1.0, "num_moves": 20, "seconds": 3.45, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "tidepress", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 1000003, "subject_seat": 1, "subject_return": 1.0, "num_moves": 20, "seconds": 2.82, "cost_usd": 0.0, "fallbacks": 0}

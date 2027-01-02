@@ -1,0 +1,16 @@
+{"game": "slag_ledger", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 500000, "subject_seat": 0, "subject_return": -1.0, "num_moves": 74, "seconds": 8.96, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 500001, "subject_seat": 1, "subject_return": -1.0, "num_moves": 64, "seconds": 7.2, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 500002, "subject_seat": 0, "subject_return": -1.0, "num_moves": 52, "seconds": 7.22, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 500003, "subject_seat": 1, "subject_return": -1.0, "num_moves": 72, "seconds": 9.48, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 500000, "subject_seat": 0, "subject_return": -1.0, "num_moves": 69, "seconds": 9.21, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 500001, "subject_seat": 1, "subject_return": -1.0, "num_moves": 65, "seconds": 7.84, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 500002, "subject_seat": 0, "subject_return": -1.0, "num_moves": 64, "seconds": 8.19, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 500003, "subject_seat": 1, "subject_return": -1.0, "num_moves": 71, "seconds": 8.88, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 500000, "subject_seat": 0, "subject_return": 1.0, "num_moves": 60, "seconds": 43.18, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 500001, "subject_seat": 1, "subject_return": 1.0, "num_moves": 55, "seconds": 35.99, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 500002, "subject_seat": 0, "subject_return": 1.0, "num_moves": 64, "seconds": 47.36, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 500003, "subject_seat": 1, "subject_return": 1.0, "num_moves": 61, "seconds": 42.9, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 500000, "subject_seat": 0, "subject_return": 1.0, "num_moves": 61, "seconds": 40.23, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 500001, "subject_seat": 1, "subject_return": -1.0, "num_moves": 64, "seconds": 38.37, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 500002, "subject_seat": 0, "subject_return": -1.0, "num_moves": 54, "seconds": 28.01, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "slag_ledger", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 500003, "subject_seat": 1, "subject_return": 1.0, "num_moves": 68, "seconds": 40.52, "cost_usd": 0.0, "fallbacks": 0}

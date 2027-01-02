@@ -196,3 +196,25 @@ FileExistsError: [Errno 17] File exists: 'results/experiments/v02_reference_reru
 22:00:07 done  filters meridian_ledger in 12205s: (a-c) FAIL
 22:00:11 all done
 03:12:31 start creativity slag_ledger
+03:44:58 done  creativity slag_ledger in 1946s: 32 positions
+03:44:58 start creativity gaffers_frontier
+04:10:46 done  creativity gaffers_frontier in 1548s: 32 positions
+04:10:46 start creativity monsoon_ropewalk
+04:45:00 done  creativity monsoon_ropewalk in 2053s: 32 positions
+04:45:00 start creativity ferrymans_assay
+05:02:36 done  creativity ferrymans_assay in 1056s: 32 positions
+05:02:36 start creativity mirror_locks
+05:09:29 done  creativity mirror_locks in 414s: 32 positions
+05:09:29 start creativity saros_seals
+05:27:37 done  creativity saros_seals in 1088s: 32 positions
+05:27:37 start creativity meridian_ledger
+05:38:22 done  creativity meridian_ledger in 645s: 32 positions
+05:38:22 start creativity tidepress
+05:45:20 done  creativity tidepress in 418s: 32 positions
+05:45:20 start creativity lamplight_ledger
+05:49:13 done  creativity lamplight_ledger in 233s: 32 positions
+05:49:13 start creativity turning_point
+05:52:33 done  creativity turning_point in 199s: 32 positions
+05:52:33 start creativity silt_stargazers
+05:57:18 done  creativity silt_stargazers in 285s: 32 positions
+05:57:18 all done

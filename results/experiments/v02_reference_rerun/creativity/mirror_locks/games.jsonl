@@ -1,0 +1,16 @@
+{"game": "mirror_locks", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 100000, "subject_seat": 0, "subject_return": -1.0, "num_moves": 24, "seconds": 0.96, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 100001, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 1.15, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 100002, "subject_seat": 0, "subject_return": -1.0, "num_moves": 24, "seconds": 1.1, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 100003, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 1.1, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 100000, "subject_seat": 0, "subject_return": 1.0, "num_moves": 24, "seconds": 1.02, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 100001, "subject_seat": 1, "subject_return": 0.0, "num_moves": 24, "seconds": 1.21, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 100002, "subject_seat": 0, "subject_return": -1.0, "num_moves": 24, "seconds": 1.05, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 100003, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 1.17, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 100000, "subject_seat": 0, "subject_return": 1.0, "num_moves": 24, "seconds": 5.61, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 100001, "subject_seat": 1, "subject_return": 1.0, "num_moves": 24, "seconds": 5.4, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 100002, "subject_seat": 0, "subject_return": -1.0, "num_moves": 24, "seconds": 5.28, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 100003, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 4.86, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 100000, "subject_seat": 0, "subject_return": 1.0, "num_moves": 24, "seconds": 5.67, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 100001, "subject_seat": 1, "subject_return": 0.0, "num_moves": 24, "seconds": 5.45, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 100002, "subject_seat": 0, "subject_return": -1.0, "num_moves": 24, "seconds": 5.6, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "mirror_locks", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 100003, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 5.41, "cost_usd": 0.0, "fallbacks": 0}

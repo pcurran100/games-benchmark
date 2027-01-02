@@ -133,7 +133,7 @@ def creativity():
     sound = defaultdict(lambda: [0, 0])
     for r in recs:
         if r["open"]:
-            sound[r["condition"]][0] += int(r["sound"])
+            sound[r["condition"]][0] += int(r["sound"] if "sound" in r else r["chosen"] in r.get("sound_moves", []))
             sound[r["condition"]][1] += 1
     out["sound_at_open"] = {c: [a / b if b else None, b] for c, (a, b) in sound.items()}
     return out

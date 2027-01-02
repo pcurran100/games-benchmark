@@ -1,0 +1,16 @@
+{"game": "turning_point", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 0, "subject_seat": 0, "subject_return": -1.0, "num_moves": 24, "seconds": 0.43, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 1, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 0.46, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 2, "subject_seat": 0, "subject_return": 1.0, "num_moves": 24, "seconds": 0.42, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "random", "opponent": "gmcts:50:w8:t0.08", "seed": 3, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 0.45, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 0, "subject_seat": 0, "subject_return": -1.0, "num_moves": 24, "seconds": 0.43, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 1, "subject_seat": 1, "subject_return": 1.0, "num_moves": 24, "seconds": 0.53, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 2, "subject_seat": 0, "subject_return": -1.0, "num_moves": 24, "seconds": 0.52, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "greedy", "opponent": "gmcts:50:w8:t0.08", "seed": 3, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 0.58, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 0, "subject_seat": 0, "subject_return": 1.0, "num_moves": 24, "seconds": 2.61, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 1, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 2.72, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 2, "subject_seat": 0, "subject_return": 1.0, "num_moves": 24, "seconds": 2.53, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "search_ref", "opponent": "gmcts:50:w8:t0.08", "seed": 3, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 2.7, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 0, "subject_seat": 0, "subject_return": 1.0, "num_moves": 24, "seconds": 2.61, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 1, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 2.73, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 2, "subject_seat": 0, "subject_return": 1.0, "num_moves": 24, "seconds": 2.65, "cost_usd": 0.0, "fallbacks": 0}
+{"game": "turning_point", "condition": "search_ref_old", "opponent": "gmcts:50:w8:t0.08", "seed": 3, "subject_seat": 1, "subject_return": -1.0, "num_moves": 24, "seconds": 2.51, "cost_usd": 0.0, "fallbacks": 0}
