@@ -71,18 +71,26 @@ summary may do better or worse.
 **Greedy against stronger or better-informed search at load 0 (n = 8 each).** Against `gcheat:50`, which sees the hidden
 state, greedy scores 0.62 in Ransom and 0.12 in Crossways; against `gmcts:200`, 0.25 in both. Suggestive only.
 
-<!-- DIAG3 -->
-Greedy vs `gmcts:200` at load 1 and the equal-strength seat check are still running.
-<!-- /DIAG3 -->
+**Greedy vs `gmcts:200` at load 1 (n = 8 each).** Ransom 0.38 [0.14, 0.69] (0.92 against `gmcts:50`); Crossways 0.62
+[0.31, 0.86] (0.75 against `gmcts:50`). In Ransom, four times more search probably removes greedy's advantage, which points
+to the reference's search budget. In Crossways there is no clear change, in line with its failed filter (a): more search
+does not help there, so the search or its heuristic may misjudge the game, or skill matters little. Neither changes the
+failed filter (b).
+
+**Seat balance between identical players at load 1 (`gmcts:20`, n = 40 each), first-player score:** Scionwood 0.60
+[0.45, 0.74], Ransom 0.45 [0.31, 0.60], Crossways 0.55 [0.40, 0.69]. No seat advantage is shown, but none is ruled out:
+Scionwood sits on the upper edge of the 0.40-0.60 band (median margin 1 point for the first player). Ransom's strong
+second-player edge in the small screen did not repeat.
 
 ## Limits
 
 - Small samples: a 1.00 from 8 games is compatible with a true score of about 0.68.
-- The screen showed Ransom's second player winning all 8 greedy-vs-search games at load 0 and all 4 equal-strength
-  games at load 1; see the seat check above.
+- Scionwood's seat balance needs more equal-strength games before it is called settled.
 - Paid-information moves (levies in Scionwood, consults in Crossways) may be undervalued by the current search.
 - Strategy books have not been written for these games.
 
 ## Cost
 
-About 40 process-hours for the filter games (estimate before the runs: 47 to 60). No cloud spending.
+About 40 process-hours for the filter games (estimate before the runs: 47 to 60). Load-1 diagnostics: about 6 more. No cloud spending.
+
+Full test suite: 567 tests, all parts exit cleanly.
