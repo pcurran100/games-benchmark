@@ -137,33 +137,78 @@
   },
   {
    "game": "crossways_almanac",
-   "load": 3,
+   "load": 2,
    "filter": "g",
    "B": "lfmcts-20-k0-w8-t0.08-rel",
-   "n": 6,
+   "n": 1,
    "score": 1.0,
    "ci": [
-    0.61,
+    0.207,
+    1.0
+   ],
+   "pass": false,
+   "near_miss": false,
+   "process_h": 0.11
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 2,
+   "filter": "h",
+   "B": "lfmcts-20-r8000-w8-t0.08-rel",
+   "n": 1,
+   "score": 1.0,
+   "ci": [
+    0.207,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 2.12
+   "process_h": 0.11
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 3,
+   "filter": "g",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 8,
+   "score": 1.0,
+   "ci": [
+    0.676,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 2.83
   },
   {
    "game": "crossways_almanac",
    "load": 3,
    "filter": "h",
    "B": "lfmcts-20-r8000-w8-t0.08-rel",
-   "n": 6,
+   "n": 10,
    "score": 1.0,
    "ci": [
-    0.61,
+    0.722,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 2.12
+   "process_h": 3.53
+  },
+  {
+   "game": "crossways_almanac",
+   "load": 3,
+   "filter": "hs",
+   "B": "lfmcts-20-s13506-w8-t0.08-rel",
+   "n": 12,
+   "score": 1.0,
+   "ci": [
+    0.757,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 4.22
   },
   {
    "game": "ransom_assize",
@@ -302,33 +347,78 @@
   },
   {
    "game": "ransom_assize",
-   "load": 3,
+   "load": 2,
    "filter": "g",
    "B": "lfmcts-20-k0-w8-t0.08-rel",
-   "n": 7,
+   "n": 2,
    "score": 1.0,
    "ci": [
-    0.646,
+    0.342,
+    1.0
+   ],
+   "pass": false,
+   "near_miss": false,
+   "process_h": 0.14
+  },
+  {
+   "game": "ransom_assize",
+   "load": 2,
+   "filter": "h",
+   "B": "lfmcts-20-r8000-w8-t0.08-rel",
+   "n": 2,
+   "score": 1.0,
+   "ci": [
+    0.342,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 1.51
+   "process_h": 0.14
+  },
+  {
+   "game": "ransom_assize",
+   "load": 3,
+   "filter": "g",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 8,
+   "score": 1.0,
+   "ci": [
+    0.676,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 1.72
   },
   {
    "game": "ransom_assize",
    "load": 3,
    "filter": "h",
    "B": "lfmcts-20-r8000-w8-t0.08-rel",
-   "n": 6,
+   "n": 10,
    "score": 1.0,
    "ci": [
-    0.61,
+    0.722,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 1.25
+   "process_h": 2.11
+  },
+  {
+   "game": "ransom_assize",
+   "load": 3,
+   "filter": "hs",
+   "B": "lfmcts-20-s6786-w8-t0.08-rel",
+   "n": 12,
+   "score": 1.0,
+   "ci": [
+    0.757,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 2.56
   },
   {
    "game": "scionwood_fair",
@@ -437,33 +527,78 @@
   },
   {
    "game": "scionwood_fair",
-   "load": 3,
+   "load": 2,
    "filter": "g",
    "B": "lfmcts-20-k0-w8-t0.08-rel",
-   "n": 6,
+   "n": 2,
    "score": 1.0,
    "ci": [
-    0.61,
+    0.342,
+    1.0
+   ],
+   "pass": false,
+   "near_miss": false,
+   "process_h": 0.07
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 2,
+   "filter": "h",
+   "B": "lfmcts-20-r8000-w8-t0.08-rel",
+   "n": 2,
+   "score": 1.0,
+   "ci": [
+    0.342,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 0.42
+   "process_h": 0.07
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 3,
+   "filter": "g",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 8,
+   "score": 1.0,
+   "ci": [
+    0.676,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.55
   },
   {
    "game": "scionwood_fair",
    "load": 3,
    "filter": "h",
    "B": "lfmcts-20-r8000-w8-t0.08-rel",
-   "n": 6,
+   "n": 10,
    "score": 1.0,
    "ci": [
-    0.61,
+    0.722,
     1.0
    ],
    "pass": true,
    "near_miss": false,
-   "process_h": 0.41
+   "process_h": 0.69
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 3,
+   "filter": "hs",
+   "B": "lfmcts-20-s15181-w8-t0.08-rel",
+   "n": 12,
+   "score": 1.0,
+   "ci": [
+    0.757,
+    1.0
+   ],
+   "pass": true,
+   "near_miss": false,
+   "process_h": 0.85
   }
  ],
  "seats": [
@@ -495,13 +630,26 @@
   },
   {
    "game": "crossways_almanac",
+   "load": 2,
+   "filter": "c",
+   "n": 2,
+   "score": 1.0,
+   "ci": [
+    0.342,
+    1.0
+   ],
+   "pass": false,
+   "near_miss": false
+  },
+  {
+   "game": "crossways_almanac",
    "load": 3,
    "filter": "c",
-   "n": 12,
+   "n": 30,
    "score": 0.5,
    "ci": [
-    0.254,
-    0.746
+    0.332,
+    0.668
    ],
    "pass": true,
    "near_miss": false
@@ -534,13 +682,26 @@
   },
   {
    "game": "ransom_assize",
+   "load": 2,
+   "filter": "c",
+   "n": 4,
+   "score": 0.5,
+   "ci": [
+    0.15,
+    0.85
+   ],
+   "pass": true,
+   "near_miss": false
+  },
+  {
+   "game": "ransom_assize",
    "load": 3,
    "filter": "c",
-   "n": 13,
-   "score": 0.538,
+   "n": 30,
+   "score": 0.5,
    "ci": [
-    0.291,
-    0.768
+    0.332,
+    0.668
    ],
    "pass": true,
    "near_miss": false
@@ -560,13 +721,26 @@
   },
   {
    "game": "scionwood_fair",
-   "load": 3,
+   "load": 2,
    "filter": "c",
-   "n": 12,
+   "n": 4,
    "score": 0.5,
    "ci": [
-    0.254,
-    0.746
+    0.15,
+    0.85
+   ],
+   "pass": true,
+   "near_miss": false
+  },
+  {
+   "game": "scionwood_fair",
+   "load": 3,
+   "filter": "c",
+   "n": 30,
+   "score": 0.5,
+   "ci": [
+    0.332,
+    0.668
    ],
    "pass": true,
    "near_miss": false
