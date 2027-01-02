@@ -1,0 +1,4 @@
+[
+ {"game": "ransom_assize_0", "a": "greedy", "b": "gmcts:50:w8:t0.08:rel:s60", "n": 8, "seed": 900, "block": 0},
+ {"game": "ransom_assize_0", "a": "gmcts:100:w8:t0.08:rel:s60", "b": "gmcts:10:w8:t0.08:rel:s60", "n": 8, "seed": 910, "block": 1}
+]

@@ -21,9 +21,11 @@ LONG_GAMES = {g.SHORT_NAME: g for g in list(_FL.values()) + list(_WL.values())}
 # LEVELS = {0: .., 1: .., 2: .., 3: ..}.
 NEW_MODULES = ("spurious_hands", "seedline", "turncoat_annals", "weighbridge_night")
 BATCH4_MODULES = ("harbour_cant", "canker_comb", "bonded_relay", "hearsay_hustings")
+# Batch-5 memory games (branch v02-batch5-impl-a).
+BATCH5_MODULES = ("ransom_assize", "scionwood_fair", "crossways_almanac")
 NEW_GAMES = {}
 BATCH4_FAILED = {}
-for _m in NEW_MODULES + BATCH4_MODULES:
+for _m in NEW_MODULES + BATCH4_MODULES + BATCH5_MODULES:
     try:
         _mod = importlib.import_module(f"membench.games.{_m}")
     except ModuleNotFoundError as _e:

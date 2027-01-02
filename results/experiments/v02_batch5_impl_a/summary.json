@@ -1,0 +1,381 @@
+{
+ "pairs": [
+  {
+   "game": "crossways_almanac_0",
+   "A": "gmcts-100-w8-t0.08-rel",
+   "B": "gmcts-10-w8-t0.08-rel",
+   "n": 8,
+   "score_A": 0.5,
+   "ci": [
+    0.215,
+    0.785
+   ],
+   "first_player": 0.5,
+   "median_decisions": 112,
+   "median_tok_qwen_est": 6172,
+   "median_summary_qwen_est": 2290,
+   "sec_per_move": {
+    "gmcts:100:w8:t0.08:rel": 1.188,
+    "gmcts:10:w8:t0.08:rel": 0.131
+   },
+   "mean_game_min": 1.23,
+   "process_min": 9.8
+  },
+  {
+   "game": "crossways_almanac_0",
+   "A": "greedy",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 8,
+   "score_A": 0.75,
+   "ci": [
+    0.409,
+    0.929
+   ],
+   "first_player": 0.5,
+   "median_decisions": 112,
+   "median_tok_qwen_est": 6172,
+   "median_summary_qwen_est": 2288,
+   "sec_per_move": {
+    "greedy": 0.008,
+    "gmcts:50:w8:t0.08:rel": 0.635
+   },
+   "mean_game_min": 0.6,
+   "process_min": 4.8
+  },
+  {
+   "game": "crossways_almanac_0",
+   "A": "lfmcts-20-all-w8-t0.08-rel",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 12,
+   "score_A": 1.0,
+   "ci": [
+    0.757,
+    1.0
+   ],
+   "first_player": 0.5,
+   "median_decisions": 112,
+   "median_tok_qwen_est": 6168,
+   "median_summary_qwen_est": 2293,
+   "sec_per_move": {
+    "lfmcts:20:all:w8:t0.08:rel": 0.27,
+    "lfmcts:20:k0:w8:t0.08:rel": 0.28
+   },
+   "mean_game_min": 0.51,
+   "process_min": 6.2
+  },
+  {
+   "game": "crossways_almanac_0",
+   "A": "random",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 4,
+   "score_A": 0.0,
+   "ci": [
+    0.0,
+    0.49
+   ],
+   "first_player": 0.5,
+   "median_decisions": 112,
+   "median_tok_qwen_est": 6202,
+   "median_summary_qwen_est": 2295,
+   "sec_per_move": {
+    "random": 0.0,
+    "gmcts:50:w8:t0.08:rel": 0.681
+   },
+   "mean_game_min": 0.64,
+   "process_min": 2.5
+  },
+  {
+   "game": "crossways_almanac_1",
+   "A": "lfmcts-20-all-w8-t0.08-rel",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 4,
+   "score_A": 1.0,
+   "ci": [
+    0.51,
+    1.0
+   ],
+   "first_player": 0.5,
+   "median_decisions": 576,
+   "median_tok_qwen_est": 32996,
+   "median_summary_qwen_est": 13174,
+   "sec_per_move": {
+    "lfmcts:20:all:w8:t0.08:rel": 0.466,
+    "lfmcts:20:k0:w8:t0.08:rel": 0.475
+   },
+   "mean_game_min": 4.52,
+   "process_min": 18.1
+  },
+  {
+   "game": "ransom_assize_0",
+   "A": "gmcts-100-w8-t0.08-rel",
+   "B": "gmcts-10-w8-t0.08-rel",
+   "n": 8,
+   "score_A": 0.5,
+   "ci": [
+    0.215,
+    0.785
+   ],
+   "first_player": 0.25,
+   "median_decisions": 80,
+   "median_tok_qwen_est": 5918,
+   "median_summary_qwen_est": 1003,
+   "sec_per_move": {
+    "gmcts:100:w8:t0.08:rel": 0.751,
+    "gmcts:10:w8:t0.08:rel": 0.079
+   },
+   "mean_game_min": 0.55,
+   "process_min": 4.4
+  },
+  {
+   "game": "ransom_assize_0",
+   "A": "greedy",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 8,
+   "score_A": 0.375,
+   "ci": [
+    0.137,
+    0.694
+   ],
+   "first_player": 0.125,
+   "median_decisions": 80,
+   "median_tok_qwen_est": 6242,
+   "median_summary_qwen_est": 1005,
+   "sec_per_move": {
+    "greedy": 0.002,
+    "gmcts:50:w8:t0.08:rel": 0.319
+   },
+   "mean_game_min": 0.21,
+   "process_min": 1.7
+  },
+  {
+   "game": "ransom_assize_0",
+   "A": "lfmcts-20-all-w8-t0.08-rel",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 12,
+   "score_A": 1.0,
+   "ci": [
+    0.757,
+    1.0
+   ],
+   "first_player": 0.5,
+   "median_decisions": 80,
+   "median_tok_qwen_est": 6309,
+   "median_summary_qwen_est": 1010,
+   "sec_per_move": {
+    "lfmcts:20:all:w8:t0.08:rel": 0.133,
+    "lfmcts:20:k0:w8:t0.08:rel": 0.136
+   },
+   "mean_game_min": 0.18,
+   "process_min": 2.1
+  },
+  {
+   "game": "ransom_assize_0",
+   "A": "random",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 4,
+   "score_A": 0.0,
+   "ci": [
+    0.0,
+    0.49
+   ],
+   "first_player": 0.5,
+   "median_decisions": 80,
+   "median_tok_qwen_est": 6757,
+   "median_summary_qwen_est": 972,
+   "sec_per_move": {
+    "random": 0.0,
+    "gmcts:50:w8:t0.08:rel": 0.364
+   },
+   "mean_game_min": 0.24,
+   "process_min": 1.0
+  },
+  {
+   "game": "ransom_assize_1",
+   "A": "lfmcts-20-all-w8-t0.08-rel",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 4,
+   "score_A": 1.0,
+   "ci": [
+    0.51,
+    1.0
+   ],
+   "first_player": 0.5,
+   "median_decisions": 380,
+   "median_tok_qwen_est": 32844,
+   "median_summary_qwen_est": 7046,
+   "sec_per_move": {
+    "lfmcts:20:all:w8:t0.08:rel": 0.391,
+    "lfmcts:20:k0:w8:t0.08:rel": 0.421
+   },
+   "mean_game_min": 2.57,
+   "process_min": 10.3
+  },
+  {
+   "game": "scionwood_fair_0",
+   "A": "gmcts-100-w8-t0.08-rel",
+   "B": "gmcts-10-w8-t0.08-rel",
+   "n": 8,
+   "score_A": 0.875,
+   "ci": [
+    0.529,
+    0.978
+   ],
+   "first_player": 0.375,
+   "median_decisions": 134,
+   "median_tok_qwen_est": 3866,
+   "median_summary_qwen_est": 1520,
+   "sec_per_move": {
+    "gmcts:100:w8:t0.08:rel": 0.371,
+    "gmcts:10:w8:t0.08:rel": 0.039
+   },
+   "mean_game_min": 0.46,
+   "process_min": 3.7
+  },
+  {
+   "game": "scionwood_fair_0",
+   "A": "greedy",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 8,
+   "score_A": 0.0,
+   "ci": [
+    0.0,
+    0.324
+   ],
+   "first_player": 0.5,
+   "median_decisions": 131,
+   "median_tok_qwen_est": 4023,
+   "median_summary_qwen_est": 1488,
+   "sec_per_move": {
+    "greedy": 0.002,
+    "gmcts:50:w8:t0.08:rel": 0.159
+   },
+   "mean_game_min": 0.18,
+   "process_min": 1.4
+  },
+  {
+   "game": "scionwood_fair_0",
+   "A": "lfmcts-20-all-w8-t0.08-rel",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 12,
+   "score_A": 1.0,
+   "ci": [
+    0.757,
+    1.0
+   ],
+   "first_player": 0.5,
+   "median_decisions": 133,
+   "median_tok_qwen_est": 4057,
+   "median_summary_qwen_est": 1511,
+   "sec_per_move": {
+    "lfmcts:20:all:w8:t0.08:rel": 0.065,
+    "lfmcts:20:k0:w8:t0.08:rel": 0.067
+   },
+   "mean_game_min": 0.15,
+   "process_min": 1.8
+  },
+  {
+   "game": "scionwood_fair_0",
+   "A": "random",
+   "B": "gmcts-50-w8-t0.08-rel",
+   "n": 4,
+   "score_A": 0.0,
+   "ci": [
+    0.0,
+    0.49
+   ],
+   "first_player": 0.5,
+   "median_decisions": 134,
+   "median_tok_qwen_est": 4111,
+   "median_summary_qwen_est": 1509,
+   "sec_per_move": {
+    "random": 0.0,
+    "gmcts:50:w8:t0.08:rel": 0.171
+   },
+   "mean_game_min": 0.19,
+   "process_min": 0.8
+  },
+  {
+   "game": "scionwood_fair_1",
+   "A": "lfmcts-20-all-w8-t0.08-rel",
+   "B": "lfmcts-20-k0-w8-t0.08-rel",
+   "n": 4,
+   "score_A": 1.0,
+   "ci": [
+    0.51,
+    1.0
+   ],
+   "first_player": 0.5,
+   "median_decisions": 462,
+   "median_tok_qwen_est": 33482,
+   "median_summary_qwen_est": 15046,
+   "sec_per_move": {
+    "lfmcts:20:all:w8:t0.08:rel": 0.237,
+    "lfmcts:20:k0:w8:t0.08:rel": 0.243
+   },
+   "mean_game_min": 1.83,
+   "process_min": 7.3
+  }
+ ],
+ "seats": [
+  {
+   "game": "crossways_almanac",
+   "load": "0",
+   "n": 32,
+   "first_player": 0.5,
+   "ci": [
+    0.336,
+    0.664
+   ]
+  },
+  {
+   "game": "crossways_almanac",
+   "load": "1",
+   "n": 4,
+   "first_player": 0.5,
+   "ci": [
+    0.15,
+    0.85
+   ]
+  },
+  {
+   "game": "ransom_assize",
+   "load": "0",
+   "n": 32,
+   "first_player": 0.344,
+   "ci": [
+    0.204,
+    0.517
+   ]
+  },
+  {
+   "game": "ransom_assize",
+   "load": "1",
+   "n": 4,
+   "first_player": 0.5,
+   "ci": [
+    0.15,
+    0.85
+   ]
+  },
+  {
+   "game": "scionwood_fair",
+   "load": "0",
+   "n": 32,
+   "first_player": 0.469,
+   "ci": [
+    0.309,
+    0.636
+   ]
+  },
+  {
+   "game": "scionwood_fair",
+   "load": "1",
+   "n": 4,
+   "first_player": 0.5,
+   "ci": [
+    0.15,
+    0.85
+   ]
+  }
+ ]
+}
